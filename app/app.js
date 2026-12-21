@@ -27,8 +27,11 @@
       heroDescription: 'Bring an event link from a ticketing site, organize who wants to go with your community, and keep ticket purchases on the original platform.',
       productDirectionLabel: 'MeetUGo product direction', productOriginTitle: 'THE IDEA BEHIND MEETUGO',
       productOriginLine1: 'Not more events,', productOriginLine2: 'more people to go with.', projectAbout: 'About MeetUGo',
-      summaryLabel: 'My summary', upcomingPlans: 'Upcoming plans', upcomingSoon: 'Coming up',
-      myCommunities: 'My communities', joinedCount: 'Joined', myIntentions: 'My responses', localResponses: 'On this device',
+      summaryLabel: 'My summary', publicSummaryLabel: 'Activity overview', upcomingPlans: 'Upcoming plans', publicUpcomingPlans: 'Upcoming public plans',
+      upcomingSoon: 'Coming up', publicUpcomingFoot: 'Public plans only',
+      myCommunities: 'My communities', communitiesTotalLabel: 'Communities', publicCommunitiesFoot: 'Public catalog',
+      joinedCount: 'Joined', myIntentions: 'My responses', responsesTotalLabel: 'Responses',
+      localResponses: 'On this device', publicResponsesFoot: 'Across upcoming public activities',
       recentPlans: 'Upcoming plans', addPlan: 'Add a plan', filterPlans: 'Filter plans',
       filterAll: 'All plans', filterMine: 'My responses', filterByCommunity: 'Filter by community', allCommunities: 'All communities',
       calloutKicker: 'GOOD PLANS START IN A CIRCLE', calloutTitle: 'A good plan starts with a community.',
@@ -137,8 +140,11 @@
       heroDescription: '貼上既有活動或票務連結，在社群裡約同行、整理意願；購票仍回到原平台完成。',
       productDirectionLabel: 'MeetUGo 產品方向', productOriginTitle: 'MEETUGO 的起點',
       productOriginLine1: '不是更多活動，', productOriginLine2: '而是有人陪你去。', projectAbout: '認識 MeetUGo',
-      summaryLabel: '我的摘要', upcomingPlans: '接下來的計畫', upcomingSoon: '即將到來',
-      myCommunities: '我的社群', joinedCount: '已加入', myIntentions: '我的回應', localResponses: '這台裝置上的回應',
+      summaryLabel: '我的摘要', publicSummaryLabel: '活動總覽', upcomingPlans: '接下來的計畫', publicUpcomingPlans: '即將到來的公開行程',
+      upcomingSoon: '即將到來', publicUpcomingFoot: '僅統計公開行程',
+      myCommunities: '我的社群', communitiesTotalLabel: '社群', publicCommunitiesFoot: '公開社群總數',
+      joinedCount: '已加入', myIntentions: '我的回應', responsesTotalLabel: '回應',
+      localResponses: '這台裝置上的回應', publicResponsesFoot: '即將到來的公開活動回應總數',
       recentPlans: '最近的計畫', addPlan: '新增計畫', filterPlans: '篩選計畫',
       filterAll: '全部計畫', filterMine: '我有回應', filterByCommunity: '依社群篩選', allCommunities: '所有社群',
       calloutKicker: '好的計畫，從一個社群開始', calloutTitle: '好的計畫，從一個社群開始。',
@@ -246,8 +252,11 @@
       heroDescription: 'Dán liên kết sự kiện có sẵn, rủ cộng đồng đi cùng và ghi nhận mong muốn tham gia; vé vẫn được mua trên nền tảng gốc.',
       productDirectionLabel: 'Định hướng sản phẩm MeetUGo', productOriginTitle: 'Ý TƯỞNG CỦA MEETUGO',
       productOriginLine1: 'Không cần thêm sự kiện,', productOriginLine2: 'chỉ cần thêm bạn đồng hành.', projectAbout: 'Giới thiệu MeetUGo',
-      summaryLabel: 'Tổng quan của tôi', upcomingPlans: 'Kế hoạch sắp tới', upcomingSoon: 'Sắp diễn ra',
-      myCommunities: 'Cộng đồng của tôi', joinedCount: 'Đã tham gia', myIntentions: 'Phản hồi của tôi', localResponses: 'Trên thiết bị này',
+      summaryLabel: 'Tổng quan của tôi', publicSummaryLabel: 'Tổng quan hoạt động', upcomingPlans: 'Kế hoạch sắp tới', publicUpcomingPlans: 'Kế hoạch công khai sắp tới',
+      upcomingSoon: 'Sắp diễn ra', publicUpcomingFoot: 'Chỉ tính kế hoạch công khai',
+      myCommunities: 'Cộng đồng của tôi', communitiesTotalLabel: 'Cộng đồng', publicCommunitiesFoot: 'Danh mục công khai',
+      joinedCount: 'Đã tham gia', myIntentions: 'Phản hồi của tôi', responsesTotalLabel: 'Phản hồi',
+      localResponses: 'Trên thiết bị này', publicResponsesFoot: 'Tổng phản hồi của hoạt động sắp tới',
       recentPlans: 'Kế hoạch sắp tới', addPlan: 'Thêm kế hoạch', filterPlans: 'Lọc kế hoạch',
       filterAll: 'Tất cả kế hoạch', filterMine: 'Phản hồi của tôi', filterByCommunity: 'Lọc theo cộng đồng', allCommunities: 'Tất cả cộng đồng',
       calloutKicker: 'KẾ HOẠCH HAY BẮT ĐẦU TỪ MỘT CỘNG ĐỒNG', calloutTitle: 'Một kế hoạch hay bắt đầu từ cộng đồng.',
@@ -811,12 +820,36 @@
   }
 
   function renderStats() {
-    const events = planEventsForCurrentMode('upcoming');
-    $('#statUpcoming').textContent = events.length;
-    $('#statCommunities').textContent = state.communities.filter((community) => community.joined).length;
-    $('#statIntents').textContent = events.filter((event) => event.intent).length;
-    const responseFoot = $('#statIntents').closest('.stat-card')?.querySelector('.stat-foot');
-    if (responseFoot) responseFoot.textContent = isSignedIn() ? t('responsesOnAccount') : t('localResponses');
+    const signedIn = isSignedIn();
+    const upcomingEventsForView = planEventsForCurrentMode('upcoming');
+    const realUpcomingEvents = upcomingEventsForView.filter((event) => !event.sample);
+    const publicUpcomingEvents = realUpcomingEvents.filter((event) => event.cloud);
+    const upcomingCard = $('#statUpcoming').closest('.stat-card');
+    const communityCard = $('#statCommunities').closest('.stat-card');
+    const responseCard = $('#statIntents').closest('.stat-card');
+    const statsGrid = $('.stats-grid');
+
+    $('#statUpcoming').textContent = signedIn ? realUpcomingEvents.length : publicUpcomingEvents.length;
+    $('#statCommunities').textContent = signedIn
+      ? state.communities.filter((community) => community.joined && !community.sample).length
+      : state.communities.filter((community) => community.cloud && !community.sample).length;
+    $('#statIntents').textContent = signedIn
+      ? realUpcomingEvents.filter((event) => event.intent).length
+      : publicUpcomingEvents.reduce((total, event) => total + (Number(event.interestCounts?.total) || 0), 0);
+
+    if (statsGrid) statsGrid.setAttribute('aria-label', t(signedIn ? 'summaryLabel' : 'publicSummaryLabel'));
+    const upcomingLabel = upcomingCard?.querySelector('.stat-label');
+    const upcomingFoot = upcomingCard?.querySelector('.stat-foot');
+    const communityLabel = communityCard?.querySelector('.stat-label');
+    const communityFoot = communityCard?.querySelector('.stat-foot');
+    const responseLabel = responseCard?.querySelector('.stat-label');
+    const responseFoot = responseCard?.querySelector('.stat-foot');
+    if (upcomingLabel) upcomingLabel.textContent = t(signedIn ? 'upcomingPlans' : 'publicUpcomingPlans');
+    if (upcomingFoot) upcomingFoot.textContent = t(signedIn ? 'upcomingSoon' : 'publicUpcomingFoot');
+    if (communityLabel) communityLabel.textContent = t(signedIn ? 'myCommunities' : 'communitiesTotalLabel');
+    if (communityFoot) communityFoot.textContent = t(signedIn ? 'joinedCount' : 'publicCommunitiesFoot');
+    if (responseLabel) responseLabel.textContent = t(signedIn ? 'myIntentions' : 'responsesTotalLabel');
+    if (responseFoot) responseFoot.textContent = t(signedIn ? 'responsesOnAccount' : 'publicResponsesFoot');
   }
 
   function renderCommunityFilters() {
