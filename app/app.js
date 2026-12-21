@@ -2,6 +2,8 @@
   const STORAGE_KEY = 'meetugo.alpha.0_1';
   const NOTICE_KEY = 'meetugo.alpha.notice.dismissed';
   const i18n = window.MeetUGoI18n;
+  const accountCopy = window.MeetUGoAccountCopy || {};
+  const backend = window.MeetUGoBackend;
   const $ = (selector, scope = document) => scope.querySelector(selector);
   const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
 
@@ -12,7 +14,7 @@
       skipLink: 'Skip to main content', brandHome: 'MeetUGo home', mainNavigation: 'Main navigation',
       navPlans: 'Plans', navCommunities: 'Communities', navProgress: 'Build log', languageLabel: 'Language',
       createPlan: 'Create a plan', alphaNoticeLead: 'Alpha preview:',
-      alphaNotice: 'Your data is stored only in this browser. There are no accounts or cross-device sync yet. Try the sample data first, and avoid entering sensitive personal information.',
+      alphaNotice: 'MeetUGo is an early Alpha. Use test data and avoid entering sensitive personal information; ticket purchases stay on the original platform.',
       dismissNotice: 'Dismiss notice', heroKicker: 'Good plans are better together',
       heroTitleFirst: 'Turn “I want to go”', heroTitleSecond: 'into “let’s go together.”',
       heroDescription: 'Bring an event link from a ticketing site, organize who wants to go with your community, and keep ticket purchases on the original platform.',
@@ -25,13 +27,13 @@
       calloutKicker: 'GOOD PLANS START IN A CIRCLE', calloutTitle: 'A good plan starts with a community.',
       calloutCopy: 'Find people who share your interests, then decide what to do together.', exploreCommunities: 'Explore communities',
       communitiesTitleFirst: 'Find your people,', communitiesTitleSecond: 'then make a plan.',
-      communitiesDescription: 'Communities are the starting point for discovering plans on MeetUGo. In this Alpha, use the sample communities to try joining or creating one.',
-      createCommunity: 'Create a community', communityFootnote: 'Membership is stored only in this browser. Accounts, invitations, and cloud sync are planned for a later stage.',
-      footerProjectIntro: 'MeetUGo project overview ↗', footerDisclaimer: 'Alpha 0.1 · Sample data is not a real event or RSVP', footerProgress: 'View the build log',
+      communitiesDescription: 'Explore sample communities or sign in to join public communities shared by other members.',
+      createCommunity: 'Create a community', communityFootnote: 'Public memberships sync to your signed-in account. Individual responses stay private; organizer invitations are not available yet.',
+      footerProjectIntro: 'MeetUGo project overview ↗', footerDisclaimer: 'Alpha 0.2 · Sample content is illustrative; shared features are in early testing', footerProgress: 'View the build log',
       eventDialogKicker: 'MAKE A PLAN', eventDialogTitle: 'Create a shared plan', closeDialog: 'Close dialog',
       eventDialogCopy: 'Start with an event link. We’ll prefill public details when the source allows it; ticketing stays on the original platform.',
       eventLinkLabel: 'Event page or ticket link (optional)', eventLinkPlaceholder: 'Paste an event page URL', readEventLink: 'Read details',
-      eventLinkHint: 'Paste a Luma, Eventbrite, KKTIX, Accupass or other event link. We fill details visible in the URL; “Read details” tries public page metadata for selected platforms via a direct browser request. There is no MeetUGo backend, and the source may block access. Tickets stay there.',
+      eventLinkHint: 'Paste a Luma, Eventbrite, KKTIX, Accupass or other event link. We fill details visible in the URL; “Read details” tries public page metadata for selected platforms via a direct browser request. MeetUGo does not proxy page requests, and the source may block access. Tickets stay there.',
       eventLinkReading: 'Checking public event details…',
       eventLinkDetected: 'Recognized {provider}. Filled details visible in the URL; select “Read details” to try the public page.',
       eventLinkDetectedUnknown: 'Link added. We filled what we could infer from the URL; public-page reading is only available for selected platforms.',
@@ -45,13 +47,13 @@
       dateTbd: 'Date not listed', dateTbdShort: 'TBD',
       locationLabel: 'Location or meeting point', locationPlaceholder: 'For example: District 1; meeting point to be confirmed',
       descriptionLabel: 'More details', eventDescriptionPlaceholder: 'What would you like to do? Anything to bring?',
-      cancel: 'Cancel', eventFormFootnote: 'This plan appears only in the browser where it was created. It is not shared with other users.',
+      cancel: 'Cancel', eventFormFootnote: 'Signed-in organizers publish shared plans; demo plans stay in this browser.',
       communityDialogKicker: 'START A CIRCLE', communityDialogTitle: 'Create a community',
       communityDialogCopy: 'Create a small circle to explore who you might like to make plans with.',
       communityNameLabel: 'Community name', communityNamePlaceholder: 'For example: Saigon weekend walkers', cityLabel: 'City',
       topicLabel: 'Topic', topicPlaceholder: 'For example: outdoors, design', communityDescriptionLabel: 'About this community',
       communityDescriptionPlaceholder: 'Briefly describe what members might do together.',
-      communityFormFootnote: 'This is a local demo; creating a community will not notify or invite anyone.',
+      communityFormFootnote: 'Organizers share public communities; this form stays local in demo mode.',
       eventCountOne: 'plan', eventCountMany: 'plans',
       communityCount: '{joined} joined · {discover} to explore', sampleTag: 'Sample', createdTag: 'Your plan',
       intentGoingStatus: 'You marked “Going”', intentTogetherStatus: 'You are looking for company', intentEmptyStatus: 'No response yet',
@@ -67,6 +69,7 @@
       responseRemovedToast: 'Your response has been removed.',
       communityJoinedToast: 'You joined “{name}”.', communityLeftToast: 'You left “{name}”.',
       planRemovedToast: 'The plan was removed from this device.', joinBeforePlanToast: 'Join or create a community before adding a plan.',
+      joinCommunityToRespond: 'Join “{name}” in Communities before responding to its plans.',
       futureDateToast: 'Choose a date and time in the future.', planCreatedToast: 'Plan created. It is stored only on this device.',
       communityCreatedToast: '“{name}” was created.', defaultCity: 'Ho Chi Minh City',
       demoDesignName: 'Saigon Coffee & Design', demoDesignCity: 'Ho Chi Minh City', demoDesignTopic: 'Coffee · Design',
@@ -88,7 +91,7 @@
       skipLink: '跳到主要內容', brandHome: 'MeetUGo 首頁', mainNavigation: '主要導覽',
       navPlans: '行程', navCommunities: '社群', navProgress: '開發進度', languageLabel: '語言',
       createPlan: '建立計畫', alphaNoticeLead: 'Alpha 試用版：',
-      alphaNotice: '目前資料只儲存在這個瀏覽器，尚未支援帳號或跨裝置同步。請先用示範資料體驗流程，勿輸入敏感個資。',
+      alphaNotice: 'MeetUGo 仍在 Alpha 測試。請只用測試資料，勿輸入敏感個資；購票仍在原票務平台完成。',
       dismissNotice: '收起提醒', heroKicker: '社群裡的計畫，不必一個人去',
       heroTitleFirst: '把「想去」', heroTitleSecond: '變成「一起出發」。',
       heroDescription: '貼上既有活動或票務連結，在社群裡約同行、整理意願；購票仍回到原平台完成。',
@@ -101,9 +104,9 @@
       calloutKicker: '好的計畫，從一個社群開始', calloutTitle: '好的計畫，從一個社群開始。',
       calloutCopy: '加入興趣相投的人，再一起決定下一個行程。', exploreCommunities: '探索社群',
       communitiesTitleFirst: '先找到同好，', communitiesTitleSecond: '再一起安排生活。',
-      communitiesDescription: '社群是 MeetUGo 發現計畫的起點。Alpha 版先用示範社群體驗加入與建立流程。',
-      createCommunity: '建立社群', communityFootnote: '社群加入狀態目前只保存在此瀏覽器。下一階段會加入帳號、邀請與雲端同步。',
-      footerProjectIntro: 'MeetUGo 項目介紹 ↗', footerDisclaimer: 'Alpha 0.1 · 示範資料不代表真實活動或報名', footerProgress: '查看開發紀錄',
+      communitiesDescription: '可先瀏覽示範社群，或登入後加入其他會員建立的公開社群。',
+      createCommunity: '建立社群', communityFootnote: '登入後，公開社群的加入狀態會同步至帳號。個別回應不公開；目前尚未提供主辦人邀請功能。',
+      footerProjectIntro: 'MeetUGo 項目介紹 ↗', footerDisclaimer: 'Alpha 0.2 · 示範內容僅供體驗；共享功能仍在早期測試', footerProgress: '查看開發紀錄',
       eventDialogKicker: '建立同行計畫', eventDialogTitle: '建立同行計畫', closeDialog: '關閉',
       eventDialogCopy: '先貼上既有活動連結；來源允許時會帶入公開資訊，購票仍留在原票務平台。',
       eventLinkLabel: '活動頁或票務連結（選填）', eventLinkPlaceholder: '貼上活動頁網址', readEventLink: '讀取詳情',
@@ -121,13 +124,13 @@
       dateTbd: '未提供日期', dateTbdShort: '待確認',
       locationLabel: '地點或集合點', locationPlaceholder: '例如：第一郡，集合點稍後確認',
       descriptionLabel: '補充說明', eventDescriptionPlaceholder: '想做什麼、需要帶什麼？',
-      cancel: '取消', eventFormFootnote: '此計畫只會出現在建立它的瀏覽器；尚未分享給其他使用者。',
+      cancel: '取消', eventFormFootnote: '登入後由主辦人建立的計畫會共享；示範計畫則只保存在此瀏覽器。',
       communityDialogKicker: '建立社群', communityDialogTitle: '建立社群',
       communityDialogCopy: '先建立一個小圈子，測試你想和誰一起安排活動。',
       communityNameLabel: '社群名稱', communityNamePlaceholder: '例如：西貢週末散步團', cityLabel: '城市',
       topicLabel: '主題', topicPlaceholder: '例如：戶外、設計', communityDescriptionLabel: '社群介紹',
       communityDescriptionPlaceholder: '簡單描述這個社群想一起做什麼。',
-      communityFormFootnote: '這是本機示意；建立後不會通知或邀請其他人。',
+      communityFormFootnote: '主辦人可建立公開社群；示範模式下，此表單只會建立本機資料。',
       eventCountOne: '個計畫', eventCountMany: '個計畫',
       communityCount: '已加入 {joined} 個 · 可探索 {discover} 個', sampleTag: '示範資料', createdTag: '社群計畫',
       intentGoingStatus: '你已標記「想去」', intentTogetherStatus: '你正在找人同行', intentEmptyStatus: '尚未回應',
@@ -142,6 +145,7 @@
       goingToast: '已記下你的想去意願。', togetherToast: '已記下你想找人同行。', responseRemovedToast: '已取消這個回應。',
       communityJoinedToast: '已加入「{name}」。', communityLeftToast: '已離開「{name}」。',
       planRemovedToast: '計畫已從這台裝置移除。', joinBeforePlanToast: '先加入或建立一個社群，再新增計畫。',
+      joinCommunityToRespond: '請先在「社群」頁加入「{name}」，再回應其中的計畫。',
       futureDateToast: '請選擇未來的日期與時間。', planCreatedToast: '計畫已建立，資料只保存在這台裝置。',
       communityCreatedToast: '「{name}」已建立。', defaultCity: '胡志明市',
       demoDesignName: '西貢咖啡與設計', demoDesignCity: '胡志明市', demoDesignTopic: '咖啡・設計',
@@ -163,7 +167,7 @@
       skipLink: 'Bỏ qua đến nội dung chính', brandHome: 'Trang chủ MeetUGo', mainNavigation: 'Điều hướng chính',
       navPlans: 'Kế hoạch', navCommunities: 'Cộng đồng', navProgress: 'Nhật ký phát triển', languageLabel: 'Ngôn ngữ',
       createPlan: 'Tạo kế hoạch', alphaNoticeLead: 'Bản thử nghiệm Alpha:',
-      alphaNotice: 'Dữ liệu chỉ được lưu trong trình duyệt này. Hiện chưa có tài khoản hoặc đồng bộ giữa các thiết bị. Hãy thử dữ liệu mẫu trước và tránh nhập thông tin cá nhân nhạy cảm.',
+      alphaNotice: 'MeetUGo vẫn đang ở giai đoạn Alpha. Chỉ dùng dữ liệu thử nghiệm, không nhập thông tin nhạy cảm; việc mua vé vẫn ở nền tảng gốc.',
       dismissNotice: 'Ẩn thông báo', heroKicker: 'Kế hoạch vui hơn khi có bạn đồng hành',
       heroTitleFirst: 'Biến “muốn đi”', heroTitleSecond: 'thành “cùng nhau lên đường.”',
       heroDescription: 'Dán liên kết sự kiện có sẵn, rủ cộng đồng đi cùng và ghi nhận mong muốn tham gia; vé vẫn được mua trên nền tảng gốc.',
@@ -176,9 +180,9 @@
       calloutKicker: 'KẾ HOẠCH HAY BẮT ĐẦU TỪ MỘT CỘNG ĐỒNG', calloutTitle: 'Một kế hoạch hay bắt đầu từ cộng đồng.',
       calloutCopy: 'Tìm những người cùng sở thích rồi cùng quyết định sẽ làm gì.', exploreCommunities: 'Khám phá cộng đồng',
       communitiesTitleFirst: 'Tìm người cùng sở thích,', communitiesTitleSecond: 'rồi cùng lên kế hoạch.',
-      communitiesDescription: 'Cộng đồng là điểm khởi đầu để khám phá kế hoạch trên MeetUGo. Trong bản Alpha này, hãy dùng cộng đồng mẫu để thử tham gia hoặc tạo cộng đồng.',
-      createCommunity: 'Tạo cộng đồng', communityFootnote: 'Trạng thái tham gia chỉ được lưu trong trình duyệt này. Tài khoản, lời mời và đồng bộ đám mây sẽ được xem xét ở giai đoạn sau.',
-      footerProjectIntro: 'Tổng quan dự án MeetUGo ↗', footerDisclaimer: 'Alpha 0.1 · Dữ liệu mẫu không phải sự kiện hay đăng ký thật', footerProgress: 'Xem nhật ký phát triển',
+      communitiesDescription: 'Khám phá cộng đồng mẫu hoặc đăng nhập để tham gia cộng đồng công khai do thành viên khác tạo.',
+      createCommunity: 'Tạo cộng đồng', communityFootnote: 'Khi đăng nhập, tư cách thành viên cộng đồng công khai được đồng bộ với tài khoản. Phản hồi cá nhân được giữ riêng; hiện chưa có lời mời riêng tư.',
+      footerProjectIntro: 'Tổng quan dự án MeetUGo ↗', footerDisclaimer: 'Alpha 0.2 · Nội dung mẫu chỉ để thử; tính năng chia sẻ đang ở giai đoạn thử nghiệm', footerProgress: 'Xem nhật ký phát triển',
       eventDialogKicker: 'LÊN KẾ HOẠCH', eventDialogTitle: 'Tạo kế hoạch cùng nhau', closeDialog: 'Đóng hộp thoại',
       eventDialogCopy: 'Bắt đầu bằng liên kết sự kiện. Ứng dụng sẽ điền thông tin công khai nếu trang nguồn cho phép; việc mua vé vẫn ở nền tảng gốc.',
       eventLinkLabel: 'Liên kết sự kiện hoặc vé (không bắt buộc)', eventLinkPlaceholder: 'Dán liên kết trang sự kiện', readEventLink: 'Đọc chi tiết',
@@ -196,13 +200,13 @@
       dateTbd: 'Chưa có ngày', dateTbdShort: 'Chưa rõ',
       locationLabel: 'Địa điểm hoặc điểm hẹn', locationPlaceholder: 'Ví dụ: Quận 1; sẽ xác nhận điểm hẹn sau',
       descriptionLabel: 'Thông tin thêm', eventDescriptionPlaceholder: 'Bạn muốn làm gì? Cần mang theo gì không?',
-      cancel: 'Hủy', eventFormFootnote: 'Kế hoạch chỉ xuất hiện trong trình duyệt đã tạo. Kế hoạch chưa được chia sẻ với người dùng khác.',
+      cancel: 'Hủy', eventFormFootnote: 'Người tổ chức đã đăng nhập có thể chia sẻ kế hoạch; kế hoạch minh họa chỉ lưu trong trình duyệt này.',
       communityDialogKicker: 'BẮT ĐẦU MỘT NHÓM', communityDialogTitle: 'Tạo cộng đồng',
       communityDialogCopy: 'Tạo một nhóm nhỏ để thử lên kế hoạch cùng những người bạn muốn kết nối.',
       communityNameLabel: 'Tên cộng đồng', communityNamePlaceholder: 'Ví dụ: Nhóm đi bộ cuối tuần Sài Gòn', cityLabel: 'Thành phố',
       topicLabel: 'Chủ đề', topicPlaceholder: 'Ví dụ: dã ngoại, thiết kế', communityDescriptionLabel: 'Giới thiệu cộng đồng',
       communityDescriptionPlaceholder: 'Mô tả ngắn gọn những hoạt động mọi người có thể cùng làm.',
-      communityFormFootnote: 'Đây là bản minh họa trên thiết bị; tạo cộng đồng không gửi thông báo hay lời mời.',
+      communityFormFootnote: 'Người tổ chức có thể tạo cộng đồng công khai; ở chế độ minh họa, biểu mẫu chỉ lưu dữ liệu trên thiết bị.',
       eventCountOne: 'kế hoạch', eventCountMany: 'kế hoạch',
       communityCount: '{joined} đã tham gia · {discover} có thể khám phá', sampleTag: 'Dữ liệu mẫu', createdTag: 'Kế hoạch của bạn',
       intentGoingStatus: 'Bạn đã chọn “Sẽ tham gia”', intentTogetherStatus: 'Bạn đang tìm người đi cùng', intentEmptyStatus: 'Chưa có phản hồi',
@@ -217,6 +221,7 @@
       goingToast: 'Đã ghi nhận mong muốn tham gia của bạn.', togetherToast: 'Đã ghi nhận yêu cầu tìm người đi cùng.', responseRemovedToast: 'Đã hủy phản hồi này.',
       communityJoinedToast: 'Đã tham gia “{name}”.', communityLeftToast: 'Đã rời “{name}”.',
       planRemovedToast: 'Kế hoạch đã được xóa khỏi thiết bị này.', joinBeforePlanToast: 'Hãy tham gia hoặc tạo cộng đồng trước khi thêm kế hoạch.',
+      joinCommunityToRespond: 'Hãy tham gia cộng đồng “{name}” trong mục Cộng đồng trước khi phản hồi kế hoạch.',
       futureDateToast: 'Vui lòng chọn ngày và giờ trong tương lai.', planCreatedToast: 'Đã tạo kế hoạch. Dữ liệu chỉ được lưu trên thiết bị này.',
       communityCreatedToast: 'Đã tạo “{name}”.', defaultCity: 'Thành phố Hồ Chí Minh',
       demoDesignName: 'Cà phê & Thiết kế Sài Gòn', demoDesignCity: 'Thành phố Hồ Chí Minh', demoDesignTopic: 'Cà phê · Thiết kế',
@@ -252,9 +257,24 @@
   let isReadingEventLink = false;
   let linkImportStatusCopy = null;
   const autoPrefilled = {};
+  let localState = null;
+  let state;
+  let cloudViewActive = false;
+  let accountServiceReady = false;
+  let accountLoading = false;
+  let accountLoadSequence = 0;
+  let accountMessage = null;
+  let authMode = 'signin';
+  let authView = 'credentials';
+  let authBusy = false;
+  let passwordUpdateBusy = false;
+  let confirmationResendBusy = false;
+  let resetResendBusy = false;
+  let showResendConfirmation = false;
+  let account = { user: null, profile: null, organizerRequests: [], adminRequests: [], error: null };
 
   const t = (key, values = {}) => {
-    let message = copy[language][key] ?? copy.en[key] ?? key;
+    let message = copy[language][key] ?? accountCopy[language]?.[key] ?? copy.en[key] ?? accountCopy.en?.[key] ?? key;
     Object.entries(values).forEach(([name, value]) => {
       message = message.replaceAll(`{${name}}`, String(value));
     });
@@ -290,11 +310,34 @@
     return seedState();
   }
 
-  let state = readState();
+  localState = readState();
+  state = localState;
 
   function saveState() {
+    let savedState = state;
+    if (cloudViewActive) {
+      const deviceCommunities = state.communities.filter((community) => !community.cloud);
+      const deviceEvents = state.events.filter((event) => !event.cloud);
+      if (account.user) {
+        // Do not persist a signed-in user's sample responses into shared device storage.
+        savedState = {
+          version: 1,
+          communities: [
+            ...localState.communities.filter((community) => community.sample),
+            ...deviceCommunities.filter((community) => community.localCreated && !community.sample),
+          ],
+          events: [
+            ...localState.events.filter((event) => event.sample),
+            ...deviceEvents.filter((event) => event.localCreated && !event.sample),
+          ],
+        };
+      } else {
+        savedState = { version: 1, communities: deviceCommunities, events: deviceEvents };
+      }
+    }
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(savedState));
+      localState = savedState;
       return true;
     } catch (_) {
       showToast(t('storageUnavailable'));
@@ -532,6 +575,9 @@
     if (persist) i18n.save(language);
     applyTranslations();
     if (state) render();
+    if (isSignedIn() && backend?.available) {
+      backend.saveLocale(account.user.id, language).catch((error) => console.warn('Could not save account language preference.', error));
+    }
   }
 
   function dateParts(value) {
@@ -549,11 +595,15 @@
   function upcomingEvents() {
     const now = Date.now();
     const joined = new Set(state.communities.filter((community) => community.joined).map((community) => community.id));
+    const communityById = new Map(state.communities.map((community) => [community.id, community]));
     const timestamp = (event) => event.startsAt ? Date.parse(event.startsAt) : Number.NaN;
     return state.events
       .filter((event) => {
         const startsAt = timestamp(event);
-        return joined.has(event.communityId) && (!Number.isFinite(startsAt) || startsAt >= now);
+        const community = communityById.get(event.communityId);
+        const isPublicCloudPlan = event.cloud && community?.visibility === 'public';
+        return (joined.has(event.communityId) || event.canManage || isPublicCloudPlan)
+          && (!Number.isFinite(startsAt) || startsAt >= now);
       })
       .sort((a, b) => {
         const aTime = timestamp(a);
@@ -563,28 +613,59 @@
       });
   }
 
+  function roleLabel(role) {
+    return t(role === 'admin' ? 'roleAdmin' : role === 'organizer' ? 'roleOrganizer' : 'roleMember');
+  }
+
+  function isSignedIn() {
+    return Boolean(account.user && account.profile && cloudViewActive);
+  }
+
+  function canManageCommunityRecord(community) {
+    if (!isSignedIn() || !community?.cloud) return false;
+    if (account.profile.role === 'admin') return true;
+    if (account.profile.role !== 'organizer') return false;
+    return community.created_by === account.user.id || community.memberRole === 'organizer';
+  }
+
+  function canCreateCommunity() {
+    if (cloudViewActive && account.user) return isSignedIn() && ['organizer', 'admin'].includes(account.profile.role);
+    return !account.user;
+  }
+
+  function communitiesForPlanCreation() {
+    if (account.user) {
+      if (!isSignedIn()) return [];
+      return state.communities.filter((community) => community.cloud && canManageCommunityRecord(community));
+    }
+    return state.communities.filter((community) => community.joined);
+  }
+
   function renderStats() {
     const events = upcomingEvents();
     $('#statUpcoming').textContent = events.length;
     $('#statCommunities').textContent = state.communities.filter((community) => community.joined).length;
     $('#statIntents').textContent = events.filter((event) => event.intent).length;
+    const responseFoot = $('#statIntents').closest('.stat-card')?.querySelector('.stat-foot');
+    if (responseFoot) responseFoot.textContent = isSignedIn() ? t('responsesOnAccount') : t('localResponses');
   }
 
   function renderCommunityFilters() {
     const select = $('#communityFilter');
     const selected = select.value;
-    const joined = state.communities.filter((community) => community.joined);
-    select.innerHTML = `<option value="all">${escapeHTML(t('allCommunities'))}</option>` + joined.map((community) =>
+    const visibleCommunities = state.communities.filter((community) => community.joined || community.canManage || (community.cloud && community.visibility === 'public'));
+    select.innerHTML = `<option value="all">${escapeHTML(t('allCommunities'))}</option>` + visibleCommunities.map((community) =>
       `<option value="${escapeHTML(community.id)}">${escapeHTML(communityValue(community, 'name'))}</option>`).join('');
     if ([...select.options].some((option) => option.value === selected)) select.value = selected;
 
     const eventCommunity = $('#eventCommunity');
-    eventCommunity.innerHTML = joined.map((community) =>
+    const planCommunities = communitiesForPlanCreation();
+    eventCommunity.innerHTML = planCommunities.map((community) =>
       `<option value="${escapeHTML(community.id)}">${escapeHTML(communityValue(community, 'name'))}</option>`).join('');
-    const hasJoined = joined.length > 0;
-    eventCommunity.disabled = !hasJoined;
-    $('#openEventDialog').disabled = !hasJoined;
-    $('#openEventDialogSmall').disabled = !hasJoined;
+    const canCreatePlan = planCommunities.length > 0;
+    eventCommunity.disabled = !canCreatePlan;
+    $('#openEventDialog').disabled = !canCreatePlan;
+    $('#openEventDialogSmall').disabled = !canCreatePlan;
   }
 
   function eventCard(event) {
@@ -595,9 +676,8 @@
     const intentText = intent === 'going' ? t('intentGoingStatus') : intent === 'together' ? t('intentTogetherStatus') : t('intentEmptyStatus');
     const intentGoing = intent === 'going' ? t('intentGoingSelected') : t('intentGoingButton');
     const intentTogether = intent === 'together' ? t('intentTogetherSelected') : t('intentTogetherButton');
-    const isSample = event.sample
-      ? `<span class="event-tag">${escapeHTML(t('sampleTag'))}</span>`
-      : `<span class="event-tag event-tag-created">${escapeHTML(t('createdTag'))}</span>`;
+    const tagText = event.sample ? t('sampleTag') : event.cloud ? t('sharedTag') : t('createdTag');
+    const isSample = `<span class="event-tag ${event.cloud ? 'event-tag-shared' : event.sample ? '' : 'event-tag-created'}">${escapeHTML(tagText)}</span>`;
     const title = eventValue(event, 'title');
     const location = eventValue(event, 'location') || t('locationTbd');
     const description = eventValue(event, 'description');
@@ -610,13 +690,16 @@
     const sourceLink = sourceUrl
       ? `<div class="event-source-row"><a class="event-source-link" href="${escapeHTML(sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHTML(sourceLabel)} <span aria-hidden="true">↗</span></a></div>`
       : '';
+    const interestCountMarkup = event.interestCounts
+      ? `<span class="interest-count">${escapeHTML(t('interestCounts', { going: event.interestCounts.going, together: event.interestCounts.together }))}</span>`
+      : '';
     const dateMarkup = date
       ? `<div class="date-block" aria-label="${escapeHTML(date.full)}"><span class="date-month">${escapeHTML(date.month)}</span><span class="date-day">${escapeHTML(date.day)}</span></div>`
       : `<div class="date-block date-block-tbd" aria-label="${escapeHTML(t('dateTbd'))}"><span class="date-month">${escapeHTML(t('dateTbdShort'))}</span><span class="date-day" aria-hidden="true">—</span></div>`;
     const dateMeta = date
       ? `<span><span aria-hidden="true">◷</span>${escapeHTML(date.full)} · ${escapeHTML(date.time)}</span>`
       : `<span><span aria-hidden="true">◷</span>${escapeHTML(t('dateTbd'))}</span>`;
-    const removeButton = event.localCreated
+    const removeButton = event.localCreated || event.canManage
       ? `<button class="delete-event" type="button" data-delete-event="${escapeHTML(event.id)}" aria-label="${escapeHTML(t('deleteEventLabel', { title }))}">${escapeHTML(t('deleteEvent'))}</button>`
       : '';
     return `<article class="event-card">
@@ -629,7 +712,7 @@
       </div>
       <hr class="event-divider">
       ${sourceLink}
-      <div class="event-bottom"><span class="intent-note ${intent ? 'has-intent' : ''}">${escapeHTML(intentText)}</span>
+      <div class="event-bottom"><span class="intent-note ${intent ? 'has-intent' : ''}">${escapeHTML(intentText)}</span>${interestCountMarkup}
         <div class="intent-actions"><button class="intent-button ${intent === 'going' ? 'is-on' : ''}" type="button" data-intent="going" data-event-id="${escapeHTML(event.id)}" aria-pressed="${intent === 'going'}">${escapeHTML(intentGoing)}</button><button class="intent-button is-together ${intent === 'together' ? 'is-on' : ''}" type="button" data-intent="together" data-event-id="${escapeHTML(event.id)}" aria-pressed="${intent === 'together'}">${escapeHTML(intentTogether)}</button>${removeButton}</div>
       </div>
     </article>`;
@@ -668,15 +751,209 @@
       const topic = communityValue(community, 'topic') || t('sampleCommunityFallback');
       const description = communityValue(community, 'description') || t('communityDescriptionFallback');
       const city = communityValue(community, 'city') || t('defaultCity');
-      const kind = community.sample ? t('sampleCommunity') : t('localCreated');
+      const kind = community.sample ? t('sampleCommunity') : community.cloud ? t('sharedCommunity') : t('localCreated');
+      const isOrganizerMembership = community.cloud && community.joined && community.memberRole === 'organizer';
+      const membershipLabel = isOrganizerMembership ? t('roleOrganizer') : community.joined ? t('joinedButton') : t('joinButton');
       return `<article class="community-card ${community.joined ? 'is-joined' : ''}">
         <div class="community-card-top"><span class="community-icon" aria-hidden="true">${['✳', '⌁', '◒', '◇'][index % 4]}</span><span class="community-topic">${escapeHTML(topic)}</span></div>
         <h3>${escapeHTML(name)}</h3><p>${escapeHTML(description)}</p>
         <span class="community-details">⌖ ${escapeHTML(city)} · ${escapeHTML(kind)}</span>
-        <button class="button ${community.joined ? 'is-joined' : 'button-secondary'}" type="button" data-community-id="${escapeHTML(community.id)}" data-joined="${community.joined}">${community.joined ? escapeHTML(t('joinedButton')) : escapeHTML(t('joinButton'))}</button>
+        <button class="button ${community.joined ? 'is-joined' : 'button-secondary'}" type="button" data-community-id="${escapeHTML(community.id)}" data-joined="${community.joined}" ${isOrganizerMembership ? 'disabled' : ''}>${escapeHTML(membershipLabel)}</button>
       </article>`;
     }).join('');
     $$('[data-community-id]', $('#communityList')).forEach((button) => button.addEventListener('click', () => toggleCommunity(button.dataset.communityId)));
+  }
+
+  function authErrorText(error) {
+    return `${error?.code || ''} ${error?.message || error || ''}`.toLowerCase();
+  }
+
+  function isEmailNotConfirmed(error) {
+    return /email_not_confirmed|email not confirmed/.test(authErrorText(error));
+  }
+
+  function isPasswordRecoveryError(error) {
+    return /otp_expired|expired.{0,40}(?:token|link|code|otp)|invalid.{0,40}(?:token|link|code|otp)|(?:token|link|code|otp).{0,40}(?:expired|invalid)|flow state|code verifier|auth session missing/.test(authErrorText(error));
+  }
+
+  function accountErrorKey(error) {
+    const message = authErrorText(error);
+    if (isEmailNotConfirmed(error)) return 'authEmailNotConfirmed';
+    if (/invalid login credentials|invalid email or password|invalid_credentials/.test(message)) return 'authInvalidCredentials';
+    if (/already registered|user already exists/.test(message)) return 'authDuplicateAccount';
+    if (/over_email_send_rate_limit|over_request_rate_limit|rate limit|too many requests/.test(message) || error?.status === 429) return 'authRateLimited';
+    if (isPasswordRecoveryError(error)) return 'authResetLinkExpired';
+    if (/invalid email|email.*invalid/.test(message)) return 'authInvalidEmail';
+    if (/failed to fetch|network|fetch failed|load failed|timed out|timeout/.test(message)) return 'authNetworkError';
+    if (/row-level security|permission denied|organizer permission|administrator permission/.test(message)) return 'authPermissionError';
+    return 'authGenericError';
+  }
+
+  function accountServiceMessageKey() {
+    if (accountLoading) return 'accountServiceLoading';
+    if (/not configured/i.test(account.error?.message || '')) return 'authServiceNotReady';
+    return 'accountServiceUnavailable';
+  }
+
+  function setAccountMessage(key, stateName = 'success', values = {}) {
+    accountMessage = { key, state: stateName, values };
+    renderAccountMessage();
+  }
+
+  function renderAccountMessage() {
+    const message = $('#accountMessage');
+    if (!message) return;
+    message.hidden = !accountMessage;
+    message.textContent = accountMessage ? t(accountMessage.key, accountMessage.values) : '';
+    if (accountMessage) message.dataset.state = accountMessage.state;
+    else delete message.dataset.state;
+  }
+
+  function renderAdminRequests() {
+    const list = $('#adminRequestsList');
+    if (!list) return;
+    const pending = account.organizerRequests.filter((request) => request.status === 'pending');
+    if (!pending.length) {
+      list.innerHTML = `<p class="modal-copy">${escapeHTML(t('adminNoRequests'))}</p>`;
+      return;
+    }
+    list.innerHTML = pending.map((request) => `<article class="admin-request-card">
+      <p class="requester-id">${escapeHTML(t('requesterLabel'))}: ${escapeHTML(String(request.user_id).slice(0, 8))}…</p>
+      <p>${escapeHTML(request.message || t('requestMessageFallback'))}</p>
+      <div class="admin-request-actions">
+        <button class="button button-secondary" type="button" data-review-request="${escapeHTML(request.id)}" data-review-decision="approved">${escapeHTML(t('approveOrganizer'))}</button>
+        <button class="button button-plain" type="button" data-review-request="${escapeHTML(request.id)}" data-review-decision="declined">${escapeHTML(t('declineOrganizer'))}</button>
+      </div>
+    </article>`).join('');
+  }
+
+  function renderAccount() {
+    const loggedIn = Boolean(account.user);
+    const role = account.profile?.role || 'member';
+    const name = account.profile?.display_name || account.user?.email || '';
+    const button = $('#openAccountDialog');
+    $('#accountButtonLabel').textContent = loggedIn ? t('myAccount') : t('signIn');
+    button?.setAttribute('aria-busy', String(accountLoading));
+
+    const credentialsView = authView === 'credentials';
+    const resetRequestView = authView === 'reset-request';
+    const resetSentView = authView === 'reset-sent';
+    const passwordResetView = authView === 'password-reset';
+    const signupConfirmationView = authView === 'signup-confirmation';
+    const isAuthFlowView = !credentialsView;
+    const showCredentialsForm = credentialsView || resetRequestView;
+    const dialogTitleKey = passwordResetView
+      ? 'authResetTitle'
+      : signupConfirmationView ? 'authCheckEmailTitle'
+        : resetRequestView || resetSentView ? 'authResetDialogTitle' : 'accountDialogTitle';
+
+    $('#accountLoggedOut').hidden = loggedIn && !isAuthFlowView;
+    $('#accountLoggedIn').hidden = !loggedIn || isAuthFlowView;
+    $('#accountServiceStatus').hidden = loggedIn || !credentialsView;
+    $('#accountDialogTitle').textContent = t(dialogTitleKey);
+    $('#accountDialogCopy').hidden = !credentialsView;
+    if (!loggedIn && credentialsView) {
+      const serviceStatus = $('#accountServiceStatus');
+      serviceStatus.textContent = accountServiceReady
+        ? t('accountServiceReady') : t(accountServiceMessageKey());
+    }
+
+    $('#signInTab').classList.toggle('is-active', authMode === 'signin');
+    $('#signUpTab').classList.toggle('is-active', authMode === 'signup');
+    $('#signInTab').setAttribute('aria-selected', String(authMode === 'signin'));
+    $('#signUpTab').setAttribute('aria-selected', String(authMode === 'signup'));
+    $('#signInTab').disabled = authBusy;
+    $('#signUpTab').disabled = authBusy;
+    $('#authTabs').hidden = !credentialsView;
+    $('#authForm').hidden = !showCredentialsForm;
+    $('#passwordResetForm').hidden = !passwordResetView;
+    $('#signupConfirmation').hidden = !signupConfirmationView;
+    $('#resetSentPanel').hidden = !resetSentView;
+    $('#displayNameField').hidden = !(credentialsView && authMode === 'signup');
+    $('#authDisplayName').required = credentialsView && authMode === 'signup';
+    $('#authDisplayName').disabled = authBusy;
+    $('#authEmail').required = showCredentialsForm;
+    $('#authEmail').disabled = authBusy || confirmationResendBusy;
+    $('#authPasswordField').hidden = !credentialsView;
+    $('#authPassword').required = credentialsView;
+    $('#authPassword').disabled = authBusy;
+    $('#authPassword').minLength = credentialsView && authMode === 'signup' ? 8 : 0;
+    $('#authPassword').autocomplete = authMode === 'signup' ? 'new-password' : 'current-password';
+    $('#authPassword').placeholder = t(authMode === 'signup' ? 'authPasswordPlaceholder' : 'authPasswordSignInPlaceholder');
+    $('#authPasswordHint').textContent = t(authMode === 'signup' ? 'authPasswordHintSignUp' : 'authPasswordHintSignIn');
+    const submitLabelKey = resetRequestView ? 'authSendReset' : authMode === 'signup' ? 'authCreateAccount' : 'authSignIn';
+    $('#authSubmitLabel').textContent = t(authBusy ? 'authWorking' : submitLabelKey);
+    $('#authSubmit').disabled = authBusy;
+    $('#forgotPassword').hidden = !(credentialsView && authMode === 'signin');
+    $('#forgotPassword').disabled = authBusy;
+    $('#resendConfirmation').hidden = !(credentialsView && authMode === 'signin' && showResendConfirmation);
+    $('#resendConfirmation').disabled = confirmationResendBusy || authBusy;
+    $('#resendConfirmation').textContent = t(confirmationResendBusy ? 'authWorking' : 'authResendConfirmation');
+    $('#resendConfirmationEmail').disabled = confirmationResendBusy || authBusy;
+    $('#resendConfirmationEmail').textContent = t(confirmationResendBusy ? 'authWorking' : 'authResendConfirmation');
+    $('#signupConfirmationEmail').textContent = $('#authEmail').value.trim();
+    $('#resetSentEmail').textContent = $('#authEmail').value.trim();
+    $('#resendResetLink').disabled = resetResendBusy || authBusy;
+    $('#resendResetLink').textContent = t(resetResendBusy ? 'authWorking' : 'authResendResetLink');
+    $('#saveNewPassword').disabled = passwordUpdateBusy || authBusy;
+    $('#newPassword').disabled = passwordUpdateBusy;
+    $('#saveNewPasswordLabel').textContent = t(passwordUpdateBusy ? 'authWorking' : 'authSavePassword');
+    $('#backToSignIn').hidden = !(resetRequestView || passwordResetView);
+    $('#backToSignIn').disabled = authBusy || passwordUpdateBusy;
+    $('#confirmationBackToSignIn').disabled = confirmationResendBusy;
+    $('#resetSentBackToSignIn').disabled = resetResendBusy;
+    const flowHintKey = resetRequestView ? 'authResetRequestCopy' : passwordResetView ? 'authResetChooseCopy' : null;
+    $('#authFlowHint').hidden = !flowHintKey;
+    $('#authFlowHint').textContent = flowHintKey ? t(flowHintKey) : '';
+    $('#signInTab').hidden = !credentialsView;
+    $('#signUpTab').hidden = !credentialsView;
+    renderAccountMessage();
+
+    $('#accountSignedInAs').textContent = t('accountSignedInAs', { name });
+    $('#accountEmail').textContent = account.user?.email || '';
+    $('#accountRoleChip').textContent = roleLabel(role);
+    $('#accountRoleText').textContent = roleLabel(role);
+    $('#accountRoleDescription').textContent = t(role === 'admin'
+      ? 'roleAdminDescription'
+      : role === 'organizer' ? 'roleOrganizerDescription' : 'roleMemberDescription');
+
+    const latestRequest = account.organizerRequests[0];
+    const canRequestOrganizer = loggedIn && role === 'member';
+    $('#organizerAccessSection').hidden = !canRequestOrganizer;
+    const hasPendingRequest = latestRequest?.status === 'pending';
+    $('#organizerRequestForm').hidden = hasPendingRequest;
+    $('#organizerRequestStatus').hidden = !latestRequest || !canRequestOrganizer;
+    if (latestRequest && canRequestOrganizer) {
+      const statusKey = latestRequest.status === 'pending'
+        ? 'requestOrganizerPending'
+        : latestRequest.status === 'approved' ? 'requestOrganizerApproved' : 'requestOrganizerDeclined';
+      $('#organizerRequestStatus').textContent = t(statusKey);
+    }
+
+    const showAdminRequests = loggedIn && role === 'admin';
+    $('#adminRequestsSection').hidden = !showAdminRequests;
+    if (showAdminRequests) renderAdminRequests();
+  }
+
+  function renderPermissions() {
+    const mayCreateCommunity = canCreateCommunity();
+    $('#openCommunityDialog').hidden = !mayCreateCommunity;
+    const eventFootnote = $('#eventFormFootnote');
+    const communityFootnote = $('#communityFormFootnote');
+    if (eventFootnote) eventFootnote.textContent = isSignedIn() ? t('eventFormSharedFootnote') : t('eventFormLocalFootnote');
+    if (communityFootnote) communityFootnote.textContent = isSignedIn() ? t('communityFormSharedFootnote') : t('communityFormLocalFootnote');
+    const communityNote = $('#communityFootnote');
+    if (communityNote) {
+      communityNote.textContent = isSignedIn()
+        ? t('communityFootnoteSignedIn')
+        : cloudViewActive ? t('communityFootnoteGuest') : t('communityFootnoteLocal');
+    }
+    const notice = $('#alphaNoticeCopy');
+    if (notice) {
+      notice.textContent = isSignedIn()
+        ? t('alphaNoticeSignedIn')
+        : cloudViewActive ? t('alphaNoticeGuest') : t('alphaNoticeLocal');
+    }
   }
 
   function render() {
@@ -684,6 +961,8 @@
     renderStats();
     renderEvents();
     renderCommunities();
+    renderAccount();
+    renderPermissions();
   }
 
   function showToast(message) {
@@ -693,6 +972,474 @@
     toast.classList.add('is-visible');
     window.clearTimeout(toastTimeout);
     toastTimeout = window.setTimeout(() => toast.classList.remove('is-visible'), 2600);
+  }
+
+  function mergeWorkspaceIntoState(workspace) {
+    const deviceState = JSON.parse(JSON.stringify(localState || readState()));
+    const memberships = new Map((workspace.memberships || []).map((membership) => [membership.community_id, membership]));
+    const counts = new Map((workspace.interestCounts || []).map((item) => [item.plan_id, {
+      going: Number(item.going_count || 0),
+      together: Number(item.together_count || 0),
+    }]));
+    const role = account.profile?.role || 'member';
+    const communities = (workspace.communities || []).map((row) => {
+      const membership = memberships.get(row.id);
+      const canManage = Boolean(account.user && (role === 'admin'
+        || (role === 'organizer' && (row.created_by === account.user.id || membership?.role === 'organizer'))));
+      return {
+        id: row.id,
+        name: row.name,
+        city: row.city || '',
+        topic: row.topic || '',
+        description: row.description || '',
+        visibility: row.visibility,
+        created_by: row.created_by,
+        joined: Boolean(membership),
+        memberRole: membership?.role || '',
+        canManage,
+        cloud: true,
+      };
+    });
+    const communityMap = new Map(communities.map((community) => [community.id, community]));
+    const responses = new Map((workspace.rsvps || []).map((rsvp) => [rsvp.plan_id, rsvp.intent]));
+    const events = (workspace.plans || []).map((row) => ({
+      id: row.id,
+      communityId: row.community_id,
+      title: row.title,
+      startsAt: row.starts_at || '',
+      location: row.location || '',
+      description: row.description || '',
+      sourceUrl: row.source_url || '',
+      intent: responses.get(row.id) || '',
+      interestCounts: counts.get(row.id) || null,
+      cloud: true,
+      canManage: Boolean(communityMap.get(row.community_id)?.canManage),
+      created_by: row.created_by,
+    }));
+    state = {
+      version: 1,
+      communities: [...deviceState.communities, ...communities],
+      events: [...deviceState.events, ...events],
+    };
+  }
+
+  async function refreshAccountWorkspace(session) {
+    const sequence = ++accountLoadSequence;
+    account.user = session?.user || null;
+    account.profile = null;
+    account.organizerRequests = [];
+    account.error = null;
+    accountLoading = true;
+    cloudViewActive = false;
+    state = JSON.parse(JSON.stringify(localState || readState()));
+    render();
+
+    try {
+      const workspace = await backend.loadWorkspace(account.user?.id || null);
+      if (sequence !== accountLoadSequence) return;
+      account.profile = workspace.profile;
+      const profileLocale = i18n.normalize(workspace.profile?.locale);
+      if (profileLocale && profileLocale !== language) {
+        language = profileLocale;
+        i18n.save(language);
+        applyTranslations();
+      }
+      account.organizerRequests = workspace.organizerRequests || [];
+      account.adminRequests = account.profile?.role === 'admin'
+        ? account.organizerRequests.filter((request) => request.status === 'pending')
+        : [];
+      accountLoading = false;
+      account.error = null;
+      cloudViewActive = true;
+      mergeWorkspaceIntoState(workspace);
+      render();
+    } catch (error) {
+      if (sequence !== accountLoadSequence) return;
+      console.warn('MeetUGo workspace could not be loaded.', error);
+      accountLoading = false;
+      account.error = error;
+      cloudViewActive = false;
+      state = JSON.parse(JSON.stringify(localState || readState()));
+      render();
+      if (account.user) setAccountMessage('accountServiceUnavailable', 'error');
+    }
+  }
+
+  function readAuthCallback() {
+    const query = new URLSearchParams(window.location.search);
+    const fragment = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+    const value = (key) => query.get(key) || fragment.get(key) || '';
+    return {
+      flow: value('auth_flow'),
+      type: value('type'),
+      error: value('error'),
+      errorCode: value('error_code'),
+      errorDescription: value('error_description'),
+    };
+  }
+
+  function clearAuthCallbackUrl() {
+    const url = new URL(window.location.href);
+    ['auth_flow', 'code', 'type', 'error', 'error_code', 'error_description', 'token_hash', 'access_token', 'refresh_token', 'expires_in', 'token_type'].forEach((key) => {
+      url.searchParams.delete(key);
+    });
+    window.history.replaceState(null, '', `${url.pathname}${url.search}`);
+  }
+
+  function openPasswordRecovery(session = null) {
+    authView = 'password-reset';
+    authMode = 'signin';
+    showResendConfirmation = false;
+    if (session?.user?.email && !$('#authEmail').value.trim()) $('#authEmail').value = session.user.email;
+    accountMessage = { key: 'authResetLinkReady', state: 'info', values: {} };
+    renderAccount();
+    const dialog = $('#accountDialog');
+    if (!dialog.open) dialog.showModal();
+    window.setTimeout(() => $('#newPassword').focus(), 0);
+  }
+
+  async function initializeAccountService() {
+    accountLoading = true;
+    account.error = null;
+    renderAccount();
+    if (!backend || typeof backend.initialize !== 'function') {
+      accountLoading = false;
+      account.error = new Error('Account service not configured');
+      renderAccount();
+      return;
+    }
+
+    const callback = readAuthCallback();
+    const callbackHasError = Boolean(callback.error || callback.errorCode || callback.errorDescription);
+    try {
+      accountServiceReady = await backend.initialize();
+      if (!accountServiceReady) {
+        accountLoading = false;
+        account.error = new Error('Account service unavailable');
+        renderAccount();
+        return;
+      }
+      backend.onAuthStateChange((eventName, session) => {
+        if (eventName === 'PASSWORD_RECOVERY') {
+          openPasswordRecovery(session);
+          clearAuthCallbackUrl();
+        }
+        if (['INITIAL_SESSION', 'SIGNED_IN', 'SIGNED_OUT', 'TOKEN_REFRESHED', 'USER_UPDATED'].includes(eventName)) {
+          window.setTimeout(() => refreshAccountWorkspace(session), 0);
+        }
+      });
+      const session = await backend.getSession();
+      await refreshAccountWorkspace(session);
+      if (callbackHasError && callback.flow === 'email-confirmation') {
+        authMode = 'signin';
+        authView = 'credentials';
+        showResendConfirmation = true;
+        accountMessage = { key: 'authConfirmationLinkExpired', state: 'error', values: {} };
+        renderAccount();
+        $('#accountDialog').showModal();
+        clearAuthCallbackUrl();
+      } else if (callbackHasError && (callback.flow === 'password-recovery' || callback.type === 'recovery'
+        || /otp_expired|expired|invalid/i.test(`${callback.errorCode} ${callback.errorDescription}`))) {
+        authMode = 'signin';
+        authView = 'reset-request';
+        accountMessage = { key: 'authResetLinkExpired', state: 'error', values: {} };
+        renderAccount();
+        $('#accountDialog').showModal();
+        clearAuthCallbackUrl();
+      } else if (callback.type === 'recovery' || callback.flow === 'password-recovery') {
+        if (session) {
+          openPasswordRecovery(session);
+        } else {
+          authMode = 'signin';
+          authView = 'reset-request';
+          accountMessage = { key: 'authResetLinkExpired', state: 'error', values: {} };
+          renderAccount();
+          $('#accountDialog').showModal();
+        }
+        clearAuthCallbackUrl();
+      } else if (callback.flow === 'email-confirmation') {
+        clearAuthCallbackUrl();
+        if (session) {
+          openAccountDialog('authEmailConfirmed');
+        } else {
+          authMode = 'signin';
+          authView = 'credentials';
+          showResendConfirmation = false;
+          accountMessage = { key: 'authEmailConfirmedSignIn', state: 'success', values: {} };
+          renderAccount();
+          $('#accountDialog').showModal();
+        }
+      }
+    } catch (error) {
+      console.warn('MeetUGo account initialization failed.', error);
+      accountLoading = false;
+      if (accountServiceReady && callback.flow === 'email-confirmation'
+        && (callbackHasError || isPasswordRecoveryError(error))) {
+        account.error = null;
+        authMode = 'signin';
+        authView = 'credentials';
+        showResendConfirmation = true;
+        accountMessage = { key: 'authConfirmationLinkExpired', state: 'error', values: {} };
+        renderAccount();
+        $('#accountDialog').showModal();
+        clearAuthCallbackUrl();
+        return;
+      }
+      if (accountServiceReady && (isPasswordRecoveryError(error)
+        || (callbackHasError && (callback.flow === 'password-recovery' || callback.type === 'recovery')))) {
+        account.error = null;
+        authMode = 'signin';
+        authView = 'reset-request';
+        accountMessage = { key: 'authResetLinkExpired', state: 'error', values: {} };
+        renderAccount();
+        $('#accountDialog').showModal();
+        clearAuthCallbackUrl();
+        return;
+      }
+      account.error = error;
+      accountServiceReady = false;
+      renderAccount();
+    }
+  }
+
+  function openAccountDialog(messageKey = null) {
+    authMode = 'signin';
+    authView = 'credentials';
+    showResendConfirmation = false;
+    $('#authPassword').value = '';
+    accountMessage = messageKey ? { key: messageKey, state: 'info', values: {} } : null;
+    renderAccount();
+    const dialog = $('#accountDialog');
+    if (!dialog.open) dialog.showModal();
+    window.setTimeout(() => (account.user ? $('#signOutButton') : $('#authEmail')).focus(), 0);
+  }
+
+  function returnToSignIn() {
+    authMode = 'signin';
+    authView = 'credentials';
+    showResendConfirmation = false;
+    accountMessage = null;
+    $('#authPassword').value = '';
+    $('#newPassword').value = '';
+    renderAccount();
+    window.setTimeout(() => (account.user ? $('#signOutButton') : $('#authEmail')).focus(), 0);
+  }
+
+  function setAuthBusy(busy) {
+    authBusy = busy;
+    const button = $('#authSubmit');
+    const labelKey = authView === 'reset-request'
+      ? 'authSendReset' : authMode === 'signup' ? 'authCreateAccount' : 'authSignIn';
+    button.disabled = busy;
+    $('#authSubmitLabel').textContent = t(busy ? 'authWorking' : labelKey);
+    $('#authEmail').disabled = busy || confirmationResendBusy;
+    $('#authDisplayName').disabled = busy;
+    $('#authPassword').disabled = busy;
+    $('#signInTab').disabled = busy;
+    $('#signUpTab').disabled = busy;
+    $('#forgotPassword').disabled = busy;
+    $('#backToSignIn').disabled = busy || passwordUpdateBusy;
+    $('#resendConfirmation').disabled = busy || confirmationResendBusy;
+    $('#resendConfirmationEmail').disabled = busy || confirmationResendBusy;
+    $('#resendResetLink').disabled = busy || resetResendBusy;
+  }
+
+  async function handleAuthSubmit(event) {
+    event.preventDefault();
+    if (authBusy) return;
+    if (!accountServiceReady) {
+      setAccountMessage(accountServiceMessageKey(), 'error');
+      return;
+    }
+    const email = $('#authEmail').value.trim();
+    if (!email || !$('#authEmail').checkValidity()) {
+      setAccountMessage('authEmailRequired', 'error');
+      $('#authEmail').focus();
+      return;
+    }
+    if (authView === 'reset-request') {
+      await sendPasswordReset();
+      return;
+    }
+    if (authView !== 'credentials') return;
+
+    const password = $('#authPassword').value;
+    if (!password) {
+      setAccountMessage('authPasswordRequired', 'error');
+      $('#authPassword').focus();
+      return;
+    }
+    if (authMode === 'signup' && password.length < 8) {
+      setAccountMessage('authPasswordTooShort', 'error');
+      $('#authPassword').focus();
+      return;
+    }
+
+    setAuthBusy(true);
+    accountMessage = null;
+    showResendConfirmation = false;
+    renderAccountMessage();
+    try {
+      if (authMode === 'signup') {
+        const displayName = $('#authDisplayName').value.trim();
+        if (!displayName) {
+          setAccountMessage('authDisplayNameRequired', 'error');
+          $('#authDisplayName').focus();
+          return;
+        }
+        const result = await backend.signUp({ email, password, displayName, locale: language });
+        $('#authPassword').value = '';
+        if (result.session) {
+          await refreshAccountWorkspace(result.session);
+          $('#accountDialog').close();
+        } else {
+          authView = 'signup-confirmation';
+          accountMessage = null;
+          renderAccount();
+          window.setTimeout(() => $('#signupConfirmationTitle').focus(), 0);
+        }
+      } else {
+        const result = await backend.signIn({ email, password });
+        $('#authPassword').value = '';
+        await refreshAccountWorkspace(result.session);
+      }
+    } catch (error) {
+      if (authMode === 'signin' && isEmailNotConfirmed(error)) {
+        showResendConfirmation = true;
+        setAccountMessage('authEmailNotConfirmed', 'error');
+      } else {
+        setAccountMessage(accountErrorKey(error), 'error');
+      }
+    } finally {
+      setAuthBusy(false);
+      renderAccount();
+    }
+  }
+
+  async function sendPasswordReset(isResend = false) {
+    if (!accountServiceReady) {
+      setAccountMessage(accountServiceMessageKey(), 'error');
+      return;
+    }
+    const email = $('#authEmail').value.trim();
+    if (!email || !$('#authEmail').checkValidity()) {
+      setAccountMessage('authEmailRequired', 'error');
+      $('#authEmail').focus();
+      return;
+    }
+    if (isResend) resetResendBusy = true;
+    else setAuthBusy(true);
+    accountMessage = null;
+    renderAccountMessage();
+    renderAccount();
+    try {
+      await backend.sendPasswordReset(email);
+      authView = 'reset-sent';
+      showResendConfirmation = false;
+      accountMessage = isResend ? { key: 'authResetLinkResent', state: 'success', values: {} } : null;
+      renderAccount();
+      window.setTimeout(() => $('#resetSentPanel').querySelector('h3').focus(), 0);
+    } catch (error) {
+      setAccountMessage(accountErrorKey(error), 'error');
+    } finally {
+      if (isResend) resetResendBusy = false;
+      else setAuthBusy(false);
+      renderAccount();
+    }
+  }
+
+  async function resendConfirmation() {
+    if (!accountServiceReady) {
+      setAccountMessage(accountServiceMessageKey(), 'error');
+      return;
+    }
+    const email = $('#authEmail').value.trim();
+    if (!email || !$('#authEmail').checkValidity()) {
+      setAccountMessage('authEmailRequired', 'error');
+      $('#authEmail').focus();
+      return;
+    }
+    confirmationResendBusy = true;
+    accountMessage = null;
+    renderAccount();
+    try {
+      await backend.resendConfirmation(email);
+      setAccountMessage('authConfirmationResent', 'success');
+    } catch (error) {
+      setAccountMessage(accountErrorKey(error), 'error');
+    } finally {
+      confirmationResendBusy = false;
+      renderAccount();
+    }
+  }
+
+  async function handlePasswordReset(event) {
+    event.preventDefault();
+    if (passwordUpdateBusy) return;
+    const password = $('#newPassword').value;
+    if (password.length < 8) {
+      setAccountMessage('authPasswordTooShort', 'error');
+      $('#newPassword').focus();
+      return;
+    }
+    passwordUpdateBusy = true;
+    accountMessage = null;
+    renderAccount();
+    try {
+      await backend.updatePassword(password);
+      authView = 'credentials';
+      authMode = 'signin';
+      showResendConfirmation = false;
+      $('#authPassword').value = '';
+      $('#newPassword').value = '';
+      clearAuthCallbackUrl();
+      setAccountMessage('authPasswordChanged', 'success');
+      renderAccount();
+    } catch (error) {
+      if (isPasswordRecoveryError(error)) {
+        authView = 'reset-request';
+        setAccountMessage('authResetLinkExpired', 'error');
+      } else {
+        setAccountMessage(accountErrorKey(error), 'error');
+      }
+      renderAccount();
+    } finally {
+      passwordUpdateBusy = false;
+      renderAccount();
+    }
+  }
+
+  async function handleOrganizerRequest(event) {
+    event.preventDefault();
+    if (!isSignedIn()) return openAccountDialog('authServiceUnavailable');
+    const submit = $('#organizerRequestForm').querySelector('button[type="submit"]');
+    submit.disabled = true;
+    try {
+      await backend.requestOrganizerAccess($('#organizerRequestMessage').value.trim());
+      $('#organizerRequestMessage').value = '';
+      await refreshAccountWorkspace(await backend.getSession());
+      setAccountMessage('requestOrganizerSent', 'success');
+    } catch (error) {
+      console.warn('Organizer access request failed.', error);
+      setAccountMessage('organizerRoleRequestFailed', 'error');
+    } finally {
+      submit.disabled = false;
+    }
+  }
+
+  async function handleOrganizerReview(event) {
+    const button = event.target.closest('[data-review-request]');
+    if (!button) return;
+    const { reviewRequest: requestId, reviewDecision: decision } = button.dataset;
+    button.disabled = true;
+    try {
+      await backend.reviewOrganizerRequest(requestId, decision);
+      await refreshAccountWorkspace(await backend.getSession());
+    } catch (error) {
+      console.warn('Organizer request review failed.', error);
+      setAccountMessage('requestReviewFailed', 'error');
+      button.disabled = false;
+    }
   }
 
   function switchView(name) {
@@ -708,27 +1455,84 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  function setIntent(eventId, intent) {
+  async function setIntent(eventId, intent) {
     const event = state.events.find((item) => item.id === eventId);
     if (!event) return;
-    event.intent = event.intent === intent ? '' : intent;
-    saveState();
+    const nextIntent = event.intent === intent ? '' : intent;
+    if (event.cloud) {
+      if (!isSignedIn()) {
+        if (account.user) showToast(t('accountServiceUnavailable'));
+        else openAccountDialog('responseRequiresAccount');
+        return;
+      }
+      const community = getCommunity(event.communityId);
+      if (!community?.joined) {
+        showToast(t('joinCommunityToRespond', { name: communityValue(community, 'name') || t('sampleCommunityFallback') }));
+        switchView('communities');
+        return;
+      }
+      try {
+        await backend.saveRsvp(event.id, account.user.id, nextIntent);
+        await refreshAccountWorkspace(await backend.getSession());
+        showToast(nextIntent ? t('cloudResponseSaved') : t('responseRemovedToast'));
+      } catch (error) {
+        showToast(t(accountErrorKey(error)));
+      }
+      return;
+    }
+    event.intent = nextIntent;
+    if (!(account.user && event.sample)) saveState();
     render();
-    showToast(event.intent ? t(intent === 'going' ? 'goingToast' : 'togetherToast') : t('responseRemovedToast'));
+    showToast(account.user && event.sample
+      ? t('sampleResponseLocal')
+      : event.intent ? t(intent === 'going' ? 'goingToast' : 'togetherToast') : t('responseRemovedToast'));
   }
 
-  function toggleCommunity(id) {
+  async function toggleCommunity(id) {
     const community = getCommunity(id);
     if (!community) return;
+    if (community.cloud) {
+      if (!isSignedIn()) {
+        if (account.user) showToast(t('accountServiceUnavailable'));
+        else openAccountDialog('joinRequiresAccount');
+        return;
+      }
+      try {
+        if (community.joined) await backend.leaveCommunity(community.id, account.user.id);
+        else await backend.joinCommunity(community.id, account.user.id);
+        await refreshAccountWorkspace(await backend.getSession());
+        showToast(t('cloudMembershipSaved'));
+      } catch (error) {
+        showToast(t(accountErrorKey(error)));
+      }
+      return;
+    }
     community.joined = !community.joined;
-    saveState();
+    if (!(account.user && community.sample)) saveState();
     render();
-    showToast(t(community.joined ? 'communityJoinedToast' : 'communityLeftToast', { name: communityValue(community, 'name') }));
+    showToast(account.user && community.sample
+      ? t('sampleMembershipLocal')
+      : t(community.joined ? 'communityJoinedToast' : 'communityLeftToast', { name: communityValue(community, 'name') }));
   }
 
-  function deleteEvent(id) {
+  async function deleteEvent(id) {
     const event = state.events.find((item) => item.id === id);
-    if (!event || !event.localCreated) return;
+    if (!event) return;
+    if (event.cloud) {
+      if (!isSignedIn() || !event.canManage) {
+        showToast(t('authPermissionError'));
+        return;
+      }
+      try {
+        await backend.deletePlan(event.id);
+        await refreshAccountWorkspace(await backend.getSession());
+        showToast(t('cloudPlanDeleted'));
+      } catch (error) {
+        showToast(t(accountErrorKey(error)));
+      }
+      return;
+    }
+    if (!event.localCreated) return;
     state.events = state.events.filter((item) => item.id !== id);
     saveState();
     render();
@@ -802,8 +1606,11 @@
 
   function openEventDialog() {
     const dialog = $('#eventDialog');
-    if (!state.communities.some((community) => community.joined)) {
-      showToast(t('joinBeforePlanToast'));
+    const eligibleCommunities = communitiesForPlanCreation();
+    if (!eligibleCommunities.length) {
+      if (account.user && !isSignedIn()) showToast(t('accountServiceUnavailable'));
+      else if (account.user) showToast(t('organizerRequired'));
+      else showToast(t('joinBeforePlanToast'));
       switchView('communities');
       return;
     }
@@ -812,6 +1619,10 @@
   }
 
   function openCommunityDialog() {
+    if (!canCreateCommunity()) {
+      showToast(t('organizerRequired'));
+      return;
+    }
     $('#communityDialog').showModal();
     $('#communityName').focus();
   }
@@ -826,6 +1637,59 @@
     $$('[data-view]').forEach((button) => button.addEventListener('click', () => switchView(button.dataset.view)));
     $$('[data-switch-view]').forEach((button) => button.addEventListener('click', () => switchView(button.dataset.switchView)));
     $('#languageSelect').addEventListener('change', (event) => setLanguage(event.currentTarget.value));
+    $('#openAccountDialog').addEventListener('click', () => openAccountDialog());
+    $$('[data-auth-mode]').forEach((button) => button.addEventListener('click', () => {
+      authMode = button.dataset.authMode;
+      authView = 'credentials';
+      showResendConfirmation = false;
+      $('#authPassword').value = '';
+      accountMessage = null;
+      renderAccount();
+      window.setTimeout(() => (authMode === 'signup' ? $('#authDisplayName') : $('#authEmail')).focus(), 0);
+    }));
+    $('#authForm').addEventListener('submit', handleAuthSubmit);
+    $('#forgotPassword').addEventListener('click', () => {
+      authMode = 'signin';
+      authView = 'reset-request';
+      showResendConfirmation = false;
+      $('#authPassword').value = '';
+      accountMessage = null;
+      renderAccount();
+      $('#authEmail').focus();
+    });
+    $('#backToSignIn').addEventListener('click', returnToSignIn);
+    $('#confirmationBackToSignIn').addEventListener('click', returnToSignIn);
+    $('#resetSentBackToSignIn').addEventListener('click', returnToSignIn);
+    $$('[data-resend-confirmation]').forEach((button) => button.addEventListener('click', resendConfirmation));
+    $('#resendResetLink').addEventListener('click', () => sendPasswordReset(true));
+    $('#authEmail').addEventListener('input', () => {
+      if (showResendConfirmation) {
+        showResendConfirmation = false;
+        renderAccount();
+      }
+      if (accountMessage?.state === 'error') {
+        accountMessage = null;
+        renderAccountMessage();
+      }
+    });
+    $('#authPassword').addEventListener('input', () => {
+      if (accountMessage?.state === 'error') {
+        accountMessage = null;
+        renderAccountMessage();
+      }
+    });
+    $('#passwordResetForm').addEventListener('submit', handlePasswordReset);
+    $('#organizerRequestForm').addEventListener('submit', handleOrganizerRequest);
+    $('#adminRequestsList').addEventListener('click', handleOrganizerReview);
+    $('#signOutButton').addEventListener('click', async () => {
+      try {
+        await backend.signOut();
+        $('#accountDialog').close();
+        await refreshAccountWorkspace(null);
+      } catch (error) {
+        setAccountMessage(accountErrorKey(error), 'error');
+      }
+    });
     $('#eventLinkUrl').addEventListener('input', previewEventLink);
     $('#eventLinkUrl').addEventListener('blur', () => {
       const raw = $('#eventLinkUrl').value.trim();
@@ -847,9 +1711,10 @@
       renderEvents();
     }));
 
-    $('#eventForm').addEventListener('submit', (event) => {
+    $('#eventForm').addEventListener('submit', async (event) => {
       event.preventDefault();
-      const form = new FormData(event.currentTarget);
+      const submittedForm = event.currentTarget;
+      const form = new FormData(submittedForm);
       const sourceUrlText = String(form.get('sourceUrl') || '').trim();
       const sourceUrl = sourceUrlText ? safeEventUrl(sourceUrlText) : null;
       if (sourceUrlText && !sourceUrl) {
@@ -867,17 +1732,40 @@
         }
         startsAt = parsedStart.toISOString();
       }
-      const id = window.crypto?.randomUUID ? window.crypto.randomUUID() : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
-      state.events.push({
-        id: `plan-${id}`,
+      const plan = {
         communityId: String(form.get('communityId')),
         title: String(form.get('title')).trim(),
         startsAt,
         location: String(form.get('location')).trim(),
         description: String(form.get('description')).trim(),
         sourceUrl: sourceUrl?.href || '',
-        localCreated: true,
-      });
+      };
+      if (account.user) {
+        if (!isSignedIn()) {
+          showToast(t('accountServiceUnavailable'));
+          return;
+        }
+        const selectedCommunity = getCommunity(plan.communityId);
+        if (!selectedCommunity || !canManageCommunityRecord(selectedCommunity)) {
+          showToast(t('organizerRequired'));
+          return;
+        }
+        try {
+          await backend.createPlan(plan, account.user.id);
+          await refreshAccountWorkspace(await backend.getSession());
+        } catch (error) {
+          showToast(t(accountErrorKey(error)));
+          return;
+        }
+      } else {
+        const id = window.crypto?.randomUUID ? window.crypto.randomUUID() : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+        state.events.push({
+          id: `plan-${id}`,
+          ...plan,
+          localCreated: true,
+        });
+        saveState();
+      }
       activeFilter = 'all';
       $('#communityFilter').value = 'all';
       $$('.filter-button').forEach((button) => {
@@ -885,38 +1773,54 @@
         button.classList.toggle('is-selected', selected);
         button.setAttribute('aria-pressed', String(selected));
       });
-      saveState();
-      event.currentTarget.reset();
+      submittedForm.reset();
       Object.keys(autoPrefilled).forEach((key) => { delete autoPrefilled[key]; });
       setLinkImportStatus();
       $('#readEventLink').disabled = true;
       $('#eventDialog').close();
       render();
-      showToast(t('planCreatedToast'));
+      showToast(account.user ? t('cloudPlanCreated') : t('planCreatedToast'));
     });
 
-    $('#communityForm').addEventListener('submit', (event) => {
+    $('#communityForm').addEventListener('submit', async (event) => {
       event.preventDefault();
-      const form = new FormData(event.currentTarget);
+      const submittedForm = event.currentTarget;
+      const form = new FormData(submittedForm);
       const name = String(form.get('name')).trim();
       if (!name) return;
-      const id = window.crypto?.randomUUID ? window.crypto.randomUUID() : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
-      const city = String(form.get('city')).trim() || t('defaultCity');
-      state.communities.unshift({
-        id: `circle-${id}`,
+      const community = {
         name,
-        city,
+        city: String(form.get('city')).trim() || t('defaultCity'),
         topic: String(form.get('topic')).trim() || t('sampleCommunityFallback'),
         description: String(form.get('description')).trim(),
-        joined: true,
-        localCreated: true,
-      });
-      saveState();
-      event.currentTarget.reset();
+      };
+      if (account.user) {
+        if (!isSignedIn() || !['organizer', 'admin'].includes(account.profile.role)) {
+          showToast(t('organizerRequired'));
+          return;
+        }
+        try {
+          await backend.createCommunity(community, account.user.id);
+          await refreshAccountWorkspace(await backend.getSession());
+        } catch (error) {
+          showToast(t(accountErrorKey(error)));
+          return;
+        }
+      } else {
+        const id = window.crypto?.randomUUID ? window.crypto.randomUUID() : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+        state.communities.unshift({
+          id: `circle-${id}`,
+          ...community,
+          joined: true,
+          localCreated: true,
+        });
+        saveState();
+      }
+      submittedForm.reset();
       $('#communityCity').value = t('defaultCity');
       $('#communityDialog').close();
       render();
-      showToast(t('communityCreatedToast', { name }));
+      showToast(account.user ? t('cloudCommunityCreated') : t('communityCreatedToast', { name }));
     });
 
     $('#dismissNotice').addEventListener('click', () => {
@@ -944,4 +1848,5 @@
   bindEvents();
   refreshExpiredSamples();
   render();
+  initializeAccountService();
 })();

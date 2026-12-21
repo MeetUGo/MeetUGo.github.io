@@ -1,32 +1,75 @@
-# MeetUGo Alpha
+# MeetUGo Alpha 0.2 / MeetUGo Alpha 0.2
 
-This folder contains the first runnable product build, separate from the project's English-first overview site. Vercel is configured to serve this folder as a static application.
+This is the runnable product build, separate from the static bilingual project overview and proposal archive. This branch integrates an early Supabase-backed account and shared-community flow, and the matching Supabase Auth/schema configuration exists. Browser sign-up, email delivery, and end-to-end permissions have not yet been tested; verify the Vercel preview's revision and access before testing. This is a test Alpha—not a production launch.
 
-The app and build log support English, Traditional Chinese, and Vietnamese. On a first visit, the interface follows the browser's preferred supported language (English is the fallback); use the language selector to change it. A manual choice is saved in this browser.
+這是獨立於雙語介紹網站與提案資料的可執行產品版本。本分支已整合 Supabase 帳號與共享社群初步流程，Supabase Auth／schema 設定也已建立；瀏覽器註冊、郵件寄送及端對端權限尚未測試。部署此分支前，目前 Vercel 預覽仍提供舊版。這是測試 Alpha，並非正式上線。
 
-## Run locally
+## Local run / 本機執行
 
-From the repository root:
+From the repository root / 在專案根目錄執行：
 
 ```bash
-python3 -m http.server 4173 --bind 0.0.0.0 --directory app
+python3 -m http.server 4175 --bind 0.0.0.0 --directory app
 ```
 
-Then open `http://localhost:4173/`. No package installation or build step is needed.
+Open `http://localhost:4175/`. The app uses no local build step. Sign-in loads the pinned Supabase JavaScript SDK from `esm.sh` in the browser and talks directly to Supabase. If the SDK or network is unavailable, the browser-local demo remains available.
 
-## Alpha 0.1 scope
+開啟 `http://localhost:4175/`。本版本不需要本機建置。登入功能會在瀏覽器載入固定版本的 Supabase JavaScript SDK，並直接連線至 Supabase；若 SDK 或網路不可用，仍可使用本機示範。
 
-- Browse the sample community and upcoming-plan cards.
-- Create a local community and a local plan.
-- Paste an existing public event/ticket URL to prefill details visible in the URL; optionally try reading public page metadata when the source permits browser access.
-- Open imported event and ticket links on their original platform. MeetUGo does not list inventory, sell tickets, or process payments.
-- Record this browser's intent as “想去” or “找人同行”.
-- Review the visible development timeline at [`progress.html`](progress.html).
+## Implemented in this branch / 本分支已整合（尚未端對端驗證）
 
-## Data and privacy boundary
+These flows are wired in the frontend and correspond to the configured Supabase project/schema, but have not yet been verified in a browser with separate accounts.
 
-This version has no account, MeetUGo backend, cloud sync, or shared RSVP list. It stores plans and responses in the current browser's Local Storage. When someone selects “Read details,” the browser requests the supported event page directly; the source may block cross-origin access, and no ticket purchase is made here. Other devices and browsers have separate data. Sample communities and plans are fictional interface examples; do not enter sensitive or real attendee data.
+以下流程已接入前端與 Supabase 專案／schema，但尚未在瀏覽器使用不同帳號完成驗證。
 
-## Next milestone
+- Email/password sign-up, email confirmation, sign-in, password reset, and sign-out. New accounts start as **members**.
+- Members can join public communities and save “Going” / “Looking for company” responses to their account.
+- Organizer access is requested by a member and approved by an administrator. Organizers can create public communities and plans; administrators can manage all shared content and review requests.
+- Public pages can show aggregate response counts; individual responses are visible only to the respondent and relevant organizers/admins.
+- Public event/ticket links can still prefill details where available. MeetUGo links back to the original provider; it does not sell tickets or process payment.
+- The app and build log support English, Traditional Chinese, and Vietnamese. English is the fallback; browser-language detection and a manual selector are retained.
+- Sample plans remain clearly labeled. Guest demo edits stay in the current browser.
 
-Before enabling shared use, design and test account flows, invite/visibility rules, database Row Level Security, deletion/export, and a small organizer pilot. Supabase is a candidate from the proposal, not yet connected to this Alpha.
+- 支援電子郵件／密碼註冊、電子郵件確認、登入、重設密碼與登出；新帳號預設為**一般會員**。
+- 會員可加入公開社群，並將「想去／找人同行」回應儲存在自己的帳號。
+- 會員可申請主辦人權限，須由管理員核准。主辦人可建立公開社群及計畫；管理員可管理共享內容並審核申請。
+- 公開頁面可顯示回應統計；個別回應僅本人與相關主辦人／管理員可見。
+- 可貼上既有活動或票務連結帶入可取得的資料；MeetUGo 只導回原平台，不售票、不處理付款。
+- App 與開發紀錄支援英文、繁體中文、越南文；英文為預設回退語言，保留裝置語言偵測與手動切換。
+- 示範計畫會明確標記；訪客示範操作只保存在目前瀏覽器。
+
+## Roles / 帳號權限
+
+| Role | Permissions |
+| --- | --- |
+| Member / 會員 | Browse public communities/plans, join public communities, save or remove a personal response, request organizer access. |
+| Organizer / 主辦人 | Member permissions plus create/manage public communities and plans they own. RLS permits reading RSVP rows in managed communities, but the Alpha UI does not display an attendee roster yet. |
+| Admin / 管理員 | Manage all shared communities/plans and review organizer-access requests. |
+
+Role checks are enforced by Postgres Row Level Security (RLS), not just by hiding buttons in the UI. Users cannot assign themselves organizer/admin roles. The first administrator must be bootstrapped by the project owner in Supabase; see [`../supabase/README.md`](../supabase/README.md).
+
+權限由 Postgres Row Level Security（RLS）在資料庫端檢查，不只靠介面隱藏按鈕。使用者不能自行把自己升為主辦人或管理員。第一位管理員須由專案管理者在 Supabase 手動設定，請參閱 [`../supabase/README.md`](../supabase/README.md)。
+
+## Data, privacy, and limits / 資料、隱私與限制
+
+- Signed-in accounts, public communities, plans, memberships, and RSVPs are configured to use the dedicated Supabase project in Singapore (`ap-southeast-1`); browser and end-to-end behavior has not yet been verified. Local demo content remains in browser Local Storage.
+- The browser contains only the Supabase **publishable** key. Do not add a service-role/secret key to frontend code or Git. Database RLS restricts access to user-owned data and permitted organizer/admin actions.
+- Email confirmation is enabled. The default Supabase email sender may be rate-limited or restricted; configure dependable SMTP before inviting a wider group. Open signup currently has no CAPTCHA/spam challenge, so keep this preview test-only and review abuse controls before wider access.
+- The current Auth configuration reports a six-character password minimum while the UI requires eight. The browser check is not a security boundary; raise the server-side minimum to eight in Supabase Auth settings and verify it before a pilot.
+- The initial administrator is assigned manually. Account deletion/export, private-community invitations, chat, notifications, and a full moderation workflow are not implemented. Do not enter sensitive or real attendee data.
+- Vercel preview access may be restricted by project settings. A READY deployment does not imply that the preview is public or production-promoted.
+- Event-page metadata is requested directly by the browser; providers may block cross-origin requests. Verify all imported details and purchase tickets only on the provider’s site.
+
+- 已登入帳號、公開社群、計畫、成員資料與 RSVP 已設定使用新加坡區域的 Supabase 專案（`ap-southeast-1`），但瀏覽器及端對端行為尚未驗證。本機示範內容仍使用瀏覽器 Local Storage。
+- 前端只包含 Supabase **publishable** 公開金鑰；不可把 service-role／secret 金鑰放入前端或 Git。資料庫 RLS 限制資料存取與主辦人／管理員操作。
+- 已啟用電子郵件確認。Supabase 預設寄信可能受頻率或收件人限制；邀請更多人前應設定穩定的 SMTP。目前開放註冊尚未啟用 CAPTCHA／防垃圾註冊挑戰，擴大存取前請先檢視濫用防護，並僅將此預覽用於測試。
+- 目前 Supabase Auth 回報的密碼最低長度為 6 字元，而介面要求 8 字元。前端檢查不能取代伺服器政策；試用前須在 Supabase Auth 設定伺服器端至少 8 字元並驗證。
+- 第一位管理員需手動設定。目前尚未提供帳號刪除／匯出、私人社群邀請、聊天、通知與完整內容管理流程。請勿輸入敏感或真實參加者資料。
+- Vercel 預覽版可能受專案存取設定限制；部署狀態 READY 不代表公開可訪或已升版正式環境。
+- 活動頁 metadata 由瀏覽器直接請求，來源平台可能封鎖跨網域讀取。請再次核對帶入資訊，並只在來源平台購票。
+
+## Backend and role migration / 後端與權限 migration
+
+The account schema and RLS rules are in [`../supabase/migrations/20261221093037_meetugo_accounts_roles.sql`](../supabase/migrations/20261221093037_meetugo_accounts_roles.sql), with the public-only visibility hardening in [`../supabase/migrations/20261221094728_public_communities_only.sql`](../supabase/migrations/20261221094728_public_communities_only.sql). Both migrations are applied to the dedicated `meetugo-alpha` project. The public browser configuration is in `supabase-config.js`; it contains no database password or secret API key.
+
+帳號 schema 與 RLS 規則位於 [`../supabase/migrations/20261221093037_meetugo_accounts_roles.sql`](../supabase/migrations/20261221093037_meetugo_accounts_roles.sql)，公開社群限制補強位於 [`../supabase/migrations/20261221094728_public_communities_only.sql`](../supabase/migrations/20261221094728_public_communities_only.sql)；兩項 migration 均已套用至獨立的 `meetugo-alpha` 專案。前端公開設定在 `supabase-config.js`，不含資料庫密碼或 secret API key。

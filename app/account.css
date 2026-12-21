@@ -1,0 +1,136 @@
+/* Account sign-in and role controls for the Supabase-backed Alpha. */
+.account-nav-button { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+.account-nav-button[aria-busy="true"] { opacity: .72; }
+.account-modal-card { width: 100%; }
+.account-message,
+.account-service-status,
+.account-request-status {
+  margin: 12px 0;
+  padding: 11px 13px;
+  border: 1px solid #d8e5d6;
+  border-radius: 11px;
+  background: #edf4ea;
+  color: #45644b;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.account-message[data-state="error"] { border-color: #f0d5c6; background: #fff1e8; color: #875536; }
+.account-message[data-state="success"] { border-color: #d8e5d6; background: #edf4ea; color: #45644b; }
+.account-service-status { margin-top: 0; background: #f3f5f0; color: #66766b; }
+.auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin: 16px 0; padding: 5px; border-radius: 13px; background: #f0f3ec; }
+.auth-tab { min-height: 44px; border: 0; border-radius: 9px; background: transparent; color: #66766b; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
+.auth-tab.is-active { background: #fffefa; color: #23463a; box-shadow: 0 2px 8px rgba(28, 54, 44, .08); }
+.auth-tab:focus-visible,
+.account-nav-button:focus-visible,
+.admin-request-actions .button:focus-visible { outline: 3px solid rgba(239, 135, 97, .6); outline-offset: 2px; }
+.auth-password-hint { margin: 8px 0 14px; color: #78877e; font-size: 13px; line-height: 1.5; }
+.auth-submit { display: flex; width: 100%; min-height: 48px; justify-content: center; align-items: center; gap: 8px; margin-top: 14px; }
+.auth-forgot { width: 100%; min-height: 44px; margin-top: 6px; color: #59745b; }
+.account-summary { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin: 15px 0 12px; }
+.account-summary p { margin: 0; color: #405b4d; font-size: 15px; font-weight: 800; overflow-wrap: anywhere; }
+.account-role-chip { display: inline-flex; min-height: 32px; align-items: center; padding: 5px 11px; border-radius: 30px; background: #e9f1e6; color: #47674c; font-size: 12px; font-weight: 800; }
+.account-details { display: grid; gap: 10px; margin: 0; padding: 13px 14px; border-radius: 12px; background: #f6f7f2; }
+.account-details div { display: grid; grid-template-columns: minmax(95px, .55fr) minmax(0, 1fr); gap: 12px; }
+.account-details dt { color: #7c8980; font-size: 13px; font-weight: 700; }
+.account-details dd { margin: 0; color: #344f42; font-size: 14px; font-weight: 700; overflow-wrap: anywhere; }
+.account-role-description,
+.account-privacy-note { margin: 13px 0; color: #617268; font-size: 14px; line-height: 1.65; }
+.account-privacy-note { padding: 12px 13px; border-left: 3px solid #9bae8a; border-radius: 0 10px 10px 0; background: #f4f6f1; }
+.organizer-access,
+.admin-requests { margin-top: 18px; padding-top: 16px; border-top: 1px solid #e5e9e2; }
+.organizer-access h3,
+.admin-requests h3 { margin: 0 0 5px; color: #29483d; font: 800 17px/1.35 Manrope, sans-serif; letter-spacing: -.025em; }
+.organizer-access .modal-copy { margin: 7px 0 12px; }
+.organizer-access .field-label { margin-top: 10px; }
+.organizer-access .field-textarea { min-height: 90px; }
+.account-request-status { margin: 9px 0; }
+.admin-requests-list { display: grid; gap: 10px; margin-top: 12px; }
+.admin-request-card { padding: 13px; border: 1px solid #e0e7de; border-radius: 12px; background: #fdfdf9; }
+.admin-request-card p { margin: 7px 0; color: #607166; font-size: 13px; line-height: 1.55; overflow-wrap: anywhere; }
+.admin-request-card .requester-id { color: #87938a; font-size: 11px; font-weight: 700; }
+.admin-request-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.admin-request-actions .button { flex: 1 1 130px; min-height: 44px; }
+.sign-out-button { width: 100%; min-height: 46px; margin-top: 18px; border: 1px solid #e2e7e0; border-radius: 10px; color: #5e7066; }
+.event-tag-shared { background: #eaf1e8; color: #517153; }
+.interest-count { color: #728277; font-size: 12px; line-height: 1.5; }
+
+@media (max-width: 600px) {
+  .account-nav-button { min-height: 44px; padding: 8px 10px; font-size: 13px; }
+  .account-modal-card { padding: 21px 17px; }
+  .account-message,
+  .account-service-status,
+  .account-request-status { font-size: 13px; }
+  .account-details div { grid-template-columns: minmax(82px, .5fr) minmax(0, 1fr); gap: 8px; }
+  .auth-tab { font-size: 13px; }
+  .admin-request-actions { display: grid; grid-template-columns: 1fr 1fr; }
+}
+
+.auth-flow-hint {
+  margin: 12px 0 16px;
+  padding: 13px 14px;
+  border: 1px solid #e0e7dd;
+  border-left: 4px solid #91a98a;
+  border-radius: 11px;
+  background: #f4f6f1;
+  color: #5f7165;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.auth-confirmation-panel {
+  margin-top: 14px;
+  padding: 18px;
+  border: 1px solid #e0e7dd;
+  border-radius: 14px;
+  background: #f7f8f3;
+}
+.auth-confirmation-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 12px;
+  place-items: center;
+  border-radius: 50%;
+  background: #e6efe3;
+  color: #4d7155;
+  font-size: 21px;
+}
+.auth-confirmation-panel h3 {
+  margin: 0 0 8px;
+  color: #29483d;
+  font: 800 19px/1.35 Manrope, sans-serif;
+  letter-spacing: -.03em;
+}
+.auth-confirmation-panel p {
+  margin: 8px 0;
+  color: #66766c;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.auth-confirmation-panel .auth-confirmation-email-label {
+  margin: 15px 0 2px;
+  color: #77867b;
+  font-size: 12px;
+  font-weight: 700;
+}
+.auth-confirmation-panel .auth-confirmation-email {
+  margin: 0 0 12px;
+  color: #29483d;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+.auth-confirmation-panel .auth-forgot { margin-top: 6px; }
+.auth-submit:disabled,
+#resendConfirmation:disabled,
+#resendConfirmationEmail:disabled,
+#resendResetLink:disabled {
+  cursor: wait;
+  opacity: .68;
+  transform: none;
+}
+.auth-confirmation-panel h3:focus { outline: 2px solid rgba(77, 113, 85, .55); outline-offset: 4px; border-radius: 4px; }
+
+@media (max-width: 600px) {
+  .auth-flow-hint { font-size: 13px; }
+  .auth-confirmation-panel { padding: 15px; }
+  .auth-confirmation-panel p { font-size: 13px; }
+}

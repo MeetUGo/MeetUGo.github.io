@@ -11,7 +11,7 @@
 
 - **[Project introduction / 項目介紹](index.html)** — the GitHub Pages entry point / GitHub Pages 靜態網站首頁。
 - **[Bilingual wireframe gallery / 雙語流程原型圖](prototype/flows.html)** — four member-facing screens plus the proposed system diagram / 四個會員畫面與系統架構提案圖。
-- **[MeetUGo Alpha 0.1 / 試用版](https://meetugo.vercel.app/)** — create browser-local plans from event links and record intent; ticket purchases stay on the source platform; no accounts or sync yet / 可從活動連結建立本機計畫並記錄同行意願；購票回原平台，尚無帳號與同步。
+- **[MeetUGo Alpha 0.2 branch / 試用版分支](https://meetugo.vercel.app/)** — this branch adds email accounts, role-gated shared public communities/plans, and private RSVPs; verify the Vercel preview's revision and access before testing / 此分支加入電子郵件帳號、角色權限、共享公開社群與計畫及私人 RSVP；試用前請確認 Vercel 預覽的版本與存取權。
 - **[Development log / 開發進度](https://meetugo.vercel.app/progress.html)** — current milestones, limitations and next steps / 查看里程碑、限制與下一步。
 - **Product UI languages / 產品介面語言:** Alpha and its build log default to English, detect the browser's preferred supported language, and can be switched among English, Traditional Chinese, and Vietnamese. / Alpha 與開發紀錄預設英文，會依瀏覽器語言選擇支援語言，並可切換英文、繁體中文與越南文。
 - **[Clickable UI concept / 可點擊 UI 示意](prototype/index.html)** — static concept interactions; no login, backend or shared data / 互動示意；無登入、後端或共享資料。
@@ -41,8 +41,8 @@ These earlier documents add a more cautious assessment and should be read alongs
 
 ## Important interpretation notes / 重要閱讀提醒
 
-- **The full collaborative product is not launched or approved for production.** Alpha 0.1 is a limited Vercel preview for testing basic flows; communities, plans and responses are stored only in the current browser, with no accounts or cross-device sync. The archive’s competitor, acquisition, price, market-size, revenue, cost and schedule claims have not all been independently verified. Treat them as source claims or hypotheses; verify current first-party sources before presenting them as facts.
-- **The proposed stack (including Next.js, Vercel and Supabase) is not deployed or selected.** No backend, authentication, payment or event import is connected to this static site.
+- **The full collaborative product is not launched or approved for production.** This branch integrates email/password accounts, shared public communities/plans, role checks, and private RSVP rows through a dedicated Supabase project, but the browser and end-to-end account/permission flows have not been verified. Check the Vercel preview's access and deployed revision before testing. Guest demo changes remain browser-local; email delivery may be restricted, account deletion/export and private invitations are not implemented. Use test data only; no production promotion or public access is implied. The archive’s competitor, acquisition, price, market-size, revenue, cost and schedule claims have not all been independently verified.
+- **The project overview and clickable concept remain static.** The separate `app/` Alpha now uses Vercel for static hosting and Supabase Auth/Postgres with Row Level Security. No payment processing, ticket sales, cross-user chat, private-group invitations, or account deletion/export are connected.
 - **Wireframe names, dates, events, venues and attendance counts are illustrative content from the archive, not verified live data.** The original ZIP’s embedded `.git` directory is not unpacked into the website.
 - **This repository does not include or upgrade the legacy user database or application.** The archived code review is static and partial, not a complete security audit.
 - All pricing, timeline and KPI targets are estimates or test gates—not validated financial projections or industry benchmarks.
