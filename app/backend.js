@@ -107,7 +107,6 @@
     const [communitiesResult, plansResult, companionPlansResult] = await Promise.all([
       db.from('communities')
         .select('id,name,city,topic,description,visibility,status,created_by,created_at')
-        .eq('status', 'active')
         .order('created_at', { ascending: false }),
       db.from('plans')
         .select(planColumns)
@@ -145,7 +144,7 @@
           .select('plan_id,user_id,intent,companion_visible')
           .eq('user_id', userId),
         db.from('organizer_requests')
-          .select('id,user_id,message,status,created_at')
+          .select('id,user_id,message,community_idea,planned_activities,organizing_experience,community_guidelines,status,created_at')
           .order('created_at', { ascending: false })
           .limit(100),
         db.from('personal_plans')
@@ -218,6 +217,18 @@
       visibility: 'public',
       created_by: userId,
     }).select('id,name,city,topic,description,visibility,status,created_by,created_at').single();
+    if (error) throw error;
+    return data;
+  }
+
+  async function updateCommunity(communityId, values) {
+    const { data, error } = await requireClient().from('communities').update({
+      name: values.name,
+      city: values.city,
+      topic: values.topic,
+      description: values.description,
+    }).eq('id', communityId)
+      .select('id,name,city,topic,description,visibility,status,created_by,created_at').single();
     if (error) throw error;
     return data;
   }
@@ -354,9 +365,12 @@
     if (error) throw error;
   }
 
-  async function requestOrganizerAccess(message) {
+  async function requestOrganizerAccess(values) {
     const { data, error } = await requireClient().rpc('request_organizer_access', {
-      request_message: message,
+      p_community_idea: values.communityIdea,
+      p_planned_activities: values.plannedActivities,
+      p_organizing_experience: values.organizingExperience,
+      p_community_guidelines: values.communityGuidelines,
     });
     if (error) throw error;
     return data;
@@ -365,6 +379,14 @@
   async function reviewOrganizerRequest(requestId, decision) {
     const { error } = await requireClient().rpc('review_organizer_request', {
       request_id: requestId,
+      decision,
+    });
+    if (error) throw error;
+  }
+
+  async function reviewCommunity(communityId, decision) {
+    const { error } = await requireClient().rpc('review_community', {
+      target_community_id: communityId,
       decision,
     });
     if (error) throw error;
@@ -390,6 +412,7 @@
     updatePassword,
     loadWorkspace,
     createCommunity,
+    updateCommunity,
     createPlan,
     createPersonalPlan,
     createCompanionPlan,
@@ -405,6 +428,7 @@
     deleteCompanionPlan,
     requestOrganizerAccess,
     reviewOrganizerRequest,
+    reviewCommunity,
     saveLocale,
   });
 })();

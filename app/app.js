@@ -4,6 +4,7 @@
   const i18n = window.MeetUGoI18n;
   const accountCopy = window.MeetUGoAccountCopy || {};
   const backend = window.MeetUGoBackend;
+  const communityAccess = window.MeetUGoCommunityAccess;
   const eventLinks = window.MeetUGoEventLinks || { normalizeEventUrl: () => null };
   const $ = (selector, scope = document) => scope.querySelector(selector);
   const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
@@ -13,7 +14,7 @@
       appTitle: 'MeetUGo Alpha — Community plans',
       metaDescription: 'MeetUGo Alpha — Find a plan in your community and make it easier to go together.',
       skipLink: 'Skip to main content', brandHome: 'MeetUGo home', mainNavigation: 'Main navigation',
-      navPlans: 'Plans', navCommunities: 'Communities', navProgress: 'Build log', languageLabel: 'Language',
+      navPlans: 'Plans', navCommunities: 'Communities', navManageCommunities: 'Manage', navProgress: 'Build log', languageLabel: 'Language',
       createPlan: 'Create a plan', myScheduleTitle: 'My schedule', discoverActivitiesTitle: 'Discover activities',
       myScheduleEyebrow: 'YOUR SCHEDULE', discoverActivitiesEyebrow: 'OPEN ACTIVITIES', filterByPeriod: 'Filter activities by time',
       upcomingFilterLabel: 'Upcoming', pastFilterLabel: 'Past',
@@ -37,8 +38,29 @@
       calloutKicker: 'GOOD PLANS START IN A CIRCLE', calloutTitle: 'A good plan starts with a community.',
       calloutCopy: 'Find people who share your interests, then decide what to do together.', exploreCommunities: 'Explore communities',
       communitiesTitleFirst: 'Find your people,', communitiesTitleSecond: 'then make a plan.',
-      communitiesDescription: 'Explore sample communities or sign in to join public communities shared by other members.',
+      communitiesDescription: 'Explore approved public communities. Organizers can manage each community in the separate Manage workspace.',
       createCommunity: 'Create a community', communityFootnote: 'Public memberships sync to your signed-in account. Individual responses stay private; organizer invitations are not available yet.',
+      organizerToolsEyebrow: 'ORGANIZER TOOLS', communityManagementTitle: 'Manage your communities',
+      communityDirectoryTitle: 'Explore communities',
+      communityManagerDescription: 'This workspace is separate from your personal schedule and community discovery. Open a community to manage its details and activities.',
+      communityManagementCopy: 'Create communities, track their review status, and manage activities after approval.',
+      communityManagementSummary: '{managed} managed · {pending} awaiting review · {active} approved · {declined} not approved',
+      communityManagerOpenPage: 'Manage community', communityManagerBack: 'All managed communities',
+      communityManagerEmptyTitle: 'No communities to manage yet',
+      communityManagerEmptyCopy: 'Create your first community. It stays private until approved.',
+      communityManagerPendingNotice: 'This community is waiting for review. It is not public or joinable yet; activities are unavailable until approval.',
+      communityManagerDeclinedNotice: 'This community was not approved. Edit its details and save to submit it for review again.',
+      communityManagerActivitiesTitle: 'Community activities',
+      communityManagerActivityEmpty: 'No activities have been published to this community yet.',
+      communityManagerActivityCount: '{count} activities', communityManagerNotFound: 'That community is not available in your manager workspace.',
+      communityStatusPending: 'Pending review', communityStatusActive: 'Approved', communityStatusDeclined: 'Not approved', communityStatusArchived: 'Archived',
+      editCommunity: 'Edit details', editCommunityTitle: 'Edit community',
+      communityEditReviewNotice: 'Changes to an approved community will be reviewed before they appear publicly.',
+      saveCommunityChanges: 'Save changes', createCommunityActivity: 'Add an activity',
+      communityUpdatedToast: 'Community details saved.', communityResubmittedToast: 'Changes submitted for review. The community will be public again after approval.',
+      communityPendingActivity: 'Your community must be approved before you can publish community activities.',
+      adminCommunityRequestsTitle: 'Community submissions', adminNoCommunityRequests: 'There are no communities waiting for review.',
+      communityReviewSaved: 'Community review updated.',
       footerProjectIntro: 'MeetUGo project overview ↗', footerDisclaimer: 'Alpha 0.2 · Sample content is illustrative; shared features are in early testing', footerProgress: 'View the build log',
       eventDialogKicker: 'MAKE A PLAN', eventDialogTitle: 'Create a plan', closeDialog: 'Close dialog',
       eventDialogCopy: 'Choose a private plan, an activity to find companions, or a community activity.',
@@ -126,7 +148,7 @@
       appTitle: 'MeetUGo Alpha — 社群同行計畫',
       metaDescription: 'MeetUGo Alpha — 在信任的社群裡找到計畫，約人一起出發。',
       skipLink: '跳到主要內容', brandHome: 'MeetUGo 首頁', mainNavigation: '主要導覽',
-      navPlans: '行程', navCommunities: '社群', navProgress: '開發進度', languageLabel: '語言',
+      navPlans: '行程', navCommunities: '社群', navManageCommunities: '管理', navProgress: '開發進度', languageLabel: '語言',
       createPlan: '建立計畫', myScheduleTitle: '我的行程', discoverActivitiesTitle: '發現活動',
       myScheduleEyebrow: '我的行程', discoverActivitiesEyebrow: '公開活動', filterByPeriod: '依活動時間篩選',
       upcomingFilterLabel: '即將到來', pastFilterLabel: '過去行程',
@@ -150,8 +172,29 @@
       calloutKicker: '好的計畫，從一個社群開始', calloutTitle: '好的計畫，從一個社群開始。',
       calloutCopy: '加入興趣相投的人，再一起決定下一個行程。', exploreCommunities: '探索社群',
       communitiesTitleFirst: '先找到同好，', communitiesTitleSecond: '再一起安排生活。',
-      communitiesDescription: '可先瀏覽示範社群，或登入後加入其他會員建立的公開社群。',
+      communitiesDescription: '瀏覽已核准的公開社群。主辦人可在獨立的「管理」工作區建立社群並追蹤審核狀態。',
       createCommunity: '建立社群', communityFootnote: '登入後，公開社群的加入狀態會同步至帳號。個別回應不公開；目前尚未提供主辦人邀請功能。',
+      organizerToolsEyebrow: '主辦人工具', communityManagementTitle: '管理你的社群',
+      communityDirectoryTitle: '探索社群',
+      communityManagerDescription: '這個工作區與你的個人行程及社群探索分開。開啟個別社群即可管理資料與活動。',
+      communityManagementCopy: '建立社群、追蹤審核狀態，並在通過後管理活動。',
+      communityManagementSummary: '管理中 {managed} 個・待審核 {pending} 個・已核准 {active} 個・未通過 {declined} 個',
+      communityManagerOpenPage: '管理社群', communityManagerBack: '返回管理中的社群',
+      communityManagerEmptyTitle: '目前沒有可管理的社群',
+      communityManagerEmptyCopy: '建立你的第一個社群；通過審核前不會公開。',
+      communityManagerPendingNotice: '此社群正在等待審核，核准前不會公開或開放加入，也不能發布社群活動。',
+      communityManagerDeclinedNotice: '此社群未獲核准。編輯資料並儲存即可重新送審。',
+      communityManagerActivitiesTitle: '社群活動',
+      communityManagerActivityEmpty: '這個社群還沒有發布活動。',
+      communityManagerActivityCount: '{count} 個活動', communityManagerNotFound: '此社群不在你的管理工作區中。',
+      communityStatusPending: '審核中', communityStatusActive: '已核准', communityStatusDeclined: '未通過', communityStatusArchived: '已封存',
+      editCommunity: '編輯資料', editCommunityTitle: '編輯社群',
+      communityEditReviewNotice: '已核准社群的內容變更會重新送審，通過後才會再次公開。',
+      saveCommunityChanges: '儲存變更', createCommunityActivity: '新增活動',
+      communityUpdatedToast: '社群資料已儲存。', communityResubmittedToast: '變更已送審，通過後社群會再次公開。',
+      communityPendingActivity: '社群通過審核後，才能發布社群活動。',
+      adminCommunityRequestsTitle: '社群申請審核', adminNoCommunityRequests: '目前沒有待審核的社群。',
+      communityReviewSaved: '社群審核狀態已更新。',
       footerProjectIntro: 'MeetUGo 項目介紹 ↗', footerDisclaimer: 'Alpha 0.2 · 示範內容僅供體驗；共享功能仍在早期測試', footerProgress: '查看開發紀錄',
       eventDialogKicker: '建立同行計畫', eventDialogTitle: '建立計畫', closeDialog: '關閉',
       eventDialogCopy: '可建立私人行程、建立公開揪伴活動，或發布社群活動。',
@@ -238,7 +281,7 @@
       appTitle: 'MeetUGo Alpha — Kế hoạch cộng đồng',
       metaDescription: 'MeetUGo Alpha — Tìm kế hoạch trong cộng đồng và rủ mọi người cùng tham gia.',
       skipLink: 'Bỏ qua đến nội dung chính', brandHome: 'Trang chủ MeetUGo', mainNavigation: 'Điều hướng chính',
-      navPlans: 'Kế hoạch', navCommunities: 'Cộng đồng', navProgress: 'Nhật ký phát triển', languageLabel: 'Ngôn ngữ',
+      navPlans: 'Kế hoạch', navCommunities: 'Cộng đồng', navManageCommunities: 'Quản lý', navProgress: 'Nhật ký phát triển', languageLabel: 'Ngôn ngữ',
       createPlan: 'Tạo kế hoạch', myScheduleTitle: 'Lịch của tôi', discoverActivitiesTitle: 'Khám phá hoạt động',
       myScheduleEyebrow: 'LỊCH CỦA TÔI', discoverActivitiesEyebrow: 'HOẠT ĐỘNG CÔNG KHAI', filterByPeriod: 'Lọc hoạt động theo thời gian',
       upcomingFilterLabel: 'Sắp diễn ra', pastFilterLabel: 'Đã qua',
@@ -262,8 +305,29 @@
       calloutKicker: 'KẾ HOẠCH HAY BẮT ĐẦU TỪ MỘT CỘNG ĐỒNG', calloutTitle: 'Một kế hoạch hay bắt đầu từ cộng đồng.',
       calloutCopy: 'Tìm những người cùng sở thích rồi cùng quyết định sẽ làm gì.', exploreCommunities: 'Khám phá cộng đồng',
       communitiesTitleFirst: 'Tìm người cùng sở thích,', communitiesTitleSecond: 'rồi cùng lên kế hoạch.',
-      communitiesDescription: 'Khám phá cộng đồng mẫu hoặc đăng nhập để tham gia cộng đồng công khai do thành viên khác tạo.',
+      communitiesDescription: 'Khám phá các cộng đồng công khai đã được duyệt. Người tổ chức có thể quản lý từng cộng đồng trong không gian Quản lý riêng.',
       createCommunity: 'Tạo cộng đồng', communityFootnote: 'Khi đăng nhập, tư cách thành viên cộng đồng công khai được đồng bộ với tài khoản. Phản hồi cá nhân được giữ riêng; hiện chưa có lời mời riêng tư.',
+      organizerToolsEyebrow: 'CÔNG CỤ TỔ CHỨC', communityManagementTitle: 'Quản lý cộng đồng của bạn',
+      communityDirectoryTitle: 'Khám phá cộng đồng',
+      communityManagerDescription: 'Không gian này tách biệt với lịch cá nhân và mục khám phá cộng đồng. Mở từng cộng đồng để quản lý thông tin và hoạt động.',
+      communityManagementCopy: 'Tạo cộng đồng, theo dõi trạng thái xét duyệt và quản lý hoạt động sau khi được duyệt.',
+      communityManagementSummary: '{managed} đang quản lý · {pending} chờ duyệt · {active} đã duyệt · {declined} chưa được duyệt',
+      communityManagerOpenPage: 'Quản lý cộng đồng', communityManagerBack: 'Tất cả cộng đồng đang quản lý',
+      communityManagerEmptyTitle: 'Chưa có cộng đồng nào để quản lý',
+      communityManagerEmptyCopy: 'Tạo cộng đồng đầu tiên. Cộng đồng sẽ riêng tư cho đến khi được duyệt.',
+      communityManagerPendingNotice: 'Cộng đồng đang chờ xét duyệt. Chưa thể công khai, tham gia hoặc đăng hoạt động cho đến khi được duyệt.',
+      communityManagerDeclinedNotice: 'Cộng đồng chưa được duyệt. Hãy sửa thông tin rồi lưu để gửi xét duyệt lại.',
+      communityManagerActivitiesTitle: 'Hoạt động cộng đồng',
+      communityManagerActivityEmpty: 'Cộng đồng này chưa có hoạt động nào được đăng.',
+      communityManagerActivityCount: '{count} hoạt động', communityManagerNotFound: 'Cộng đồng này không có trong không gian quản lý của bạn.',
+      communityStatusPending: 'Đang chờ duyệt', communityStatusActive: 'Đã duyệt', communityStatusDeclined: 'Chưa được duyệt', communityStatusArchived: 'Đã lưu trữ',
+      editCommunity: 'Sửa thông tin', editCommunityTitle: 'Chỉnh sửa cộng đồng',
+      communityEditReviewNotice: 'Thay đổi đối với cộng đồng đã duyệt sẽ được xét duyệt trước khi hiển thị công khai.',
+      saveCommunityChanges: 'Lưu thay đổi', createCommunityActivity: 'Thêm hoạt động',
+      communityUpdatedToast: 'Đã lưu thông tin cộng đồng.', communityResubmittedToast: 'Thay đổi đã được gửi xét duyệt; cộng đồng sẽ công khai lại sau khi được duyệt.',
+      communityPendingActivity: 'Cộng đồng cần được duyệt trước khi bạn đăng hoạt động.',
+      adminCommunityRequestsTitle: 'Đề xuất cộng đồng', adminNoCommunityRequests: 'Không có cộng đồng nào đang chờ duyệt.',
+      communityReviewSaved: 'Đã cập nhật trạng thái xét duyệt cộng đồng.',
       footerProjectIntro: 'Tổng quan dự án MeetUGo ↗', footerDisclaimer: 'Alpha 0.2 · Nội dung mẫu chỉ để thử; tính năng chia sẻ đang ở giai đoạn thử nghiệm', footerProgress: 'Xem nhật ký phát triển',
       eventDialogKicker: 'LÊN KẾ HOẠCH', eventDialogTitle: 'Tạo kế hoạch', closeDialog: 'Đóng hộp thoại',
       eventDialogCopy: 'Chọn kế hoạch riêng tư, tạo hoạt động tìm bạn đồng hành hoặc đăng hoạt động cộng đồng.',
@@ -361,6 +425,8 @@
   };
 
   let language = i18n.initial();
+  let currentView = 'plans';
+  let selectedManagedCommunityId = null;
   let planListMode = 'discover';
   let planListModeChosen = false;
   let activePeriod = 'upcoming';
@@ -381,6 +447,7 @@
   let passwordUpdateBusy = false;
   let confirmationResendBusy = false;
   let planType = 'personal';
+  let editingCommunityId = null;
   let resetResendBusy = false;
   let showResendConfirmation = false;
   let account = { user: null, profile: null, organizerRequests: [], adminRequests: [], error: null };
@@ -714,6 +781,7 @@
     return state.events.filter((event) => {
       if (event.personal) return Boolean(event.localCreated || event.userId === account.user?.id);
       const community = communityById.get(event.communityId);
+      if (event.cloud && !event.companionActivity && community?.status !== 'active') return false;
       const isPublicCloudPlan = event.cloud && community?.visibility === 'public';
       const isPublicCompanionPlan = event.cloud && event.companionActivity;
       return Boolean(event.sample || event.localCreated || joined.has(event.communityId) || event.canManage
@@ -799,22 +867,44 @@
     return Boolean(account.user && account.profile && cloudViewActive);
   }
 
+  function canAccessCommunityManager() {
+    return Boolean(communityAccess?.canAccessManager({
+      signedIn: isSignedIn(),
+      role: account.profile?.role,
+    }));
+  }
+
   function canManageCommunityRecord(community) {
-    if (!isSignedIn() || !community?.cloud) return false;
-    if (account.profile.role === 'admin') return true;
-    if (account.profile.role !== 'organizer') return false;
-    return community.created_by === account.user.id || community.memberRole === 'organizer';
+    return Boolean(communityAccess?.canManageCommunity({
+      signedIn: isSignedIn(),
+      role: account.profile?.role,
+      userId: account.user?.id,
+      community,
+    }));
+  }
+
+  // A URL id is only a locator, never an authorization token. The workspace list
+  // is already constrained by Supabase RLS; re-check the current role and owner
+  // relationship before resolving a deep link to any community details.
+  function managedCommunityById(communityId) {
+    return communityAccess?.resolveManagedCommunity({
+      signedIn: isSignedIn(),
+      role: account.profile?.role,
+      userId: account.user?.id,
+      communityId,
+      communities: state.communities,
+    }) || null;
   }
 
   function canCreateCommunity() {
-    if (cloudViewActive && account.user) return isSignedIn() && ['organizer', 'admin'].includes(account.profile.role);
+    if (cloudViewActive && account.user) return canAccessCommunityManager();
     return !account.user;
   }
 
   function communitiesForPlanCreation() {
     if (account.user) {
       if (!isSignedIn()) return [];
-      return state.communities.filter((community) => community.cloud && canManageCommunityRecord(community));
+      return state.communities.filter((community) => community.cloud && community.status === 'active' && canManageCommunityRecord(community));
     }
     return state.communities.filter((community) => community.joined);
   }
@@ -855,7 +945,8 @@
   function renderCommunityFilters() {
     const select = $('#communityFilter');
     const selected = select.value;
-    const visibleCommunities = state.communities.filter((community) => community.joined || community.canManage || (community.cloud && community.visibility === 'public'));
+    const visibleCommunities = state.communities.filter((community) => (!community.cloud || community.status === 'active')
+      && (community.joined || community.canManage || (community.cloud && community.visibility === 'public')));
     select.innerHTML = `<option value="all">${escapeHTML(t('allCommunities'))}</option>` + visibleCommunities.map((community) =>
       `<option value="${escapeHTML(community.id)}">${escapeHTML(communityValue(community, 'name'))}</option>`).join('');
     if ([...select.options].some((option) => option.value === selected)) select.value = selected;
@@ -917,7 +1008,9 @@
         statusKey = hasPendingRequest ? 'requestOrganizerPending' : 'activityNeedsOrganizer';
         showOrganizerRequest = !hasPendingRequest;
       } else {
-        statusKey = 'activityNeedsManagedCommunity';
+        const hasPendingManagedCommunity = state.communities.some((community) => community.cloud
+          && canManageCommunityRecord(community) && community.status === 'pending');
+        statusKey = hasPendingManagedCommunity ? 'communityPendingActivity' : 'activityNeedsManagedCommunity';
         showCreateCommunity = canCreateCommunity();
       }
     }
@@ -1091,8 +1184,15 @@
   }
 
   function renderCommunities() {
-    const joined = state.communities.filter((community) => community.joined);
-    const discover = state.communities.filter((community) => !community.joined);
+    const directory = state.communities.filter((community) => {
+      if (community.cloud && community.status !== 'active') return false;
+      // Organizers manage their own communities in a separate workspace; keep this
+      // directory focused on discovery and membership instead of mixing both jobs.
+      if (account.profile?.role === 'organizer' && canManageCommunityRecord(community)) return false;
+      return true;
+    });
+    const joined = directory.filter((community) => community.joined);
+    const discover = directory.filter((community) => !community.joined);
     const ordered = [...joined, ...discover];
     const formatter = new Intl.NumberFormat(i18n.locales[language]);
     $('#communityCount').textContent = t('communityCount', {
@@ -1116,6 +1216,91 @@
       </article>`;
     }).join('');
     $$('[data-community-id]', $('#communityList')).forEach((button) => button.addEventListener('click', () => toggleCommunity(button.dataset.communityId)));
+  }
+
+  function managedCommunities() {
+    if (!canAccessCommunityManager()) return [];
+    return state.communities.filter((community) => community.cloud && canManageCommunityRecord(community));
+  }
+
+  function renderCommunityManager() {
+    const managed = managedCommunities();
+    const formatter = new Intl.NumberFormat(i18n.locales[language]);
+    const pendingCount = managed.filter((community) => community.status === 'pending').length;
+    const activeCount = managed.filter((community) => community.status === 'active').length;
+    const declinedCount = managed.filter((community) => community.status === 'declined').length;
+    $('#communityManagementSummary').textContent = t('communityManagementSummary', {
+      managed: formatter.format(managed.length),
+      pending: formatter.format(pendingCount),
+      active: formatter.format(activeCount),
+      declined: formatter.format(declinedCount),
+    });
+
+    const grid = $('#managedCommunityGrid');
+    if (!managed.length) {
+      grid.innerHTML = `<div class="community-manager-empty"><span class="empty-icon" aria-hidden="true">✳</span><h2>${escapeHTML(t('communityManagerEmptyTitle'))}</h2><p>${escapeHTML(t('communityManagerEmptyCopy'))}</p><button class="button button-primary" type="button" id="createFirstManagedCommunity">${escapeHTML(t('createCommunity'))}</button></div>`;
+      $('#createFirstManagedCommunity').addEventListener('click', openCommunityDialog);
+    } else {
+      grid.innerHTML = managed.map((community, index) => {
+        const statusKey = community.status === 'pending' ? 'communityStatusPending'
+          : community.status === 'declined' ? 'communityStatusDeclined'
+            : community.status === 'archived' ? 'communityStatusArchived' : 'communityStatusActive';
+        return `<article class="community-manager-card ${community.status === 'pending' ? 'is-pending' : ''}">
+          <div class="community-manager-card-top"><span class="community-icon" aria-hidden="true">${['✳', '⌁', '◒', '◇'][index % 4]}</span><span class="community-status is-${escapeHTML(community.status || 'active')}">${escapeHTML(t(statusKey))}</span></div>
+          <h2>${escapeHTML(community.name || t('sampleCommunityFallback'))}</h2>
+          <p class="community-manager-card-meta">${escapeHTML(community.city || t('defaultCity'))} · ${escapeHTML(community.topic || t('sampleCommunityFallback'))}</p>
+          <p class="community-manager-card-description">${escapeHTML(community.description || t('communityDescriptionFallback'))}</p>
+          <button class="button button-secondary" type="button" data-open-managed-community="${escapeHTML(community.id)}">${escapeHTML(t('communityManagerOpenPage'))}<span aria-hidden="true"> →</span></button>
+        </article>`;
+      }).join('');
+      $$('[data-open-managed-community]', grid).forEach((button) => button.addEventListener('click', () => openCommunityManager(button.dataset.openManagedCommunity)));
+    }
+
+    const community = managedCommunityById(selectedManagedCommunityId);
+    const dashboard = $('#communityManagerDashboard');
+    const detail = $('#communityManagerDetail');
+    dashboard.hidden = Boolean(community);
+    detail.hidden = !community;
+    $('#communityManagementView').setAttribute('aria-labelledby', community ? 'managedCommunityName' : 'communityManagerTitle');
+    if (!community) return;
+
+    $('#managedCommunityName').textContent = community.name || t('sampleCommunityFallback');
+    $('#managedCommunityMeta').textContent = [community.city, community.topic].filter(Boolean).join(' · ');
+    $('#managedCommunityStatus').className = `community-status is-${community.status || 'active'}`;
+    const detailStatusKey = community.status === 'pending' ? 'communityStatusPending'
+      : community.status === 'declined' ? 'communityStatusDeclined'
+        : community.status === 'archived' ? 'communityStatusArchived' : 'communityStatusActive';
+    $('#managedCommunityStatus').textContent = t(detailStatusKey);
+    $('#managedCommunityDescription').textContent = community.description || t('communityDescriptionFallback');
+    const waitingForReview = ['pending', 'declined'].includes(community.status);
+    $('#managedCommunityReviewNote').hidden = !waitingForReview;
+    $('#managedCommunityReviewNote').textContent = community.status === 'declined'
+      ? t('communityManagerDeclinedNotice') : t('communityManagerPendingNotice');
+    $('#editManagedCommunity').hidden = community.status === 'archived';
+    $('#createManagedActivity').hidden = community.status !== 'active';
+
+    const activities = community.status === 'active'
+      ? state.events.filter((event) => event.cloud && !event.personal && !event.companionActivity && event.communityId === community.id)
+      : [];
+    $('#managedCommunityActivityCount').textContent = t('communityManagerActivityCount', {
+      count: formatter.format(activities.length),
+    });
+    const activityList = $('#managedCommunityActivityList');
+    if (!activities.length) {
+      activityList.innerHTML = `<div class="empty-state"><span class="empty-icon" aria-hidden="true">◷</span><h3>${escapeHTML(t('communityManagerActivityEmpty'))}</h3></div>`;
+    } else {
+      activityList.innerHTML = activities.map((activity) => {
+        const timestamp = activity.startsAt ? Date.parse(activity.startsAt) : Number.NaN;
+        const date = Number.isFinite(timestamp) ? dateParts(timestamp) : null;
+        const when = date ? `${date.full} · ${date.time}` : t('dateTbd');
+        const location = eventValue(activity, 'location') || t('locationTbd');
+        return `<article class="managed-community-activity-card">
+          <div class="managed-community-activity-copy"><h3>${escapeHTML(eventValue(activity, 'title'))}</h3><p class="managed-community-activity-meta">${escapeHTML(when)} · ${escapeHTML(location)}</p>${activity.description ? `<p class="managed-community-activity-description">${escapeHTML(eventValue(activity, 'description'))}</p>` : ''}</div>
+          <button class="delete-event" type="button" data-delete-managed-event="${escapeHTML(activity.id)}" aria-label="${escapeHTML(t('deleteEventLabel', { title: eventValue(activity, 'title') }))}">${escapeHTML(t('deleteEvent'))}</button>
+        </article>`;
+      }).join('');
+      $$('[data-delete-managed-event]', activityList).forEach((button) => button.addEventListener('click', () => deleteEvent(button.dataset.deleteManagedEvent)));
+    }
   }
 
   function authErrorText(error) {
@@ -1171,12 +1356,38 @@
       list.innerHTML = `<p class="modal-copy">${escapeHTML(t('adminNoRequests'))}</p>`;
       return;
     }
+    const detail = (key, value) => `<div><dt>${escapeHTML(t(key))}</dt><dd>${escapeHTML(value || t('requestMessageFallback'))}</dd></div>`;
     list.innerHTML = pending.map((request) => `<article class="admin-request-card">
       <p class="requester-id">${escapeHTML(t('requesterLabel'))}: ${escapeHTML(String(request.user_id).slice(0, 8))}…</p>
-      <p>${escapeHTML(request.message || t('requestMessageFallback'))}</p>
+      <dl class="request-review-details">
+        ${detail('organizerRequestIdeaLabel', request.community_idea || request.message)}
+        ${detail('organizerRequestActivitiesLabel', request.planned_activities)}
+        ${detail('organizerRequestExperienceLabel', request.organizing_experience)}
+        ${detail('organizerRequestGuidelinesLabel', request.community_guidelines)}
+      </dl>
       <div class="admin-request-actions">
         <button class="button button-secondary" type="button" data-review-request="${escapeHTML(request.id)}" data-review-decision="approved">${escapeHTML(t('approveOrganizer'))}</button>
         <button class="button button-plain" type="button" data-review-request="${escapeHTML(request.id)}" data-review-decision="declined">${escapeHTML(t('declineOrganizer'))}</button>
+      </div>
+    </article>`).join('');
+  }
+
+  function renderAdminCommunityRequests() {
+    const list = $('#adminCommunityRequestsList');
+    if (!list) return;
+    const pending = (state?.communities || []).filter((community) => community.cloud && community.status === 'pending');
+    if (!pending.length) {
+      list.innerHTML = `<p class="modal-copy">${escapeHTML(t('adminNoCommunityRequests'))}</p>`;
+      return;
+    }
+    list.innerHTML = pending.map((community) => `<article class="admin-request-card community-review-card">
+      <p class="requester-id">${escapeHTML(t('requesterLabel'))}: ${escapeHTML(String(community.created_by || '').slice(0, 8))}…</p>
+      <h4>${escapeHTML(community.name || t('sampleCommunityFallback'))}</h4>
+      <p class="community-review-meta">${escapeHTML(community.city || t('defaultCity'))} · ${escapeHTML(community.topic || t('sampleCommunityFallback'))}</p>
+      <p class="community-review-intro">${escapeHTML(community.description || t('communityDescriptionFallback'))}</p>
+      <div class="admin-request-actions">
+        <button class="button button-secondary" type="button" data-review-community="${escapeHTML(community.id)}" data-review-decision="approved">${escapeHTML(t('approveOrganizer'))}</button>
+        <button class="button button-plain" type="button" data-review-community="${escapeHTML(community.id)}" data-review-decision="declined">${escapeHTML(t('declineOrganizer'))}</button>
       </div>
     </article>`).join('');
   }
@@ -1284,14 +1495,27 @@
       $('#organizerRequestStatus').textContent = t(statusKey);
     }
 
+    const canUseCommunityTools = canAccessCommunityManager();
+    $('#organizerToolsSection').hidden = !canUseCommunityTools;
+    if (!accountLoading && !canUseCommunityTools && currentView === 'management') {
+      selectedManagedCommunityId = null;
+      switchView('plans', { replaceHistory: true });
+    }
+
     const showAdminRequests = loggedIn && role === 'admin';
     $('#adminRequestsSection').hidden = !showAdminRequests;
-    if (showAdminRequests) renderAdminRequests();
+    $('#adminCommunityRequestsSection').hidden = !showAdminRequests;
+    if (showAdminRequests) {
+      renderAdminRequests();
+      renderAdminCommunityRequests();
+    }
   }
 
   function renderPermissions() {
     const mayCreateCommunity = canCreateCommunity();
-    $('#openCommunityDialog').hidden = !mayCreateCommunity;
+    const canManageCommunities = canAccessCommunityManager();
+    $('#openCommunityDialog').hidden = !mayCreateCommunity || Boolean(account.user);
+    $('#communityManagerNav').hidden = !canManageCommunities;
     const eventFootnote = $('#eventFormFootnote');
     const communityFootnote = $('#communityFormFootnote');
     const footnoteKey = planType === 'personal'
@@ -1319,6 +1543,7 @@
     renderStats();
     renderEvents();
     renderCommunities();
+    renderCommunityManager();
     renderAccount();
     renderPermissions();
     syncPlanTypeUI();
@@ -1363,7 +1588,9 @@
         topic: row.topic || '',
         description: row.description || '',
         visibility: row.visibility,
+        status: row.status,
         created_by: row.created_by,
+        created_at: row.created_at,
         joined: Boolean(membership),
         memberRole: membership?.role || '',
         canManage,
@@ -1533,6 +1760,7 @@
       accountLoading = false;
       account.error = new Error('Account service not configured');
       renderAccount();
+      restoreAppRouteFromLocation();
       return;
     }
 
@@ -1544,6 +1772,7 @@
         accountLoading = false;
         account.error = new Error('Account service unavailable');
         renderAccount();
+        restoreAppRouteFromLocation();
         return;
       }
       backend.onAuthStateChange((eventName, session) => {
@@ -1597,6 +1826,7 @@
           $('#accountDialog').showModal();
         }
       }
+      restoreAppRouteFromLocation();
     } catch (error) {
       console.warn('MeetUGo account initialization failed.', error);
       accountLoading = false;
@@ -1610,6 +1840,7 @@
         renderAccount();
         $('#accountDialog').showModal();
         clearAuthCallbackUrl();
+        restoreAppRouteFromLocation();
         return;
       }
       if (accountServiceReady && (isPasswordRecoveryError(error)
@@ -1621,11 +1852,13 @@
         renderAccount();
         $('#accountDialog').showModal();
         clearAuthCallbackUrl();
+        restoreAppRouteFromLocation();
         return;
       }
       account.error = error;
       accountServiceReady = false;
       renderAccount();
+      restoreAppRouteFromLocation();
     }
   }
 
@@ -1839,11 +2072,18 @@
   async function handleOrganizerRequest(event) {
     event.preventDefault();
     if (!isSignedIn()) return openAccountDialog('authServiceUnavailable');
-    const submit = $('#organizerRequestForm').querySelector('button[type="submit"]');
+    const form = $('#organizerRequestForm');
+    const submit = form.querySelector('button[type="submit"]');
+    const application = {
+      communityIdea: $('#organizerRequestIdea').value.trim(),
+      plannedActivities: $('#organizerRequestActivities').value.trim(),
+      organizingExperience: $('#organizerRequestExperience').value.trim(),
+      communityGuidelines: $('#organizerRequestGuidelines').value.trim(),
+    };
     submit.disabled = true;
     try {
-      await backend.requestOrganizerAccess($('#organizerRequestMessage').value.trim());
-      $('#organizerRequestMessage').value = '';
+      await backend.requestOrganizerAccess(application);
+      form.reset();
       await refreshAccountWorkspace(await backend.getSession());
       setAccountMessage('requestOrganizerSent', 'success');
     } catch (error) {
@@ -1869,18 +2109,132 @@
     }
   }
 
-  function switchView(name) {
-    const isPlans = name === 'plans';
-    $('#plansView').hidden = !isPlans;
-    $('#communitiesView').hidden = isPlans;
+  async function handleCommunityReview(event) {
+    const button = event.target.closest('[data-review-community]');
+    if (!button) return;
+    const { reviewCommunity: communityId, reviewDecision: decision } = button.dataset;
+    button.disabled = true;
+    try {
+      await backend.reviewCommunity(communityId, decision);
+      await refreshAccountWorkspace(await backend.getSession());
+      setAccountMessage('communityReviewSaved', 'success');
+    } catch (error) {
+      console.warn('Community review failed.', error);
+      setAccountMessage('requestReviewFailed', 'error');
+      button.disabled = false;
+    }
+  }
+
+  async function handleCommunityEdit(event) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const communityId = editingCommunityId || $('#communityEditId').value;
+    const community = getCommunity(communityId);
+    if (!community || !canManageCommunityRecord(community)) {
+      showToast(t('authPermissionError'));
+      return;
+    }
+    const formData = new FormData(form);
+    const values = {
+      name: String(formData.get('name') || '').trim(),
+      city: String(formData.get('city') || '').trim(),
+      topic: String(formData.get('topic') || '').trim(),
+      description: String(formData.get('description') || '').trim(),
+    };
+    const changed = ['name', 'city', 'topic', 'description'].some((key) => values[key] !== String(community[key] || '').trim());
+    const resubmitted = changed && community.status !== 'pending';
+    const submit = form.querySelector('button[type="submit"]');
+    submit.disabled = true;
+    try {
+      await backend.updateCommunity(communityId, values);
+      $('#communityEditDialog').close();
+      editingCommunityId = null;
+      await refreshAccountWorkspace(await backend.getSession());
+      showToast(t(resubmitted ? 'communityResubmittedToast' : 'communityUpdatedToast'));
+    } catch (error) {
+      console.warn('Community update failed.', error);
+      showToast(t(accountErrorKey(error)));
+    } finally {
+      submit.disabled = false;
+    }
+  }
+
+  function updateViewUrl(name, { replaceHistory = false } = {}) {
+    const url = new URL(window.location.href);
+    const routeName = name === 'management' ? 'manage' : name;
+    url.searchParams.set('view', routeName);
+    if (name === 'management' && selectedManagedCommunityId) {
+      url.searchParams.set('community', selectedManagedCommunityId);
+    } else {
+      url.searchParams.delete('community');
+    }
+    const nextUrl = `${url.pathname}${url.search}${url.hash}`;
+    const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+    if (nextUrl === currentUrl && !replaceHistory) return;
+    const stateValue = { ...(window.history.state || {}), meetugoView: name, communityId: selectedManagedCommunityId || null };
+    if (replaceHistory) window.history.replaceState(stateValue, '', nextUrl);
+    else window.history.pushState(stateValue, '', nextUrl);
+  }
+
+  function switchView(name, { updateHistory = true, replaceHistory = false } = {}) {
+    const canManageCommunities = canAccessCommunityManager();
+    if (name === 'management' && !canManageCommunities) {
+      name = 'plans';
+      selectedManagedCommunityId = null;
+      replaceHistory = true;
+    }
+    if (name !== 'management') selectedManagedCommunityId = null;
+    currentView = name;
+    $('#openEventDialog').hidden = name === 'management';
+    [['plansView', 'plans'], ['communitiesView', 'communities'], ['communityManagementView', 'management']]
+      .forEach(([id, viewName]) => {
+        const hidden = name !== viewName;
+        const view = $(`#${id}`);
+        view.hidden = hidden;
+        view.classList.toggle('is-hidden', hidden);
+      });
     $$('[data-view]').forEach((button) => {
       const selected = button.dataset.view === name;
       button.classList.toggle('is-active', selected);
       if (selected) button.setAttribute('aria-current', 'page');
       else button.removeAttribute('aria-current');
     });
+    if (updateHistory) updateViewUrl(name, { replaceHistory });
+    renderCommunityManager();
     syncSchedulePresentation();
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function openCommunityManager(communityId = '', { updateHistory = true, replaceHistory = false } = {}) {
+    if (!canAccessCommunityManager()) {
+      openAccountDialog('organizerRequired');
+      return;
+    }
+    if (communityId && !managedCommunityById(communityId)) {
+      showToast(t('communityManagerNotFound'));
+      selectedManagedCommunityId = null;
+      switchView('management', { updateHistory: true, replaceHistory: true });
+      return;
+    }
+    selectedManagedCommunityId = communityId || null;
+    switchView('management', { updateHistory, replaceHistory });
+  }
+
+  function restoreAppRouteFromLocation() {
+    const query = new URLSearchParams(window.location.search);
+    const requestedView = query.get('view');
+    if (requestedView === 'manage') {
+      const communityId = query.get('community') || '';
+      if (!canAccessCommunityManager()) {
+        selectedManagedCommunityId = null;
+        switchView('plans', { replaceHistory: true });
+        if (communityId) showToast(t('communityManagerNotFound'));
+        return;
+      }
+      openCommunityManager(communityId, { updateHistory: false });
+      return;
+    }
+    switchView(requestedView === 'communities' ? 'communities' : 'plans', { updateHistory: false });
   }
 
   async function setIntent(eventId, intent) {
@@ -1971,6 +2325,12 @@
     const community = getCommunity(id);
     if (!community || community.sample) return;
     if (community.cloud) {
+      if (community.status !== 'active') {
+        const statusKey = community.status === 'declined' ? 'communityStatusDeclined'
+          : community.status === 'archived' ? 'communityStatusArchived' : 'communityStatusPending';
+        showToast(t(statusKey));
+        return;
+      }
       if (!isSignedIn()) {
         if (account.user) showToast(t('accountServiceUnavailable'));
         else openAccountDialog('joinRequiresAccount');
@@ -2103,17 +2463,18 @@
     }
   }
 
-  function openEventDialog() {
+  function openEventDialog(initialCommunityId = '') {
     if (!isSignedIn()) {
       if (account.user) showToast(t('accountServiceUnavailable'));
       else openAccountDialog('planRequiresAccount');
       return;
     }
     const dialog = $('#eventDialog');
-    // Keep plan creation private by default; public publishing requires an explicit choice.
-    planType = 'personal';
+    // Keep general plan creation private; a community card can preselect an approved community activity.
+    planType = initialCommunityId ? 'activity' : 'personal';
     $('#planCompanionVisibility').checked = true;
     syncPlanTypeUI();
+    if (initialCommunityId) $('#eventCommunity').value = initialCommunityId;
     dialog.showModal();
     $('#eventTitle').focus();
   }
@@ -2127,6 +2488,22 @@
     $('#communityName').focus();
   }
 
+  function openCommunityEditDialog(communityId) {
+    const community = getCommunity(communityId);
+    if (!community?.cloud || !canManageCommunityRecord(community) || community.status === 'archived') {
+      showToast(t('authPermissionError'));
+      return;
+    }
+    editingCommunityId = community.id;
+    $('#communityEditId').value = community.id;
+    $('#communityEditName').value = community.name || '';
+    $('#communityEditCity').value = community.city || '';
+    $('#communityEditTopic').value = community.topic || '';
+    $('#communityEditDescription').value = community.description || '';
+    $('#communityEditDialog').showModal();
+    $('#communityEditName').focus();
+  }
+
   function toLocalInput(isoValue) {
     const date = new Date(isoValue);
     const offsetDate = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
@@ -2134,10 +2511,26 @@
   }
 
   function bindEvents() {
-    $$('[data-view]').forEach((button) => button.addEventListener('click', () => switchView(button.dataset.view)));
+    $$('[data-view]').forEach((button) => button.addEventListener('click', () => {
+      if (button.dataset.view === 'management') openCommunityManager();
+      else switchView(button.dataset.view);
+    }));
     $$('[data-switch-view]').forEach((button) => button.addEventListener('click', () => switchView(button.dataset.switchView)));
+    window.addEventListener('popstate', restoreAppRouteFromLocation);
     $('#languageSelect').addEventListener('change', (event) => setLanguage(event.currentTarget.value));
     $('#openAccountDialog').addEventListener('click', () => openAccountDialog());
+    $('#openCommunityManagement').addEventListener('click', () => {
+      $('#accountDialog').close();
+      openCommunityManager();
+    });
+    $('#createManagedCommunity').addEventListener('click', openCommunityDialog);
+    $('#backToManagedCommunities').addEventListener('click', () => openCommunityManager('', { replaceHistory: true }));
+    $('#editManagedCommunity').addEventListener('click', () => {
+      if (selectedManagedCommunityId) openCommunityEditDialog(selectedManagedCommunityId);
+    });
+    $('#createManagedActivity').addEventListener('click', () => {
+      if (selectedManagedCommunityId) openEventDialog(selectedManagedCommunityId);
+    });
     $$('[data-auth-mode]').forEach((button) => button.addEventListener('click', () => {
       authMode = button.dataset.authMode;
       authView = 'credentials';
@@ -2181,6 +2574,7 @@
     $('#passwordResetForm').addEventListener('submit', handlePasswordReset);
     $('#organizerRequestForm').addEventListener('submit', handleOrganizerRequest);
     $('#adminRequestsList').addEventListener('click', handleOrganizerReview);
+    $('#adminCommunityRequestsList').addEventListener('click', handleCommunityReview);
     $('#signOutButton').addEventListener('click', async () => {
       try {
         await backend.signOut();
@@ -2220,10 +2614,10 @@
     });
     $('#createCommunityFromPlan').addEventListener('click', () => {
       $('#eventDialog').close();
-      openCommunityDialog();
+      openCommunityManager();
     });
-    $('#openEventDialog').addEventListener('click', openEventDialog);
-    $('#openEventDialogSmall').addEventListener('click', openEventDialog);
+    $('#openEventDialog').addEventListener('click', () => openEventDialog());
+    $('#openEventDialogSmall').addEventListener('click', () => openEventDialog());
     $('#openCommunityDialog').addEventListener('click', openCommunityDialog);
     $$('[data-close-dialog]').forEach((button) => button.addEventListener('click', () => $(`#${button.dataset.closeDialog}`).close()));
     $('#registrationReminderDialog').addEventListener('close', clearRegistrationReminder);
@@ -2300,7 +2694,7 @@
       } else {
         const communityId = String(form.get('communityId') || '');
         const selectedCommunity = getCommunity(communityId);
-        if (!selectedCommunity || !canManageCommunityRecord(selectedCommunity)) {
+        if (!selectedCommunity || selectedCommunity.status !== 'active' || !canManageCommunityRecord(selectedCommunity)) {
           showToast(t('organizerRequired'));
           return;
         }
@@ -2338,7 +2732,7 @@
         description: String(form.get('description')).trim(),
       };
       if (account.user) {
-        if (!isSignedIn() || !['organizer', 'admin'].includes(account.profile.role)) {
+        if (!canAccessCommunityManager()) {
           showToast(t('organizerRequired'));
           return;
         }
@@ -2366,6 +2760,8 @@
       showToast(account.user ? t('cloudCommunityCreated') : t('communityCreatedToast', { name }));
     });
 
+    $('#communityEditForm').addEventListener('submit', handleCommunityEdit);
+    $('#communityEditDialog').addEventListener('close', () => { editingCommunityId = null; });
     $('#dismissNotice').addEventListener('click', () => {
       $('#dismissNotice').closest('.local-notice').remove();
       try { localStorage.setItem(NOTICE_KEY, '1'); } catch (_) { /* Non-essential preference. */ }

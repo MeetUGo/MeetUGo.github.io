@@ -8,7 +8,7 @@
 - Authentication: open email/password signup with email confirmation; phone and social providers are not enabled.
 - Redirect allowlist: `https://meetugo.vercel.app/**`, the current branch preview alias, local testing on port `4175`, and this session's exact Arena preview origin. Remove the temporary Arena origin when it is no longer needed.
 - The project currently reports a six-character password minimum while the UI requires eight. The client-side check is not a server security boundary; raise Supabase Auth's password minimum to eight before the pilot.
-- The account/role migration, public-visibility hardening, `private_personal_plans` (`20261221115451`), cross-type companion-intentions migration (`20261221131049`), and signed-in-only event-link migration (`20261221144512`) are applied. Sources: [`migrations/20261221093037_meetugo_accounts_roles.sql`](migrations/20261221093037_meetugo_accounts_roles.sql), [`migrations/20261221094728_public_communities_only.sql`](migrations/20261221094728_public_communities_only.sql), [`migrations/20261221115451_private_personal_plans.sql`](migrations/20261221115451_private_personal_plans.sql), [`migrations/20261221131049_cross_type_activity_intentions.sql`](migrations/20261221131049_cross_type_activity_intentions.sql), and [`migrations/20261221144512_event_links_require_login.sql`](migrations/20261221144512_event_links_require_login.sql). Anonymous visitors can still load public activity-card fields and aggregate counts; only authenticated users can select the source/registration URLs.
+- The account/role, public-visibility, private-plan, cross-type companion-intention, signed-in event-link, and organizer-intake/community-review migrations are applied. The community-review migration is recorded in Supabase as version `20261221175351` and is mirrored locally at [`migrations/20261221175351_organizer_intake_community_review.sql`](migrations/20261221175351_organizer_intake_community_review.sql). Anonymous visitors can load approved public activity-card fields and aggregate counts; only authenticated users can select source/registration URLs.
 
 The frontend config in `app/supabase-config.js` includes the project URL and a **publishable** key. This key is intended to be visible in browser code. Access control depends on the database policies in the migration. A Supabase service-role/secret key must never be copied into the app, Git, or a client-side environment variable.
 
@@ -16,13 +16,13 @@ The frontend config in `app/supabase-config.js` includes the project URL and a *
 
 ## Role model / 權限設計
 
-The privacy rules below are active in the live schema after migrations `20261221131049_cross_type_activity_intentions.sql` and `20261221144512_event_links_require_login.sql`. Direct table reads are owner-only for individual RSVP rows; aggregate counts and participant details use separate RPCs with distinct access rules. Anonymous roles cannot select `source_url` from public activity tables; authenticated roles retain that access. Browser end-to-end behavior still needs user testing.
+The privacy rules below are active in the live schema after migrations `20261221131049_cross_type_activity_intentions.sql`, `20261221144512_event_links_require_login.sql`, and `20261221175351_organizer_intake_community_review.sql`. Direct table reads are owner-only for individual RSVP rows; aggregate counts and participant details use separate RPCs with distinct access rules. Community rows and activities are filtered by status and role through RLS. Anonymous roles cannot select `source_url` from public activity tables; authenticated roles retain that access. Browser end-to-end behavior still needs user testing.
 
-以下權限已透過 `20261221131049_cross_type_activity_intentions.sql` 與 `20261221144512_event_links_require_login.sql` 套用至線上 schema。個別 RSVP 資料表僅允許擁有者直接讀取；聚合人數與同行者資料分別使用存取規則不同的 RPC。匿名角色無法查詢公開活動資料表的 `source_url`，登入角色則保留讀取權限；瀏覽器端對端行為仍待實際試用。
+以下權限已透過 `20261221131049_cross_type_activity_intentions.sql`、`20261221144512_event_links_require_login.sql` 與 `20261221175351_organizer_intake_community_review.sql` 套用至線上 schema。個別 RSVP 資料表僅允許擁有者直接讀取；聚合人數與同行者資料分別使用存取規則不同的 RPC；社群與活動則依狀態和角色由 RLS 篩選。匿名角色無法查詢公開活動資料表的 `source_url`，登入角色則保留讀取權限；瀏覽器端對端行為仍待實際試用。
 
 - **Member / 一般會員:** can create private personal plans, publish public member activities to find companions, read/join public communities, save/remove their own responses, and request organizer access. Every new plan requires sign-in.
-- **Organizer / 主辦人:** has member permissions and can manage public communities/activities they created or are assigned to organize. Organizer status alone does not expose participant identities or private-plan details.
-- **Admin / 管理員:** can manage public communities/activities and approve or decline organizer-access requests. Participant details remain subject to the companion opt-in.
+- **Organizer / 主辦人:** has member permissions and can create communities for review, edit communities they created or are assigned to organize, and publish community activities only after approval. Editing public details sends the community back for review. Organizer status alone does not expose participant identities or private-plan details.
+- **Admin / 管理員:** can manage shared communities/activities, review structured organizer applications, and approve or decline community submissions. New communities are not publicly discoverable or joinable until approved. Participant details remain subject to the companion opt-in.
 - New registrations always get `member`; sign-up metadata cannot select a higher role. The app never updates the role column directly.
 - Personal plans live in `personal_plans`, with owner-only RLS; member companion activities live in `companion_plans`; organizer-run community activities live in `plans` and require organizer/admin permissions for the selected community.
 - Anonymous `SELECT` grants on `plans` and `companion_plans` are column-limited to public card data. The `source_url` column is available only to the authenticated role.
@@ -30,8 +30,8 @@ The privacy rules below are active in the live schema after migrations `20261221
 - The new UI checks sharing on for new entries and sends that choice explicitly. Database defaults keep legacy rows and older clients that omit the field hidden until the owner opts in.
 
 - **一般會員：** 登入後可建立私人行程、發布公開會員揪伴活動、讀取及加入公開社群、儲存或取消自己的回應，並申請主辦人權限。建立任何行程都必須登入。
-- **主辦人：** 除會員權限外，可管理自己建立或獲授主辦人身分的公開社群／活動。主辦人身分本身不會揭露參加者個資或私人行程。
-- **管理員：** 可管理公開社群／活動，並核准或婉拒主辦人申請；參加者資料仍受同行者分享設定限制。
+- **主辦人：** 可建立社群並送交審核，管理自己建立或獲授主辦人身分的社群；新社群通過審核後才能發布社群活動。變更公開資料會重新送審。主辦人身分本身不會揭露參加者個資或私人行程。
+- **管理員：** 可審核結構化主辦人申請及新社群，並管理共享社群／活動。社群核准前不會公開探索或開放加入；參加者資料仍受同行者分享設定限制。
 - 新帳號一律為 `member`；註冊 metadata 不能指定較高權限，App 也不會直接更新 role 欄位。
 - 私人行程存放於 `personal_plans` 並僅本人可讀；會員揪伴活動存放於 `companion_plans`；主辦人社群活動存放於 `plans`。
 - `plans` 與 `companion_plans` 給匿名角色的 `SELECT` 權限限於公開活動卡片欄位；只有 authenticated 角色可讀取 `source_url`。
@@ -40,7 +40,23 @@ The privacy rules below are active in the live schema after migrations `20261221
 
 The applied schema has RLS on profiles, communities, community membership, organizer activities/RSVPs, private personal plans, organizer requests, member companion activities, and companion RSVPs. Migration `20261221131049` also makes direct RSVP reads owner-only and adds fixed-search-path `SECURITY DEFINER` count/detail RPCs. The browser only receives the publishable key; do not create or embed a service-role key for the static app.
 
-目前已套用的 schema 在 profiles、社群、成員、主辦活動／RSVP、私人行程、主辦人申請、會員揪伴活動及同行 RSVP 啟用 RLS。Migration `20261221131049` 亦將直接讀取 RSVP 限為本人，並新增固定 `search_path` 的聚合統計／同行者明細 RPC。靜態 App 只使用 publishable 公開金鑰，不建立或嵌入 service-role 金鑰。
+### Community manager deep links / 社群管理網址權限
+
+`?view=manage&community=<id>` is untrusted navigation state, not an access token. The UI re-checks the signed-in role and the community's creator/organizer assignment before resolving the ID; it never treats the ID itself as permission. Supabase RLS must remain the source of truth for every query and mutation.
+
+- **Guest:** may receive approved public community/activity-card fields only. A manager URL never reveals a community's private review state or manager controls.
+- **Member:** may see approved public communities, eligible joined-community data, and their own private plans/responses; cannot open the manager route or see pending/declined community records.
+- **Organizer:** may manage only communities they created or are explicitly assigned to organize. Their own pending/declined review state is visible only in the manager workspace; community activities are manageable only after approval.
+- **Admin:** may review submissions and manage all communities. Review RPCs still check the admin role server-side.
+- An invalid or unauthorized community ID fails closed; unauthorized roles are redirected away from the manager route and see only a generic not-available message. Do not disclose whether another user's community ID exists.
+
+`?view=manage&community=<id>` 是不可信的導覽參數，不是存取權杖。前端會重新確認登入角色，以及社群建立者／主辦人指派關係後才解析 ID；不能把 ID 本身當成權限。所有讀取與修改仍須以 Supabase RLS 為最終依據。
+
+- **訪客：**僅能取得已核准公開社群／活動卡片欄位。管理網址不能揭露社群的審核狀態或管理操作。
+- **會員：**可瀏覽已核准公開社群、符合資格的已加入社群資料，以及自己的私人行程／回應；不能開啟管理路由或讀取待審核／未通過社群。
+- **主辦人：**只能管理自己建立或明確指派給自己的社群。自己的待審核／未通過狀態只顯示在管理工作區；社群活動需核准後才能管理。
+- **管理員：**可審核申請並管理所有社群；審核 RPC 仍須在伺服器端檢查管理員角色。
+- 無效或未授權的社群 ID 必須拒絕存取並使用相同的通用「無法使用」提示；不可洩漏其他使用者的社群 ID 是否存在。
 
 ## First administrator bootstrap / 設定第一位管理員
 
@@ -57,7 +73,7 @@ where id = 'REPLACE_WITH_THE_CONFIRMED_OWNER_USER_UUID'::uuid
   and role = 'member';
 ```
 
-4. Sign out of MeetUGo and sign back in. The account panel will then show organizer requests and admin actions.
+4. Sign out of MeetUGo and sign back in. The account panel will then show organizer requests, community submissions, and admin actions.
 
 此處刻意不提供公開的「把自己設為管理員」按鈕或首位使用者 RPC，以免訪客搶先接管空白專案。專案管理者建立並確認自己的帳號後：
 
@@ -72,7 +88,7 @@ where id = 'REPLACE_WITH_THE_CONFIRMED_OWNER_USER_UUID'::uuid
   and role = 'member';
 ```
 
-4. 從 MeetUGo 登出再登入，帳號頁就會顯示主辦人申請與管理員操作。
+4. 從 MeetUGo 登出再登入，帳號頁就會顯示主辦人申請、社群審核及管理員操作。
 
 ## Email and release checklist / 郵件與發布前檢查
 
