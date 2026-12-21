@@ -1,6 +1,8 @@
 # MeetUGo Alpha
 
-This folder contains the first runnable product build, separate from the project's bilingual overview site. Vercel is configured to serve this folder as a static application.
+This folder contains the first runnable product build, separate from the project's English-first overview site. Vercel is configured to serve this folder as a static application.
+
+The app and build log support English, Traditional Chinese, and Vietnamese. On a first visit, the interface follows the browser's preferred supported language (English is the fallback); use the language selector to change it. A manual choice is saved in this browser.
 
 ## Run locally
 

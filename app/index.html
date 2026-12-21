@@ -1,71 +1,80 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f3ed">
-  <meta name="description" content="MeetUGo Alpha — 在信任的社群裡找到活動，約人一起出發。">
-  <title>MeetUGo Alpha — 社區社交行程表</title>
+  <meta name="description" content="MeetUGo Alpha — Find a plan in your community and make it easier to go together." data-i18n-content="metaDescription">
+  <title data-i18n="appTitle">MeetUGo Alpha — Community plans</title>
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
+  <script src="/i18n.js" defer></script>
   <script src="/app.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">跳到主要內容</a>
+  <a class="skip-link" href="#main" data-i18n="skipLink">Skip to main content</a>
   <header class="topbar">
-    <a class="brand" href="/" aria-label="MeetUGo 首頁">
+    <a class="brand" href="/" data-i18n-aria-label="brandHome">
       <span class="brand-mark" aria-hidden="true">M</span>
       <span class="brand-word">meetugo</span>
       <span class="alpha-chip">ALPHA 0.1</span>
     </a>
-    <nav class="main-nav" aria-label="主要導覽">
-      <button class="nav-button is-active" type="button" data-view="plans" aria-current="page">行程</button>
-      <button class="nav-button" type="button" data-view="communities">社群</button>
-      <a class="nav-button nav-link" href="/progress.html">開發進度 <span aria-hidden="true">↗</span></a>
+    <nav class="main-nav" data-i18n-aria-label="mainNavigation">
+      <button class="nav-button is-active" type="button" data-view="plans" aria-current="page" data-i18n="navPlans">Plans</button>
+      <button class="nav-button" type="button" data-view="communities" data-i18n="navCommunities">Communities</button>
+      <a class="nav-button nav-link" href="/progress.html"><span data-i18n="navProgress">Build log</span> <span aria-hidden="true">↗</span></a>
     </nav>
-    <button class="button button-primary top-create" id="openEventDialog" type="button"><span aria-hidden="true">＋</span> 建立計畫</button>
+    <label class="language-wrap">
+      <span class="sr-only" data-i18n="languageLabel">Language</span>
+      <select class="language-select" id="languageSelect" data-i18n-aria-label="languageLabel" title="English · 繁體中文 · Tiếng Việt">
+        <option value="en">EN</option>
+        <option value="zh">繁中</option>
+        <option value="vi">VI</option>
+      </select>
+    </label>
+    <button class="button button-primary top-create" id="openEventDialog" type="button" data-i18n-aria-label="createPlan"><span aria-hidden="true">＋</span><span data-i18n="createPlan">Create a plan</span></button>
   </header>
 
   <main id="main" class="shell">
     <div class="local-notice" role="status">
       <span class="notice-icon" aria-hidden="true">i</span>
-      <p><strong>Alpha 試用版：</strong>目前資料只儲存在這個瀏覽器，尚未支援帳號或跨裝置同步。請先用示範資料體驗流程，勿輸入敏感個資。</p>
-      <button id="dismissNotice" class="notice-close" type="button" aria-label="收起提醒">×</button>
+      <p><strong data-i18n="alphaNoticeLead">Alpha preview:</strong> <span data-i18n="alphaNotice">Your data is stored only in this browser. There are no accounts or cross-device sync yet. Try the sample data first, and avoid entering sensitive personal information.</span></p>
+      <button id="dismissNotice" class="notice-close" type="button" data-i18n-aria-label="dismissNotice">×</button>
     </div>
 
     <section class="view" id="plansView" aria-labelledby="pageTitle">
       <div class="hero-row">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-pulse"></span>社區裡的計畫，不必一個人去</p>
-          <h1 id="pageTitle">把「想去」<br><span>變成「一起出發」。</span></h1>
-          <p class="hero-description">追蹤你在乎的社群，把活動整理成自己的行程，也讓同行意願更容易被看見。</p>
+          <p class="eyebrow"><span class="eyebrow-pulse"></span><span data-i18n="heroKicker">Good plans are better together</span></p>
+          <h1 id="pageTitle"><span data-i18n="heroTitleFirst">Turn “I want to go”</span><br><span data-i18n="heroTitleSecond">into “let’s go together.”</span></h1>
+          <p class="hero-description" data-i18n="heroDescription">Follow communities you care about, organize plans in one place, and make it easier for others to show they want to join.</p>
         </div>
-        <div class="hero-note" aria-label="MeetUGo 產品方向">
+        <div class="hero-note" data-i18n-aria-label="productDirectionLabel">
           <span class="hero-note-icon" aria-hidden="true">↗</span>
-          <p class="hero-note-label">MEETUGO 的起點</p>
-          <p class="hero-note-copy">不是更多活動，<br>而是有人陪你去。</p>
-          <a href="https://meetugo.github.io/" target="_blank" rel="noreferrer">認識 MeetUGo <span aria-hidden="true">→</span></a>
+          <p class="hero-note-label" data-i18n="productOriginTitle">THE IDEA BEHIND MEETUGO</p>
+          <p class="hero-note-copy"><span data-i18n="productOriginLine1">Not more events,</span><br><span data-i18n="productOriginLine2">more people to go with.</span></p>
+          <a href="https://meetugo.github.io/" target="_blank" rel="noreferrer"><span data-i18n="projectAbout">About MeetUGo</span> <span aria-hidden="true">→</span></a>
         </div>
       </div>
 
-      <div class="stats-grid" aria-label="我的摘要">
-        <article class="stat-card stat-sage"><span class="stat-label">接下來的計畫</span><strong class="stat-value" id="statUpcoming">0</strong><span class="stat-foot">即將到來</span><span class="stat-symbol" aria-hidden="true">◷</span></article>
-        <article class="stat-card stat-lilac"><span class="stat-label">我的社群</span><strong class="stat-value" id="statCommunities">0</strong><span class="stat-foot">已加入</span><span class="stat-symbol" aria-hidden="true">◉</span></article>
-        <article class="stat-card stat-peach"><span class="stat-label">我的同行意願</span><strong class="stat-value" id="statIntents">0</strong><span class="stat-foot">這台裝置上的回應</span><span class="stat-symbol" aria-hidden="true">↗</span></article>
+      <div class="stats-grid" data-i18n-aria-label="summaryLabel">
+        <article class="stat-card stat-sage"><span class="stat-label" data-i18n="upcomingPlans">Upcoming plans</span><strong class="stat-value" id="statUpcoming">0</strong><span class="stat-foot" data-i18n="upcomingSoon">Coming up</span><span class="stat-symbol" aria-hidden="true">◷</span></article>
+        <article class="stat-card stat-lilac"><span class="stat-label" data-i18n="myCommunities">My communities</span><strong class="stat-value" id="statCommunities">0</strong><span class="stat-foot" data-i18n="joinedCount">Joined</span><span class="stat-symbol" aria-hidden="true">◉</span></article>
+        <article class="stat-card stat-peach"><span class="stat-label" data-i18n="myIntentions">My responses</span><strong class="stat-value" id="statIntents">0</strong><span class="stat-foot" data-i18n="localResponses">On this device</span><span class="stat-symbol" aria-hidden="true">↗</span></article>
       </div>
 
       <section class="content-section" aria-labelledby="plansHeading">
         <div class="section-heading">
           <div>
             <p class="eyebrow eyebrow-muted">MY WEEK, MY PEOPLE</p>
-            <h2 id="plansHeading">最近的計畫</h2>
+            <h2 id="plansHeading" data-i18n="recentPlans">Upcoming plans</h2>
           </div>
-          <button class="button button-secondary" id="openEventDialogSmall" type="button"><span aria-hidden="true">＋</span> 新增計畫</button>
+          <button class="button button-secondary" id="openEventDialogSmall" type="button"><span aria-hidden="true">＋</span><span data-i18n="addPlan">Add a plan</span></button>
         </div>
-        <div class="filter-row" role="group" aria-label="篩選計畫">
-          <button class="filter-button is-selected" type="button" data-filter="all" aria-pressed="true">全部計畫</button>
-          <button class="filter-button" type="button" data-filter="mine" aria-pressed="false">我有回應</button>
-          <label class="select-wrap"><span class="sr-only">依社群篩選</span><select id="communityFilter"><option value="all">所有社群</option></select></label>
+        <div class="filter-row" role="group" data-i18n-aria-label="filterPlans">
+          <button class="filter-button is-selected" type="button" data-filter="all" aria-pressed="true" data-i18n="filterAll">All plans</button>
+          <button class="filter-button" type="button" data-filter="mine" aria-pressed="false" data-i18n="filterMine">My responses</button>
+          <label class="select-wrap"><span class="sr-only" data-i18n="filterByCommunity">Filter by community</span><select id="communityFilter"><option value="all" data-i18n="allCommunities">All communities</option></select></label>
           <span class="result-count" id="eventCount" aria-live="polite"></span>
         </div>
         <div class="event-grid" id="eventList" aria-live="polite"></div>
@@ -73,61 +82,61 @@
 
       <section class="bottom-callout">
         <div class="callout-mark" aria-hidden="true">✳</div>
-        <div><p class="eyebrow eyebrow-muted">GOOD PLANS START IN A CIRCLE</p><h2>好的計畫，從一個社群開始。</h2><p>加入興趣相投的人，再一起決定下一個行程。</p></div>
-        <button class="button button-dark" type="button" data-switch-view="communities">探索社群 <span aria-hidden="true">→</span></button>
+        <div><p class="eyebrow eyebrow-muted" data-i18n="calloutKicker">GOOD PLANS START IN A CIRCLE</p><h2 data-i18n="calloutTitle">A good plan starts with a community.</h2><p data-i18n="calloutCopy">Find people who share your interests, then decide what to do together.</p></div>
+        <button class="button button-dark" type="button" data-switch-view="communities"><span data-i18n="exploreCommunities">Explore communities</span> <span aria-hidden="true">→</span></button>
       </section>
     </section>
 
     <section class="view is-hidden" id="communitiesView" aria-labelledby="communitiesHeading" hidden>
       <div class="community-hero">
-        <div><p class="eyebrow"><span class="eyebrow-pulse"></span>FIND YOUR CIRCLE</p><h1 id="communitiesHeading">先找到同好，<br><span>再一起安排生活。</span></h1><p class="hero-description">社群是 MeetUGo 發現計畫的起點。Alpha 版先用示範社群體驗加入與建立流程。</p></div>
-        <button class="button button-primary" id="openCommunityDialog" type="button"><span aria-hidden="true">＋</span> 建立社群</button>
+        <div><p class="eyebrow"><span class="eyebrow-pulse"></span>FIND YOUR CIRCLE</p><h1 id="communitiesHeading"><span data-i18n="communitiesTitleFirst">Find your people,</span><br><span data-i18n="communitiesTitleSecond">then make a plan.</span></h1><p class="hero-description" data-i18n="communitiesDescription">Communities are the starting point for discovering plans on MeetUGo. In this Alpha, use the sample communities to try joining or creating one.</p></div>
+        <button class="button button-primary" id="openCommunityDialog" type="button"><span aria-hidden="true">＋</span><span data-i18n="createCommunity">Create a community</span></button>
       </div>
-      <div class="section-heading community-section-heading"><div><p class="eyebrow eyebrow-muted">YOUR COMMUNITIES</p><h2>我的社群</h2></div><span class="result-count" id="communityCount"></span></div>
+      <div class="section-heading community-section-heading"><div><p class="eyebrow eyebrow-muted">YOUR COMMUNITIES</p><h2 data-i18n="myCommunities">My communities</h2></div><span class="result-count" id="communityCount"></span></div>
       <div class="community-grid" id="communityList"></div>
-      <div class="community-footnote"><span aria-hidden="true">ⓘ</span> 社群加入狀態目前只保存在此瀏覽器。下一階段會加入帳號、邀請與雲端同步。</div>
+      <div class="community-footnote"><span aria-hidden="true">ⓘ</span><span data-i18n="communityFootnote">Membership is stored only in this browser. Accounts, invitations, and cloud sync are planned for a later stage.</span></div>
     </section>
 
     <footer class="app-footer">
-      <a href="https://meetugo.github.io/" target="_blank" rel="noreferrer">MeetUGo 專案介紹 ↗</a>
-      <span>Alpha 0.1 · 示範資料不代表真實活動或報名</span>
-      <a href="/progress.html">查看開發紀錄 →</a>
+      <a href="https://meetugo.github.io/" target="_blank" rel="noreferrer" data-i18n="footerProjectIntro">MeetUGo project overview ↗</a>
+      <span data-i18n="footerDisclaimer">Alpha 0.1 · Sample data is not a real event or RSVP</span>
+      <a href="/progress.html"><span data-i18n="footerProgress">View the build log</span> →</a>
     </footer>
   </main>
 
   <dialog class="modal" id="eventDialog" aria-labelledby="eventDialogTitle">
     <form class="modal-card" id="eventForm" method="dialog">
-      <div class="modal-heading"><div><p class="eyebrow eyebrow-muted">MAKE A PLAN</p><h2 id="eventDialogTitle">建立同行計畫</h2></div><button class="icon-button" type="button" data-close-dialog="eventDialog" aria-label="關閉">×</button></div>
-      <p class="modal-copy">先把活動資訊整理好，社群成員就能知道你想約什麼。</p>
-      <label class="field-label" for="eventTitle">計畫名稱 <span>*</span></label>
-      <input class="field-control" id="eventTitle" name="title" maxlength="90" placeholder="例如：週六一起去逛書店" required>
+      <div class="modal-heading"><div><p class="eyebrow eyebrow-muted" data-i18n="eventDialogKicker">MAKE A PLAN</p><h2 id="eventDialogTitle" data-i18n="eventDialogTitle">Create a shared plan</h2></div><button class="icon-button" type="button" data-close-dialog="eventDialog" data-i18n-aria-label="closeDialog">×</button></div>
+      <p class="modal-copy" data-i18n="eventDialogCopy">Add the details so your community knows what you have in mind.</p>
+      <label class="field-label" for="eventTitle"><span data-i18n="planName">Plan name</span> <span>*</span></label>
+      <input class="field-control" id="eventTitle" name="title" maxlength="90" data-i18n-placeholder="planNamePlaceholder" placeholder="For example: Saturday bookshop visit" required>
       <div class="field-row">
-        <div class="field-group"><label class="field-label" for="eventCommunity">所屬社群 <span>*</span></label><select class="field-control" id="eventCommunity" name="communityId" required></select></div>
-        <div class="field-group"><label class="field-label" for="eventStart">日期與時間 <span>*</span></label><input class="field-control" id="eventStart" name="startsAt" type="datetime-local" required></div>
+        <div class="field-group"><label class="field-label" for="eventCommunity"><span data-i18n="communityLabel">Community</span> <span>*</span></label><select class="field-control" id="eventCommunity" name="communityId" required></select></div>
+        <div class="field-group"><label class="field-label" for="eventStart"><span data-i18n="dateTimeLabel">Date and time</span> <span>*</span></label><input class="field-control" id="eventStart" name="startsAt" type="datetime-local" required></div>
       </div>
-      <label class="field-label" for="eventLocation">地點或集合點</label>
-      <input class="field-control" id="eventLocation" name="location" maxlength="120" placeholder="例如：第一郡，集合點稍後確認">
-      <label class="field-label" for="eventDescription">補充說明</label>
-      <textarea class="field-control field-textarea" id="eventDescription" name="description" maxlength="500" rows="3" placeholder="想做什麼、需要帶什麼？"></textarea>
-      <div class="modal-actions"><button class="button button-plain" type="button" data-close-dialog="eventDialog">取消</button><button class="button button-primary" type="submit">建立計畫 <span aria-hidden="true">→</span></button></div>
-      <p class="form-footnote">此計畫只會出現在建立它的瀏覽器；尚未分享給其他使用者。</p>
+      <label class="field-label" for="eventLocation" data-i18n="locationLabel">Location or meeting point</label>
+      <input class="field-control" id="eventLocation" name="location" maxlength="120" data-i18n-placeholder="locationPlaceholder" placeholder="For example: District 1; meeting point to be confirmed">
+      <label class="field-label" for="eventDescription" data-i18n="descriptionLabel">More details</label>
+      <textarea class="field-control field-textarea" id="eventDescription" name="description" maxlength="500" rows="3" data-i18n-placeholder="eventDescriptionPlaceholder" placeholder="What would you like to do? Anything to bring?"></textarea>
+      <div class="modal-actions"><button class="button button-plain" type="button" data-close-dialog="eventDialog" data-i18n="cancel">Cancel</button><button class="button button-primary" type="submit"><span data-i18n="createPlan">Create a plan</span> <span aria-hidden="true">→</span></button></div>
+      <p class="form-footnote" data-i18n="eventFormFootnote">This plan appears only in the browser where it was created. It is not shared with other users.</p>
     </form>
   </dialog>
 
   <dialog class="modal" id="communityDialog" aria-labelledby="communityDialogTitle">
     <form class="modal-card" id="communityForm" method="dialog">
-      <div class="modal-heading"><div><p class="eyebrow eyebrow-muted">START A CIRCLE</p><h2 id="communityDialogTitle">建立社群</h2></div><button class="icon-button" type="button" data-close-dialog="communityDialog" aria-label="關閉">×</button></div>
-      <p class="modal-copy">先建立一個小圈子，測試你想和誰一起安排活動。</p>
-      <label class="field-label" for="communityName">社群名稱 <span>*</span></label>
-      <input class="field-control" id="communityName" name="name" maxlength="60" placeholder="例如：西貢週末散步團" required>
+      <div class="modal-heading"><div><p class="eyebrow eyebrow-muted" data-i18n="communityDialogKicker">START A CIRCLE</p><h2 id="communityDialogTitle" data-i18n="communityDialogTitle">Create a community</h2></div><button class="icon-button" type="button" data-close-dialog="communityDialog" data-i18n-aria-label="closeDialog">×</button></div>
+      <p class="modal-copy" data-i18n="communityDialogCopy">Create a small circle to explore who you might like to make plans with.</p>
+      <label class="field-label" for="communityName"><span data-i18n="communityNameLabel">Community name</span> <span>*</span></label>
+      <input class="field-control" id="communityName" name="name" maxlength="60" data-i18n-placeholder="communityNamePlaceholder" placeholder="For example: Saigon weekend walkers" required>
       <div class="field-row">
-        <div class="field-group"><label class="field-label" for="communityCity">城市</label><input class="field-control" id="communityCity" name="city" maxlength="40" value="胡志明市"></div>
-        <div class="field-group"><label class="field-label" for="communityTopic">主題</label><input class="field-control" id="communityTopic" name="topic" maxlength="40" placeholder="例如：戶外、設計"></div>
+        <div class="field-group"><label class="field-label" for="communityCity" data-i18n="cityLabel">City</label><input class="field-control" id="communityCity" name="city" maxlength="40" value="Ho Chi Minh City" data-default-city="true"></div>
+        <div class="field-group"><label class="field-label" for="communityTopic" data-i18n="topicLabel">Topic</label><input class="field-control" id="communityTopic" name="topic" maxlength="40" data-i18n-placeholder="topicPlaceholder" placeholder="For example: outdoors, design"></div>
       </div>
-      <label class="field-label" for="communityDescription">社群介紹</label>
-      <textarea class="field-control field-textarea" id="communityDescription" name="description" maxlength="240" rows="3" placeholder="簡單描述這個社群想一起做什麼。"></textarea>
-      <div class="modal-actions"><button class="button button-plain" type="button" data-close-dialog="communityDialog">取消</button><button class="button button-primary" type="submit">建立社群 <span aria-hidden="true">→</span></button></div>
-      <p class="form-footnote">這是本機示意；建立後不會通知或邀請其他人。</p>
+      <label class="field-label" for="communityDescription" data-i18n="communityDescriptionLabel">About this community</label>
+      <textarea class="field-control field-textarea" id="communityDescription" name="description" maxlength="240" rows="3" data-i18n-placeholder="communityDescriptionPlaceholder" placeholder="Briefly describe what members might do together."></textarea>
+      <div class="modal-actions"><button class="button button-plain" type="button" data-close-dialog="communityDialog" data-i18n="cancel">Cancel</button><button class="button button-primary" type="submit"><span data-i18n="createCommunity">Create a community</span> <span aria-hidden="true">→</span></button></div>
+      <p class="form-footnote" data-i18n="communityFormFootnote">This is a local demo; creating a community will not notify or invite anyone.</p>
     </form>
   </dialog>
 

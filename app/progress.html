@@ -1,59 +1,68 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f3ed">
-  <meta name="description" content="MeetUGo 開發進度與決策紀錄。">
-  <title>開發進度 — MeetUGo Alpha</title>
+  <meta name="description" content="MeetUGo product development milestones, current limitations, and next validation steps." data-i18n-content="progressDescription">
+  <title data-i18n="progressTitle">Build log — MeetUGo Alpha</title>
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
+  <script src="/i18n.js" defer></script>
   <script src="/progress.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">跳到主要內容</a>
+  <a class="skip-link" href="#main" data-i18n="skipLink">Skip to main content</a>
   <header class="topbar">
-    <a class="brand" href="/" aria-label="返回 MeetUGo Alpha">
+    <a class="brand" href="/" data-i18n-aria-label="brandHome">
       <span class="brand-mark" aria-hidden="true">M</span>
       <span class="brand-word">meetugo</span>
       <span class="alpha-chip">BUILD LOG</span>
     </a>
-    <nav class="main-nav" aria-label="主要導覽">
-      <a class="nav-button nav-link" href="/">返回試用版 <span aria-hidden="true">↗</span></a>
-      <a class="nav-button nav-link" href="https://meetugo.github.io/" target="_blank" rel="noreferrer">項目介紹 <span aria-hidden="true">↗</span></a>
+    <nav class="main-nav" data-i18n-aria-label="mainNavigation">
+      <a class="nav-button nav-link" href="/"><span data-i18n="backToAlpha">Back to Alpha</span> <span aria-hidden="true">↗</span></a>
+      <a class="nav-button nav-link" href="https://meetugo.github.io/" target="_blank" rel="noreferrer"><span data-i18n="projectAbout">About MeetUGo</span> <span aria-hidden="true">↗</span></a>
     </nav>
-    <span class="progress-status" id="deployStatus">檢查部署位置…</span>
+    <label class="language-wrap">
+      <span class="sr-only" data-i18n="languageLabel">Language</span>
+      <select class="language-select" id="languageSelect" data-i18n-aria-label="languageLabel" title="English · 繁體中文 · Tiếng Việt">
+        <option value="en">EN</option>
+        <option value="zh">繁中</option>
+        <option value="vi">VI</option>
+      </select>
+    </label>
+    <span class="progress-status" id="deployStatus" data-i18n="checkingDeployment">Checking deployment…</span>
   </header>
 
   <main class="progress-shell" id="main">
     <div class="progress-heading">
-      <div><p class="eyebrow"><span class="eyebrow-pulse"></span>PRODUCT DEVELOPMENT LOG</p><h1>每一步，都讓<br>同行更容易一點。</h1><p>這份紀錄說明已完成的功能、目前限制與下一個驗證目標。先把核心流程做得可試用，再逐步補上帳號、同步與安全權限。</p></div>
+      <div><p class="eyebrow"><span class="eyebrow-pulse"></span><span data-i18n="progressKicker">PRODUCT DEVELOPMENT LOG</span></p><h1 data-i18n="progressHeroTitle">Every step makes<br>going together easier.</h1><p data-i18n="progressIntro">This log records what is working, what is still limited, and what we need to validate next. The first priority is a usable core flow; accounts, sync, and access controls come later.</p></div>
       <span class="progress-status" id="deployBadge">Alpha 0.1</span>
     </div>
 
     <section class="progress-summary" aria-labelledby="currentStage">
-      <div><h2 id="currentStage">目前階段：可試用的單機 Alpha</h2><p>你可以建立社群與計畫、加入示範社群、標記「想去」或「找人同行」。資料會保存在目前瀏覽器，適合測試流程，不適合放真實個資或作跨裝置協作。</p></div>
-      <span class="summary-pill">NEXT · 雲端帳號與同步</span>
+      <div><h2 id="currentStage" data-i18n="currentStageTitle">Current stage: single-device Alpha</h2><p data-i18n="currentStageCopy">Create communities and plans, join sample communities, and mark “Going” or “Looking for company.” Data stays in this browser. This build is for flow testing—not real personal data or cross-device collaboration.</p></div>
+      <span class="summary-pill" data-i18n="nextSummary">NEXT · ACCOUNTS & CLOUD SYNC</span>
     </section>
 
     <div class="progress-columns">
       <section class="progress-panel" aria-labelledby="timelineHeading">
-        <h2 id="timelineHeading">開發紀錄</h2>
+        <h2 id="timelineHeading" data-i18n="timelineHeading">Development milestones</h2>
         <ol class="timeline">
-          <li><span class="timeline-date">2026-12-20 · 完成</span><p class="timeline-title">建立獨立的產品開發資料夾</p><p class="timeline-description">新增 <code>app/</code>，將產品試作與既有介紹網站分開，避免混在流程圖與提案頁內。</p><span class="status-badge">DONE</span></li>
-          <li><span class="timeline-date">2026-12-20 · Alpha 0.1</span><p class="timeline-title">完成社群 → 計畫 → 同行意願的基本閉環</p><p class="timeline-description">加入社群清單、建立社群、建立活動計畫、瀏覽即將到來的計畫，以及「我想去／找人同行」回應。示範資料明確標示，不冒充真實活動。</p><span class="status-badge">DONE</span></li>
-          <li><span class="timeline-date">2026-12-20 · Alpha 0.1</span><p class="timeline-title">加入本機保存與窄螢幕版面</p><p class="timeline-description">使用瀏覽器 Local Storage 保存操作，加入手機版卡片、空狀態、輸入驗證與資料限制提醒。</p><span class="status-badge">DONE</span></li>
-          <li><span class="timeline-date">2026-12-20 · 部署</span><p class="timeline-title">準備 Vercel Preview</p><p class="timeline-description" id="deploymentRecord">試用版部署完成後，這裡會顯示目前的部署狀態與預覽入口。</p><span class="status-badge" id="deploymentBadge">CHECKING</span></li>
-          <li class="is-next"><span class="timeline-date">下一階段 · 規劃中</span><p class="timeline-title">帳號、雲端資料與社群權限</p><p class="timeline-description">先定義登入／分享範圍與 RLS 規則，再接上資料庫；不直接拿舊系統的會員或資料來測試。</p><span class="status-badge is-next">NEXT</span></li>
+          <li><span class="timeline-date" data-i18n="timelineDateSetup">2026-12-20 · COMPLETE</span><p class="timeline-title" data-i18n="timelineSetupTitle">Created a dedicated product folder</p><p class="timeline-description" data-i18n="timelineSetupCopy">Added <code>app/</code> to keep the product build separate from the existing overview site, diagrams, and proposal documents.</p><span class="status-badge">DONE</span></li>
+          <li><span class="timeline-date" data-i18n="timelineDateAlpha">2026-12-20 · ALPHA 0.1</span><p class="timeline-title" data-i18n="timelineAlphaTitle">Completed the community → plan → intent loop</p><p class="timeline-description" data-i18n="timelineAlphaCopy">Added community browsing, community creation, plan creation, upcoming plans, and “Going / Looking for company” responses. Sample content is labeled and is not presented as a real event.</p><span class="status-badge">DONE</span></li>
+          <li><span class="timeline-date" data-i18n="timelineDateLocal">2026-12-20 · ALPHA 0.1</span><p class="timeline-title" data-i18n="timelineLocalTitle">Added local storage and small-screen layouts</p><p class="timeline-description" data-i18n="timelineLocalCopy">Uses browser Local Storage for interactions, with mobile-friendly cards, empty states, input validation, and clear data-limit notices.</p><span class="status-badge">DONE</span></li>
+          <li><span class="timeline-date" data-i18n="timelineDateDeploy">2026-12-20 · PREVIEW</span><p class="timeline-title" data-i18n="timelineDeployTitle">Prepared the Vercel preview</p><p class="timeline-description" id="deploymentRecord" data-i18n="checkingDeploymentRecord">Checking the current deployment location…</p><span class="status-badge" id="deploymentBadge">CHECKING</span></li>
+          <li class="is-next"><span class="timeline-date" data-i18n="timelineDateNext">NEXT · PLANNED</span><p class="timeline-title" data-i18n="timelineNextTitle">Accounts, cloud data, and community permissions</p><p class="timeline-description" data-i18n="timelineNextCopy">Define sign-in, sharing boundaries, and database access rules before connecting a backend. Do not reuse member or user data from the legacy system for testing.</p><span class="status-badge is-next">NEXT</span></li>
         </ol>
       </section>
 
       <aside>
-        <section class="progress-panel" aria-labelledby="nextHeading"><h2 id="nextHeading">下一個驗證清單</h2><ol class="next-list"><li>找 3–5 位組織者試建社群與活動。</li><li>觀察參加者是否能不需說明就完成回應。</li><li>確認分享活動所需的最小公開欄位。</li><li>再決定登入、雲端同步與社群加入權限。</li></ol></section>
-        <div class="alpha-limit"><strong>目前限制（請先看）</strong><p>沒有登入、雲端資料庫或跨裝置同步；不同瀏覽器看到的是不同資料。不要輸入真實聯絡方式、精確住址、敏感身分資訊，也不要把示範活動當成已成立的聚會。</p></div>
+        <section class="progress-panel" aria-labelledby="nextHeading"><h2 id="nextHeading" data-i18n="nextHeading">Next validation checklist</h2><ol class="next-list"><li data-i18n="nextItem1">Ask 3–5 organizers to try creating a community and a plan.</li><li data-i18n="nextItem2">Check whether participants can respond without instructions.</li><li data-i18n="nextItem3">Identify the minimum information needed to share a plan.</li><li data-i18n="nextItem4">Then decide on sign-in, cloud sync, and community access rules.</li></ol></section>
+        <div class="alpha-limit"><strong data-i18n="limitsTitle">Current limits — please read</strong><p data-i18n="limitsCopy">There is no sign-in, cloud database, or cross-device sync; different browsers have separate data. Do not enter real contact details, exact addresses, or sensitive identity information, and do not treat sample plans as confirmed meetups.</p></div>
       </aside>
     </div>
-    <a class="progress-back" href="/">← 回到 MeetUGo Alpha</a>
+    <a class="progress-back" href="/">← <span data-i18n="backToAlpha">Back to MeetUGo Alpha</span></a>
   </main>
 </body>
 </html>
