@@ -68,6 +68,36 @@ def render(source: Path) -> Path:
     title_match = re.search(r"^#\s+(.+?)\s*$", source_text, re.MULTILINE)
     title = title_match.group(1) if title_match else source.stem.replace("-", " ")
     lang, lang_label = document_language(source)
+    is_status_document = source.stem.startswith("current-status.")
+    is_document_index = source == DOCS / "README.md"
+    if is_status_document:
+        page_description = (
+            f"MeetUGo current product status, roadmap, security notes, and AI-agent handoff — {title}"
+            if lang == "en"
+            else f"MeetUGo 目前產品狀況、未來規劃、安全說明與 AI agent 交接 — {title}"
+        )
+        page_kicker = "CURRENT PRODUCT STATUS · AI-AGENT HANDOFF" if lang == "en" else "目前產品狀況 · AI agent 交接"
+        page_endnote = (
+            "This is a maintained status record, not a delivery commitment. Verify the current repository and deployment before acting."
+            if lang == "en"
+            else "本頁是持續維護的狀況紀錄，不是交付承諾。採取行動前請先核對目前 repository 與部署狀態。"
+        )
+    elif is_document_index:
+        page_description = "MeetUGo documentation index, current product status, and proposal archive"
+        page_kicker = "DOCUMENTATION INDEX · 文件索引"
+        page_endnote = "Use the current-status pages for implemented features and next steps; proposal documents are hypotheses unless verified. / 已實作功能與下一步請以產品現況文件為準；提案內容未經驗證前皆是假設。"
+    else:
+        page_description = f"MeetUGo 2.0 project proposal document — {title}"
+        page_kicker = (
+            "PROJECT PROPOSAL · " + lang_label.upper()
+            if lang == "en"
+            else "項目提案 · " + lang_label
+        )
+        page_endnote = (
+            "MeetUGo 2.0 is a proposal. Market and business claims are hypotheses unless independently verified."
+            if lang == "en"
+            else "MeetUGo 2.0 仍是提案；市場與商業主張除非另有核實，皆應視為假設。"
+        )
 
     converter = markdown.Markdown(extensions=EXTENSIONS, output_format="html5")
     body = converter.convert(source_text)
@@ -89,7 +119,7 @@ def render(source: Path) -> Path:
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f3f1e9">
-  <meta name="description" content="MeetUGo 2.0 project proposal document — {html.escape(title, quote=True)}">
+  <meta name="description" content="{html.escape(page_description, quote=True)}">
   <title>{html.escape(title)} · MeetUGo 2.0</title>
   <link rel="stylesheet" href="{html.escape(css_url, quote=True)}">
 </head>
@@ -103,9 +133,9 @@ def render(source: Path) -> Path:
     </nav>
   </header>
   <main class="doc-main">
-    <div class="doc-kicker">{'PROJECT PROPOSAL · ' + lang_label.upper() if lang == 'en' else '項目提案 · ' + lang_label}</div>
+    <div class="doc-kicker">{page_kicker}</div>
     <article class="markdown-body">{body}</article>
-    <div class="doc-endnote">{'MeetUGo 2.0 is a proposal. Market and business claims are hypotheses unless independently verified.' if lang == 'en' else 'MeetUGo 2.0 仍是提案；市場與商業主張除非另有核實，皆應視為假設。'}</div>
+    <div class="doc-endnote">{html.escape(page_endnote)}</div>
   </main>
 </body>
 </html>

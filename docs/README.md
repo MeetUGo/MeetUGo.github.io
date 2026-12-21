@@ -2,6 +2,10 @@
 
 This repository separates the **uploaded project proposal** from the **independent decision review**. Both are available in Traditional Chinese and English. / 本 repository 將使用者提供的**專案提案**與**獨立決策評估**分開，兩者都有繁體中文與英文版本。
 
+## 0. Current product status and AI-agent handoff / 目前產品狀況與 AI agent 交接
+
+The runnable Alpha has moved beyond the original concept-only proposal. Start with the maintained [current status, roadmap, security notes and AI-agent handoff · 繁體中文](current-status.zh-TW.md) or [English version](current-status.en.md). These documents distinguish implemented features, checks already run, end-to-end gaps, suggested next steps, and the **unimplemented, exploratory** idea of future MCP tools. The root `AGENTS.md` contains concise repository-level collaboration rules. / 可執行 Alpha 已超越最初的純概念提案。請先閱讀持續維護的[目前狀況、路線圖、安全說明與 AI agent 交接紀錄 · 繁體中文](current-status.zh-TW.md)或[English version](current-status.en.md)。文件會區分已實作功能、已執行檢查、尚待端對端驗證的項目、建議下一步，以及**尚未實作、僅供探索**的未來 MCP 工具構想。根目錄 `AGENTS.md` 提供精簡的協作規則。
+
 ## 1. Main proposal archive / 主要提案資料
 
 Start at [`proposal/README.md`](proposal/README.md). It organizes five translated documents from the supplied ZIP:

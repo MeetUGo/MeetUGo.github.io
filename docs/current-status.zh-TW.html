@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f1e9">
+  <meta name="description" content="MeetUGo 目前產品狀況、未來規劃、安全說明與 AI agent 交接 — MeetUGo 目前狀況、未來規劃與交接紀錄">
+  <title>MeetUGo 目前狀況、未來規劃與交接紀錄 · MeetUGo 2.0</title>
+  <link rel="stylesheet" href="doc.css">
+</head>
+<body>
+  <header class="doc-header">
+    <a class="doc-brand" href="../index.html"><span class="doc-mark">M</span><span>MeetUGo 2.0</span></a>
+    <nav aria-label="Document navigation">
+      <a href="../index.html">項目介紹</a>
+      <a href="README.html">文件索引</a>
+      <a class="doc-language" href="current-status.en.html">English</a>
+    </nav>
+  </header>
+  <main class="doc-main">
+    <div class="doc-kicker">目前產品狀況 · AI agent 交接</div>
+    <article class="markdown-body"><h1 id="meetugo">MeetUGo 目前狀況、未來規劃與交接紀錄</h1>
+<p><strong>狀態快照：2026-12-20</strong> · <strong>產品：Alpha 0.2</strong> · <strong>正式網域仍受 Vercel SSO 保護；不是公開正式上線</strong></p>
+<blockquote>
+<p>這份紀錄是目前產品與工作脈絡的單一入口，供網站訪客、協作者及未來接手的 AI agent 參考。計畫中的功能不代表已實作或承諾交付；每次重要部署後應更新本頁與根目錄 <code>AGENTS.md</code>。</p>
+</blockquote>
+<h2 id="_1">一句話</h2>
+<p>MeetUGo Alpha 0.2 已有可執行的社群同行計畫流程、Supabase 帳號與資料庫權限、主辦人及社群審核，以及獨立社群管理工作區。接下來先驗證真實角色與深連結權限，再做小規模試用；好友關係及 AI agent / MCP 都是未來探索，不在目前產品中。</p>
+<h2 id="_2">目前已完成</h2>
+<ul>
+<li><strong>網站分工：</strong>GitHub Pages 提供產品介紹、研究與本路線圖；Vercel 托管獨立的 <code>app/</code> Alpha。</li>
+<li><strong>同行流程：</strong>探索已核准社群、建立個人私人行程或公開活動、表達參加意願、查看自己的行程；事件／售票連結仍回到原平台。</li>
+<li><strong>社群管理：</strong>主辦人及管理員使用獨立管理工作區，可管理多個有權限的社群；各社群有獨立詳情網址與活動清單。個人行程及社群探索不與管理清單混在一起。</li>
+<li><strong>帳號與審核：</strong>Supabase Auth/Postgres/RLS；會員可申請主辦人權限，管理員可審核申請與新社群；新社群先待審核，核准前不公開、不開放加入，也不能發布社群活動。已核准社群的公開資料變更會重新送審。</li>
+<li><strong>URL 權限：</strong><code>?view=manage&amp;community=&lt;id&gt;</code> 的 ID 只是定位資料，不是權限。訪客／一般會員不能進入管理頁；主辦人只能管理自己建立或明確指派的社群；管理員可管理專案內社群。未授權 ID 會拒絕存取，不以是否存在來洩漏資料。資料庫 RLS 才是最終權限邊界。</li>
+<li><strong>已套用的社群審核 migration：</strong>Supabase 專案 <code>meetugo-alpha</code> 已套用 migration 版本 <code>20261221175351</code>，本地 SQL 為 <code>supabase/migrations/20261221175351_organizer_intake_community_review.sql</code>。</li>
+<li><strong>部署：</strong>Vercel <code>meetugo.vercel.app</code> 的 production deployment 回報 READY / PROMOTED，來源 commit <code>9b7f6c7</code>。<code>.vercel.app</code> 網域仍有 SSO 保護，須有權限才能測試；這不等於公開發布。</li>
+<li><strong>已跑過的自動檢查：</strong>JavaScript 語法檢查、Node 測試（8 項）、SQL 解析（25 個 statements）；另以匿名角色做過 RLS smoke test，非 active 社群未出現在匿名查詢結果中。</li>
+</ul>
+<h2 id="_3">尚未完成／限制</h2>
+<ul>
+<li>尚未以獨立的訪客、會員、主辦人、非擁有主辦人及管理員帳號完整跑過瀏覽器端到端權限測試；尤其要測試偽造／過期社群 ID、待審核／婉拒／重新送審及活動寫入。</li>
+<li>電子郵件確認及密碼重設流程仍待瀏覽器驗證；正式 SMTP、速率限制與防濫用措施也需檢查。開放註冊目前沒有 CAPTCHA。Supabase Auth 回報的密碼最低長度是 6 字元，介面要求 8 字元；需修正並驗證伺服器端設定。第一位管理員由專案擁有者手動指派。</li>
+<li>尚未實作好友圖譜／好友邀請、聊天、通知、私人社群、帳號刪除／資料匯出、完整檢舉與內容審核工具，亦沒有外部行事曆同步。</li>
+<li>新增及讀取真實個人資料前，先完成隱私、資料保留、封鎖／檢舉、刪除與匯出規則；目前只用測試資料。</li>
+<li>MeetUGo 不售票、不處理付款。市場規模、營收、轉換率與時程仍是提案假設，沒有被此 Alpha 驗證。</li>
+</ul>
+<h2 id="_4">建議未來規劃（順序是建議，不是交付承諾）</h2>
+<ol>
+<li><strong>P0｜角色與 IDOR 權限驗證：</strong>用不同帳號測試訪客、一般會員、社群成員、社群主辦人、非擁有主辦人及管理員。驗證 RLS 與 UI 一致，未核准社群／活動對公眾不可見；未授權的 <code>community</code> ID 不應回傳名稱、狀態、活動或私人欄位。</li>
+<li><strong>P0｜帳號與濫用防護：</strong>測試註冊、確認信、重設密碼、登出及跨裝置；設定可靠 SMTP、伺服器端密碼政策、註冊防濫用及操作稽核。</li>
+<li><strong>P1｜安全與帳號生命週期：</strong>定義好友／關係邀請的同意、取消、封鎖、檢舉與可見性；設計資料刪除／匯出及最小留存政策。先把權限與安全規則寫成測試，再做 UI。</li>
+<li><strong>P1｜小規模人工試用：</strong>先選一個城市和少數社群，衡量會員是否建立計畫、是否多人承諾出席、實際出席與再次發起；不要先把提案中的舊數字當成 KPI。</li>
+<li><strong>P2｜行事曆互通及 AI agent 工具探索：</strong>先穩定 API 與權限模型，再評估外部行事曆同步或 MCP。未完成威脅模型、同意流程及測試前，不要開放 agent 寫入使用者資料。</li>
+</ol>
+<h2 id="mcpai-agent">未來可能的 MCP：AI agent 管理行程與好友關係</h2>
+<p>MCP（Model Context Protocol）可以作為日後讓使用者授權的 AI agent 連接 MeetUGo 的一種介面；<strong>目前沒有 MCP server，也沒有 agent 可操作帳號或資料的功能</strong>。可能的工具包括：查詢自己可見的行程、建立或修改行程、管理行程回應，以及在使用者明確同意後處理好友邀請／關係。這些只是假設，需先驗證使用者需求及風險。</p>
+<p>若要實作，安全底線應包括：</p>
+<ul>
+<li>採用 OAuth／短效、可撤銷、細粒度 scope；預設唯讀，寫入權限由使用者另行授權。絕不把 Supabase service-role key 或其他伺服器祕密交給模型／agent。</li>
+<li>每次工具呼叫都以登入者身份在伺服器端驗證；重新套用同一套 RLS、社群角色、好友關係與資料可見性規則。URL ID、工具參數或 agent 自述角色一律不是權限證明。</li>
+<li>建立、修改、刪除行程，或送出／接受好友邀請等有副作用的動作，先呈現操作內容並取得使用者確認；提供撤銷、速率限制與可稽核紀錄。</li>
+<li>不讓 agent 讀取未分享的私人行程、聯絡資訊、好友清單或出席者資料；不得藉由摘要、批次工具或錯誤訊息繞過使用者同意。</li>
+<li>先做唯讀原型與威脅模型，再逐項開放寫入工具；可將行程管理和好友關係拆成不同 scope，並支援使用者隨時撤銷。</li>
+</ul>
+<h2 id="ai-agent">接手 AI agent 的工作方式</h2>
+<ol>
+<li>先讀根目錄的 <code>AGENTS.md</code>、本頁，以及 <code>app/README.md</code>、<code>supabase/README.md</code>，再檢查目前 branch、Git 狀態、migration 清單及 Vercel 最新 deployment；不要只依賴舊對話摘要。</li>
+<li>以資料庫 RLS 作為授權事實來源；前端權限檢查只改善體驗。未經明確確認，不要套用破壞性資料庫變更、修改生產資料或將 preview promotion 到 production。</li>
+<li>做完重要功能、migration 或部署後，更新 <code>AGENTS.md</code>、本頁及 Alpha build log 的「已完成／待驗證／下一步」，並註明 commit、migration version、deployment 狀態與尚未測試的內容。</li>
+</ol>
+<h2 id="_5">主要位置</h2>
+<ul>
+<li><code>app/index.html</code>、<code>app/app.js</code>：Alpha 介面、行程／社群流程與路由。</li>
+<li><code>app/community-access.js</code>：前端管理路由的角色／社群存取判斷；後端 RLS 仍為最終防線。</li>
+<li><code>app/backend.js</code>：Supabase workspace 讀寫。</li>
+<li><code>supabase/migrations/</code>：版本化資料庫政策與 schema；目前最新社群審核 migration 為 <code>20261221175351</code>。</li>
+<li><code>app/progress.html</code>、<code>app/progress.js</code>：Alpha build log 與驗證狀態。</li>
+<li><code>tests/</code>：Node 測試；執行 <code>node --test tests/*.test.js</code>。</li>
+</ul></article>
+    <div class="doc-endnote">本頁是持續維護的狀況紀錄，不是交付承諾。採取行動前請先核對目前 repository 與部署狀態。</div>
+  </main>
+</body>
+</html>
