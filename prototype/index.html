@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f1e9">
+  <meta name="description" content="MeetUGo social planning prototype — concept only, no backend.">
+  <title>MeetUGo — Clickable prototype</title>
+  <link rel="stylesheet" href="prototype.css">
+</head>
+<body>
+  <a class="skip-link" href="#prototype"><span data-en="Skip to prototype" data-zh="跳至原型">跳至原型</span></a>
+  <header class="prototype-header">
+    <a class="brand" href="../index.html"><span class="brand-mark">M</span><span>MeetUGo</span><span class="brand-sub"><span data-en="PRODUCT REHEARSAL" data-zh="產品原型">產品原型</span></span></a>
+    <div class="header-right"><span class="concept-badge"><span class="badge-dot"></span><span data-en="Concept only · Demo data" data-zh="概念示意 · 虛構資料">概念示意 · 虛構資料</span></span><button id="languageToggle" class="language-button" type="button">EN</button><a class="back-link" href="../docs/strategy.zh-TW.md"><span data-en="Read strategy ↗" data-zh="閱讀策略 ↗">閱讀策略 ↗</span></a></div>
+  </header>
+
+  <main id="prototype" class="prototype-layout">
+    <section class="prototype-intro">
+      <p class="eyebrow"><span class="eyebrow-dot"></span><span data-en="A CLICKABLE CONCEPT · NO LOGIN REQUIRED" data-zh="可點擊原型 · 不需登入">可點擊原型 · 不需登入</span></p>
+      <h1><span data-en="Make the plan. Find your people." data-zh="發起計畫，找到同行的人。">發起計畫，找到同行的人。</span></h1>
+      <p class="intro-copy" data-en="A lightweight social-calendar concept: community members can start a small plan around an existing event or a simple idea, show opt-in intent, and meet again." data-zh="輕量社交行程表概念：社群成員可以用既有活動或一個簡單想法發起小計畫，表達同行意願，然後再次約起。">輕量社交行程表概念：社群成員可以用既有活動或一個簡單想法發起小計畫，表達同行意願，然後再次約起。</p>
+      <div class="prototype-task"><span class="task-mark">01</span><div><strong data-en="Try the attendee flow" data-zh="試試參加者流程">試試參加者流程</strong><p data-en="Tap “I’m in” on a plan. Switch tabs to see communities and the shared calendar." data-zh="在計畫上按「我參加」，再切換分頁看看社群與共同行事曆。">在計畫上按「我參加」，再切換分頁看看社群與共同行事曆。</p></div></div>
+      <div class="prototype-task"><span class="task-mark">02</span><div><strong data-en="Try the member-led flow" data-zh="試試會員發起流程">試試會員發起流程</strong><p data-en="Tap the coral + button to create a plan. It appears only in this browser session." data-zh="按珊瑚色＋按鈕發起計畫；資料只留在這個瀏覽器工作階段。">按珊瑚色＋按鈕發起計畫；資料只留在這個瀏覽器工作階段。</p></div></div>
+      <div class="prototype-task"><span class="task-mark">03</span><div><strong data-en="Check the privacy idea" data-zh="看看隱私設計">看看隱私設計</strong><p data-en="Private saves, looking-for-company, and going are separate states. The mock data is fictional." data-zh="私人收藏、找人同行、確定參加是不同狀態。所有原型資料都是虛構的。">私人收藏、找人同行、確定參加是不同狀態。所有原型資料都是虛構的。</p></div></div>
+      <div class="prototype-links"><a href="../docs/strategy.zh-TW.md"><span data-en="Product strategy · 繁中" data-zh="產品策略 · 繁中">產品策略 · 繁中</span> ↗</a><a href="../docs/strategy.en.md">Product strategy · English ↗</a><a href="../docs/technical-architecture.zh-TW.md"><span data-en="Architecture & privacy" data-zh="技術架構與隱私">技術架構與隱私</span> ↗</a></div>
+      <p class="prototype-disclaimer" data-en="No authentication, network calls, real people, payments, or event verification. Buttons are local UI demonstrations—not a working service." data-zh="沒有登入、網路請求、真實人物、付款或活動驗證。按鈕只示意介面互動，不是可用服務。">沒有登入、網路請求、真實人物、付款或活動驗證。按鈕只示意介面互動，不是可用服務。</p>
+    </section>
+
+    <section class="device-stage" aria-label="MeetUGo clickable app concept">
+      <div class="stage-caption"><span class="stage-caption-dot"></span><span data-en="MeetUGo · SOCIAL PLANS" data-zh="MeetUGo · 社群同行計畫">MeetUGo · 社群同行計畫</span><span class="stage-version">V.01 / CONCEPT</span></div>
+      <div class="device">
+        <div class="device-hardware"><span></span></div>
+        <div class="app-status"><span>9:41</span><span class="status-icons"><i>●</i><i>◔</i><i>▰</i></span></div>
+        <div class="app-header">
+          <div><span class="app-overline" id="screenOverline">本週 · 社群</span><h2 id="screenTitle">一起去吧</h2></div>
+          <button class="profile-chip" id="profileShortcut" type="button" aria-label="Profile">M</button>
+        </div>
+        <div class="screen-subtitle" id="screenSubtitle">看見社群正在約什麼</div>
+        <div id="screenContent" class="screen-content" aria-live="polite"></div>
+        <nav class="app-tabs" aria-label="App navigation">
+          <button class="tab-button is-active" type="button" data-screen="plans"><span class="tab-icon">⌂</span><span data-en="Plans" data-zh="本週">本週</span></button>
+          <button class="tab-button" type="button" data-screen="communities"><span class="tab-icon">◉</span><span data-en="Circles" data-zh="社群">社群</span></button>
+          <button class="tab-create" id="createPlanButton" type="button" aria-label="發起計畫">＋</button>
+          <button class="tab-button" type="button" data-screen="calendar"><span class="tab-icon">▦</span><span data-en="Calendar" data-zh="行事曆">行事曆</span></button>
+          <button class="tab-button" type="button" data-screen="profile"><span class="tab-icon">☺</span><span data-en="Me" data-zh="我的">我的</span></button>
+        </nav>
+        <div class="device-home-indicator"></div>
+      </div>
+      <div class="stage-note"><span class="stage-note-icon">↳</span><span data-en="Join / save / create actions update locally; refresh to reset the sample." data-zh="加入／收藏／建立計畫只會在本機更新；重新整理即可重設示例。">加入／收藏／建立計畫只會在本機更新；重新整理即可重設示例。</span></div>
+    </section>
+  </main>
+
+  <section class="prototype-bottom" aria-label="Prototype principles">
+    <div><span class="bottom-number">01</span><strong data-en="People-first" data-zh="先有同行者">先有同行者</strong><p data-en="A plan starts with a person, not a listing quota." data-zh="計畫由人發起，不是為了湊活動數量。">計畫由人發起，不是為了湊活動數量。</p></div>
+    <div><span class="bottom-number">02</span><strong data-en="Consent-first" data-zh="先有明確同意">先有明確同意</strong><p data-en="Private interest does not expose attendance." data-zh="私人有興趣，不代表公開出席。">私人有興趣，不代表公開出席。</p></div>
+    <div><span class="bottom-number">03</span><strong data-en="Repeatable" data-zh="可以重複">可以重複</strong><p data-en="The value is a community that meets again." data-zh="價值來自能再次相聚的社群。">價值來自能再次相聚的社群。</p></div>
+  </section>
+  <footer class="prototype-footer"><a href="../index.html">← <span data-en="Back to the research brief" data-zh="回到研究首頁">回到研究首頁</span></a><span data-en="MeetUGo concept prototype · 20 Dec 2026" data-zh="MeetUGo 概念原型 · 2026.12.20">MeetUGo 概念原型 · 2026.12.20</span></footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <dialog id="createDialog" class="create-dialog" aria-labelledby="createPlanHeading">
+    <form id="planForm" method="dialog">
+      <div class="dialog-header"><div><span class="app-overline" data-en="MEMBER-STARTED" data-zh="會員發起">會員發起</span><h2 id="createPlanHeading" data-en="Start a plan" data-zh="發起一個計畫">發起一個計畫</h2></div><button class="dialog-close" id="closeDialog" type="button" aria-label="關閉視窗">×</button></div>
+      <label for="planTitle"><span data-en="What would you like to do?" data-zh="想一起做什麼？">想一起做什麼？</span><input id="planTitle" name="title" required maxlength="70" placeholder="週六去看展 / Saturday gallery walk"></label>
+      <div class="form-row"><label for="planWhen"><span data-en="When" data-zh="時間">時間</span><select id="planWhen" name="when"><option value="sat" data-en="Saturday · 3:00 PM" data-zh="週六 · 15:00">週六 · 15:00</option><option value="sun" data-en="Sunday · 10:00 AM" data-zh="週日 · 10:00">週日 · 10:00</option><option value="weekday" data-en="A weekday evening" data-zh="平日晚上">平日晚上</option></select></label><label for="planSize"><span data-en="Group size" data-zh="人數">人數</span><select id="planSize" name="size"><option value="4" data-en="Up to 4" data-zh="最多 4 人">最多 4 人</option><option value="6" selected data-en="Up to 6" data-zh="最多 6 人">最多 6 人</option><option value="8" data-en="Up to 8" data-zh="最多 8 人">最多 8 人</option></select></label></div>
+      <label for="planVisibility"><span data-en="Who can see this?" data-zh="誰可以看見？">誰可以看見？</span><select id="planVisibility" name="visibility"><option value="circle" data-en="My community" data-zh="我的社群">我的社群</option><option value="invite" data-en="People with the link" data-zh="持連結者">持連結者</option><option value="private" data-en="Only me for now" data-zh="暫時只有我">暫時只有我</option></select></label>
+      <p class="privacy-hint"><span>◉</span><span data-en="Your private calendar stays private. You can change visibility before sharing." data-zh="你的私人行程不會公開。分享前可以調整可見範圍。">你的私人行程不會公開。分享前可以調整可見範圍。</span></p>
+      <button class="submit-plan" type="submit"><span data-en="Create demo plan" data-zh="建立示意計畫">建立示意計畫</span><span>→</span></button>
+    </form>
+  </dialog>
+  <script src="prototype.js" defer></script>
+</body>
+</html>
