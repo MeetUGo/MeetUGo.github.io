@@ -11,7 +11,9 @@
 
 - **[Project introduction / 項目介紹](index.html)** — the GitHub Pages entry point / GitHub Pages 靜態網站首頁。
 - **[Bilingual wireframe gallery / 雙語流程原型圖](prototype/flows.html)** — four member-facing screens plus the proposed system diagram / 四個會員畫面與系統架構提案圖。
-- **[Clickable UI concept / 可點擊 UI 示意](prototype/index.html)** — local-only interactions; no login, backend or real data / 僅本機互動，無登入、後端或真實資料。
+- **[MeetUGo Alpha 0.1 / 試用版](https://meetugo-site-git-arena-64d0edf4-meetugo-github-io-meetugo.vercel.app/)** — create local communities/plans and record intent; browser-only storage, no account or sync yet / 可建立本機社群與計畫、記錄同行意願；尚無帳號及跨裝置同步。
+- **[Development log / 開發進度](https://meetugo-site-git-arena-64d0edf4-meetugo-github-io-meetugo.vercel.app/progress.html)** — current milestones, limitations and next steps / 查看里程碑、限制與下一步。
+- **[Clickable UI concept / 可點擊 UI 示意](prototype/index.html)** — static concept interactions; no login, backend or shared data / 互動示意；無登入、後端或共享資料。
 
 ## Publishing / 部署
 
@@ -38,7 +40,7 @@ These earlier documents add a more cautious assessment and should be read alongs
 
 ## Important interpretation notes / 重要閱讀提醒
 
-- **This is a proposal, not a launched product or approved build plan.** The archive’s competitor, acquisition, price, market-size, revenue, cost and schedule claims have not all been independently verified. Treat them as cited source claims or hypotheses; verify current first-party sources before presenting them as facts.
+- **The full collaborative product is not launched or approved for production.** Alpha 0.1 is a limited Vercel preview for testing basic flows; communities, plans and responses are stored only in the current browser, with no accounts or cross-device sync. The archive’s competitor, acquisition, price, market-size, revenue, cost and schedule claims have not all been independently verified. Treat them as source claims or hypotheses; verify current first-party sources before presenting them as facts.
 - **The proposed stack (including Next.js, Vercel and Supabase) is not deployed or selected.** No backend, authentication, payment or event import is connected to this static site.
 - **Wireframe names, dates, events, venues and attendance counts are illustrative content from the archive, not verified live data.** The original ZIP’s embedded `.git` directory is not unpacked into the website.
 - **This repository does not include or upgrade the legacy user database or application.** The archived code review is static and partial, not a complete security audit.
