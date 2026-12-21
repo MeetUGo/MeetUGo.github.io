@@ -8,7 +8,7 @@ node deploy/vercel-direct/build.js
 
 The script creates the direct-entry pages and refreshes the Brotli-compressed asset handler. Deploy these three files using the full Vercel file paths shown:
 
-- `src/app/api/serve.js` — allowlisted handler with a Brotli-compressed copy of the 12 current app assets.
+- `src/app/api/serve.js` — allowlisted handler with a Brotli-compressed copy of the current app assets.
 - `src/app/index.html` — landing page with styles and scripts loaded through `/api/serve?file=…`.
 - `src/app/progress.html` — build log page using the same asset endpoint.
 

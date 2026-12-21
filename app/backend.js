@@ -99,7 +99,7 @@
 
   async function loadWorkspace(userId = null) {
     const db = requireClient();
-    const [communitiesResult, plansResult] = await Promise.all([
+    const [communitiesResult, plansResult, companionPlansResult] = await Promise.all([
       db.from('communities')
         .select('id,name,city,topic,description,visibility,status,created_by,created_at')
         .eq('status', 'active')
@@ -108,17 +108,24 @@
         .select('id,community_id,title,starts_at,location,description,source_url,status,created_by,created_at')
         .eq('status', 'published')
         .order('starts_at', { ascending: true, nullsFirst: false }),
+      db.from('companion_plans')
+        .select('id,title,starts_at,location,description,source_url,status,created_at')
+        .eq('status', 'published')
+        .order('starts_at', { ascending: true, nullsFirst: false }),
     ]);
     if (communitiesResult.error) throw communitiesResult.error;
     if (plansResult.error) throw plansResult.error;
+    if (companionPlansResult.error) throw companionPlansResult.error;
 
     let profile = null;
     let memberships = [];
     let rsvps = [];
+    let companionRsvps = [];
     let organizerRequests = [];
     let personalPlans = [];
+    let myCompanionPlanIds = [];
     if (userId) {
-      const [profileResult, membershipsResult, rsvpsResult, requestsResult, personalPlansResult] = await Promise.all([
+      const [profileResult, membershipsResult, rsvpsResult, companionRsvpsResult, requestsResult, personalPlansResult, companionPlanIdsResult] = await Promise.all([
         db.from('profiles')
           .select('id,display_name,avatar_url,locale,role')
           .eq('id', userId)
@@ -127,36 +134,58 @@
           .select('community_id,user_id,role')
           .eq('user_id', userId),
         db.from('rsvps')
-          .select('plan_id,user_id,intent')
+          .select('plan_id,user_id,intent,companion_visible')
+          .eq('user_id', userId),
+        db.from('companion_rsvps')
+          .select('plan_id,user_id,intent,companion_visible')
           .eq('user_id', userId),
         db.from('organizer_requests')
           .select('id,user_id,message,status,created_at')
           .order('created_at', { ascending: false })
           .limit(100),
         db.from('personal_plans')
-          .select('id,user_id,title,starts_at,location,description,source_url,created_at')
+          .select('id,user_id,title,starts_at,location,description,source_url,companion_visible,created_at')
           .eq('user_id', userId)
           .order('starts_at', { ascending: true, nullsFirst: false }),
+        db.rpc('get_my_companion_plan_ids'),
       ]);
       if (profileResult.error) throw profileResult.error;
       if (membershipsResult.error) throw membershipsResult.error;
       if (rsvpsResult.error) throw rsvpsResult.error;
+      if (companionRsvpsResult.error) throw companionRsvpsResult.error;
       if (requestsResult.error) throw requestsResult.error;
       if (personalPlansResult.error) throw personalPlansResult.error;
+      if (companionPlanIdsResult.error) throw companionPlanIdsResult.error;
       profile = profileResult.data;
       memberships = membershipsResult.data || [];
       rsvps = rsvpsResult.data || [];
+      companionRsvps = companionRsvpsResult.data || [];
       organizerRequests = requestsResult.data || [];
       personalPlans = personalPlansResult.data || [];
+      myCompanionPlanIds = (companionPlanIdsResult.data || []).map((item) => item.plan_id);
       if (!profile) throw new Error('Your MeetUGo profile is not ready. Please try signing in again.');
     }
 
     const planIds = (plansResult.data || []).map((plan) => plan.id);
+    const companionPlanIds = (companionPlansResult.data || []).map((plan) => plan.id);
     let interestCounts = [];
-    if (planIds.length) {
-      const { data, error } = await db.rpc('get_plan_interest_counts', { requested_plan_ids: planIds });
-      if (error) throw error;
-      interestCounts = data || [];
+    let companions = [];
+    if (planIds.length || companionPlanIds.length) {
+      const countPromise = db.rpc('get_public_event_interest_counts', {
+        requested_plan_ids: planIds,
+        requested_companion_plan_ids: companionPlanIds,
+      });
+      const companionPromise = userId
+        ? db.rpc('get_public_event_companions', {
+          requested_plan_ids: planIds,
+          requested_companion_plan_ids: companionPlanIds,
+        })
+        : Promise.resolve({ data: [], error: null });
+      const [countsResult, companionsResult] = await Promise.all([countPromise, companionPromise]);
+      if (countsResult.error) throw countsResult.error;
+      if (companionsResult.error) throw companionsResult.error;
+      interestCounts = countsResult.data || [];
+      companions = companionsResult.data || [];
     }
 
     return {
@@ -164,10 +193,14 @@
       communities: communitiesResult.data || [],
       memberships,
       plans: plansResult.data || [],
+      companionPlans: companionPlansResult.data || [],
       rsvps,
+      companionRsvps,
       organizerRequests,
       personalPlans,
+      myCompanionPlanIds,
       interestCounts,
+      companions,
     };
   }
 
@@ -206,7 +239,22 @@
       location: values.location,
       description: values.description,
       source_url: values.sourceUrl || null,
-    }).select('id,user_id,title,starts_at,location,description,source_url,created_at').single();
+      companion_visible: values.companionVisible !== false,
+    }).select('id,user_id,title,starts_at,location,description,source_url,companion_visible,created_at').single();
+    if (error) throw error;
+    return data;
+  }
+
+  async function createCompanionPlan(values, userId) {
+    const { data, error } = await requireClient().from('companion_plans').insert({
+      created_by: userId,
+      title: values.title,
+      starts_at: values.startsAt || null,
+      location: values.location,
+      description: values.description,
+      source_url: values.sourceUrl || null,
+      creator_companion_visible: values.companionVisible !== false,
+    }).select('id,title,starts_at,location,description,source_url,status,created_at').single();
     if (error) throw error;
     return data;
   }
@@ -227,7 +275,7 @@
     if (error) throw error;
   }
 
-  async function saveRsvp(planId, userId, intent) {
+  async function saveRsvp(planId, userId, intent, companionVisible = true) {
     const db = requireClient();
     if (!intent) {
       const { error } = await db.from('rsvps').delete()
@@ -240,7 +288,49 @@
       plan_id: planId,
       user_id: userId,
       intent,
+      companion_visible: companionVisible,
     }, { onConflict: 'plan_id,user_id' });
+    if (error) throw error;
+  }
+
+  async function saveCompanionRsvp(planId, userId, intent, companionVisible = true) {
+    const db = requireClient();
+    if (!intent) {
+      const { error } = await db.from('companion_rsvps').delete()
+        .eq('plan_id', planId)
+        .eq('user_id', userId);
+      if (error) throw error;
+      return;
+    }
+    const { error } = await db.from('companion_rsvps').upsert({
+      plan_id: planId,
+      user_id: userId,
+      intent,
+      companion_visible: companionVisible,
+    }, { onConflict: 'plan_id,user_id' });
+    if (error) throw error;
+  }
+
+  async function setPlanCompanionVisibility(planId, userId, visible) {
+    const { error } = await requireClient().from('rsvps')
+      .update({ companion_visible: Boolean(visible) })
+      .eq('plan_id', planId)
+      .eq('user_id', userId);
+    if (error) throw error;
+  }
+
+  async function setCompanionRsvpVisibility(planId, userId, visible) {
+    const { error } = await requireClient().from('companion_rsvps')
+      .update({ companion_visible: Boolean(visible) })
+      .eq('plan_id', planId)
+      .eq('user_id', userId);
+    if (error) throw error;
+  }
+
+  async function setPersonalPlanCompanionVisibility(planId, visible) {
+    const { error } = await requireClient().from('personal_plans')
+      .update({ companion_visible: Boolean(visible) })
+      .eq('id', planId);
     if (error) throw error;
   }
 
@@ -251,6 +341,11 @@
 
   async function deletePersonalPlan(planId) {
     const { error } = await requireClient().from('personal_plans').delete().eq('id', planId);
+    if (error) throw error;
+  }
+
+  async function deleteCompanionPlan(planId) {
+    const { error } = await requireClient().from('companion_plans').delete().eq('id', planId);
     if (error) throw error;
   }
 
@@ -292,11 +387,17 @@
     createCommunity,
     createPlan,
     createPersonalPlan,
+    createCompanionPlan,
     joinCommunity,
     leaveCommunity,
     saveRsvp,
+    saveCompanionRsvp,
+    setPlanCompanionVisibility,
+    setCompanionRsvpVisibility,
+    setPersonalPlanCompanionVisibility,
     deletePlan,
     deletePersonalPlan,
+    deleteCompanionPlan,
     requestOrganizerAccess,
     reviewOrganizerRequest,
     saveLocale,

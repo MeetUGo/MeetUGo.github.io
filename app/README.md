@@ -1,8 +1,8 @@
 # MeetUGo Alpha 0.2 / MeetUGo Alpha 0.2
 
-This is the runnable product build, separate from the static bilingual project overview and proposal archive. This branch integrates an early Supabase-backed account and shared-community flow, and the matching Supabase Auth/schema configuration exists. Browser sign-up, email delivery, and end-to-end permissions have not yet been tested; verify the Vercel preview's revision and access before testing. This is a test Alpha—not a production launch.
+This is the runnable product build, separate from the static bilingual project overview and proposal archive. The Supabase project has the account/role and owner-only personal-plan schema applied. The cross-type companion-intentions migration is still a local draft and has not been applied; the new companion UI/RPC is not database-compatible until that migration is reviewed and applied. Browser sign-up, email delivery, and end-to-end permissions have not yet been tested. The current branch changes are not deployed; the live Vercel app is an older revision. This is a test Alpha—not a production launch.
 
-這是獨立於雙語介紹網站與提案資料的可執行產品版本。本分支已整合 Supabase 帳號與共享社群初步流程，Supabase Auth／schema 設定也已建立；瀏覽器註冊、郵件寄送及端對端權限尚未測試。部署此分支前，目前 Vercel 預覽仍提供舊版。這是測試 Alpha，並非正式上線。
+這是獨立於雙語介紹網站與提案資料的可執行產品版本。Supabase 專案已套用帳號／角色及僅擁有者可讀的私人行程 schema；跨類型同行意願 migration 仍是尚未套用的本機草稿，因此在審查並套用前，新同行 UI／RPC 尚未與資料庫相容。瀏覽器註冊、郵件寄送及端對端權限尚未測試；本分支修改尚未部署，線上 Vercel App 仍是舊版本。這是測試 Alpha，並非正式上線。
 
 ## Local run / 本機執行
 
@@ -18,22 +18,24 @@ Open `http://localhost:4175/`. The app uses no local build step. Sign-in loads t
 
 ## Implemented in this branch / 本分支已整合（尚未端對端驗證）
 
-These flows are wired in the frontend and correspond to the configured Supabase project/schema, but have not yet been verified in a browser with separate accounts.
+The existing account and personal-plan flows use the configured schema. Cross-type matching, companion activities, visibility controls, and their RPCs are wired in the frontend and a local migration draft, but that migration is not applied and none of these new database flows have been browser-verified.
 
-以下流程已接入前端與 Supabase 專案／schema，但尚未在瀏覽器使用不同帳號完成驗證。
+既有帳號及私人行程流程使用已套用的 schema。跨類型連結比對、揪伴活動、可見性設定與 RPC 已接入前端及本機 migration 草稿，但 migration 尚未套用，新的資料庫流程也尚未透過瀏覽器驗證。
 
 - Email/password sign-up, email confirmation, sign-in, password reset, and sign-out. New accounts start as **members**.
-- Every plan requires sign-in. Any member can create a private personal plan visible only to their account; members can also join public communities and save “Going” / “Looking for company” responses.
-- Community activities are shared with a selected community and require organizer access. Members can request organizer access; an administrator approves requests. Organizers can create public communities and publish activities there; administrators can manage all shared content and review requests.
-- Public pages can show aggregate response counts for community activities; individual responses and private plans are restricted by database RLS.
+- Every plan requires sign-in. The creation form defaults to a private plan; publishing is an explicit choice. Members can create private personal plans or public member activities, join public communities, and respond to activities. Publishing a community-hosted activity still requires organizer access.
+- Organizer activities are shared with a selected public community. Members can request organizer access; an administrator approves requests. Organizers can create public communities and publish activities there; administrators can manage shared content and review requests.
+- Public activities with the same normalized event link share one unique-person interest count across private plans, member activities, and organizer activities. Private plans contribute only an anonymous count when a matching public activity already exists; a private link alone never creates a public listing.
+- Public visitors see activity details and aggregate counts only. Signed-in people who also intend to attend may see another participant’s profile and the one plan entry they opted to share. The new UI defaults sharing on for new entries; legacy rows and older clients that omit the setting stay hidden until the owner opts in. Sharing can be turned off per entry, and hidden interests still count. Other private plans and email addresses are never shared.
 - Public event/ticket links can still prefill details where available. MeetUGo links back to the original provider; it does not sell tickets or process payment.
 - The app and build log support English, Traditional Chinese, and Vietnamese. English is the fallback; browser-language detection and a manual selector are retained.
 - Sample plans remain clearly labeled. Guest demo edits stay in the current browser.
 
 - 支援電子郵件／密碼註冊、電子郵件確認、登入、重設密碼與登出；新帳號預設為**一般會員**。
-- 建立任何行程都必須登入。一般會員可建立只對自己帳號可見的私人行程，也可加入公開社群並儲存「想去／找人同行」回應。
-- 社群活動會分享給選定社群，需主辦人權限才能發布。會員可申請主辦人權限，由管理員核准；主辦人可建立公開社群並發布活動，管理員可管理共享內容及審核申請。
-- 公開頁面可顯示社群活動的回應統計；個別回應與私人行程均受資料庫 RLS 限制。
+- 建立任何行程都必須登入；建立表單預設為私人行程，發布內容需要明確選擇。一般會員可建立私人行程或公開會員揪伴活動、加入公開社群並回應活動；發布社群主辦活動仍需主辦人權限。
+- 主辦人活動會分享給選定的公開社群。會員可申請主辦人權限，由管理員核准；主辦人可建立公開社群並發布活動，管理員可管理共享內容及審核申請。
+- 同一個正規化活動連結會跨私人行程、會員揪伴活動及主辦人活動合併計算不重複人數。私人行程只在已有相同連結的公開活動時匿名納入人數，私人連結本身不會建立公開活動。
+- 公開訪客只能看到活動資料與聚合人數。登入且也想參加的人，可查看其他參加者選擇分享的個人資料及該筆行程；新介面建立的新資料預設開啟分享；舊資料或未傳入設定的舊版用戶端會保持隱藏，直到擁有者主動開啟。可逐筆關閉分享，隱藏的意願仍會計數。其他私人行程與電子郵件不會分享。
 - 可貼上既有活動或票務連結帶入可取得的資料；MeetUGo 只導回原平台，不售票、不處理付款。
 - App 與開發紀錄支援英文、繁體中文、越南文；英文為預設回退語言，保留裝置語言偵測與手動切換。
 - 示範計畫會明確標記；訪客示範操作只保存在目前瀏覽器。
@@ -42,9 +44,9 @@ These flows are wired in the frontend and correspond to the configured Supabase 
 
 | Role | Permissions |
 | --- | --- |
-| Member / 會員 | Create private account-only plans; browse public communities/activities, join public communities, save or remove a personal response, request organizer access. |
-| Organizer / 主辦人 | Member permissions plus create/manage public communities and publish/manage activities in communities they organize. RLS permits reading RSVP rows in managed communities, but the Alpha UI does not display an attendee roster yet. |
-| Admin / 管理員 | Manage all shared communities/plans and review organizer-access requests. |
+| Member / 會員 | Create private plans and public companion activities; browse/join public communities; respond to activities; request organizer access. |
+| Organizer / 主辦人 | Member permissions plus create/manage public communities and publish/manage their community activities. They do not get attendee identities or private-plan details unless they also participate and the person has opted in. |
+| Admin / 管理員 | Manage public activities and review organizer-access requests. Participant details remain gated by the same companion opt-in. |
 
 Role checks are enforced by Postgres Row Level Security (RLS), not just by hiding buttons in the UI. Users cannot assign themselves organizer/admin roles. The first administrator must be bootstrapped by the project owner in Supabase; see [`../supabase/README.md`](../supabase/README.md).
 
@@ -52,16 +54,20 @@ Role checks are enforced by Postgres Row Level Security (RLS), not just by hidin
 
 ## Data, privacy, and limits / 資料、隱私與限制
 
-- Signed-in accounts, private personal plans, public communities/activities, memberships, and RSVPs are configured to use the dedicated Supabase project in Singapore (`ap-southeast-1`); browser and end-to-end behavior has not yet been verified. Guest users cannot create plans. Local demo content remains in browser Local Storage.
-- The browser contains only the Supabase **publishable** key. Do not add a service-role/secret key to frontend code or Git. Database RLS restricts access to user-owned data and permitted organizer/admin actions.
+- Signed-in accounts, private personal plans, public companion/community activities, memberships, and responses use the dedicated Supabase project in Singapore (`ap-southeast-1`). Guest users cannot create plans. Local demo content remains in browser Local Storage.
+- The browser contains only the Supabase **publishable** key. Do not add a service-role/secret key to frontend code or Git. RLS keeps private plans owner-only; public count RPCs return aggregate totals, while a separate RPC returns opted-in participant details only to authenticated people who also intend to attend.
+- Activity links normalize scheme, host case/`www`, the source scheme’s default port, trailing slashes, fragments, known tracking parameters, and query ordering. Non-default ports and sensitive query parameters that may identify a different event are retained. Link normalization is for matching, not for fetching or validating ticket links.
+- A private-only link is intentionally not discoverable: it does not create a public event card and cannot be queried as a public count target. Its anonymous interest is included after a public organizer/member activity uses the same normalized link. Participant details include display name/avatar and only the exact matching plan entry; email and unrelated personal plans are excluded.
 - Email confirmation is enabled. The default Supabase email sender may be rate-limited or restricted; configure dependable SMTP before inviting a wider group. Open signup currently has no CAPTCHA/spam challenge, so keep this preview test-only and review abuse controls before wider access.
 - The current Auth configuration reports a six-character password minimum while the UI requires eight. The browser check is not a security boundary; raise the server-side minimum to eight in Supabase Auth settings and verify it before a pilot.
 - The initial administrator is assigned manually. Account deletion/export, private-community invitations, chat, notifications, and a full moderation workflow are not implemented. Do not enter sensitive or real attendee data.
 - Vercel preview access may be restricted by project settings. A READY deployment does not imply that the preview is public or production-promoted.
 - Event-page metadata is requested directly by the browser; providers may block cross-origin requests. Verify all imported details and purchase tickets only on the provider’s site.
 
-- 已登入帳號、私人行程、公開社群／活動、成員資料與 RSVP 已設定使用新加坡區域的 Supabase 專案（`ap-southeast-1`），但瀏覽器及端對端行為尚未驗證。訪客不可建立行程；本機示範內容仍使用瀏覽器 Local Storage。
-- 前端只包含 Supabase **publishable** 公開金鑰；不可把 service-role／secret 金鑰放入前端或 Git。資料庫 RLS 限制資料存取與主辦人／管理員操作。
+- 已登入帳號、私人行程、公開會員／社群活動、成員資料與回應使用新加坡區域的 Supabase 專案（`ap-southeast-1`）。訪客不可建立行程；本機示範內容仍使用瀏覽器 Local Storage。
+- 前端只包含 Supabase **publishable** 公開金鑰；不可把 service-role／secret 金鑰放入前端或 Git。RLS 保護私人行程；公開統計 RPC 只回傳聚合人數，另一個 RPC 只會向同樣有意參加的已登入使用者提供選擇分享的參加者資料。
+- 活動連結比對會正規化協定、主機大小寫／`www`、原協定的預設連接埠、結尾斜線、片段、常見追蹤參數及查詢參數順序；非預設連接埠及可能區分不同活動的其他查詢參數會保留。此正規化僅供比對，不代表驗證票務連結。
+- 刻意不讓只有私人行程引用的連結被公開探索：私人連結本身不建立公開活動，也不能直接查公開統計；會員或主辦人建立相同連結的公開活動後，私人意願才匿名納入總數。同行者資料只含顯示名稱／頭像及該筆相符行程，不含電子郵件或其他私人行程。
 - 已啟用電子郵件確認。Supabase 預設寄信可能受頻率或收件人限制；邀請更多人前應設定穩定的 SMTP。目前開放註冊尚未啟用 CAPTCHA／防垃圾註冊挑戰，擴大存取前請先檢視濫用防護，並僅將此預覽用於測試。
 - 目前 Supabase Auth 回報的密碼最低長度為 6 字元，而介面要求 8 字元。前端檢查不能取代伺服器政策；試用前須在 Supabase Auth 設定伺服器端至少 8 字元並驗證。
 - 第一位管理員需手動設定。目前尚未提供帳號刪除／匯出、私人社群邀請、聊天、通知與完整內容管理流程。請勿輸入敏感或真實參加者資料。
@@ -70,6 +76,6 @@ Role checks are enforced by Postgres Row Level Security (RLS), not just by hidin
 
 ## Backend and role migration / 後端與權限 migration
 
-The account schema and RLS rules are in [`../supabase/migrations/20261221093037_meetugo_accounts_roles.sql`](../supabase/migrations/20261221093037_meetugo_accounts_roles.sql), public-only visibility hardening is in [`../supabase/migrations/20261221094728_public_communities_only.sql`](../supabase/migrations/20261221094728_public_communities_only.sql), and owner-only private plan storage is in [`../supabase/migrations/20261221115451_private_personal_plans.sql`](../supabase/migrations/20261221115451_private_personal_plans.sql). The latest migration is applied to the dedicated `meetugo-alpha` project. The public browser configuration is in `supabase-config.js`; it contains no database password or secret API key.
+The account schema and RLS rules are in [`../supabase/migrations/20261221093037_meetugo_accounts_roles.sql`](../supabase/migrations/20261221093037_meetugo_accounts_roles.sql), public-only visibility hardening is in [`../supabase/migrations/20261221094728_public_communities_only.sql`](../supabase/migrations/20261221094728_public_communities_only.sql), owner-only private plan storage is in [`../supabase/migrations/20261221115451_private_personal_plans.sql`](../supabase/migrations/20261221115451_private_personal_plans.sql), and cross-type activity intentions are in [`../supabase/migrations/20261221131049_cross_type_activity_intentions.sql`](../supabase/migrations/20261221131049_cross_type_activity_intentions.sql). These migrations are applied to the dedicated `meetugo-alpha` project. The public browser configuration is in `supabase-config.js`; it contains no database password or secret API key.
 
 帳號 schema 與 RLS 規則位於 [`../supabase/migrations/20261221093037_meetugo_accounts_roles.sql`](../supabase/migrations/20261221093037_meetugo_accounts_roles.sql)，公開社群限制補強位於 [`../supabase/migrations/20261221094728_public_communities_only.sql`](../supabase/migrations/20261221094728_public_communities_only.sql)，僅擁有者可讀取的私人行程資料表位於 [`../supabase/migrations/20261221115451_private_personal_plans.sql`](../supabase/migrations/20261221115451_private_personal_plans.sql)。最新 migration 已套用至獨立的 `meetugo-alpha` 專案。前端公開設定在 `supabase-config.js`，不含資料庫密碼或 secret API key。

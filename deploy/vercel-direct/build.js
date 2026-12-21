@@ -15,6 +15,7 @@ const assetFiles = [
   'i18n.js',
   'account-copy.js',
   'supabase-config.js',
+  'event-links.js',
   'backend.js',
   'app.js',
   'progress.js',

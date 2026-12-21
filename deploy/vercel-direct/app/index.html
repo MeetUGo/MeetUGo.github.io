@@ -13,6 +13,7 @@
   <script src="/api/serve?file=i18n.js" defer></script>
   <script src="/api/serve?file=account-copy.js" defer></script>
   <script src="/api/serve?file=supabase-config.js" defer></script>
+  <script src="/api/serve?file=event-links.js" defer></script>
   <script src="/api/serve?file=backend.js" defer></script>
   <script src="/api/serve?file=app.js" defer></script>
 </head>
@@ -207,18 +208,29 @@
   <dialog class="modal" id="eventDialog" aria-labelledby="eventDialogTitle">
     <form class="modal-card" id="eventForm" method="dialog">
       <div class="modal-heading"><div><p class="eyebrow eyebrow-muted" data-i18n="eventDialogKicker">MAKE A PLAN</p><h2 id="eventDialogTitle" data-i18n="eventDialogTitle">Create a plan</h2></div><button class="icon-button" type="button" data-close-dialog="eventDialog" data-i18n-aria-label="closeDialog">×</button></div>
-      <p class="modal-copy" data-i18n="eventDialogCopy">Choose a private plan for yourself or an activity for your community.</p>
+      <p class="modal-copy" data-i18n="eventDialogCopy">Choose a private plan, an activity to find companions, or a community activity.</p>
       <fieldset class="plan-type-picker">
         <legend class="field-label" data-i18n="planTypeLegend">Plan type</legend>
         <label class="plan-type-card" for="planTypePersonal">
           <input id="planTypePersonal" name="planType" type="radio" value="personal" checked>
-          <span class="plan-type-card-copy"><strong data-i18n="personalPlanOptionTitle">Private plan</strong><small data-i18n="personalPlanOptionCopy">Only you can see it. Saved to your account.</small></span>
+          <span class="plan-type-card-copy"><strong data-i18n="personalPlanOptionTitle">Private plan</strong><small data-i18n="personalPlanOptionCopy">Never publicly listed. Matching companions may see this entry only when sharing is on.</small></span>
+        </label>
+        <label class="plan-type-card" for="planTypeCompanion" id="companionActivityOption">
+          <input id="planTypeCompanion" name="planType" type="radio" value="companion">
+          <span class="plan-type-card-copy"><strong data-i18n="companionPlanOptionTitle">Find companions</strong><small data-i18n="companionPlanOptionCopy">Create an activity for anyone interested in the same event.</small></span>
         </label>
         <label class="plan-type-card" for="planTypeActivity" id="communityActivityOption">
           <input id="planTypeActivity" name="planType" type="radio" value="activity">
           <span class="plan-type-card-copy"><strong data-i18n="communityActivityOptionTitle">Community activity</strong><small data-i18n="communityActivityOptionCopy">Shared with a community. Organizer access is required.</small></span>
         </label>
       </fieldset>
+      <div class="companion-visibility-field" id="companionVisibilityField">
+        <label class="companion-visibility-choice" for="planCompanionVisibility">
+          <input id="planCompanionVisibility" name="companionVisible" type="checkbox" checked>
+          <span data-i18n="companionVisibilityLabel">Let companions see my profile and this entry</span>
+        </label>
+        <p id="companionVisibilityHint" data-i18n="companionVisibilityHint">When on, people who also want to attend can see your display name and this specific plan.</p>
+      </div>
       <p class="plan-type-status" id="planTypeStatus" role="status" aria-live="polite" hidden></p>
       <div class="plan-type-actions">
         <button class="button button-plain" id="requestOrganizerFromPlan" type="button" hidden data-i18n="requestOrganizerButton">Request organizer access</button>
@@ -231,6 +243,7 @@
           <button class="button button-secondary" id="readEventLink" type="button" disabled><span data-i18n="readEventLink">Read link</span></button>
         </div>
         <p class="event-link-hint" id="eventLinkHint" data-i18n="eventLinkHint">We’ll try to read public event details. If the source blocks browser access, we’ll keep the link and fill what can be inferred. Tickets remain on the original site.</p>
+        <p class="event-link-hint private-link-privacy-note" id="privateLinkPrivacyNote" data-i18n="privateLinkPrivacyNote" hidden>A private plan never publishes an event by itself. Its link contributes anonymously only when a public activity uses the same event link.</p>
         <p class="link-import-status" id="linkImportStatus" role="status" aria-live="polite"></p>
       </div>
       <label class="field-label" for="eventTitle"><span data-i18n="planName">Plan name</span> <span>*</span></label>
@@ -244,7 +257,7 @@
       <label class="field-label" for="eventDescription" data-i18n="descriptionLabel">More details</label>
       <textarea class="field-control field-textarea" id="eventDescription" name="description" maxlength="500" rows="3" data-i18n-placeholder="eventDescriptionPlaceholder" placeholder="What would you like to do? Anything to bring?"></textarea>
       <div class="modal-actions"><button class="button button-plain" type="button" data-close-dialog="eventDialog" data-i18n="cancel">Cancel</button><button class="button button-primary" type="submit"><span id="eventSubmitLabel" data-i18n="personalPlanSaveButton">Save private plan</span> <span aria-hidden="true">→</span></button></div>
-      <p class="form-footnote" id="eventFormFootnote" data-i18n="eventFormPrivateFootnote">This private plan is saved to your account and only you can see it.</p>
+      <p class="form-footnote" id="eventFormFootnote" data-i18n="eventFormPrivateFootnote">This plan is not publicly listed. With a link, matching participants see it only if sharing is on; otherwise its interest remains anonymous.</p>
     </form>
   </dialog>
 

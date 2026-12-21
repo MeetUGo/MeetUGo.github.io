@@ -4,6 +4,7 @@
   const i18n = window.MeetUGoI18n;
   const accountCopy = window.MeetUGoAccountCopy || {};
   const backend = window.MeetUGoBackend;
+  const eventLinks = window.MeetUGoEventLinks || { normalizeEventUrl: () => null };
   const $ = (selector, scope = document) => scope.querySelector(selector);
   const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
 
@@ -31,19 +32,30 @@
       createCommunity: 'Create a community', communityFootnote: 'Public memberships sync to your signed-in account. Individual responses stay private; organizer invitations are not available yet.',
       footerProjectIntro: 'MeetUGo project overview ↗', footerDisclaimer: 'Alpha 0.2 · Sample content is illustrative; shared features are in early testing', footerProgress: 'View the build log',
       eventDialogKicker: 'MAKE A PLAN', eventDialogTitle: 'Create a plan', closeDialog: 'Close dialog',
-      eventDialogCopy: 'Choose a private plan for yourself or an activity for your community.',
+      eventDialogCopy: 'Choose a private plan, an activity to find companions, or a community activity.',
       planTypeLegend: 'Plan type', personalPlanOptionTitle: 'Private plan',
-      personalPlanOptionCopy: 'Only you can see it. It is saved to your account.',
+      personalPlanOptionCopy: 'Never publicly listed. If linked to an event, matching companions can see this entry unless you turn sharing off.',
+      companionPlanOptionTitle: 'Find companions',
+      companionPlanOptionCopy: 'Create an activity for anyone interested in the same event. No organizer role is needed.',
       communityActivityOptionTitle: 'Community activity',
       communityActivityOptionCopy: 'Shared with the selected community. Organizer access is required.',
-      personalPlanSaveButton: 'Save private plan', communityActivityPublishButton: 'Publish activity',
-      privatePlanTag: 'Private plan', privatePlanVisibleToYou: 'Only you can see this plan.',
+      personalPlanSaveButton: 'Save private plan', companionPlanPublishButton: 'Find companions', communityActivityPublishButton: 'Publish activity',
+      companionPlanTag: 'Member activity', companionPlanCreatedToast: 'Your activity is now open for people to find companions.',
+      companionPlanDeletedToast: 'Your companion activity was removed.',
+      privatePlanTag: 'Private plan', privatePlanVisibleToYou: 'Only you can see this plan in your plans list.',
+      companionVisibilityLabel: 'Let companions see my profile and this entry',
+      companionVisibilityHint: 'When on, people who also want to attend can see your display name and this specific plan. Public visitors see only the activity and totals.',
+      privateLinkPrivacyNote: 'A private plan never publishes an event by itself. Its link contributes anonymously only when a public activity uses the same event link.',
+      companionVisibilityHidden: 'Your interest still counts, but other participants cannot see your profile or this entry.',
+      companionVisibilitySaved: 'Your sharing setting was updated.', companionListHeading: 'People who also want to go',
+      companionListEmpty: 'Other participants appear here only when they choose to share their details.',
       planRequiresAccount: 'Sign in to create a plan. Your plans will be saved to your account.',
       activityNeedsOrganizer: 'Publishing a community activity requires organizer access.',
       activityNeedsManagedCommunity: 'You need a community you manage before publishing an activity.',
       privatePlanCreatedToast: 'Private plan saved to your account.', privatePlanDeletedToast: 'Private plan deleted.',
-      eventFormPrivateFootnote: 'Only you can see this plan. It is saved to your account.',
-      eventFormActivityFootnote: 'This activity is shared with the selected community. Ticket purchases remain on the source site.',
+      eventFormPrivateFootnote: 'This plan is not publicly listed. With a link, matching participants see it only if sharing is on; otherwise its interest remains anonymous.',
+      eventFormCompanionFootnote: 'This member activity is public. People who also want to attend can see your profile only when you choose to share it.',
+      eventFormActivityFootnote: 'This activity is shared with the selected community. Participant details are shown only to other interested people who chose to share.',
       eventLinkLabel: 'Event page or ticket link (optional)', eventLinkPlaceholder: 'Paste an event page URL', readEventLink: 'Read details',
       eventLinkHint: 'Paste a Luma, Eventbrite, KKTIX, Accupass or other event link. We fill details visible in the URL; “Read details” tries public page metadata for selected platforms via a direct browser request. MeetUGo does not proxy page requests, and the source may block access. Tickets stay there.',
       eventLinkReading: 'Checking public event details…',
@@ -120,19 +132,30 @@
       createCommunity: '建立社群', communityFootnote: '登入後，公開社群的加入狀態會同步至帳號。個別回應不公開；目前尚未提供主辦人邀請功能。',
       footerProjectIntro: 'MeetUGo 項目介紹 ↗', footerDisclaimer: 'Alpha 0.2 · 示範內容僅供體驗；共享功能仍在早期測試', footerProgress: '查看開發紀錄',
       eventDialogKicker: '建立同行計畫', eventDialogTitle: '建立計畫', closeDialog: '關閉',
-      eventDialogCopy: '可建立僅自己查看的私人行程，或發布到社群的活動。',
+      eventDialogCopy: '可建立私人行程、建立公開揪伴活動，或發布社群活動。',
       planTypeLegend: '計畫類型', personalPlanOptionTitle: '私人行程',
-      personalPlanOptionCopy: '僅你可見，並儲存在你的帳號。',
-      communityActivityOptionTitle: '社群活動',
+      personalPlanOptionCopy: '不會公開刊登；若附上活動連結，同行者可看到此筆行程，除非你關閉分享。',
+      companionPlanOptionTitle: '建立揪伴活動',
+      companionPlanOptionCopy: '建立活動，讓對同一場活動有興趣的人找到同行者；不需主辦人權限。',
+      communityActivityOptionTitle: '社群主辦活動',
       communityActivityOptionCopy: '發布至所選社群，需要主辦人權限。',
-      personalPlanSaveButton: '儲存私人行程', communityActivityPublishButton: '發布社群活動',
-      privatePlanTag: '私人行程', privatePlanVisibleToYou: '僅你可見',
+      personalPlanSaveButton: '儲存私人行程', companionPlanPublishButton: '發布揪伴活動', communityActivityPublishButton: '發布社群活動',
+      companionPlanTag: '會員揪伴活動', companionPlanCreatedToast: '揪伴活動已發布，其他有興趣的人可以找到同行者。',
+      companionPlanDeletedToast: '揪伴活動已移除。',
+      privatePlanTag: '私人行程', privatePlanVisibleToYou: '這筆行程只會出現在你的行程清單。',
+      companionVisibilityLabel: '允許同行者查看我的個人資料與這筆行程',
+      companionVisibilityHint: '開啟後，同樣想參加的人可看到你的顯示名稱與這筆行程；其他訪客只會看到活動及統計人數。',
+      privateLinkPrivacyNote: '私人行程本身不會建立公開活動；只有公開活動使用相同連結時，才會匿名納入人數統計。',
+      companionVisibilityHidden: '你的意願仍會計入總人數，但其他參加者看不到你的個人資料與這筆行程。',
+      companionVisibilitySaved: '同行者資料分享設定已更新。', companionListHeading: '也想一起去的人',
+      companionListEmpty: '只有選擇分享資料的其他參加者會顯示在這裡。',
       planRequiresAccount: '請先登入才能建立行程；行程會儲存在你的帳號。',
       activityNeedsOrganizer: '發布社群活動需先取得主辦人權限。',
       activityNeedsManagedCommunity: '你需要先有可管理的社群，才能發布社群活動。',
       privatePlanCreatedToast: '私人行程已儲存至你的帳號。', privatePlanDeletedToast: '私人行程已刪除。',
-      eventFormPrivateFootnote: '只有你看得到這項私人行程；資料會儲存在你的帳號。',
-      eventFormActivityFootnote: '此活動會分享給所選社群的會員；購票仍回到來源平台。',
+      eventFormPrivateFootnote: '這筆行程不會公開刊登。附上連結後，只有開啟分享的同行者能看到；否則只匿名計入人數。',
+      eventFormCompanionFootnote: '這是公開的會員揪伴活動；只有你選擇分享時，同行者才會看到你的個人資料。',
+      eventFormActivityFootnote: '此活動會分享給所選社群；只有也想參加且選擇分享的人，才會顯示參加資料。',
       eventLinkLabel: '活動頁或票務連結（選填）', eventLinkPlaceholder: '貼上活動頁網址', readEventLink: '讀取詳情',
       eventLinkHint: '可貼 Luma、Eventbrite、KKTIX、Accupass 或其他活動連結，網址可辨識的資訊會先帶入；「讀取詳情」只會對部分平台由瀏覽器直接請求公開頁面資料，不經 MeetUGo 後端，且可能被來源封鎖。購票仍在原平台完成。',
       eventLinkReading: '正在讀取公開活動資訊…',
@@ -208,19 +231,30 @@
       createCommunity: 'Tạo cộng đồng', communityFootnote: 'Khi đăng nhập, tư cách thành viên cộng đồng công khai được đồng bộ với tài khoản. Phản hồi cá nhân được giữ riêng; hiện chưa có lời mời riêng tư.',
       footerProjectIntro: 'Tổng quan dự án MeetUGo ↗', footerDisclaimer: 'Alpha 0.2 · Nội dung mẫu chỉ để thử; tính năng chia sẻ đang ở giai đoạn thử nghiệm', footerProgress: 'Xem nhật ký phát triển',
       eventDialogKicker: 'LÊN KẾ HOẠCH', eventDialogTitle: 'Tạo kế hoạch', closeDialog: 'Đóng hộp thoại',
-      eventDialogCopy: 'Chọn kế hoạch riêng tư cho bản thân hoặc hoạt động dành cho cộng đồng.',
+      eventDialogCopy: 'Chọn kế hoạch riêng tư, tạo hoạt động tìm bạn đồng hành hoặc đăng hoạt động cộng đồng.',
       planTypeLegend: 'Loại kế hoạch', personalPlanOptionTitle: 'Kế hoạch riêng tư',
-      personalPlanOptionCopy: 'Chỉ bạn xem được. Kế hoạch được lưu trong tài khoản.',
+      personalPlanOptionCopy: 'Không được đăng công khai. Nếu có liên kết sự kiện, người cùng tham gia có thể xem mục này trừ khi bạn tắt chia sẻ.',
+      companionPlanOptionTitle: 'Tìm bạn đồng hành',
+      companionPlanOptionCopy: 'Tạo hoạt động để những người quan tâm cùng sự kiện tìm nhau. Không cần quyền tổ chức.',
       communityActivityOptionTitle: 'Hoạt động cộng đồng',
       communityActivityOptionCopy: 'Chia sẻ với cộng đồng đã chọn. Cần có quyền tổ chức.',
-      personalPlanSaveButton: 'Lưu kế hoạch riêng tư', communityActivityPublishButton: 'Đăng hoạt động',
-      privatePlanTag: 'Kế hoạch riêng tư', privatePlanVisibleToYou: 'Chỉ bạn xem được kế hoạch này.',
+      personalPlanSaveButton: 'Lưu kế hoạch riêng tư', companionPlanPublishButton: 'Tìm bạn đồng hành', communityActivityPublishButton: 'Đăng hoạt động',
+      companionPlanTag: 'Hoạt động thành viên', companionPlanCreatedToast: 'Hoạt động đã được đăng để mọi người tìm bạn đồng hành.',
+      companionPlanDeletedToast: 'Đã xóa hoạt động tìm bạn đồng hành.',
+      privatePlanTag: 'Kế hoạch riêng tư', privatePlanVisibleToYou: 'Kế hoạch này chỉ hiển thị trong danh sách của bạn.',
+      companionVisibilityLabel: 'Cho phép người cùng tham gia xem hồ sơ và mục này',
+      companionVisibilityHint: 'Khi bật, người cũng muốn tham gia có thể xem tên hiển thị và kế hoạch này. Khách khác chỉ thấy hoạt động và số liệu tổng hợp.',
+      privateLinkPrivacyNote: 'Kế hoạch riêng tư không tự tạo hoạt động công khai. Liên kết chỉ được tính ẩn danh khi có hoạt động công khai dùng cùng liên kết.',
+      companionVisibilityHidden: 'Mong muốn của bạn vẫn được tính vào tổng số, nhưng người khác không thấy hồ sơ hay kế hoạch này.',
+      companionVisibilitySaved: 'Đã cập nhật cài đặt chia sẻ với người đồng hành.', companionListHeading: 'Những người cũng muốn đi',
+      companionListEmpty: 'Chỉ những người khác chọn chia sẻ thông tin mới xuất hiện ở đây.',
       planRequiresAccount: 'Hãy đăng nhập để tạo kế hoạch. Kế hoạch sẽ được lưu vào tài khoản của bạn.',
       activityNeedsOrganizer: 'Cần quyền tổ chức để đăng hoạt động cộng đồng.',
       activityNeedsManagedCommunity: 'Bạn cần có cộng đồng do mình quản lý để đăng hoạt động.',
       privatePlanCreatedToast: 'Kế hoạch riêng tư đã được lưu vào tài khoản.', privatePlanDeletedToast: 'Đã xóa kế hoạch riêng tư.',
-      eventFormPrivateFootnote: 'Chỉ bạn xem được kế hoạch này. Kế hoạch được lưu trong tài khoản của bạn.',
-      eventFormActivityFootnote: 'Hoạt động này được chia sẻ với thành viên cộng đồng đã chọn; việc mua vé vẫn ở trang nguồn.',
+      eventFormPrivateFootnote: 'Kế hoạch không được đăng công khai. Nếu có liên kết, chỉ người cùng tham gia khi bật chia sẻ mới xem được; nếu không, mong muốn chỉ được tính ẩn danh.',
+      eventFormCompanionFootnote: 'Đây là hoạt động công khai do thành viên tạo. Người cùng tham gia chỉ thấy hồ sơ của bạn khi bạn bật chia sẻ.',
+      eventFormActivityFootnote: 'Hoạt động được chia sẻ với cộng đồng đã chọn; chỉ người cũng muốn tham gia và chọn chia sẻ mới thấy thông tin người tham gia.',
       eventLinkLabel: 'Liên kết sự kiện hoặc vé (không bắt buộc)', eventLinkPlaceholder: 'Dán liên kết trang sự kiện', readEventLink: 'Đọc chi tiết',
       eventLinkHint: 'Dán liên kết Luma, Eventbrite, KKTIX, Accupass hoặc nền tảng khác để điền thông tin có trong URL. “Đọc chi tiết” chỉ thử đọc metadata công khai của một số nền tảng bằng yêu cầu trực tiếp từ trình duyệt, không qua backend MeetUGo; trang nguồn có thể chặn. Vé vẫn ở nền tảng gốc.',
       eventLinkReading: 'Đang kiểm tra thông tin sự kiện công khai…',
@@ -639,8 +673,9 @@
         const startsAt = timestamp(event);
         const community = communityById.get(event.communityId);
         const isPublicCloudPlan = event.cloud && community?.visibility === 'public';
+        const isPublicCompanionPlan = event.cloud && event.companionActivity;
         const isMyPrivatePlan = event.personal && event.userId === account.user?.id;
-        return (isMyPrivatePlan || joined.has(event.communityId) || event.canManage || isPublicCloudPlan)
+        return (isMyPrivatePlan || joined.has(event.communityId) || event.canManage || isPublicCloudPlan || isPublicCompanionPlan)
           && (!Number.isFinite(startsAt) || startsAt >= now);
       })
       .sort((a, b) => {
@@ -707,34 +742,47 @@
 
   function syncPlanTypeUI() {
     const personalRadio = $('#planTypePersonal');
+    const companionRadio = $('#planTypeCompanion');
     const activityRadio = $('#planTypeActivity');
-    if (!personalRadio || !activityRadio) return;
+    if (!personalRadio || !companionRadio || !activityRadio) return;
     const planCommunities = communitiesForPlanCreation();
     const canCreateActivity = planCommunities.length > 0;
-    personalRadio.disabled = !isSignedIn();
+    const signedIn = isSignedIn();
+    personalRadio.disabled = !signedIn;
+    companionRadio.disabled = !signedIn;
     activityRadio.disabled = !canCreateActivity;
+    $('#companionActivityOption').classList.toggle('is-disabled', !signedIn);
     $('#communityActivityOption').classList.toggle('is-disabled', !canCreateActivity);
-    if (planType === 'activity' && !canCreateActivity) planType = 'personal';
+    if (planType === 'activity' && !canCreateActivity) planType = signedIn ? 'companion' : 'personal';
+    if (planType === 'companion' && !signedIn) planType = 'personal';
     personalRadio.checked = planType === 'personal';
+    companionRadio.checked = planType === 'companion';
     activityRadio.checked = planType === 'activity';
-    $('#eventLinkImport').hidden = planType !== 'activity';
-    $('#eventLinkUrl').disabled = planType !== 'activity';
-    $('#readEventLink').disabled = planType !== 'activity' || !$('#eventLinkUrl').value.trim();
+    $('#eventLinkImport').hidden = false;
+    $('#eventLinkUrl').disabled = false;
+    $('#readEventLink').disabled = isReadingEventLink || !$('#eventLinkUrl').value.trim();
     $('#eventCommunityField').hidden = planType !== 'activity';
     $('#eventSchedulingFields').classList.toggle('is-single', planType !== 'activity');
     $('#eventCommunity').required = planType === 'activity';
     $('#eventCommunity').disabled = planType !== 'activity' || !canCreateActivity;
-    $('#eventSubmitLabel').textContent = t(planType === 'personal'
-      ? 'personalPlanSaveButton' : 'communityActivityPublishButton');
-    $('#eventFormFootnote').textContent = t(planType === 'personal'
-      ? 'eventFormPrivateFootnote' : 'eventFormActivityFootnote');
+    $('#companionVisibilityField').hidden = !['personal', 'companion'].includes(planType);
+    $('#privateLinkPrivacyNote').hidden = planType !== 'personal';
+    const submitKey = planType === 'personal'
+      ? 'personalPlanSaveButton'
+      : planType === 'companion' ? 'companionPlanPublishButton' : 'communityActivityPublishButton';
+    const footnoteKey = planType === 'personal'
+      ? 'eventFormPrivateFootnote'
+      : planType === 'companion' ? 'eventFormCompanionFootnote' : 'eventFormActivityFootnote';
+    $('#eventSubmitLabel').textContent = t(submitKey);
+    $('#eventFormFootnote').textContent = t(footnoteKey);
+    $('#companionVisibilityHint').textContent = t('companionVisibilityHint');
 
     let statusKey = '';
     let showOrganizerRequest = false;
     let showCreateCommunity = false;
-    if (account.user && !isSignedIn()) {
+    if (account.user && !signedIn) {
       statusKey = 'accountServiceUnavailable';
-    } else if (isSignedIn() && !canCreateActivity) {
+    } else if (signedIn && !canCreateActivity) {
       if (account.profile.role === 'member') {
         const hasPendingRequest = account.organizerRequests.some((request) => request.status === 'pending');
         statusKey = hasPendingRequest ? 'requestOrganizerPending' : 'activityNeedsOrganizer';
@@ -760,11 +808,17 @@
     const intentGoing = intent === 'going' ? t('intentGoingSelected') : t('intentGoingButton');
     const intentTogether = intent === 'together' ? t('intentTogetherSelected') : t('intentTogetherButton');
     const isPrivatePlan = Boolean(event.personal);
-    const tagText = event.sample ? t('sampleTag') : isPrivatePlan ? t('privatePlanTag') : event.cloud ? t('sharedTag') : t('createdTag');
-    const isSample = isPrivatePlan ? '' : `<span class="event-tag ${event.cloud ? 'event-tag-shared' : event.sample ? '' : 'event-tag-created'}">${escapeHTML(tagText)}</span>`;
+    const tagText = event.sample ? t('sampleTag')
+      : isPrivatePlan ? t('privatePlanTag')
+        : event.companionActivity ? t('companionPlanTag')
+          : event.cloud ? t('sharedTag') : t('createdTag');
+    const isSample = isPrivatePlan || event.companionActivity ? ''
+      : `<span class="event-tag ${event.cloud ? 'event-tag-shared' : event.sample ? '' : 'event-tag-created'}">${escapeHTML(tagText)}</span>`;
     const topLabel = isPrivatePlan
       ? `<span class="event-community event-private-label"><span aria-hidden="true">🔒</span>${escapeHTML(tagText)}</span>`
-      : `<span class="event-community"><span class="community-dot"></span>${escapeHTML(community ? communityValue(community, 'name') : t('unclassified'))}</span>`;
+      : event.companionActivity
+        ? `<span class="event-community"><span class="community-dot"></span>${escapeHTML(t('companionPlanTag'))}</span>`
+        : `<span class="event-community"><span class="community-dot"></span>${escapeHTML(community ? communityValue(community, 'name') : t('unclassified'))}</span>`;
     const title = eventValue(event, 'title');
     const location = eventValue(event, 'location') || t('locationTbd');
     const description = eventValue(event, 'description');
@@ -776,8 +830,8 @@
     const sourceLink = sourceUrl
       ? `<div class="event-source-row"><a class="event-source-link" href="${escapeHTML(sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHTML(sourceLabel)} <span aria-hidden="true">↗</span></a></div>`
       : '';
-    const interestCountMarkup = !isPrivatePlan && event.interestCounts
-      ? `<span class="interest-count">${escapeHTML(t('interestCounts', { going: event.interestCounts.going, together: event.interestCounts.together }))}</span>`
+    const interestCountMarkup = event.interestCounts
+      ? `<span class="interest-count">${escapeHTML(t('interestCounts', { total: event.interestCounts.total, going: event.interestCounts.going, together: event.interestCounts.together }))}</span>`
       : '';
     const dateMarkup = date
       ? `<div class="date-block" aria-label="${escapeHTML(date.full)}"><span class="date-month">${escapeHTML(date.month)}</span><span class="date-day">${escapeHTML(date.day)}</span></div>`
@@ -794,6 +848,29 @@
     const bottomNote = isPrivatePlan
       ? `<span class="intent-note event-private-note">${escapeHTML(t('privatePlanVisibleToYou'))}</span>`
       : `<span class="intent-note ${intent ? 'has-intent' : ''}">${escapeHTML(intentText)}</span>`;
+    const canSetVisibility = isSignedIn() && !event.sample && (isPrivatePlan
+      ? Boolean(sourceUrl && event.userId === account.user?.id)
+      : Boolean(event.intent));
+    const companionVisible = event.companionVisible !== false;
+    const visibilityControl = canSetVisibility
+      ? `<div class="event-visibility-wrap"><label class="event-visibility-control"><input type="checkbox" data-event-visibility="${escapeHTML(event.id)}" ${companionVisible ? 'checked' : ''}><span>${escapeHTML(t('companionVisibilityLabel'))}</span></label>${companionVisible ? '' : `<p class="event-visibility-note">${escapeHTML(t('companionVisibilityHidden'))}</p>`}</div>`
+      : '';
+    const participants = Array.isArray(event.companions) ? event.companions : [];
+    const companionMarkup = participants.length
+      ? `<section class="event-companions" aria-label="${escapeHTML(t('companionListHeading'))}"><h4>${escapeHTML(t('companionListHeading'))}</h4><div class="event-companion-list">${participants.map((person) => {
+        const participantName = String(person.display_name || t('roleMember'));
+        const participantDate = person.plan_starts_at ? Date.parse(person.plan_starts_at) : Number.NaN;
+        const participantWhen = Number.isFinite(participantDate) ? dateParts(participantDate) : null;
+        const participantLocation = String(person.plan_location || '').trim();
+        const participantDescription = String(person.plan_description || '').trim();
+        const avatarUrl = safeEventUrl(person.avatar_url);
+        const safeAvatar = avatarUrl?.protocol === 'https:' ? avatarUrl.href : '';
+        const avatarMarkup = safeAvatar
+          ? `<img src="${escapeHTML(safeAvatar)}" alt="" loading="lazy" referrerpolicy="no-referrer">`
+          : `<span aria-hidden="true">${escapeHTML(participantName.trim().slice(0, 1).toUpperCase() || 'M')}</span>`;
+        return `<article class="event-companion"><div class="event-companion-profile"><span class="event-companion-avatar">${avatarMarkup}</span><strong>${escapeHTML(participantName)}</strong></div><h5>${escapeHTML(person.plan_title || t('planName'))}</h5><p class="event-companion-meta">${escapeHTML(participantWhen ? `${participantWhen.full} · ${participantWhen.time}` : t('dateTbd'))}${participantLocation ? ` · ${escapeHTML(participantLocation)}` : ''}</p>${participantDescription ? `<p class="event-companion-description">${escapeHTML(participantDescription)}</p>` : ''}</article>`;
+      }).join('')}</div></section>`
+      : '';
     return `<article class="event-card">
       <div class="event-topline">${topLabel}${isSample}</div>
       <div class="event-main">${dateMarkup}
@@ -805,6 +882,8 @@
       <hr class="event-divider">
       ${sourceLink}
       <div class="event-bottom">${bottomNote}${interestCountMarkup}${eventActions}</div>
+      ${visibilityControl}
+      ${companionMarkup}
     </article>`;
   }
 
@@ -824,6 +903,7 @@
     }
     list.innerHTML = events.map(eventCard).join('');
     $$('[data-intent]', list).forEach((button) => button.addEventListener('click', () => setIntent(button.dataset.eventId, button.dataset.intent)));
+    $$('[data-event-visibility]', list).forEach((input) => input.addEventListener('change', () => setCompanionVisibility(input.dataset.eventVisibility, input.checked)));
     $$('[data-delete-event]', list).forEach((button) => button.addEventListener('click', () => deleteEvent(button.dataset.deleteEvent)));
   }
 
@@ -1030,8 +1110,10 @@
     $('#openCommunityDialog').hidden = !mayCreateCommunity;
     const eventFootnote = $('#eventFormFootnote');
     const communityFootnote = $('#communityFormFootnote');
-    if (eventFootnote) eventFootnote.textContent = t(planType === 'personal'
-      ? 'eventFormPrivateFootnote' : 'eventFormActivityFootnote');
+    const footnoteKey = planType === 'personal'
+      ? 'eventFormPrivateFootnote'
+      : planType === 'companion' ? 'eventFormCompanionFootnote' : 'eventFormActivityFootnote';
+    if (eventFootnote) eventFootnote.textContent = t(footnoteKey);
     if (communityFootnote) communityFootnote.textContent = isSignedIn() ? t('communityFormSharedFootnote') : t('communityFormLocalFootnote');
     const communityNote = $('#communityFootnote');
     if (communityNote) {
@@ -1069,10 +1151,21 @@
   function mergeWorkspaceIntoState(workspace) {
     const deviceState = JSON.parse(JSON.stringify(localState || readState()));
     const memberships = new Map((workspace.memberships || []).map((membership) => [membership.community_id, membership]));
-    const counts = new Map((workspace.interestCounts || []).map((item) => [item.plan_id, {
-      going: Number(item.going_count || 0),
-      together: Number(item.together_count || 0),
-    }]));
+    const counts = new Map((workspace.interestCounts || []).map((item) => {
+      const type = item.event_type || 'plan';
+      const id = item.event_id || item.plan_id;
+      return [`${type}:${id}`, {
+        going: Number(item.going_count || 0),
+        together: Number(item.together_count || 0),
+        total: Number(item.total_count || 0),
+      }];
+    }));
+    const companionRows = new Map();
+    (workspace.companions || []).forEach((item) => {
+      const key = `${item.event_type}:${item.event_id}`;
+      if (!companionRows.has(key)) companionRows.set(key, []);
+      companionRows.get(key).push(item);
+    });
     const role = account.profile?.role || 'member';
     const communities = (workspace.communities || []).map((row) => {
       const membership = memberships.get(row.id);
@@ -1093,36 +1186,71 @@
       };
     });
     const communityMap = new Map(communities.map((community) => [community.id, community]));
-    const responses = new Map((workspace.rsvps || []).map((rsvp) => [rsvp.plan_id, rsvp.intent]));
-    const events = (workspace.plans || []).map((row) => ({
-      id: row.id,
-      communityId: row.community_id,
-      title: row.title,
-      startsAt: row.starts_at || '',
-      location: row.location || '',
-      description: row.description || '',
-      sourceUrl: row.source_url || '',
-      intent: responses.get(row.id) || '',
-      interestCounts: counts.get(row.id) || null,
-      cloud: true,
-      canManage: Boolean(communityMap.get(row.community_id)?.canManage),
-      created_by: row.created_by,
-    }));
-    const personalPlans = (workspace.personalPlans || []).map((row) => ({
-      id: row.id,
-      userId: row.user_id,
-      title: row.title,
-      startsAt: row.starts_at || '',
-      location: row.location || '',
-      description: row.description || '',
-      sourceUrl: row.source_url || '',
-      personal: true,
-      cloud: true,
-    }));
+    const responses = new Map((workspace.rsvps || []).map((rsvp) => [rsvp.plan_id, rsvp]));
+    const companionResponses = new Map((workspace.companionRsvps || []).map((rsvp) => [rsvp.plan_id, rsvp]));
+    const myCompanionPlans = new Set(workspace.myCompanionPlanIds || []);
+    const events = (workspace.plans || []).map((row) => {
+      const response = responses.get(row.id);
+      return {
+        id: row.id,
+        communityId: row.community_id,
+        title: row.title,
+        startsAt: row.starts_at || '',
+        location: row.location || '',
+        description: row.description || '',
+        sourceUrl: row.source_url || '',
+        intent: response?.intent || '',
+        companionVisible: response?.companion_visible !== false,
+        interestCounts: counts.get(`plan:${row.id}`) || null,
+        companions: companionRows.get(`plan:${row.id}`) || [],
+        cloud: true,
+        canManage: Boolean(communityMap.get(row.community_id)?.canManage),
+        created_by: row.created_by,
+      };
+    });
+    const companionEvents = (workspace.companionPlans || []).map((row) => {
+      const response = companionResponses.get(row.id);
+      return {
+        id: row.id,
+        title: row.title,
+        startsAt: row.starts_at || '',
+        location: row.location || '',
+        description: row.description || '',
+        sourceUrl: row.source_url || '',
+        intent: response?.intent || '',
+        companionVisible: response?.companion_visible !== false,
+        interestCounts: counts.get(`companion:${row.id}`) || null,
+        companions: companionRows.get(`companion:${row.id}`) || [],
+        companionActivity: true,
+        cloud: true,
+        canManage: myCompanionPlans.has(row.id),
+      };
+    });
+    const publicCountsByUrl = new Map();
+    [...events, ...companionEvents].forEach((event) => {
+      const key = eventLinks.normalizeEventUrl(event.sourceUrl);
+      if (key && event.interestCounts) publicCountsByUrl.set(key, event.interestCounts);
+    });
+    const personalPlans = (workspace.personalPlans || []).map((row) => {
+      const sourceUrl = row.source_url || '';
+      return {
+        id: row.id,
+        userId: row.user_id,
+        title: row.title,
+        startsAt: row.starts_at || '',
+        location: row.location || '',
+        description: row.description || '',
+        sourceUrl,
+        companionVisible: row.companion_visible !== false,
+        interestCounts: publicCountsByUrl.get(eventLinks.normalizeEventUrl(sourceUrl)) || null,
+        personal: true,
+        cloud: true,
+      };
+    });
     state = {
       version: 1,
       communities: [...deviceState.communities, ...communities],
-      events: [...deviceState.events, ...events, ...personalPlans],
+      events: [...deviceState.events, ...events, ...companionEvents, ...personalPlans],
     };
   }
 
@@ -1568,14 +1696,20 @@
         else openAccountDialog('responseRequiresAccount');
         return;
       }
-      const community = getCommunity(event.communityId);
-      if (!community?.joined) {
-        showToast(t('joinCommunityToRespond', { name: communityValue(community, 'name') || t('sampleCommunityFallback') }));
-        switchView('communities');
-        return;
+      if (!event.companionActivity) {
+        const community = getCommunity(event.communityId);
+        if (!community?.joined) {
+          showToast(t('joinCommunityToRespond', { name: communityValue(community, 'name') || t('sampleCommunityFallback') }));
+          switchView('communities');
+          return;
+        }
       }
       try {
-        await backend.saveRsvp(event.id, account.user.id, nextIntent);
+        if (event.companionActivity) {
+          await backend.saveCompanionRsvp(event.id, account.user.id, nextIntent, event.companionVisible !== false);
+        } else {
+          await backend.saveRsvp(event.id, account.user.id, nextIntent, event.companionVisible !== false);
+        }
         await refreshAccountWorkspace(await backend.getSession());
         showToast(nextIntent ? t('cloudResponseSaved') : t('responseRemovedToast'));
       } catch (error) {
@@ -1589,6 +1723,37 @@
     showToast(account.user && event.sample
       ? t('sampleResponseLocal')
       : event.intent ? t(intent === 'going' ? 'goingToast' : 'togetherToast') : t('responseRemovedToast'));
+  }
+
+  async function setCompanionVisibility(eventId, visible) {
+    const event = state.events.find((item) => item.id === eventId);
+    if (!event || !isSignedIn()) return;
+    if (event.personal && event.userId !== account.user.id) return;
+    if (event.cloud && !event.personal && !event.intent) return;
+    const previousVisible = event.companionVisible !== false;
+    const nextVisible = Boolean(visible);
+    event.companionVisible = nextVisible;
+    try {
+      if (event.personal) {
+        await backend.setPersonalPlanCompanionVisibility(event.id, nextVisible);
+        await refreshAccountWorkspace(await backend.getSession());
+      } else if (event.cloud) {
+        if (event.companionActivity) {
+          await backend.setCompanionRsvpVisibility(event.id, account.user.id, nextVisible);
+        } else {
+          await backend.setPlanCompanionVisibility(event.id, account.user.id, nextVisible);
+        }
+        await refreshAccountWorkspace(await backend.getSession());
+      } else {
+        saveState();
+        render();
+      }
+      showToast(t('companionVisibilitySaved'));
+    } catch (error) {
+      event.companionVisible = previousVisible;
+      showToast(t(accountErrorKey(error)));
+      render();
+    }
   }
 
   async function toggleCommunity(id) {
@@ -1641,9 +1806,15 @@
         return;
       }
       try {
-        await backend.deletePlan(event.id);
-        await refreshAccountWorkspace(await backend.getSession());
-        showToast(t('cloudPlanDeleted'));
+        if (event.companionActivity) {
+          await backend.deleteCompanionPlan(event.id);
+          await refreshAccountWorkspace(await backend.getSession());
+          showToast(t('companionPlanDeletedToast'));
+        } else {
+          await backend.deletePlan(event.id);
+          await refreshAccountWorkspace(await backend.getSession());
+          showToast(t('cloudPlanDeleted'));
+        }
       } catch (error) {
         showToast(t(accountErrorKey(error)));
       }
@@ -1717,7 +1888,7 @@
     } finally {
       isReadingEventLink = false;
       button.removeAttribute('aria-busy');
-      button.disabled = planType !== 'activity' || !input.value.trim();
+      button.disabled = !input.value.trim();
     }
   }
 
@@ -1728,7 +1899,9 @@
       return;
     }
     const dialog = $('#eventDialog');
-    planType = communitiesForPlanCreation().length ? 'activity' : 'personal';
+    // Keep plan creation private by default; public publishing requires an explicit choice.
+    planType = 'personal';
+    $('#planCompanionVisibility').checked = true;
     syncPlanTypeUI();
     dialog.showModal();
     $('#eventTitle').focus();
@@ -1818,6 +1991,12 @@
         syncPlanTypeUI();
       }
     });
+    $('#planTypeCompanion').addEventListener('change', (event) => {
+      if (event.currentTarget.checked && !event.currentTarget.disabled) {
+        planType = 'companion';
+        syncPlanTypeUI();
+      }
+    });
     $('#planTypeActivity').addEventListener('change', (event) => {
       if (event.currentTarget.checked && !event.currentTarget.disabled) {
         planType = 'activity';
@@ -1860,8 +2039,8 @@
       }
       const form = new FormData(submittedForm);
       const selectedType = String(form.get('planType') || planType);
-      if (!['personal', 'activity'].includes(selectedType)) return;
-      const sourceUrlText = selectedType === 'activity' ? String(form.get('sourceUrl') || '').trim() : '';
+      if (!['personal', 'companion', 'activity'].includes(selectedType)) return;
+      const sourceUrlText = String(form.get('sourceUrl') || '').trim();
       const sourceUrl = sourceUrlText ? safeEventUrl(sourceUrlText) : null;
       if (sourceUrlText && !sourceUrl) {
         setLinkImportStatus('eventLinkInvalid', {}, 'error');
@@ -1884,10 +2063,19 @@
         location: String(form.get('location') || '').trim(),
         description: String(form.get('description') || '').trim(),
         sourceUrl: sourceUrl?.href || '',
+        companionVisible: form.get('companionVisible') === 'on',
       };
       if (selectedType === 'personal') {
         try {
           await backend.createPersonalPlan(plan, account.user.id);
+          await refreshAccountWorkspace(await backend.getSession());
+        } catch (error) {
+          showToast(t(accountErrorKey(error)));
+          return;
+        }
+      } else if (selectedType === 'companion') {
+        try {
+          await backend.createCompanionPlan(plan, account.user.id);
           await refreshAccountWorkspace(await backend.getSession());
         } catch (error) {
           showToast(t(accountErrorKey(error)));
@@ -1922,7 +2110,9 @@
       $('#readEventLink').disabled = true;
       $('#eventDialog').close();
       render();
-      showToast(t(selectedType === 'personal' ? 'privatePlanCreatedToast' : 'cloudPlanCreated'));
+      showToast(t(selectedType === 'personal'
+        ? 'privatePlanCreatedToast'
+        : selectedType === 'companion' ? 'companionPlanCreatedToast' : 'cloudPlanCreated'));
     });
 
     $('#communityForm').addEventListener('submit', async (event) => {
