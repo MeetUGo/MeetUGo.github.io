@@ -8,7 +8,7 @@
 - Authentication: open email/password signup with email confirmation; phone and social providers are not enabled.
 - Redirect allowlist: `https://meetugo.vercel.app/**`, the current branch preview alias, local testing on port `4175`, and this session's exact Arena preview origin. Remove the temporary Arena origin when it is no longer needed.
 - The project currently reports a six-character password minimum while the UI requires eight. The client-side check is not a server security boundary; raise Supabase Auth's password minimum to eight before the pilot.
-- The account/role migration, public-visibility hardening, and `private_personal_plans` (`20261221115451`) are applied. The cross-type companion-intentions migration [`migrations/20261221133000_cross_type_activity_intentions.sql`](migrations/20261221133000_cross_type_activity_intentions.sql) is a draft and has not been applied; the new companion UI/RPC requires its schema and privacy review first. Sources: [`migrations/20261221093037_meetugo_accounts_roles.sql`](migrations/20261221093037_meetugo_accounts_roles.sql), [`migrations/20261221094728_public_communities_only.sql`](migrations/20261221094728_public_communities_only.sql), and [`migrations/20261221115451_private_personal_plans.sql`](migrations/20261221115451_private_personal_plans.sql).
+- The account/role migration, public-visibility hardening, `private_personal_plans` (`20261221115451`), and cross-type companion-intentions migration (`20261221131049`) are applied. The production app at `https://meetugo.vercel.app` includes the matching UI/RPC calls. Sources: [`migrations/20261221093037_meetugo_accounts_roles.sql`](migrations/20261221093037_meetugo_accounts_roles.sql), [`migrations/20261221094728_public_communities_only.sql`](migrations/20261221094728_public_communities_only.sql), [`migrations/20261221115451_private_personal_plans.sql`](migrations/20261221115451_private_personal_plans.sql), and [`migrations/20261221131049_cross_type_activity_intentions.sql`](migrations/20261221131049_cross_type_activity_intentions.sql).
 
 The frontend config in `app/supabase-config.js` includes the project URL and a **publishable** key. This key is intended to be visible in browser code. Access control depends on the database policies in the migration. A Supabase service-role/secret key must never be copied into the app, Git, or a client-side environment variable.
 
@@ -16,9 +16,9 @@ The frontend config in `app/supabase-config.js` includes the project URL and a *
 
 ## Role model / 權限設計
 
-The privacy rules below describe the target schema after `20261221133000_cross_type_activity_intentions.sql` is reviewed and applied. Until then, the live database retains the earlier policy that lets community managers/admins read individual organizer-activity RSVP rows, and the companion tables/RPCs do not exist. Do not rely on the new participant-privacy guarantees in the deployed app yet.
+The privacy rules below are active in the live schema after migration `20261221131049_cross_type_activity_intentions.sql`. Direct table reads are owner-only for individual RSVP rows; aggregate counts and participant details use separate RPCs with distinct access rules. The matching app is deployed to `https://meetugo.vercel.app` (Vercel deployment `dpl_BcjvrLmZpXTX5Meo7adtknPvYDn9`); browser end-to-end behavior still needs user testing.
 
-以下權限描述的是審查並套用 `20261221133000_cross_type_activity_intentions.sql` 後的目標 schema。在此之前，線上資料庫仍沿用舊政策，社群管理者／管理員可讀取主辦活動的個別 RSVP，且揪伴資料表／RPC 尚不存在；目前部署版本尚未具備新同行者隱私保證。
+以下權限已透過 `20261221131049_cross_type_activity_intentions.sql` 套用至線上 schema。個別 RSVP 資料表僅允許擁有者直接讀取；聚合人數與同行者資料分別使用存取規則不同的 RPC。相應 App 已部署至 `https://meetugo.vercel.app`（Vercel deployment `dpl_BcjvrLmZpXTX5Meo7adtknPvYDn9`）；瀏覽器端對端行為仍待實際試用。
 
 - **Member / 一般會員:** can create private personal plans, publish public member activities to find companions, read/join public communities, save/remove their own responses, and request organizer access. Every new plan requires sign-in.
 - **Organizer / 主辦人:** has member permissions and can manage public communities/activities they created or are assigned to organize. Organizer status alone does not expose participant identities or private-plan details.
@@ -78,7 +78,7 @@ where id = 'REPLACE_WITH_THE_CONFIRMED_OWNER_USER_UUID'::uuid
 - Open signup is enabled and CAPTCHA/spam challenges are currently off. Keep the preview test-only and review abuse controls before wider access.
 - Do not use real attendee or sensitive personal data yet. The app does not currently provide self-serve account deletion/export, private invitations, chat, or full moderation/audit tools.
 - Verify guest/member/organizer/admin read and write boundaries with separate test accounts before widening access.
-- Vercel's current preview may require project membership. Do not describe it as a public or production launch until deployment protection and target are independently verified.
+- The production deployment is READY/PROMOTED, but Vercel SSO protection remains enabled for non-custom `.vercel.app` domains. Confirm authorized tester access before sharing; do not describe this test Alpha as a public launch.
 
 - 電子郵件確認保持啟用。Supabase 預設寄信可能只允許測試收件者且寄送量有限；公開試用前請設定專案專用 SMTP。目前開放註冊未啟用 CAPTCHA／防垃圾註冊挑戰，擴大存取前請先檢視濫用防護。
 - 目前請勿使用真實參加者或敏感個資。App 尚未提供自助刪除／匯出帳號、私人邀請、聊天或完整內容管理／稽核工具。

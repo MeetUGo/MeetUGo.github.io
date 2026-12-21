@@ -1,8 +1,8 @@
 # MeetUGo Alpha 0.2 / MeetUGo Alpha 0.2
 
-This is the runnable product build, separate from the static bilingual project overview and proposal archive. The Supabase project has the account/role and owner-only personal-plan schema applied. The cross-type companion-intentions migration is still a local draft and has not been applied; the new companion UI/RPC is not database-compatible until that migration is reviewed and applied. Browser sign-up, email delivery, and end-to-end permissions have not yet been tested. The current branch changes are not deployed; the live Vercel app is an older revision. This is a test Alpha—not a production launch.
+This is the runnable product build, separate from the static bilingual project overview and proposal archive. The dedicated Supabase project has the account/role, owner-only personal-plan, and cross-type companion-intentions schema applied (migration version `20261221131049`). The updated app is deployed to the production alias `https://meetugo.vercel.app` (Vercel deployment `dpl_BcjvrLmZpXTX5Meo7adtknPvYDn9`, commit `af9bd67`). Browser sign-up, email delivery, and full end-to-end permissions still need testing. Vercel SSO protection remains enabled for non-custom domains. This is a test Alpha—not a formal launch.
 
-這是獨立於雙語介紹網站與提案資料的可執行產品版本。Supabase 專案已套用帳號／角色及僅擁有者可讀的私人行程 schema；跨類型同行意願 migration 仍是尚未套用的本機草稿，因此在審查並套用前，新同行 UI／RPC 尚未與資料庫相容。瀏覽器註冊、郵件寄送及端對端權限尚未測試；本分支修改尚未部署，線上 Vercel App 仍是舊版本。這是測試 Alpha，並非正式上線。
+這是獨立於雙語介紹網站與提案資料的可執行產品版本。專用 Supabase 專案已套用帳號／角色、僅擁有者可讀的私人行程，以及跨類型同行意願 schema（migration 版本 `20261221131049`）。更新版 App 已部署至正式 alias `https://meetugo.vercel.app`（Vercel deployment `dpl_BcjvrLmZpXTX5Meo7adtknPvYDn9`，commit `af9bd67`）。瀏覽器註冊、郵件寄送及完整端對端權限仍待測試。非自訂網域仍啟用 Vercel SSO 保護。這是測試 Alpha，並非正式發布。
 
 ## Local run / 本機執行
 
@@ -18,9 +18,9 @@ Open `http://localhost:4175/`. The app uses no local build step. Sign-in loads t
 
 ## Implemented in this branch / 本分支已整合（尚未端對端驗證）
 
-The existing account and personal-plan flows use the configured schema. Cross-type matching, companion activities, visibility controls, and their RPCs are wired in the frontend and a local migration draft, but that migration is not applied and none of these new database flows have been browser-verified.
+The cross-type matching, companion activities, visibility controls, and RPCs are included in the deployed app, and their Supabase migration is applied. The complete browser flows have not been end-to-end verified yet; use test data and share any issues you find.
 
-既有帳號及私人行程流程使用已套用的 schema。跨類型連結比對、揪伴活動、可見性設定與 RPC 已接入前端及本機 migration 草稿，但 migration 尚未套用，新的資料庫流程也尚未透過瀏覽器驗證。
+跨類型連結比對、揪伴活動、可見性設定與 RPC 已包含於部署版本，Supabase migration 也已套用。完整瀏覽器流程尚未端對端驗證；請先使用測試資料，並回報實際使用時發現的問題。
 
 - Email/password sign-up, email confirmation, sign-in, password reset, and sign-out. New accounts start as **members**.
 - Every plan requires sign-in. The creation form defaults to a private plan; publishing is an explicit choice. Members can create private personal plans or public member activities, join public communities, and respond to activities. Publishing a community-hosted activity still requires organizer access.
@@ -61,7 +61,7 @@ Role checks are enforced by Postgres Row Level Security (RLS), not just by hidin
 - Email confirmation is enabled. The default Supabase email sender may be rate-limited or restricted; configure dependable SMTP before inviting a wider group. Open signup currently has no CAPTCHA/spam challenge, so keep this preview test-only and review abuse controls before wider access.
 - The current Auth configuration reports a six-character password minimum while the UI requires eight. The browser check is not a security boundary; raise the server-side minimum to eight in Supabase Auth settings and verify it before a pilot.
 - The initial administrator is assigned manually. Account deletion/export, private-community invitations, chat, notifications, and a full moderation workflow are not implemented. Do not enter sensitive or real attendee data.
-- Vercel preview access may be restricted by project settings. A READY deployment does not imply that the preview is public or production-promoted.
+- The production deployment is READY/PROMOTED at `https://meetugo.vercel.app`; non-custom `.vercel.app` domains remain protected by Vercel SSO, so authorized access may be required. This test Alpha is not a public launch.
 - Event-page metadata is requested directly by the browser; providers may block cross-origin requests. Verify all imported details and purchase tickets only on the provider’s site.
 
 - 已登入帳號、私人行程、公開會員／社群活動、成員資料與回應使用新加坡區域的 Supabase 專案（`ap-southeast-1`）。訪客不可建立行程；本機示範內容仍使用瀏覽器 Local Storage。
@@ -71,7 +71,7 @@ Role checks are enforced by Postgres Row Level Security (RLS), not just by hidin
 - 已啟用電子郵件確認。Supabase 預設寄信可能受頻率或收件人限制；邀請更多人前應設定穩定的 SMTP。目前開放註冊尚未啟用 CAPTCHA／防垃圾註冊挑戰，擴大存取前請先檢視濫用防護，並僅將此預覽用於測試。
 - 目前 Supabase Auth 回報的密碼最低長度為 6 字元，而介面要求 8 字元。前端檢查不能取代伺服器政策；試用前須在 Supabase Auth 設定伺服器端至少 8 字元並驗證。
 - 第一位管理員需手動設定。目前尚未提供帳號刪除／匯出、私人社群邀請、聊天、通知與完整內容管理流程。請勿輸入敏感或真實參加者資料。
-- Vercel 預覽版可能受專案存取設定限制；部署狀態 READY 不代表公開可訪或已升版正式環境。
+- 正式 deployment 已在 `https://meetugo.vercel.app` 設為 READY／PROMOTED；非自訂 `.vercel.app` 網域仍受 Vercel SSO 保護，可能需要授權存取。這是測試 Alpha，並非公開發布。
 - 活動頁 metadata 由瀏覽器直接請求，來源平台可能封鎖跨網域讀取。請再次核對帶入資訊，並只在來源平台購票。
 
 ## Backend and role migration / 後端與權限 migration
