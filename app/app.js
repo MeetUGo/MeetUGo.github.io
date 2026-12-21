@@ -15,7 +15,7 @@
       alphaNotice: 'Your data is stored only in this browser. There are no accounts or cross-device sync yet. Try the sample data first, and avoid entering sensitive personal information.',
       dismissNotice: 'Dismiss notice', heroKicker: 'Good plans are better together',
       heroTitleFirst: 'Turn “I want to go”', heroTitleSecond: 'into “let’s go together.”',
-      heroDescription: 'Follow communities you care about, organize plans in one place, and make it easier for others to show they want to join.',
+      heroDescription: 'Bring an event link from a ticketing site, organize who wants to go with your community, and keep ticket purchases on the original platform.',
       productDirectionLabel: 'MeetUGo product direction', productOriginTitle: 'THE IDEA BEHIND MEETUGO',
       productOriginLine1: 'Not more events,', productOriginLine2: 'more people to go with.', projectAbout: 'About MeetUGo',
       summaryLabel: 'My summary', upcomingPlans: 'Upcoming plans', upcomingSoon: 'Coming up',
@@ -29,8 +29,20 @@
       createCommunity: 'Create a community', communityFootnote: 'Membership is stored only in this browser. Accounts, invitations, and cloud sync are planned for a later stage.',
       footerProjectIntro: 'MeetUGo project overview ↗', footerDisclaimer: 'Alpha 0.1 · Sample data is not a real event or RSVP', footerProgress: 'View the build log',
       eventDialogKicker: 'MAKE A PLAN', eventDialogTitle: 'Create a shared plan', closeDialog: 'Close dialog',
-      eventDialogCopy: 'Add the details so your community knows what you have in mind.', planName: 'Plan name',
-      planNamePlaceholder: 'For example: Saturday bookshop visit', communityLabel: 'Community', dateTimeLabel: 'Date and time',
+      eventDialogCopy: 'Start with an event link. We’ll prefill public details when the source allows it; ticketing stays on the original platform.',
+      eventLinkLabel: 'Event page or ticket link (optional)', eventLinkPlaceholder: 'Paste an event page URL', readEventLink: 'Read details',
+      eventLinkHint: 'Paste a Luma, Eventbrite, KKTIX, Accupass or other event link. We fill details visible in the URL; “Read details” tries public page metadata for selected platforms via a direct browser request. There is no MeetUGo backend, and the source may block access. Tickets stay there.',
+      eventLinkReading: 'Checking public event details…',
+      eventLinkDetected: 'Recognized {provider}. Filled details visible in the URL; select “Read details” to try the public page.',
+      eventLinkDetectedUnknown: 'Link added. We filled what we could infer from the URL; public-page reading is only available for selected platforms.',
+      eventLinkImported: 'Imported available details from {provider}. Please review them below; tickets stay on {provider}.',
+      eventLinkPartial: 'Recognized {provider}. The page limits browser access, so we filled what the link reveals. Please review what is missing.',
+      eventLinkUnsupported: 'The link stays with this draft. Page import is not supported for {provider} yet; we filled what the URL reveals.',
+      eventLinkInvalid: 'Enter a valid event link beginning with http:// or https://.',
+      eventLinkReadFailed: 'Could not read the event page. The link stays in this draft; please add only what is missing.',
+      eventLinkSource: 'View event and tickets on {provider}', eventLinkSourceGeneric: 'View event and tickets on original site',
+      planName: 'Plan name', planNamePlaceholder: 'For example: Saturday bookshop visit', communityLabel: 'Community', dateTimeLabel: 'Date and time (optional)',
+      dateTbd: 'Date not listed', dateTbdShort: 'TBD',
       locationLabel: 'Location or meeting point', locationPlaceholder: 'For example: District 1; meeting point to be confirmed',
       descriptionLabel: 'More details', eventDescriptionPlaceholder: 'What would you like to do? Anything to bring?',
       cancel: 'Cancel', eventFormFootnote: 'This plan appears only in the browser where it was created. It is not shared with other users.',
@@ -79,7 +91,7 @@
       alphaNotice: '目前資料只儲存在這個瀏覽器，尚未支援帳號或跨裝置同步。請先用示範資料體驗流程，勿輸入敏感個資。',
       dismissNotice: '收起提醒', heroKicker: '社群裡的計畫，不必一個人去',
       heroTitleFirst: '把「想去」', heroTitleSecond: '變成「一起出發」。',
-      heroDescription: '追蹤你在乎的社群，把計畫整理在一起，也讓同行意願更容易被看見。',
+      heroDescription: '貼上既有活動或票務連結，在社群裡約同行、整理意願；購票仍回到原平台完成。',
       productDirectionLabel: 'MeetUGo 產品方向', productOriginTitle: 'MEETUGO 的起點',
       productOriginLine1: '不是更多活動，', productOriginLine2: '而是有人陪你去。', projectAbout: '認識 MeetUGo',
       summaryLabel: '我的摘要', upcomingPlans: '接下來的計畫', upcomingSoon: '即將到來',
@@ -93,8 +105,20 @@
       createCommunity: '建立社群', communityFootnote: '社群加入狀態目前只保存在此瀏覽器。下一階段會加入帳號、邀請與雲端同步。',
       footerProjectIntro: 'MeetUGo 項目介紹 ↗', footerDisclaimer: 'Alpha 0.1 · 示範資料不代表真實活動或報名', footerProgress: '查看開發紀錄',
       eventDialogKicker: '建立同行計畫', eventDialogTitle: '建立同行計畫', closeDialog: '關閉',
-      eventDialogCopy: '先把活動資訊整理好，社群成員就能知道你想約什麼。', planName: '計畫名稱',
-      planNamePlaceholder: '例如：週六一起去逛書店', communityLabel: '所屬社群', dateTimeLabel: '日期與時間',
+      eventDialogCopy: '先貼上既有活動連結；來源允許時會帶入公開資訊，購票仍留在原票務平台。',
+      eventLinkLabel: '活動頁或票務連結（選填）', eventLinkPlaceholder: '貼上活動頁網址', readEventLink: '讀取詳情',
+      eventLinkHint: '可貼 Luma、Eventbrite、KKTIX、Accupass 或其他活動連結，網址可辨識的資訊會先帶入；「讀取詳情」只會對部分平台由瀏覽器直接請求公開頁面資料，不經 MeetUGo 後端，且可能被來源封鎖。購票仍在原平台完成。',
+      eventLinkReading: '正在讀取公開活動資訊…',
+      eventLinkDetected: '已辨識 {provider}，並帶入網址中可辨識的資訊；按「讀取詳情」可再嘗試讀取公開活動頁。',
+      eventLinkDetectedUnknown: '已加入連結並帶入網址可辨識資訊；目前只支援部分平台讀取公開頁面。',
+      eventLinkImported: '已從 {provider} 帶入可讀取的資料，請檢查下方欄位；購票仍在 {provider} 完成。',
+      eventLinkPartial: '已辨識 {provider}。該頁限制瀏覽器讀取，目前先從網址帶入可辨識資料，請檢查並補上缺項。',
+      eventLinkUnsupported: '連結會保留在這份草稿；目前尚未支援自動讀取 {provider}，已先帶入網址可辨識的資訊。',
+      eventLinkInvalid: '請輸入以 http:// 或 https:// 開頭的有效活動連結。',
+      eventLinkReadFailed: '目前無法讀取活動頁；連結仍會保留在這份草稿，只需補上尚缺的資訊。',
+      eventLinkSource: '前往 {provider} 查看活動／票務', eventLinkSourceGeneric: '前往原網站查看活動／票務',
+      planName: '計畫名稱', planNamePlaceholder: '例如：週六一起去逛書店', communityLabel: '所屬社群', dateTimeLabel: '日期與時間（選填）',
+      dateTbd: '未提供日期', dateTbdShort: '待確認',
       locationLabel: '地點或集合點', locationPlaceholder: '例如：第一郡，集合點稍後確認',
       descriptionLabel: '補充說明', eventDescriptionPlaceholder: '想做什麼、需要帶什麼？',
       cancel: '取消', eventFormFootnote: '此計畫只會出現在建立它的瀏覽器；尚未分享給其他使用者。',
@@ -142,7 +166,7 @@
       alphaNotice: 'Dữ liệu chỉ được lưu trong trình duyệt này. Hiện chưa có tài khoản hoặc đồng bộ giữa các thiết bị. Hãy thử dữ liệu mẫu trước và tránh nhập thông tin cá nhân nhạy cảm.',
       dismissNotice: 'Ẩn thông báo', heroKicker: 'Kế hoạch vui hơn khi có bạn đồng hành',
       heroTitleFirst: 'Biến “muốn đi”', heroTitleSecond: 'thành “cùng nhau lên đường.”',
-      heroDescription: 'Theo dõi những cộng đồng bạn quan tâm, sắp xếp kế hoạch ở một nơi và giúp mọi người dễ thể hiện mong muốn tham gia.',
+      heroDescription: 'Dán liên kết sự kiện có sẵn, rủ cộng đồng đi cùng và ghi nhận mong muốn tham gia; vé vẫn được mua trên nền tảng gốc.',
       productDirectionLabel: 'Định hướng sản phẩm MeetUGo', productOriginTitle: 'Ý TƯỞNG CỦA MEETUGO',
       productOriginLine1: 'Không cần thêm sự kiện,', productOriginLine2: 'chỉ cần thêm bạn đồng hành.', projectAbout: 'Giới thiệu MeetUGo',
       summaryLabel: 'Tổng quan của tôi', upcomingPlans: 'Kế hoạch sắp tới', upcomingSoon: 'Sắp diễn ra',
@@ -156,8 +180,20 @@
       createCommunity: 'Tạo cộng đồng', communityFootnote: 'Trạng thái tham gia chỉ được lưu trong trình duyệt này. Tài khoản, lời mời và đồng bộ đám mây sẽ được xem xét ở giai đoạn sau.',
       footerProjectIntro: 'Tổng quan dự án MeetUGo ↗', footerDisclaimer: 'Alpha 0.1 · Dữ liệu mẫu không phải sự kiện hay đăng ký thật', footerProgress: 'Xem nhật ký phát triển',
       eventDialogKicker: 'LÊN KẾ HOẠCH', eventDialogTitle: 'Tạo kế hoạch cùng nhau', closeDialog: 'Đóng hộp thoại',
-      eventDialogCopy: 'Thêm thông tin để mọi người trong cộng đồng biết bạn đang dự định làm gì.', planName: 'Tên kế hoạch',
-      planNamePlaceholder: 'Ví dụ: Thứ Bảy cùng ghé hiệu sách', communityLabel: 'Cộng đồng', dateTimeLabel: 'Ngày và giờ',
+      eventDialogCopy: 'Bắt đầu bằng liên kết sự kiện. Ứng dụng sẽ điền thông tin công khai nếu trang nguồn cho phép; việc mua vé vẫn ở nền tảng gốc.',
+      eventLinkLabel: 'Liên kết sự kiện hoặc vé (không bắt buộc)', eventLinkPlaceholder: 'Dán liên kết trang sự kiện', readEventLink: 'Đọc chi tiết',
+      eventLinkHint: 'Dán liên kết Luma, Eventbrite, KKTIX, Accupass hoặc nền tảng khác để điền thông tin có trong URL. “Đọc chi tiết” chỉ thử đọc metadata công khai của một số nền tảng bằng yêu cầu trực tiếp từ trình duyệt, không qua backend MeetUGo; trang nguồn có thể chặn. Vé vẫn ở nền tảng gốc.',
+      eventLinkReading: 'Đang kiểm tra thông tin sự kiện công khai…',
+      eventLinkDetected: 'Đã nhận diện {provider} và điền thông tin trong URL; chọn “Đọc chi tiết” để thử đọc trang công khai.',
+      eventLinkDetectedUnknown: 'Đã thêm liên kết và điền thông tin có thể suy ra từ URL; chỉ hỗ trợ đọc trang công khai của một số nền tảng.',
+      eventLinkImported: 'Đã nhập thông tin có thể đọc từ {provider}. Hãy kiểm tra các trường bên dưới; vé vẫn được bán trên {provider}.',
+      eventLinkPartial: 'Đã nhận diện {provider}. Trang giới hạn quyền truy cập từ trình duyệt nên chỉ điền được thông tin trong liên kết. Hãy kiểm tra và bổ sung phần còn thiếu.',
+      eventLinkUnsupported: 'Liên kết sẽ được giữ trong bản nháp. Chưa hỗ trợ đọc trang {provider}; ứng dụng đã điền thông tin có thể suy ra từ URL.',
+      eventLinkInvalid: 'Vui lòng nhập liên kết sự kiện hợp lệ bắt đầu bằng http:// hoặc https://.',
+      eventLinkReadFailed: 'Không thể đọc trang sự kiện lúc này. Liên kết vẫn nằm trong bản nháp; chỉ cần bổ sung thông tin còn thiếu.',
+      eventLinkSource: 'Xem sự kiện và vé trên {provider}', eventLinkSourceGeneric: 'Xem sự kiện và vé trên trang gốc',
+      planName: 'Tên kế hoạch', planNamePlaceholder: 'Ví dụ: Thứ Bảy cùng ghé hiệu sách', communityLabel: 'Cộng đồng', dateTimeLabel: 'Ngày và giờ (không bắt buộc)',
+      dateTbd: 'Chưa có ngày', dateTbdShort: 'Chưa rõ',
       locationLabel: 'Địa điểm hoặc điểm hẹn', locationPlaceholder: 'Ví dụ: Quận 1; sẽ xác nhận điểm hẹn sau',
       descriptionLabel: 'Thông tin thêm', eventDescriptionPlaceholder: 'Bạn muốn làm gì? Cần mang theo gì không?',
       cancel: 'Hủy', eventFormFootnote: 'Kế hoạch chỉ xuất hiện trong trình duyệt đã tạo. Kế hoạch chưa được chia sẻ với người dùng khác.',
@@ -213,6 +249,9 @@
   let language = i18n.initial();
   let activeFilter = 'all';
   let toastTimeout;
+  let isReadingEventLink = false;
+  let linkImportStatusCopy = null;
+  const autoPrefilled = {};
 
   const t = (key, values = {}) => {
     let message = copy[language][key] ?? copy.en[key] ?? key;
@@ -269,6 +308,191 @@
     }[character]));
   }
 
+  const EVENT_PROVIDERS = [
+    { label: 'Luma', domains: ['lu.ma', 'luma.com'] },
+    { label: 'Eventbrite', domains: ['eventbrite.com', 'eventbrite.co.uk', 'eventbrite.com.au', 'eventbrite.ca', 'eventbrite.sg', 'eventbrite.vn'] },
+    { label: 'KKTIX', domains: ['kktix.cc', 'kktix.com'] },
+    { label: 'Accupass', domains: ['accupass.com'] },
+    { label: 'Ticketbox', domains: ['ticketbox.vn'] },
+    { label: 'Ticketmelon', domains: ['ticketmelon.com'] },
+    { label: 'Ticketmaster', domains: ['ticketmaster.com', 'ticketmaster.vn'] },
+    { label: 'Meetup', domains: ['meetup.com'] },
+    { label: 'Facebook Events', domains: ['facebook.com', 'fb.me'] },
+  ];
+
+  function safeEventUrl(value) {
+    try {
+      const url = new URL(String(value || '').trim());
+      if (!['http:', 'https:'].includes(url.protocol) || !url.hostname || url.username || url.password) return null;
+      return url;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function eventProvider(url) {
+    const hostname = url.hostname.toLowerCase();
+    const known = EVENT_PROVIDERS.find((provider) => provider.domains.some((domain) => hostname === domain || hostname.endsWith(`.${domain}`)));
+    return known ? { ...known, supported: true } : { label: hostname.replace(/^www\./, ''), supported: false };
+  }
+
+  function queryValue(url, names) {
+    for (const name of names) {
+      const value = url.searchParams.get(name);
+      if (value && value.trim()) return value.trim();
+    }
+    return '';
+  }
+
+  function tidyEventText(value, limit = 500) {
+    return String(value || '').replace(/[\u200e\u200f\u202a-\u202e]/g, '').replace(/\s+/g, ' ').trim().slice(0, limit);
+  }
+
+  function titleFromEventUrl(url, provider) {
+    const pathParts = url.pathname.split('/').filter(Boolean).map((part) => {
+      try { return decodeURIComponent(part); } catch (_) { return part; }
+    });
+    const ignored = new Set(['event', 'events', 'ticket', 'tickets', 'e', 'detail', 'details', 'listing']);
+    let slug = [...pathParts].reverse().find((part) => !ignored.has(part.toLowerCase())) || '';
+    if (provider.label === 'Eventbrite') slug = slug.replace(/-tickets?(?:-\d+)?$/i, '');
+    slug = slug.replace(/[-_](?:20\d{2}[-_]?\d{2}[-_]?\d{2})(?:[-_].*)?$/i, '');
+    slug = slug.replace(/[-_](?:\d{8,}|[a-f0-9]{8,})$/i, '');
+    slug = slug.replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!slug || /^\d+$/.test(slug)) return '';
+    return slug.replace(/^\p{L}/u, (letter) => letter.toLocaleUpperCase());
+  }
+
+  function parseEventLinkDate(value) {
+    const raw = String(value || '').trim();
+    if (!raw || /^\d{4}-\d{2}-\d{2}$/.test(raw)) return '';
+    let date;
+    if (/^\d{10,13}$/.test(raw)) {
+      const stamp = Number(raw) * (raw.length === 10 ? 1000 : 1);
+      date = new Date(stamp);
+    } else if (/\d[Tt ]\d{1,2}:\d{2}/.test(raw)) {
+      date = new Date(raw);
+    } else {
+      return '';
+    }
+    return Number.isNaN(date.getTime()) ? '' : toLocalInput(date.toISOString());
+  }
+
+  function eventDetailsFromUrl(url, provider) {
+    const title = queryValue(url, ['title', 'eventTitle', 'event_name', 'eventName', 'name']) || titleFromEventUrl(url, provider);
+    const startsAt = parseEventLinkDate(queryValue(url, ['startDate', 'start_date', 'startsAt', 'startAt', 'event_start', 'eventStart', 'start', 'datetime', 'date']));
+    const location = queryValue(url, ['location', 'venue', 'place', 'address']);
+    const description = queryValue(url, ['description', 'summary']);
+    return {
+      title: tidyEventText(title, 90),
+      startsAt,
+      location: tidyEventText(location, 120),
+      description: tidyEventText(description, 500),
+    };
+  }
+
+  function findStructuredEvent(value, matches = []) {
+    if (Array.isArray(value)) {
+      value.forEach((item) => findStructuredEvent(item, matches));
+    } else if (value && typeof value === 'object') {
+      const type = Array.isArray(value['@type']) ? value['@type'] : [value['@type']];
+      if (type.some((item) => typeof item === 'string' && /Event$/i.test(item)) && value.name) matches.push(value);
+      Object.values(value).forEach((item) => findStructuredEvent(item, matches));
+    }
+    return matches[0] || null;
+  }
+
+  function structuredLocation(location) {
+    if (!location) return '';
+    if (typeof location === 'string') return location;
+    if (Array.isArray(location)) return location.map(structuredLocation).filter(Boolean).join(' · ');
+    const address = location.address;
+    if (typeof address === 'string') return [location.name, address].filter(Boolean).join(' · ');
+    const parts = address && typeof address === 'object'
+      ? [address.streetAddress, address.addressLocality, address.addressRegion, typeof address.addressCountry === 'object' ? address.addressCountry.name : address.addressCountry]
+      : [];
+    return [location.name, ...parts].filter(Boolean).join(' · ');
+  }
+
+  function parsePublicEventPage(markup) {
+    const parsed = new DOMParser().parseFromString(markup, 'text/html');
+    const meta = (...selectors) => {
+      for (const selector of selectors) {
+        const content = parsed.querySelector(selector)?.getAttribute('content');
+        if (content && content.trim()) return content.trim();
+      }
+      return '';
+    };
+    let structured = null;
+    parsed.querySelectorAll('script[type="application/ld+json"]').forEach((script) => {
+      if (structured) return;
+      try { structured = findStructuredEvent(JSON.parse(script.textContent)); } catch (_) { /* Ignore invalid or unrelated JSON-LD. */ }
+    });
+    const pageTitle = parsed.querySelector('title')?.textContent || '';
+    const location = structuredLocation(structured?.location);
+    return {
+      title: tidyEventText(structured?.name || meta('meta[property="og:title"]', 'meta[name="twitter:title"]') || pageTitle, 90),
+      startsAt: parseEventLinkDate(structured?.startDate || meta('meta[property="event:start_time"]')),
+      location: tidyEventText(location || meta('meta[property="event:location"]'), 120),
+      description: tidyEventText(structured?.description || meta('meta[property="og:description"]', 'meta[name="description"]'), 500),
+    };
+  }
+
+  async function fetchPublicEventPage(url) {
+    if (typeof window.fetch !== 'function' || typeof window.DOMParser !== 'function') return null;
+    const controller = typeof window.AbortController === 'function' ? new window.AbortController() : null;
+    const timeout = window.setTimeout(() => controller?.abort(), 6000);
+    try {
+      const response = await window.fetch(url.href, {
+        method: 'GET',
+        mode: 'cors',
+        credentials: 'omit',
+        headers: { Accept: 'text/html,application/xhtml+xml' },
+        ...(controller ? { signal: controller.signal } : {}),
+      });
+      if (!response.ok || !/text\/html|application\/xhtml\+xml/i.test(response.headers.get('content-type') || '')) return null;
+      const contentLength = Number(response.headers.get('content-length') || 0);
+      if (contentLength > 2_000_000) return null;
+      const markup = await response.text();
+      if (markup.length > 2_000_000) return null;
+      return parsePublicEventPage(markup);
+    } catch (_) {
+      return null;
+    } finally {
+      window.clearTimeout(timeout);
+    }
+  }
+
+  function prefillEventField(id, value) {
+    const field = $(`#${id}`);
+    const previousAutoValue = autoPrefilled[id] || '';
+    if (!field) return;
+    if (!field.value.trim() || field.value === previousAutoValue) {
+      field.value = value || '';
+      autoPrefilled[id] = value || '';
+    }
+  }
+
+  function applyEventPrefill(details) {
+    prefillEventField('eventTitle', details.title);
+    prefillEventField('eventStart', details.startsAt);
+    prefillEventField('eventLocation', details.location);
+    prefillEventField('eventDescription', details.description);
+  }
+
+  function setLinkImportStatus(key = '', values = {}, state = 'info') {
+    linkImportStatusCopy = key ? { key, values, state } : null;
+    renderLinkImportStatus();
+  }
+
+  function renderLinkImportStatus() {
+    const status = $('#linkImportStatus');
+    if (!status) return;
+    const copyState = linkImportStatusCopy;
+    status.textContent = copyState ? t(copyState.key, copyState.values) : '';
+    if (copyState) status.dataset.state = copyState.state;
+    else delete status.dataset.state;
+  }
+
   function getCommunity(id) {
     return state.communities.find((community) => community.id === id);
   }
@@ -300,6 +524,7 @@
       cityInput.value = t('defaultCity');
     }
     document.title = t('appTitle');
+    renderLinkImportStatus();
   }
 
   function setLanguage(nextLanguage, persist = true) {
@@ -324,9 +549,18 @@
   function upcomingEvents() {
     const now = Date.now();
     const joined = new Set(state.communities.filter((community) => community.joined).map((community) => community.id));
+    const timestamp = (event) => event.startsAt ? Date.parse(event.startsAt) : Number.NaN;
     return state.events
-      .filter((event) => joined.has(event.communityId) && new Date(event.startsAt).getTime() >= now)
-      .sort((a, b) => new Date(a.startsAt) - new Date(b.startsAt));
+      .filter((event) => {
+        const startsAt = timestamp(event);
+        return joined.has(event.communityId) && (!Number.isFinite(startsAt) || startsAt >= now);
+      })
+      .sort((a, b) => {
+        const aTime = timestamp(a);
+        const bTime = timestamp(b);
+        return (Number.isFinite(aTime) ? aTime : Number.POSITIVE_INFINITY)
+          - (Number.isFinite(bTime) ? bTime : Number.POSITIVE_INFINITY);
+      });
   }
 
   function renderStats() {
@@ -355,7 +589,8 @@
 
   function eventCard(event) {
     const community = getCommunity(event.communityId);
-    const date = dateParts(event.startsAt);
+    const startsAt = event.startsAt ? Date.parse(event.startsAt) : Number.NaN;
+    const date = Number.isFinite(startsAt) ? dateParts(startsAt) : null;
     const intent = event.intent || '';
     const intentText = intent === 'going' ? t('intentGoingStatus') : intent === 'together' ? t('intentTogetherStatus') : t('intentEmptyStatus');
     const intentGoing = intent === 'going' ? t('intentGoingSelected') : t('intentGoingButton');
@@ -367,18 +602,33 @@
     const location = eventValue(event, 'location') || t('locationTbd');
     const description = eventValue(event, 'description');
     const communityName = community ? communityValue(community, 'name') : t('unclassified');
+    const sourceUrl = safeEventUrl(event.sourceUrl)?.href || '';
+    const sourceDetails = sourceUrl ? eventProvider(new URL(sourceUrl)) : null;
+    const sourceLabel = sourceDetails?.supported
+      ? t('eventLinkSource', { provider: sourceDetails.label })
+      : t('eventLinkSourceGeneric');
+    const sourceLink = sourceUrl
+      ? `<div class="event-source-row"><a class="event-source-link" href="${escapeHTML(sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHTML(sourceLabel)} <span aria-hidden="true">↗</span></a></div>`
+      : '';
+    const dateMarkup = date
+      ? `<div class="date-block" aria-label="${escapeHTML(date.full)}"><span class="date-month">${escapeHTML(date.month)}</span><span class="date-day">${escapeHTML(date.day)}</span></div>`
+      : `<div class="date-block date-block-tbd" aria-label="${escapeHTML(t('dateTbd'))}"><span class="date-month">${escapeHTML(t('dateTbdShort'))}</span><span class="date-day" aria-hidden="true">—</span></div>`;
+    const dateMeta = date
+      ? `<span><span aria-hidden="true">◷</span>${escapeHTML(date.full)} · ${escapeHTML(date.time)}</span>`
+      : `<span><span aria-hidden="true">◷</span>${escapeHTML(t('dateTbd'))}</span>`;
     const removeButton = event.localCreated
       ? `<button class="delete-event" type="button" data-delete-event="${escapeHTML(event.id)}" aria-label="${escapeHTML(t('deleteEventLabel', { title }))}">${escapeHTML(t('deleteEvent'))}</button>`
       : '';
     return `<article class="event-card">
       <div class="event-topline"><span class="event-community"><span class="community-dot"></span>${escapeHTML(communityName)}</span>${isSample}</div>
-      <div class="event-main"><div class="date-block" aria-label="${escapeHTML(date.full)}"><span class="date-month">${escapeHTML(date.month)}</span><span class="date-day">${escapeHTML(date.day)}</span></div>
+      <div class="event-main">${dateMarkup}
         <div class="event-copy"><h3>${escapeHTML(title)}</h3>
-          <div class="event-meta"><span><span aria-hidden="true">◷</span>${escapeHTML(date.full)} · ${escapeHTML(date.time)}</span><span><span aria-hidden="true">⌖</span>${escapeHTML(location)}</span></div>
+          <div class="event-meta">${dateMeta}<span><span aria-hidden="true">⌖</span>${escapeHTML(location)}</span></div>
           ${description ? `<p class="event-description">${escapeHTML(description)}</p>` : ''}
         </div>
       </div>
       <hr class="event-divider">
+      ${sourceLink}
       <div class="event-bottom"><span class="intent-note ${intent ? 'has-intent' : ''}">${escapeHTML(intentText)}</span>
         <div class="intent-actions"><button class="intent-button ${intent === 'going' ? 'is-on' : ''}" type="button" data-intent="going" data-event-id="${escapeHTML(event.id)}" aria-pressed="${intent === 'going'}">${escapeHTML(intentGoing)}</button><button class="intent-button is-together ${intent === 'together' ? 'is-on' : ''}" type="button" data-intent="together" data-event-id="${escapeHTML(event.id)}" aria-pressed="${intent === 'together'}">${escapeHTML(intentTogether)}</button>${removeButton}</div>
       </div>
@@ -485,6 +735,71 @@
     showToast(t('planRemovedToast'));
   }
 
+  function previewEventLink() {
+    const input = $('#eventLinkUrl');
+    const button = $('#readEventLink');
+    const raw = input.value.trim();
+    button.disabled = !raw || isReadingEventLink;
+    if (!raw) {
+      setLinkImportStatus();
+      return;
+    }
+    const url = safeEventUrl(raw);
+    if (!url) {
+      setLinkImportStatus(/^https?:\/\//i.test(raw) ? 'eventLinkInvalid' : '', {}, 'error');
+      return;
+    }
+    const provider = eventProvider(url);
+    applyEventPrefill(eventDetailsFromUrl(url, provider));
+    setLinkImportStatus(provider.supported ? 'eventLinkDetected' : 'eventLinkDetectedUnknown', { provider: provider.label }, 'info');
+  }
+
+  async function readEventLinkDetails() {
+    const input = $('#eventLinkUrl');
+    const button = $('#readEventLink');
+    const url = safeEventUrl(input.value);
+    if (!url) {
+      setLinkImportStatus('eventLinkInvalid', {}, 'error');
+      input.focus();
+      return;
+    }
+    const provider = eventProvider(url);
+    const urlDetails = eventDetailsFromUrl(url, provider);
+    applyEventPrefill(urlDetails);
+    if (!provider.supported) {
+      setLinkImportStatus('eventLinkUnsupported', { provider: provider.label }, 'info');
+      return;
+    }
+
+    isReadingEventLink = true;
+    button.disabled = true;
+    button.setAttribute('aria-busy', 'true');
+    setLinkImportStatus('eventLinkReading', {}, 'loading');
+    try {
+      const pageDetails = await fetchPublicEventPage(url);
+      const currentUrl = safeEventUrl(input.value);
+      if (!currentUrl || currentUrl.href !== url.href) return;
+      const hasPageDetails = pageDetails && Object.values(pageDetails).some(Boolean);
+      if (hasPageDetails) {
+        applyEventPrefill({
+          title: pageDetails.title || urlDetails.title,
+          startsAt: pageDetails.startsAt || urlDetails.startsAt,
+          location: pageDetails.location || urlDetails.location,
+          description: pageDetails.description || urlDetails.description,
+        });
+        setLinkImportStatus('eventLinkImported', { provider: provider.label }, 'success');
+      } else if (Object.values(urlDetails).some(Boolean)) {
+        setLinkImportStatus('eventLinkPartial', { provider: provider.label }, 'warning');
+      } else {
+        setLinkImportStatus('eventLinkReadFailed', {}, 'warning');
+      }
+    } finally {
+      isReadingEventLink = false;
+      button.removeAttribute('aria-busy');
+      button.disabled = !input.value.trim();
+    }
+  }
+
   function openEventDialog() {
     const dialog = $('#eventDialog');
     if (!state.communities.some((community) => community.joined)) {
@@ -492,9 +807,8 @@
       switchView('communities');
       return;
     }
-    $('#eventStart').value = toLocalInput(dateAt(2, 10));
     dialog.showModal();
-    $('#eventTitle').focus();
+    $('#eventLinkUrl').focus();
   }
 
   function openCommunityDialog() {
@@ -512,6 +826,12 @@
     $$('[data-view]').forEach((button) => button.addEventListener('click', () => switchView(button.dataset.view)));
     $$('[data-switch-view]').forEach((button) => button.addEventListener('click', () => switchView(button.dataset.switchView)));
     $('#languageSelect').addEventListener('change', (event) => setLanguage(event.currentTarget.value));
+    $('#eventLinkUrl').addEventListener('input', previewEventLink);
+    $('#eventLinkUrl').addEventListener('blur', () => {
+      const raw = $('#eventLinkUrl').value.trim();
+      if (raw && !safeEventUrl(raw)) setLinkImportStatus('eventLinkInvalid', {}, 'error');
+    });
+    $('#readEventLink').addEventListener('click', readEventLinkDetails);
     $('#openEventDialog').addEventListener('click', openEventDialog);
     $('#openEventDialogSmall').addEventListener('click', openEventDialog);
     $('#openCommunityDialog').addEventListener('click', openCommunityDialog);
@@ -530,19 +850,32 @@
     $('#eventForm').addEventListener('submit', (event) => {
       event.preventDefault();
       const form = new FormData(event.currentTarget);
-      const startsAt = new Date(String(form.get('startsAt')));
-      if (Number.isNaN(startsAt.getTime()) || startsAt.getTime() < Date.now()) {
-        showToast(t('futureDateToast'));
+      const sourceUrlText = String(form.get('sourceUrl') || '').trim();
+      const sourceUrl = sourceUrlText ? safeEventUrl(sourceUrlText) : null;
+      if (sourceUrlText && !sourceUrl) {
+        setLinkImportStatus('eventLinkInvalid', {}, 'error');
+        $('#eventLinkUrl').focus();
         return;
+      }
+      const startsAtText = String(form.get('startsAt') || '').trim();
+      let startsAt = '';
+      if (startsAtText) {
+        const parsedStart = new Date(startsAtText);
+        if (Number.isNaN(parsedStart.getTime()) || parsedStart.getTime() < Date.now()) {
+          showToast(t('futureDateToast'));
+          return;
+        }
+        startsAt = parsedStart.toISOString();
       }
       const id = window.crypto?.randomUUID ? window.crypto.randomUUID() : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
       state.events.push({
         id: `plan-${id}`,
         communityId: String(form.get('communityId')),
         title: String(form.get('title')).trim(),
-        startsAt: startsAt.toISOString(),
+        startsAt,
         location: String(form.get('location')).trim(),
         description: String(form.get('description')).trim(),
+        sourceUrl: sourceUrl?.href || '',
         localCreated: true,
       });
       activeFilter = 'all';
@@ -554,6 +887,9 @@
       });
       saveState();
       event.currentTarget.reset();
+      Object.keys(autoPrefilled).forEach((key) => { delete autoPrefilled[key]; });
+      setLinkImportStatus();
+      $('#readEventLink').disabled = true;
       $('#eventDialog').close();
       render();
       showToast(t('planCreatedToast'));

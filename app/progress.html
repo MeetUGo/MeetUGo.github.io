@@ -8,12 +8,13 @@
   <title data-i18n="progressTitle">Build log — MeetUGo Alpha</title>
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/readability-responsive.css">
   <script src="/i18n.js" defer></script>
   <script src="/progress.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skipLink">Skip to main content</a>
-  <header class="topbar">
+  <header class="topbar progress-topbar">
     <a class="brand" href="/" data-i18n-aria-label="brandHome">
       <span class="brand-mark" aria-hidden="true">M</span>
       <span class="brand-word">meetugo</span>
@@ -51,7 +52,8 @@
         <ol class="timeline">
           <li><span class="timeline-date" data-i18n="timelineDateSetup">2026-12-20 · COMPLETE</span><p class="timeline-title" data-i18n="timelineSetupTitle">Created a dedicated product folder</p><p class="timeline-description" data-i18n="timelineSetupCopy">Added <code>app/</code> to keep the product build separate from the existing overview site, diagrams, and proposal documents.</p><span class="status-badge">DONE</span></li>
           <li><span class="timeline-date" data-i18n="timelineDateAlpha">2026-12-20 · ALPHA 0.1</span><p class="timeline-title" data-i18n="timelineAlphaTitle">Completed the community → plan → intent loop</p><p class="timeline-description" data-i18n="timelineAlphaCopy">Added community browsing, community creation, plan creation, upcoming plans, and “Going / Looking for company” responses. Sample content is labeled and is not presented as a real event.</p><span class="status-badge">DONE</span></li>
-          <li><span class="timeline-date" data-i18n="timelineDateLocal">2026-12-20 · ALPHA 0.1</span><p class="timeline-title" data-i18n="timelineLocalTitle">Added local storage and small-screen layouts</p><p class="timeline-description" data-i18n="timelineLocalCopy">Uses browser Local Storage for interactions, with mobile-friendly cards, empty states, input validation, and clear data-limit notices.</p><span class="status-badge">DONE</span></li>
+          <li><span class="timeline-date" data-i18n="timelineDateLocal">2026-12-20 · ALPHA 0.1</span><p class="timeline-title" data-i18n="timelineLocalTitle">Improved type size and responsive layouts</p><p class="timeline-description" data-i18n="timelineLocalCopy">Larger readable text, flexible navigation and cards, keyboard focus, and touch-sized controls across phone and desktop widths.</p><span class="status-badge">DONE</span></li>
+          <li><span class="timeline-date" data-i18n="timelineDateLink">2026-12-20 · LINK-FIRST</span><p class="timeline-title" data-i18n="timelineLinkTitle">Added an event-link import and source handoff</p><p class="timeline-description" data-i18n="timelineLinkCopy">Paste an existing event or ticket link to prefill details visible in its URL and try public page metadata where the provider allows browser access. Ticketing stays on the original platform.</p><span class="status-badge" data-i18n="timelineLinkBadge">DONE</span></li>
           <li><span class="timeline-date" data-i18n="timelineDateDeploy">2026-12-20 · PREVIEW</span><p class="timeline-title" data-i18n="timelineDeployTitle">Prepared the Vercel preview</p><p class="timeline-description" id="deploymentRecord" data-i18n="checkingDeploymentRecord">Checking the current deployment location…</p><span class="status-badge" id="deploymentBadge">CHECKING</span></li>
           <li class="is-next"><span class="timeline-date" data-i18n="timelineDateNext">NEXT · PLANNED</span><p class="timeline-title" data-i18n="timelineNextTitle">Accounts, cloud data, and community permissions</p><p class="timeline-description" data-i18n="timelineNextCopy">Define sign-in, sharing boundaries, and database access rules before connecting a backend. Do not reuse member or user data from the legacy system for testing.</p><span class="status-badge is-next">NEXT</span></li>
         </ol>

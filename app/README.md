@@ -18,12 +18,14 @@ Then open `http://localhost:4173/`. No package installation or build step is nee
 
 - Browse the sample community and upcoming-plan cards.
 - Create a local community and a local plan.
+- Paste an existing public event/ticket URL to prefill details visible in the URL; optionally try reading public page metadata when the source permits browser access.
+- Open imported event and ticket links on their original platform. MeetUGo does not list inventory, sell tickets, or process payments.
 - Record this browser's intent as “想去” or “找人同行”.
 - Review the visible development timeline at [`progress.html`](progress.html).
 
 ## Data and privacy boundary
 
-This version has no account, backend, cloud sync, or shared RSVP list. It stores data in the current browser's Local Storage. Other devices and browsers have separate data. Sample communities and plans are fictional interface examples; do not enter sensitive or real attendee data.
+This version has no account, MeetUGo backend, cloud sync, or shared RSVP list. It stores plans and responses in the current browser's Local Storage. When someone selects “Read details,” the browser requests the supported event page directly; the source may block cross-origin access, and no ticket purchase is made here. Other devices and browsers have separate data. Sample communities and plans are fictional interface examples; do not enter sensitive or real attendee data.
 
 ## Next milestone
 
