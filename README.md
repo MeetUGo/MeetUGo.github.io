@@ -11,8 +11,8 @@
 
 - **[Project introduction / 項目介紹](index.html)** — the GitHub Pages entry point / GitHub Pages 靜態網站首頁。
 - **[Bilingual wireframe gallery / 雙語流程原型圖](prototype/flows.html)** — four member-facing screens plus the proposed system diagram / 四個會員畫面與系統架構提案圖。
-- **[MeetUGo Alpha 0.1 / 試用版](https://meetugo-site-git-arena-64d0edf4-meetugo-github-io-meetugo.vercel.app/)** — create local communities/plans and record intent; browser-only storage, no account or sync yet / 可建立本機社群與計畫、記錄同行意願；尚無帳號及跨裝置同步。
-- **[Development log / 開發進度](https://meetugo-site-git-arena-64d0edf4-meetugo-github-io-meetugo.vercel.app/progress.html)** — current milestones, limitations and next steps / 查看里程碑、限制與下一步。
+- **[MeetUGo Alpha 0.1 / 試用版](https://meetugo.vercel.app/)** — create local communities/plans and record intent; browser-only storage, no account or sync yet / 可建立本機社群與計畫、記錄同行意願；尚無帳號及跨裝置同步。
+- **[Development log / 開發進度](https://meetugo.vercel.app/progress.html)** — current milestones, limitations and next steps / 查看里程碑、限制與下一步。
 - **Product UI languages / 產品介面語言:** Alpha and its build log default to English, detect the browser's preferred supported language, and can be switched among English, Traditional Chinese, and Vietnamese. / Alpha 與開發紀錄預設英文，會依瀏覽器語言選擇支援語言，並可切換英文、繁體中文與越南文。
 - **[Clickable UI concept / 可點擊 UI 示意](prototype/index.html)** — static concept interactions; no login, backend or shared data / 互動示意；無登入、後端或共享資料。
 
