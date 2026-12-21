@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f2e9">
-  <meta name="description" content="MeetUGo 產品策略研究、舊專案盤點與互動原型。不是再一個活動列表，而是讓人找到同行者。">
-  <title>MeetUGo — 社群同行計畫</title>
+  <meta name="description" content="MeetUGo 2.0 bilingual project proposal: a community-first social calendar that helps people find companions for plans. MeetUGo 2.0 英中雙語項目提案：以社區為核心的社交行程表，讓人找到同行者。">
+  <title>MeetUGo 2.0 — Community Social Calendar 社群社交行程表</title>
   <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
@@ -13,10 +13,11 @@
   <header class="site-header">
     <a class="brand" href="./" aria-label="MeetUGo home"><span class="brand-mark">M</span><span>MeetUGo</span><span class="brand-tag"><span data-en="RESEARCH / 2026" data-zh="研究 / 2026">研究 / 2026</span></span></a>
     <nav class="main-nav" aria-label="Primary navigation">
-      <a href="#brief"><span data-en="Brief" data-zh="摘要">摘要</span></a>
+      <a href="#brief"><span data-en="Overview" data-zh="介紹">介紹</span></a>
       <a href="#product"><span data-en="Product" data-zh="產品">產品</span></a>
       <a href="#economics"><span data-en="Economics" data-zh="經濟模式">經濟模式</span></a>
-      <a href="#test"><span data-en="Test" data-zh="驗證">驗證</span></a>
+      <a href="#test"><span data-en="Roadmap" data-zh="路線圖">路線圖</span></a>
+      <a href="prototype/flows.html"><span data-en="Sketches" data-zh="流程草圖">流程草圖</span></a>
     </nav>
     <div class="header-actions">
       <button class="language-button" id="languageToggle" type="button" aria-label="Switch language">EN</button>
@@ -27,14 +28,15 @@
   <main id="main">
     <section class="hero section-wrap" id="brief">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-dot"></span><span data-en="A decision brief, not a build spec · 20 Dec 2026" data-zh="決策研究，不是開發規格 · 2026.12.20">決策研究，不是開發規格 · 2026.12.20</span></p>
+        <p class="eyebrow"><span class="eyebrow-dot"></span><span data-en="MEETUGO 2.0 · BILINGUAL PROJECT PROPOSAL · 20 DEC 2026" data-zh="MEETUGO 2.0 · 英中雙語項目提案 · 2026.12.20">MEETUGO 2.0 · 英中雙語項目提案 · 2026.12.20</span></p>
         <h1><span data-en="Not another event list." data-zh="不要再做一個活動列表。">不要再做一個活動列表。</span><br><em><span data-en="Make going together easy." data-zh="讓人更容易一起去。">讓人更容易一起去。</span></em></h1>
         <p class="hero-lede" data-en="MeetUGo can be the social-planning layer above the event sites people already use: community plans, opt-in intent, and a calendar that helps people show up together." data-zh="MeetUGo 可以成為既有活動網站之上的社交規劃層：用社群計畫、明確同意的同行意願，以及真正幫人一起出席的行程表。">MeetUGo 可以成為既有活動網站之上的社交規劃層：用社群計畫、明確同意的同行意願，以及真正幫人一起出席的行程表。</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="prototype/index.html"><span data-en="Try the clickable prototype" data-zh="試用互動式原型">試用互動式原型</span><span aria-hidden="true">↗</span></a>
-          <a class="text-link" href="docs/strategy.zh-TW.md"><span data-en="Read the strategy" data-zh="閱讀完整策略">閱讀完整策略</span><span aria-hidden="true">→</span></a>
+          <a class="button button-primary" href="prototype/flows.html"><span data-en="Explore the project sketches" data-zh="查看項目流程草圖">查看項目流程草圖</span><span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="prototype/index.html"><span data-en="Try the clickable UI demo" data-zh="試用可點擊 UI 示意">試用可點擊 UI 示意</span><span aria-hidden="true">→</span></a>
         </div>
-        <div class="hero-note"><span class="note-icon">✳</span><p data-en="Working hypothesis only. The first test should be a small, manually operated community—not a full app launch." data-zh="目前只是待驗證假設。第一步應是小型人工社群試驗，而不是直接推出完整 App。">目前只是待驗證假設。第一步應是小型人工社群試驗，而不是直接推出完整 App。</p></div>
+        <p class="proposal-read-link"><a href="docs/proposal/README.html"><span data-en="Open the bilingual proposal dossier" data-zh="閱讀英中雙語提案資料包">閱讀英中雙語提案資料包</span> ↗</a></p>
+        <div class="hero-note"><span class="note-icon">✳</span><p data-en="Proposal only—not a launched product or approved build plan. Market, pricing and revenue figures from the archive are source claims that still need verification." data-zh="目前是提案，不是已上線產品或已核准的開發計畫。壓縮檔中的市場、定價與營收數字仍屬來源主張，尚待核實。">目前是提案，不是已上線產品或已核准的開發計畫。壓縮檔中的市場、定價與營收數字仍屬來源主張，尚待核實。</p></div>
       </div>
       <div class="hero-visual" aria-label="A diagram of the proposed shared-plan flow">
         <div class="visual-label"><span data-en="THE SOCIAL PLAN LAYER" data-zh="社群同行計畫層">社群同行計畫層</span><span class="visual-pulse"></span></div>
@@ -69,7 +71,7 @@
         <article class="legacy-card"><span class="card-icon icon-host">↗</span><h3 data-en="Organizer-led supply" data-zh="供給偏向組織者">供給偏向組織者</h3><p data-en="Event creation and discovery are well represented; participant intent and member-started plans are less explicit. This matches your observation, but does not explain historical outcomes by itself." data-zh="活動建立與探索的流程很明顯；參與者的同行意願和會員自發計畫則不夠突出。這與你的觀察吻合，但不足以單獨解釋當年結果。">活動建立與探索的流程很明顯；參與者的同行意願和會員自發計畫則不夠突出。這與你的觀察吻合，但不足以單獨解釋當年結果。</p></article>
         <article class="legacy-card legacy-warning"><span class="card-icon">!</span><h3 data-en="Old economics were proposals" data-zh="舊營收是提案，不是驗證">舊營收是提案，不是驗證</h3><p data-en="The deck proposed 20% registration/sponsorship fees and voucher/token incentives. Its 10,000+ monthly-view claim is unverified historical material—not current traction." data-zh="簡報提過報名／贊助各抽 20% 和優惠券／Token；每月 10,000+ 瀏覽也是未核實的歷史自述，不是現在的產品成績。">簡報提過報名／贊助各抽 20% 和優惠券／Token；每月 10,000+ 瀏覽也是未核實的歷史自述，不是現在的產品成績。</p></article>
       </div>
-      <p class="section-footnote"><span data-en="Static review: README, 13-page PDF, models, routes, and templates. Not a full security or runtime audit." data-zh="靜態盤點範圍：README、13 頁簡報、models、routes、templates；不是完整資安或執行環境稽核。">靜態盤點範圍：README、13 頁簡報、models、routes、templates；不是完整資安或執行環境稽核。</span> <a href="docs/research-sources.md">[R11–R13]</a></p>
+      <p class="section-footnote"><span data-en="Static review: README, 13-page PDF, models, routes, and templates. Not a full security or runtime audit." data-zh="靜態盤點範圍：README、13 頁簡報、models、routes、templates；不是完整資安或執行環境稽核。">靜態盤點範圍：README、13 頁簡報、models、routes、templates；不是完整資安或執行環境稽核。</span> <a href="docs/research-sources.html">[R11–R13]</a></p>
     </section>
 
     <section class="market-section content-section" id="market">
@@ -105,7 +107,7 @@
       </div>
       <div class="product-principles">
         <div class="principle-heading"><span class="principle-mark">✳</span><div><p class="eyebrow"><span data-en="A DIFFERENT UNIT OF VALUE" data-zh="不同的產品價值單位">不同的產品價值單位</span></p><h3 data-en="A completed shared plan—not an event impression." data-zh="一個完成的同行計畫，不是一個活動瀏覽。">一個完成的同行計畫，不是一個活動瀏覽。</h3></div></div>
-        <div class="principle-detail"><p data-en="The proposed north star is completed shared plans per active community per week: at least two distinct members commit and attendance is lightly confirmed." data-zh="建議的北極星是每個活躍社群每週完成的同行計畫：至少兩位不同成員明確參加，且有簡單出席確認。">建議的北極星是每個活躍社群每週完成的同行計畫：至少兩位不同成員明確參加，且有簡單出席確認。</p><a href="docs/operations-economics.zh-TW.md"><span data-en="Metrics & operating model" data-zh="查看指標與營運模式">查看指標與營運模式</span> →</a></div>
+        <div class="principle-detail"><p data-en="The proposed north star is completed shared plans per active community per week: at least two distinct members commit and attendance is lightly confirmed." data-zh="建議的北極星是每個活躍社群每週完成的同行計畫：至少兩位不同成員明確參加，且有簡單出席確認。">建議的北極星是每個活躍社群每週完成的同行計畫：至少兩位不同成員明確參加，且有簡單出席確認。</p><a href="docs/operations-economics.zh-TW.html"><span data-en="Metrics & operating model" data-zh="查看指標與營運模式">查看指標與營運模式</span> →</a><br><a href="prototype/flows.html"><span data-en="View the four screen sketches + architecture" data-zh="查看四個畫面草圖與系統架構">查看四個畫面草圖與系統架構</span> →</a></div>
       </div>
     </section>
 
@@ -121,34 +123,37 @@
           <article class="revenue-row"><div class="revenue-number">C</div><div class="revenue-title"><h3 data-en="Ticket / booking fee" data-zh="票務／預訂服務費">票務／預訂服務費</h3><span data-en="Only when value is transacted" data-zh="真的完成交易再做">真的完成交易再做</span></div><p data-en="Charge only on transactions MeetUGo enables or processes. Include payment, refund, tax, fraud, and support costs." data-zh="只對 MeetUGo 促成或處理的交易收費；計入金流、退款、稅務、詐欺與客服成本。">只對 MeetUGo 促成或處理的交易收費；計入金流、退款、稅務、詐欺與客服成本。</p><span class="revenue-fit"><span data-en="Later" data-zh="後續">後續</span></span></article>
           <article class="revenue-row"><div class="revenue-number">D</div><div class="revenue-title"><h3 data-en="Curated paid pilot" data-zh="付費策展試點">付費策展試點</h3><span data-en="Fastest WTP test" data-zh="最快測付費意願">最快測付費意願</span></div><p data-en="Run a small paid experience to learn what attendees value. Track host labor and safety cost; do not assume it scales as software." data-zh="先做小型付費體驗，了解參加者為何願付錢；計算主持與安全成本，不要假設服務能像軟體一樣擴大。">先做小型付費體驗，了解參加者為何願付錢；計算主持與安全成本，不要假設服務能像軟體一樣擴大。</p><span class="revenue-fit"><span data-en="Pilot" data-zh="試點">試點</span></span></article>
         </div>
-        <div class="economics-note"><span class="note-icon">∑</span><p data-en="Measure contribution per completed shared plan: net ticket/partner revenue + allocated subscription revenue − host time, support, payment, refund, and safety costs." data-zh="衡量每個完成同行計畫的貢獻：票務／合作淨收入 + 分攤訂閱收入 − 主持工時、客服、金流、退款與安全成本。">衡量每個完成同行計畫的貢獻：票務／合作淨收入 + 分攤訂閱收入 − 主持工時、客服、金流、退款與安全成本。</p><a href="docs/operations-economics.zh-TW.md"><span data-en="Open the economics worksheet" data-zh="查看單位經濟工作表">查看單位經濟工作表</span> →</a></div>
+        <div class="economics-note"><span class="note-icon">∑</span><p data-en="Measure contribution per completed shared plan: net ticket/partner revenue + allocated subscription revenue − host time, support, payment, refund, and safety costs." data-zh="衡量每個完成同行計畫的貢獻：票務／合作淨收入 + 分攤訂閱收入 − 主持工時、客服、金流、退款與安全成本。">衡量每個完成同行計畫的貢獻：票務／合作淨收入 + 分攤訂閱收入 − 主持工時、客服、金流、退款與安全成本。</p><a href="docs/operations-economics.zh-TW.html"><span data-en="Open the economics worksheet" data-zh="查看單位經濟工作表">查看單位經濟工作表</span> →</a></div>
       </div>
     </section>
 
     <section class="section-wrap content-section test-section" id="test">
       <div class="section-heading">
-        <div><p class="eyebrow"><span class="eyebrow-dot orange"></span><span data-en="05 / DE-RISK THE DECISION" data-zh="05 / 先降低決策風險">05 / 先降低決策風險</span></p><h2><span data-en="Four to six weeks before an app." data-zh="先做四到六週試驗，再做 App。">先做四到六週試驗，再做 App。</span></h2></div>
-        <a class="section-link" href="docs/operations-economics.zh-TW.md"><span data-en="See the full scorecard" data-zh="查看完整指標表">查看完整指標表</span><span>↗</span></a>
+        <div><p class="eyebrow"><span class="eyebrow-dot orange"></span><span data-en="05 / A PROPOSED, GATED ROADMAP" data-zh="05 / 待驗證的分階段路線圖">05 / 待驗證的分階段路線圖</span></p><h2><span data-en="Validate first. Build only if the signal is real." data-zh="先驗證；訊號成立後才開發。">先驗證；訊號成立後才開發。</span></h2></div>
+        <a class="section-link" href="docs/proposal/05-roadmap-and-estimates.zh-TW.html"><span data-en="Read roadmap assumptions" data-zh="查看路線圖與估算假設">查看路線圖與估算假設</span><span>↗</span></a>
       </div>
       <div class="test-grid">
-        <article class="test-card"><span class="test-week">WEEK 01—02</span><span class="test-icon">⌕</span><h3 data-en="Interview" data-zh="訪談">訪談</h3><p data-en="Talk to 15–20 participants, 5 community hosts, and 2–3 venue/event partners. Ask about the last real outing—not a hypothetical app." data-zh="訪談 15–20 位參與者、5 位社群主理人、2–3 個場地／活動夥伴。問最近一次真實出門經驗，不問假設中的 App。">訪談 15–20 位參與者、5 位社群主理人、2–3 個場地／活動夥伴。問最近一次真實出門經驗，不問假設中的 App。</p><span class="test-output"><span data-en="Output: one narrow user + job" data-zh="產出：一個明確客群 + 任務">產出：一個明確客群 + 任務</span></span></article>
-        <article class="test-card"><span class="test-week">WEEK 03—06</span><span class="test-icon">↗</span><h3 data-en="Run manually" data-zh="人工試營運">人工試營運</h3><p data-en="Operate 2–3 communities with links, forms, existing group chat, and a host. Track formation, attendance, return, and hours." data-zh="用連結、表單、既有群組聊天與主持人，實際營運 2–3 個社群；追蹤成團、出席、回訪與工時。">用連結、表單、既有群組聊天與主持人，實際營運 2–3 個社群；追蹤成團、出席、回訪與工時。</p><span class="test-output"><span data-en="Output: behavior, not opinions" data-zh="產出：行為證據，不是口頭喜歡">產出：行為證據，不是口頭喜歡</span></span></article>
-        <article class="test-card"><span class="test-week">WEEK 07—08</span><span class="test-icon">$</span><h3 data-en="Test payment" data-zh="測付費">測付費</h3><p data-en="Try one paid experience and one host/venue offer. Compare who pays, what outcome matters, and the true cost to deliver." data-zh="測一場付費體驗和一個主理人／場地方案，比較誰付費、重視什麼結果，以及交付的真實成本。">測一場付費體驗和一個主理人／場地方案，比較誰付費、重視什麼結果，以及交付的真實成本。</p><span class="test-output"><span data-en="Output: a real willingness-to-pay signal" data-zh="產出：真實付費意願訊號">產出：真實付費意願訊號</span></span></article>
+        <article class="test-card"><span class="test-week">PHASE 0 · ~2 WEEKS</span><span class="test-icon">⌕</span><h3 data-en="Interview and choose a wedge" data-zh="訪談並選定切入點">訪談並選定切入點</h3><p data-en="The archive proposes 5 organizer and 5 attendee interviews, competitor walkthroughs, and one city × one community. Treat its 30-email landing-page target as a rough signal, not a benchmark." data-zh="壓縮檔提議訪談 5 位組織者、5 位參加者，親測競品，並選一個城市 × 一個社群。原稿的 30 個留信目標只作粗略訊號，不是業界標準。">壓縮檔提議訪談 5 位組織者、5 位參加者，親測競品，並選一個城市 × 一個社群。原稿的 30 個留信目標只作粗略訊號，不是業界標準。</p><span class="test-output"><span data-en="Output: a clear problem and one wedge" data-zh="產出：明確問題與單一切入點">產出：明確問題與單一切入點</span></span></article>
+        <article class="test-card"><span class="test-week">MANUAL PILOT · 4–6 WEEKS</span><span class="test-icon">↗</span><h3 data-en="Prove the loop without code" data-zh="不寫程式，先驗證循環">不寫程式，先驗證循環</h3><p data-en="Use shared links, forms and existing group chats with 2–3 communities. Observe who expresses intent, attends twice, returns and starts plans. This extends the archive’s two-week discovery with the earlier manual-pilot recommendation." data-zh="用分享連結、表單和既有群組聊天，與 2–3 個社群人工試跑；觀察誰表達意願、重複出席、回訪與自發發起計畫。這是在壓縮檔的兩週探索後，加上先前建議的人工試點。">用分享連結、表單和既有群組聊天，與 2–3 個社群人工試跑；觀察誰表達意願、重複出席、回訪與自發發起計畫。這是在壓縮檔的兩週探索後，加上先前建議的人工試點。</p><span class="test-output"><span data-en="Output: attendance, repeat use, member-led supply" data-zh="產出：出席、回訪與會員發起">產出：出席、回訪與會員發起</span></span></article>
+        <article class="test-card"><span class="test-week">MVP · ~6–8 WEEKS IF GO</span><span class="test-icon">→</span><h3 data-en="Build only the validated loop" data-zh="只建已驗證的循環">只建已驗證的循環</h3><p data-en="If the pilot clears its gates, the archive proposes a PWA for communities, event links, consent-based intent and a shared calendar. Native apps and ticketing remain later options; the dates are estimates, not promises." data-zh="若人工試點通過門檻，壓縮檔提議先做 PWA：社群、活動連結、經同意的同行意願與共同行事曆。原生 App 和票務仍是後續選項；時程只是估算，不是承諾。">若人工試點通過門檻，壓縮檔提議先做 PWA：社群、活動連結、經同意的同行意願與共同行事曆。原生 App 和票務仍是後續選項；時程只是估算，不是承諾。</p><span class="test-output"><span data-en="Output: a measured product loop—not launch by date" data-zh="產出：可量測的產品循環，不是按日期上線">產出：可量測的產品循環，不是按日期上線</span></span></article>
       </div>
-      <div class="gate-banner"><div class="gate-symbol">→</div><div><strong data-en="Only build the MVP if people show up twice." data-zh="人真的出席兩次，再開始做 MVP。">人真的出席兩次，再開始做 MVP。</strong><p data-en="Suggested gates are hypotheses, not industry benchmarks: 50% of plans get 2+ commitments in 48h, 25% become member-started by week 4, ~30% of first-timers return within 30 days, and one payer is willing to run a paid pilot." data-zh="建議門檻是待校正假設，不是產業標準：50% 計畫在 48 小時內有 2 人以上確定；第 4 週 25% 計畫由會員發起；約 30% 首次參加者在 30 天內回訪；至少一個付費方願意試點。">建議門檻是待校正假設，不是產業標準：50% 計畫在 48 小時內有 2 人以上確定；第 4 週 25% 計畫由會員發起；約 30% 首次參加者在 30 天內回訪；至少一個付費方願意試點。</p></div></div>
+      <div class="gate-banner"><div class="gate-symbol">→</div><div><strong data-en="The archive’s 90-day targets are draft hypotheses, not benchmarks." data-zh="壓縮檔的 90 天目標只是草案假設，不是業界標準。">壓縮檔的 90 天目標只是草案假設，不是業界標準。</strong><p data-en="It suggests 5 active communities, 40% activation, 50% attendance for events with 3+ interested people, 30% weekly calendar-open retention and 60% week-4 organizer retention. Define samples and measures before using them as gates; stop or change direction if evidence is weak." data-zh="原稿提出 5 個活躍社群、40% 激活率、3 人以上有興趣的活動出席率 50%、每週打開行事曆留存 30%、第 4 週組織者留存 60%。應先定義樣本與量測方式，再決定門檻；若證據不足，先停止或調整方向。">原稿提出 5 個活躍社群、40% 激活率、3 人以上有興趣的活動出席率 50%、每週打開行事曆留存 30%、第 4 週組織者留存 60%。應先定義樣本與量測方式，再決定門檻；若證據不足，先停止或調整方向。</p></div></div>
     </section>
 
     <section class="docs-section content-section">
       <div class="section-wrap docs-inner">
         <div><p class="eyebrow"><span class="eyebrow-dot orange"></span><span data-en="THE DECISION PACK" data-zh="決策資料包">決策資料包</span></p><h2><span data-en="Read the research. Try the prototype. Decide what to test." data-zh="看研究、試原型，再決定要驗證什麼。">看研究、試原型，再決定要驗證什麼。</span></h2></div>
         <div class="doc-links">
-          <a href="docs/strategy.zh-TW.md"><span class="doc-number">01</span><span><strong data-en="Product strategy · 繁中" data-zh="產品策略 · 繁中">產品策略 · 繁中</strong><small data-en="Archive, market, positioning, test gates" data-zh="舊專案、市場、定位、驗證門檻">舊專案、市場、定位、驗證門檻</small></span><b>↗</b></a>
-          <a href="docs/strategy.en.md"><span class="doc-number">01</span><span><strong>Product strategy · English</strong><small>Archive, market, positioning, test gates</small></span><b>↗</b></a>
-          <a href="docs/operations-economics.zh-TW.md"><span class="doc-number">02</span><span><strong data-en="Operations & economics · 繁中" data-zh="營運與經濟模式 · 繁中">營運與經濟模式 · 繁中</strong><small data-en="Pilot playbook, metrics, revenue models" data-zh="試營運手冊、指標、收入模型">試營運手冊、指標、收入模型</small></span><b>↗</b></a>
-          <a href="docs/operations-economics.en.md"><span class="doc-number">02</span><span><strong>Operations & economics · English</strong><small>Pilot playbook, metrics, revenue models</small></span><b>↗</b></a>
-          <a href="docs/technical-architecture.zh-TW.md"><span class="doc-number">03</span><span><strong data-en="Technical architecture · 繁中" data-zh="技術產品架構 · 繁中">技術產品架構 · 繁中</strong><small data-en="MVP scope, data, privacy, delivery" data-zh="MVP 範圍、資料、隱私、交付">MVP 範圍、資料、隱私、交付</small></span><b>↗</b></a>
-          <a href="docs/technical-architecture.en.md"><span class="doc-number">03</span><span><strong>Technical architecture · English</strong><small>MVP scope, data, privacy, delivery</small></span><b>↗</b></a>
-          <a href="docs/research-sources.md"><span class="doc-number">04</span><span><strong data-en="Research sources · Sources" data-zh="研究來源 · Sources">研究來源 · Sources</strong><small data-en="Evidence, dates, samples, limitations" data-zh="證據、日期、樣本、限制">證據、日期、樣本、限制</small></span><b>↗</b></a>
+          <a href="docs/proposal/README.html"><span class="doc-number">00</span><span><strong data-en="MeetUGo 2.0 proposal dossier · 繁中 + English" data-zh="MeetUGo 2.0 雙語提案資料包">MeetUGo 2.0 雙語提案資料包</strong><small data-en="The uploaded archive organized into five translated documents" data-zh="將壓縮檔的主要內容整理為五份雙語文件">將壓縮檔的主要內容整理為五份雙語文件</small></span><b>↗</b></a>
+          <a href="prototype/flows.html"><span class="doc-number">00</span><span><strong data-en="Four product flows + system diagram" data-zh="四個產品流程 + 系統架構圖">四個產品流程 + 系統架構圖</strong><small data-en="Bilingual wireframes from the supplied archive" data-zh="從使用者提供的壓縮檔整理並翻譯的原型圖">從使用者提供的壓縮檔整理並翻譯的原型圖</small></span><b>↗</b></a>
+          <a href="prototype/index.html"><span class="doc-number">00</span><span><strong data-en="Clickable UI demo" data-zh="可點擊 UI 示意">可點擊 UI 示意</strong><small data-en="Local-only interactions; no backend or real data" data-zh="互動只在本機示意；沒有後端或真實資料">互動只在本機示意；沒有後端或真實資料</small></span><b>↗</b></a>
+          <a href="docs/strategy.zh-TW.html"><span class="doc-number">01</span><span><strong data-en="Product strategy · 繁中" data-zh="產品策略 · 繁中">產品策略 · 繁中</strong><small data-en="Archive, market, positioning, test gates" data-zh="舊專案、市場、定位、驗證門檻">舊專案、市場、定位、驗證門檻</small></span><b>↗</b></a>
+          <a href="docs/strategy.en.html"><span class="doc-number">01</span><span><strong>Product strategy · English</strong><small>Archive, market, positioning, test gates</small></span><b>↗</b></a>
+          <a href="docs/operations-economics.zh-TW.html"><span class="doc-number">02</span><span><strong data-en="Operations & economics · 繁中" data-zh="營運與經濟模式 · 繁中">營運與經濟模式 · 繁中</strong><small data-en="Pilot playbook, metrics, revenue models" data-zh="試營運手冊、指標、收入模型">試營運手冊、指標、收入模型</small></span><b>↗</b></a>
+          <a href="docs/operations-economics.en.html"><span class="doc-number">02</span><span><strong>Operations & economics · English</strong><small>Pilot playbook, metrics, revenue models</small></span><b>↗</b></a>
+          <a href="docs/technical-architecture.zh-TW.html"><span class="doc-number">03</span><span><strong data-en="Technical architecture · 繁中" data-zh="技術產品架構 · 繁中">技術產品架構 · 繁中</strong><small data-en="MVP scope, data, privacy, delivery" data-zh="MVP 範圍、資料、隱私、交付">MVP 範圍、資料、隱私、交付</small></span><b>↗</b></a>
+          <a href="docs/technical-architecture.en.html"><span class="doc-number">03</span><span><strong>Technical architecture · English</strong><small>MVP scope, data, privacy, delivery</small></span><b>↗</b></a>
+          <a href="docs/research-sources.html"><span class="doc-number">04</span><span><strong data-en="Research sources · Sources" data-zh="研究來源 · Sources">研究來源 · Sources</strong><small data-en="Evidence, dates, samples, limitations" data-zh="證據、日期、樣本、限制">證據、日期、樣本、限制</small></span><b>↗</b></a>
         </div>
       </div>
     </section>

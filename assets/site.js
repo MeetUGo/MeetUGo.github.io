@@ -11,6 +11,15 @@
     document.querySelectorAll('[data-en][data-zh]').forEach((node) => {
       node.textContent = node.dataset[language];
     });
+    document.querySelectorAll('[data-en-src][data-zh-src]').forEach((node) => {
+      node.setAttribute('src', node.dataset[`${language}Src`]);
+    });
+    document.querySelectorAll('[data-en-alt][data-zh-alt]').forEach((node) => {
+      node.setAttribute('alt', node.dataset[`${language}Alt`]);
+    });
+    document.querySelectorAll('[data-en-href][data-zh-href]').forEach((node) => {
+      node.setAttribute('href', node.dataset[`${language}Href`]);
+    });
     if (toggle) {
       toggle.textContent = language === 'en' ? '繁中' : 'EN';
       toggle.setAttribute('aria-label', language === 'en' ? '切換為繁體中文' : 'Switch to English');

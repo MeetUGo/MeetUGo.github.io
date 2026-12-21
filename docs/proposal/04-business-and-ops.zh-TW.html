@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f1e9">
+  <meta name="description" content="MeetUGo 2.0 project proposal document — 04 — 經濟模式與營運模式">
+  <title>04 — 經濟模式與營運模式 · MeetUGo 2.0</title>
+  <link rel="stylesheet" href="../doc.css">
+</head>
+<body>
+  <header class="doc-header">
+    <a class="doc-brand" href="../../index.html"><span class="doc-mark">M</span><span>MeetUGo 2.0</span></a>
+    <nav aria-label="Document navigation">
+      <a href="../../index.html">項目介紹</a>
+      <a href="README.html">文件索引</a>
+      <a class="doc-language" href="04-business-and-ops.en.html">English</a>
+    </nav>
+  </header>
+  <main class="doc-main">
+    <div class="doc-kicker">項目提案 · 繁體中文</div>
+    <article class="markdown-body"><blockquote>
+<p><strong>編輯註記｜提案草稿</strong>：本文取自使用者提供的 MeetUGo 2.0 ZIP，經整理供雙語閱讀；不是已批准的開發規格，也不代表產品已上線。市場、競品、營收、價格、法規、成本及時程等主張未在本次翻譯中逐項獨立核實，請視為來源陳述或待驗證假設。可與<a href="../research-sources.html">研究來源索引</a>及<a href="../strategy.zh-TW.html">策略評估</a>交叉閱讀。</p>
+</blockquote>
+<h1 id="04">04 — 經濟模式與營運模式</h1>
+<h2 id="a">A. 經濟模式（錢從哪來）</h2>
+<h3 id="02">設計原則（來自 02 研究）</h3>
+<ol>
+<li><strong>不向參加者收「找活動」的錢</strong>——消費者付費找活動的嘗試全部失敗過。</li>
+<li><strong>錢在組織者 / 場地側</strong>：訂閱、促銷版位、工具付費；他們本來就有 $5–15 的獲客預算。</li>
+<li><strong>第一天就想清楚，但第 2 個月才收</strong>：Geneva 零營收死亡是警告；過早收錢又會死於冷啟動。→ <strong>Freemium：核心永遠免費，組織者進階功能訂閱。</strong></li>
+<li><strong>不與 Luma/Eventbrite 打票務價格戰</strong>，先做它們的「社交層」（匯入 + 意願圖譜），有量之後才考慮票務抽成。</li>
+</ol>
+<h3 id="_1">五個變現選項比較</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>選項</th>
+<th>誰付</th>
+<th>價格假設</th>
+<th>毛利/複雜度</th>
+<th>階段</th>
+<th>評估</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>社區/組織者訂閱（freemium）</strong></td>
+<td>組織者</td>
+<td>Free：1 社區、基礎活動；<strong>Pro ≈ NT$299/月（或 US$9.99）</strong>：無限活動、意願名單匯出、自動提醒、品牌頁、分析</td>
+<td>高毛利、SaaS 逻辑；需持續提供「活動週期之外的價值」（名單、分析、CRM）</td>
+<td><strong>Phase 2 主力</strong></td>
+<td>✅ Circle $89/月、Skool $99/月、Meetup $215/年都有實證；我們便宜一個數量級，對準小型社區</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>促銷版位（Promoted）</strong></td>
+<td>場地/品牌/組織者</td>
+<td>每活動每城市約 NT$500–1,500（對標 $20–50/城市）</td>
+<td>高毛利；需要 feed 流量</td>
+<td>Phase 2–3</td>
+<td>✅ 市場成長最快段（+12.2%/年）；冷啟動期流量小，先積累</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>票務聯盟/導流分成</strong></td>
+<td>票務商</td>
+<td>外部票連結成交 8–15% 分成</td>
+<td>幾乎零成本（連結已存在）</td>
+<td>Phase 3</td>
+<td>✅ 低風險；但要先確認 Luma/Eventbrite 有聯盟計畫，否則改為 CPM</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>自建票務抽成</strong></td>
+<td>組織者或買家</td>
+<td>5–8%（all-in 定價以符合 FTC 規範精神）</td>
+<td>支付、退款、對帳、詐欺、稅務 = 高複雜度</td>
+<td>Phase 3+ 有量才做</td>
+<td>⚠️ 紅海且受監管；<strong>明確延後</strong></td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>B2C 會員（參加者 Pro）</strong></td>
+<td>使用者</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>❌ 研究結論：不會成功，不做</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_2">各階段營收組合</h3>
+<table>
+<thead>
+<tr>
+<th>階段</th>
+<th>營收來源</th>
+<th>目標</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Phase 1（0–3 月）</td>
+<td>$0（驗證期）</td>
+<td>驗證激活與留存</td>
+</tr>
+<tr>
+<td>Phase 2（3–6 月）</td>
+<td>①組織者訂閱（10% 轉化率 × 50 組織者 ≈ 5 Pro × NT$299 ≈ NT$1,500/月）+ 少量 ②促銷</td>
+<td>第一筆可預測營收；證明付費意願</td>
+</tr>
+<tr>
+<td>Phase 3（6–12 月）</td>
+<td>①訂閱 + ②促銷 + ③聯盟</td>
+<td>目標月營收覆蓋基礎設施 + 1 名兼職</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_3">單位經濟草算</h3>
+<ul>
+<li><strong>獲客</strong>：組織者自帶成員（每場活動的名單分享 = 免費投放）→ CAC 近 0，這是本模式最強的一點。</li>
+<li><strong>成本</strong>：Supabase/Vercel 免費層 + 網域名 ≈ US$0–20/月；有量後 Pro 層 ≈ US$50–100/月。</li>
+<li><strong>LTV</strong>：小型組織者訂閱月流失若 5% → 平均壽命 20 個月 → LTV ≈ NT$6,000；1 次促銷投放毛利即回本。</li>
+</ul>
+<h2 id="b">B. 營運模式（怎麼跑）</h2>
+<h3 id="_4">冷啟動策略（最重要）</h3>
+<ol>
+<li><strong>選一個楔子</strong>：1 個城市 × 1 個垂直（Phase 0 訪談後定，候選：台北科技/設計社群、胡志明/河內 expat 圈、戶外爬山團）。<strong>絕不一開始做多城市。</strong></li>
+<li><strong>組織者先行（符合舊项目现实）</strong>：舊 MeetUGo 本來就是組織者分享活動多 → 2.0 順著這個結構：<strong>給組織者一個比 LINE 群 + Google 表單好用的工具</strong>，並附贈他們最想要的：「誰想去、誰的朋友也來」名單。</li>
+<li><strong>人肉播種</strong>：每個楔子親自邀請 5–10 個組織者，幫他們把現有活動匯入（貼連結），前 100 個活動由團隊代建。</li>
+<li><strong>成員側透過組織者分銷</strong>：活動頁分享到既有 LINE/FB 群 → 免註冊 RSVP 落地頁 → 註冊看「誰想去」。</li>
+</ol>
+<h3 id="_5">營運節奏</h3>
+<table>
+<thead>
+<tr>
+<th>角色</th>
+<th>人力</th>
+<th>職責</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>創辦人</td>
+<td>1（全職）</td>
+<td>組織者關係、產品決策</td>
+</tr>
+<tr>
+<td>開發</td>
+<td>1 + AI 輔助</td>
+<td>全棧（本專案架構即為此設計）</td>
+</tr>
+<tr>
+<td>社區營運</td>
+<td>前期兼職/志工</td>
+<td>播種、審核、活動精選（Phase 2 可由 Pro 組織者分擔）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_6">每週節奏</h3>
+<ul>
+<li>週一：看漏斗（新增社區、意願數、出席回報）</li>
+<li>週三：組織者 1 小時訪談 × 2</li>
+<li>週五：發版 + 在社區動態發「本週最熱活動」（人肉精選 → 未來變成 ranking）</li>
+</ul>
+<h3 id="_7">增長迴圈</h3>
+<pre><code>組織者發活動 → 分享連結到 LINE 群 → 免註冊 RSVP
+→ 「註冊看還有誰想去」→ 新使用者加入社區
+→ 看到行程表 → 下週回訪 → 更多活動曝光
+→ 組織者看到出席率數據 → 留下並升級 Pro
+</code></pre>
+<h3 id="kpi-phase-1">KPI 看板（Phase 1 起每日看）</h3>
+<ul>
+<li>激活：註冊 → 加入社區 → 首次意願（漏斗）</li>
+<li>供給：每週新活動數、活躍組織者數（≥1 活動/週）</li>
+<li>需求：週開行程表人數、意願→出席轉化</li>
+<li>留存：D7 / D30、W4 組織者留存</li>
+</ul>
+<h2 id="c">C. 風險登錄簿</h2>
+<table>
+<thead>
+<tr>
+<th>風險</th>
+<th>嚴重度</th>
+<th>緩解</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>双邊冷啟動（沒活動→沒人→沒活動）</td>
+<td>高</td>
+<td>組織者先行 + 人肉播種 100 個活動；楔子單一城市</td>
+</tr>
+<tr>
+<td>真正的敵人是 LINE 群 / WhatsApp 群</td>
+<td>高</td>
+<td>不做聊天取代者；做群做不到的事：意願名單、行程表、跨社區發現</td>
+</tr>
+<tr>
+<td>Bending Spoons 系（Meetup+Eventbrite）整合反撲</td>
+<td>中</td>
+<td>不打上架/票務，做其「社交層」；小到不值得被打</td>
+</tr>
+<tr>
+<td>變現太晚（Geneva 式死亡）</td>
+<td>高</td>
+<td>Phase 2 就上訂閱，MVP 期間就訪談付費意願</td>
+</tr>
+<tr>
+<td>隱私（行程可見性）</td>
+<td>中</td>
+<td>visibility 三級預設最嚴；free/busy 只顯示忙碌不顯示內容（預設關）</td>
+</tr>
+<tr>
+<td>外部連結解析失效/ToS</td>
+<td>中</td>
+<td>只讀公開資料、失敗即退手動輸入；不抓取私有頁</td>
+</tr>
+<tr>
+<td>資安/個資（個資法/GDPR 風格）</td>
+<td>中</td>
+<td>Supabase RLS + 最小蒐集；名單匯出限組織者</td>
+</tr>
+<tr>
+<td>單人專案倦怠</td>
+<td>中</td>
+<td>8 週 MVP 上線硬期限；未達標就 Kill（見 05）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="d">D. 合規備註</h2>
+<ul>
+<li>台灣個資法 / 越南 PDPD：蒐集目的告知、可刪除帳號與資料匯出。</li>
+<li>若收訂閱：金流走 Stripe（台灣/越南開通情況需確認；備案：Lemon Squeezy/Paddle 代收）。</li>
+<li>票務（若 Phase 3 做）：採 <strong>all-in 定價</strong>顯示（對齊 FTC 2025 規則精神，避免爭議）。</li>
+</ul></article>
+    <div class="doc-endnote">MeetUGo 2.0 仍是提案；市場與商業主張除非另有核實，皆應視為假設。</div>
+  </main>
+</body>
+</html>

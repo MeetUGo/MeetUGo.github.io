@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f1e9">
+  <meta name="description" content="MeetUGo 2.0 project proposal document — 01 — Legacy analysis: MeetUGo (2018–2020)">
+  <title>01 — Legacy analysis: MeetUGo (2018–2020) · MeetUGo 2.0</title>
+  <link rel="stylesheet" href="../doc.css">
+</head>
+<body>
+  <header class="doc-header">
+    <a class="doc-brand" href="../../index.html"><span class="doc-mark">M</span><span>MeetUGo 2.0</span></a>
+    <nav aria-label="Document navigation">
+      <a href="../../index.html">Project overview</a>
+      <a href="README.html">Documents</a>
+      <a class="doc-language" href="01-legacy-analysis.zh-TW.html">繁體中文</a>
+    </nav>
+  </header>
+  <main class="doc-main">
+    <div class="doc-kicker">PROJECT PROPOSAL · ENGLISH</div>
+    <article class="markdown-body"><h1 id="01-legacy-analysis-meetugo-20182020">01 — Legacy analysis: MeetUGo (2018–2020)</h1>
+<blockquote>
+<p><strong>Editorial note:</strong> Translation of the user-supplied proposal archive. This is a static, partial code review—not a runtime, security or full historical business audit. Product-failure explanations below are hypotheses, not established causes. See the <a href="../strategy.en.html">strategy review</a> and <a href="../research-sources.html">source register</a>.</p>
+</blockquote>
+<p>Source cited in the archive: <a href="https://github.com/SweetVinegar/MeetUGo">SweetVinegar/MeetUGo</a>. The archive records a last commit of 26 May 2020, eight commits and two branches.</p>
+<hr>
+<h2 id="1-technology-stack">1. Technology stack</h2>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Technology</th>
+<th>Archive’s 2026 assessment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Framework</td>
+<td>KeystoneJS <code>4.0.0-beta.5</code></td>
+<td>The source draft says this beta-era stack is no longer maintained and should not be reused as-is; verify the current project status before making a migration decision.</td>
+</tr>
+<tr>
+<td>Database</td>
+<td>MongoDB (Mongoose bundled through Keystone)</td>
+<td>Usable in principle, but tightly coupled to the legacy application.</td>
+</tr>
+<tr>
+<td>Templates</td>
+<td>Pug <code>2.0.0-beta11</code></td>
+<td>Server-rendered pages; the archive finds no SPA or native mobile client.</td>
+</tr>
+<tr>
+<td>File storage</td>
+<td>AWS S3 (<code>keystone-storage-adapter-s3</code>)</td>
+<td>The storage service may still exist; the old integration and credentials/configuration need review.</td>
+</tr>
+<tr>
+<td>Email</td>
+<td>Nodemailer family</td>
+<td>Existing versions and integrations need review.</td>
+</tr>
+<tr>
+<td>Deployment</td>
+<td><code>Procfile</code> (Heroku-style) + <code>.env</code></td>
+<td>The old hosting assumptions should not be carried forward without checking current plans and configuration.</td>
+</tr>
+<tr>
+<td>Code quality</td>
+<td>ESLint (<code>eslint-config-keystone</code>)</td>
+<td>Present in the archived project.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Recommendation in the source draft:</strong> treat the old stack as a specification to learn from, not a foundation to extend. The domain model and product ideas are more useful than the framework choice.</p>
+<h2 id="2-repository-layout">2. Repository layout</h2>
+<pre><code class="language-text">MeetUGo/
+├── keystone.js        # Registers lists, routes, navigation and updates
+├── models/            # Data models
+├── routes/
+│   ├── index.js       # Route registration
+│   ├── middleware.js  # Auth, localization and navigation
+│   ├── emails.js
+│   └── views/         # Page controllers
+│       ├── auth/ calendar/ discovers/ session/ setting/
+│       ├── blog.js contact*.js post.js picture.js rsvp.js
+│       └── test.js test2.js test3.js  # Test pages in production routes
+├── templates/         # Pug templates
+├── updates/           # Keystone seed / admin initialization
+├── public/            # Static assets
+└── Procfile / .env.example / package.json
+</code></pre>
+<h2 id="3-data-models-read-as-product-concepts">3. Data models, read as product concepts</h2>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Notable fields in the archive</th>
+<th>Product meaning inferred by the proposal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Calendar</strong></td>
+<td><code>who</code> (User), <code>title</code>, <code>time</code>, <code>location</code>, <code>class</code> (<code>Public Schedule / Event / Private Schedule / Exhibition</code>), <code>attending</code></td>
+<td>The strongest “social calendar” seed: a person has a schedule; events are one schedule item type, with public/private visibility.</td>
+</tr>
+<tr>
+<td><strong>Event</strong></td>
+<td><code>eventTitle</code>, <code>eventTime</code>, <code>freeEvent</code>, <code>ticketLink</code>, <code>flyer</code> (S3), <code>cities</code> → EventCity, state (<code>apply/archived/draft/hidden/published</code>), <code>author</code>, <code>isOrganiser</code>, <code>rsvpOnMeetUGo</code>, <code>follower</code> (many Users), <code>maxRSVPs</code>, <code>totalRSVPs</code></td>
+<td>Event page, capped RSVP and followers. The <code>rsvpOnMeetUGo</code> field suggests the old product also contemplated linking out to external ticketing for some events.</td>
+</tr>
+<tr>
+<td><strong>RSVP</strong></td>
+<td><code>event</code>, <code>who</code>, <code>attending</code> (boolean)</td>
+<td>A minimal attendance-intent record. The archive flags possible duplicate attendance state alongside <code>Calendar.attending</code>, which could drift.</td>
+</tr>
+<tr>
+<td><strong>User</strong></td>
+<td><code>friends</code> (many Users), <code>userName</code>, <code>profilePic</code>, <code>introduction</code>, <code>type</code> (<code>person / community / official</code>), <code>isAdmin/isVerified</code></td>
+<td>A friend graph and a community account type. The proposal argues that “community” existed in the model but was not made the main product object.</td>
+</tr>
+<tr>
+<td><strong>Discover / DiscoverCategory</strong></td>
+<td>title, content, state, categories</td>
+<td>Editorially curated discovery content.</td>
+</tr>
+<tr>
+<td><strong>Post / PostCategory</strong></td>
+<td>—</td>
+<td>Blog or posts.</td>
+</tr>
+<tr>
+<td><strong>Exhibition</strong></td>
+<td>—</td>
+<td>Exhibition-type events.</td>
+</tr>
+<tr>
+<td><strong>EventCity</strong></td>
+<td>—</td>
+<td>City dimension for events.</td>
+</tr>
+<tr>
+<td><strong>Enquiry / Token</strong></td>
+<td>—</td>
+<td>Enquiry form and account/reset tokens.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="three-product-seeds-identified-by-the-archive">Three product seeds identified by the archive</h3>
+<ol>
+<li><strong>Calendar as a first-class object:</strong> a person’s schedule combines public plans, private plans and event attendance—the early shape of a social calendar.</li>
+<li><strong>Attendance as a social signal:</strong> fields such as <code>follower</code>, <code>totalRSVPs</code>, <code>maxRSVPs</code> and <code>remainingRSVPs</code> suggest that the team saw “who is going” as useful information.</li>
+<li><strong>Community as an account type:</strong> <code>user.type=community</code> suggests an early community concept, but the proposal says the full loop—community → members → events → intent—was not built.</li>
+</ol>
+<p>These are interpretations of the archived model, not evidence that the corresponding workflows were successful with users.</p>
+<h2 id="4-why-the-old-product-may-not-have-worked-product-hypotheses">4. Why the old product may not have worked (product hypotheses)</h2>
+<p>The source draft offers these possible explanations; the available code alone cannot establish historical outcomes or causality:</p>
+<ol>
+<li><strong>Supply depended heavily on organizers:</strong> events appear to be primarily organizer-posted, while ordinary members may have had fewer reasons to participate. A comment reportedly leaves the <code>attendees</code> relationship disabled; verify in the full source before relying on this detail.</li>
+<li><strong>No clear revenue mechanism is visible in the reviewed product code:</strong> <code>ticketLink</code> appears to send people to another site. Absence in the inspected code does not prove there was no separate commercial activity.</li>
+<li><strong>The friend graph was not used prominently in the schedule:</strong> the archive does not find a clear “what are my friends doing this week?” or “who wants to go with me?” loop.</li>
+<li><strong>Discovery appears editorial:</strong> the <code>Discover</code> area is described as manually published rather than community-led.</li>
+</ol>
+<p><strong>Interpretation to test:</strong> organizer supply is relatively easy to start, while participant-side value depends on trusted relationships, visible opt-in intent and repeat plans. This could explain why a product drifts toward event listings; it is not a confirmed explanation of the old project’s business outcome.</p>
+<h2 id="5-technical-debt-flags-for-a-rewrite">5. Technical-debt flags for a rewrite</h2>
+<p>The archive’s static review flags the following areas for re-checking against the full repository:</p>
+<ul>
+<li>An <code>Event.schema.pre('save')</code> hook may call <code>next()</code> more than once, creating uncertain write behavior.</li>
+<li>RSVP and Calendar may maintain overlapping counts without transactional guarantees. A new system should choose one source of truth and derive counts from it.</li>
+<li><code>RSVP.autokey</code> appears to use <code>event.eventTitle</code> with a uniqueness constraint; duplicate event titles could collide if configured that way.</li>
+<li><code>User.js</code> appears to declare <code>new keystone.List('User')</code> twice, with a later declaration potentially replacing the earlier one.</li>
+<li>Test routes (<code>test.js</code>, <code>test2.js</code>, <code>test3.js</code>) appear in the production route tree.</li>
+</ul>
+<p>These are review flags, not a complete code or security audit. Do not migrate legacy user data or expose old endpoints without a separate review.</p>
+<h2 id="6-what-to-inheritand-what-to-retire">6. What to inherit—and what to retire</h2>
+<table>
+<thead>
+<tr>
+<th>Preserve as product DNA</th>
+<th>Do not carry forward automatically</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A social calendar as a core object</td>
+<td>KeystoneJS / Pug / old hosting assumptions as the default stack</td>
+</tr>
+<tr>
+<td>RSVP, capacity and attendance semantics</td>
+<td>Editorial-only discovery as the primary discovery mechanism</td>
+</tr>
+<tr>
+<td>Community accounts, upgraded into explicit communities and memberships</td>
+<td>Duplicate attendance counts and fragile hook chains</td>
+</tr>
+<tr>
+<td>Friend relationships as an optional “friends are interested” signal</td>
+<td>A broad, all-city event-listing ambition</td>
+</tr>
+<tr>
+<td>External <code>ticketLink</code> semantics: reference an event instead of rebuilding ticketing</td>
+<td>Any unvalidated commission, token or incentive model</td>
+</tr>
+</tbody>
+</table>
+<p>The proposed 2.0 direction is a fresh implementation that preserves the useful concepts, not a direct upgrade of the old application.</p></article>
+    <div class="doc-endnote">MeetUGo 2.0 is a proposal. Market and business claims are hypotheses unless independently verified.</div>
+  </main>
+</body>
+</html>

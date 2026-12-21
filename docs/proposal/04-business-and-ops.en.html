@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f1e9">
+  <meta name="description" content="MeetUGo 2.0 project proposal document — 04 — Proposed business model and operations">
+  <title>04 — Proposed business model and operations · MeetUGo 2.0</title>
+  <link rel="stylesheet" href="../doc.css">
+</head>
+<body>
+  <header class="doc-header">
+    <a class="doc-brand" href="../../index.html"><span class="doc-mark">M</span><span>MeetUGo 2.0</span></a>
+    <nav aria-label="Document navigation">
+      <a href="../../index.html">Project overview</a>
+      <a href="README.html">Documents</a>
+      <a class="doc-language" href="04-business-and-ops.zh-TW.html">繁體中文</a>
+    </nav>
+  </header>
+  <main class="doc-main">
+    <div class="doc-kicker">PROJECT PROPOSAL · ENGLISH</div>
+    <article class="markdown-body"><h1 id="04-proposed-business-model-and-operations">04 — Proposed business model and operations</h1>
+<blockquote>
+<p><strong>Editorial note:</strong> Translation of the uploaded archive. Pricing, revenue, CAC, LTV, infrastructure and staffing figures are rough hypotheses, not verified economics or commitments. Claims about consumer/organizer willingness to pay must be tested with real behavior in the target market. This document is not legal or tax advice.</p>
+</blockquote>
+<h2 id="a-business-model-possible-payers-and-revenue">A. Business model: possible payers and revenue</h2>
+<h3 id="principles-proposed-by-the-archive">Principles proposed by the archive</h3>
+<ol>
+<li><strong>Do not assume attendees will pay just to find events.</strong> The source draft generalizes from previous category attempts; test willingness to pay rather than treating this as a universal fact.</li>
+<li><strong>Test organizer- and venue-side payers:</strong> subscriptions, promoted placements or operating tools may fit their acquisition needs. The claimed US$5–15 acquisition budget per customer needs local validation.</li>
+<li><strong>Design the payer hypothesis early, charge only after value is demonstrated.</strong> The proposal favors a freemium core with optional organizer tools; it also cites Geneva as a warning. Neither the case study nor the timing proves a model for MeetUGo.</li>
+<li><strong>Avoid a ticketing price war at first.</strong> Begin as a social layer around event links; evaluate ticketing only if volume and payment economics justify it.</li>
+</ol>
+<h3 id="five-monetization-options-compared-in-the-source-draft">Five monetization options compared in the source draft</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Option</th>
+<th>Payer</th>
+<th>Price assumption in the archive</th>
+<th>Margin / complexity (proposal view)</th>
+<th>Phase</th>
+<th>Assessment to test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Community / organizer subscription (freemium)</strong></td>
+<td>Organizer</td>
+<td>Free: one community and basic events. Pro: about NT$299/month or US$9.99 for more events, roster export, reminders, branded page and analytics.</td>
+<td>Potentially high-margin SaaS, but requires recurring value outside event day (member operations, insight, CRM).</td>
+<td>Main Phase 2 candidate</td>
+<td>The archive compares this with Circle, Skool and Meetup prices. Do not infer price acceptance from competitor pricing; interview and test actual paid conversion.</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Promoted placement</strong></td>
+<td>Venue, brand or organizer</td>
+<td>About NT$500–1,500 per event per city (the source draft maps this to US$20–50).</td>
+<td>High gross margin in theory; requires relevant reach and clear ad disclosure.</td>
+<td>Phase 2–3</td>
+<td>Do not sell exposure before there is a real audience; protect community trust and control targeting.</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Ticket affiliate / referral</strong></td>
+<td>Ticket provider</td>
+<td>8–15% of a completed referral, as proposed in the source draft.</td>
+<td>Low operational cost only if a real affiliate program exists and tracking works.</td>
+<td>Phase 3</td>
+<td>Verify partner availability, attribution terms, consumer disclosure and conversion before counting revenue.</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>First-party ticketing take rate</strong></td>
+<td>Organizer or buyer</td>
+<td>5–8%, with all-in price display proposed by the archive.</td>
+<td>High complexity: payments, refunds, disputes, fraud, reconciliation, tax and support.</td>
+<td>Phase 3+ only if there is volume</td>
+<td>Explicitly deferred in the proposal; review local laws and provider availability first.</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Attendee / B2C Pro membership</strong></td>
+<td>Attendee</td>
+<td>No price assumption supplied.</td>
+<td>No evidence supplied.</td>
+<td>Not proposed</td>
+<td>The archive rejects it based on its own research; treat that conclusion as a hypothesis, not a universal rule.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="illustrative-revenue-mix-by-phase">Illustrative revenue mix by phase</h3>
+<p>These are scenarios in the source draft, not forecasts:</p>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Possible revenue</th>
+<th>Draft goal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Phase 1 (months 0–3)</td>
+<td>None during validation</td>
+<td>Test activation and retention</td>
+</tr>
+<tr>
+<td>Phase 2 (months 3–6)</td>
+<td>Organizer subscriptions: an assumed 10% conversion of 50 organizers gives 5 Pro accounts × NT$299 ≈ NT$1,495/month, plus limited promotion</td>
+<td>Demonstrate a first recurring payer; validate whether conversion and price are realistic</td>
+</tr>
+<tr>
+<td>Phase 3 (months 6–12)</td>
+<td>Subscription + promotion + affiliate referrals</td>
+<td>Aim for revenue that can cover baseline infrastructure and some part-time support; no volume model is supplied</td>
+</tr>
+</tbody>
+</table>
+<h3 id="back-of-the-envelope-unit-economics-in-the-archive">Back-of-the-envelope unit economics in the archive</h3>
+<ul>
+<li><strong>Acquisition:</strong> organizers share events with existing members; the draft assumes this may make CAC close to zero. It excludes organizer sales time, incentives and member activation cost, so it needs measurement.</li>
+<li><strong>Costs:</strong> the archive estimates US$0–20/month for a free infrastructure tier plus domain, then US$50–100/month on paid plans. Recheck current vendor prices, usage limits, region, tax and backups.</li>
+<li><strong>LTV:</strong> assuming 5% monthly organizer churn yields an average 20-month lifetime and about NT$6,000 at NT$299/month, before fees and support. This is an illustrative formula, not observed retention or LTV.</li>
+</ul>
+<h2 id="b-operations-how-to-start">B. Operations: how to start</h2>
+<h3 id="cold-start-proposal">Cold-start proposal</h3>
+<ol>
+<li><strong>Choose one wedge:</strong> one city × one vertical, after interviews. Candidates in the archive include Taipei tech/design groups, Hanoi/Ho Chi Minh City expat communities and hiking groups. Do not open multiple cities before a repeatable loop exists.</li>
+<li><strong>Start with organizers, without becoming organizer-only:</strong> offer a better workflow than a group chat plus forms, while measuring whether ordinary members express intent, attend, return and start plans themselves.</li>
+<li><strong>Manually seed the pilot:</strong> invite 5–10 organizers and help them add existing event links. The archive proposes that a team could manually enter the first 100 events; this is a workload estimate, not a requirement.</li>
+<li><strong>Let organizers distribute the member experience:</strong> share an event page to existing LINE/Facebook groups; test a low-friction RSVP path. Do not gate sensitive attendee identity behind a dark pattern or disclose it without consent.</li>
+</ol>
+<h3 id="operating-cadence-suggested-by-the-archive">Operating cadence suggested by the archive</h3>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Suggested capacity</th>
+<th>Responsibilities</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Founder</td>
+<td>One full-time person in the draft</td>
+<td>Organizer relationships and product decisions</td>
+</tr>
+<tr>
+<td>Developer</td>
+<td>One developer with AI assistance in the draft</td>
+<td>Full stack; this does not guarantee the proposed schedule</td>
+</tr>
+<tr>
+<td>Community operations</td>
+<td>Part-time/volunteer early on</td>
+<td>Seed and review communities, curate activities; later share work with paid organizers if appropriate</td>
+</tr>
+</tbody>
+</table>
+<h3 id="suggested-weekly-rhythm">Suggested weekly rhythm</h3>
+<ul>
+<li><strong>Monday:</strong> review funnel—new communities, intent, attendance check-ins.</li>
+<li><strong>Wednesday:</strong> two one-hour organizer interviews.</li>
+<li><strong>Friday:</strong> ship a small iteration and share a human-curated “this week” selection. Automate ranking only after repeated manual work is understood.</li>
+</ul>
+<h3 id="growth-loop-hypothesized-by-the-source-draft">Growth loop hypothesized by the source draft</h3>
+<pre><code class="language-text">Organizer posts a plan → shares it to an existing group → lightweight RSVP
+→ interested member joins the community → sees the calendar → returns next week
+→ organizers get useful attendance insight → some may stay or pay for tools
+</code></pre>
+<p>Each arrow is a hypothesis to measure. Do not treat an invite or RSVP as activation, attendance or retention without defining the event.</p>
+<h3 id="proposed-phase-1-dashboard">Proposed Phase 1 dashboard</h3>
+<ul>
+<li><strong>Activation:</strong> sign-up → join community → first intent action.</li>
+<li><strong>Supply:</strong> new events per week; organizers posting at least once per week.</li>
+<li><strong>Demand:</strong> weekly calendar opens; intent-to-attendance conversion.</li>
+<li><strong>Retention:</strong> D7/D30 member return; week-4 organizer retention.</li>
+</ul>
+<p>Define denominator, time window, consent and event-quality rules before reporting a KPI.</p>
+<h2 id="c-risk-register-from-the-archive">C. Risk register from the archive</h2>
+<table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Draft severity</th>
+<th>Proposed mitigation / open work</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Two-sided cold start</td>
+<td>High</td>
+<td>Start with one city and a few organizers; validate member participation rather than simply seeding listings.</td>
+</tr>
+<tr>
+<td>LINE / WhatsApp groups are the real alternative</td>
+<td>High</td>
+<td>Do not replace chat; test whether a calendar, intent roster and cross-community discovery solve a distinct problem.</td>
+</tr>
+<tr>
+<td>Large event platforms respond or bundle features</td>
+<td>Medium</td>
+<td>Avoid competing on listing or ticketing; focus on a trusted-community workflow only if users value it.</td>
+</tr>
+<tr>
+<td>Monetization comes too late</td>
+<td>High</td>
+<td>Interview potential payers during validation; do not ship paid placements before meaningful reach and disclosure controls.</td>
+</tr>
+<tr>
+<td>Schedule/attendance privacy</td>
+<td>Medium</td>
+<td>Default to the most restrictive visibility; free/busy only, with explicit opt-in and revocation. The exact policy needs privacy review.</td>
+</tr>
+<tr>
+<td>External-link parsing fails or violates terms</td>
+<td>Medium</td>
+<td>Use public data only when allowed; fall back to manual entry and honor source terms.</td>
+</tr>
+<tr>
+<td>Personal-data compliance</td>
+<td>Medium</td>
+<td>Minimize collection; implement access controls and deletion/export flows; obtain local legal review.</td>
+</tr>
+<tr>
+<td>Solo-project burnout</td>
+<td>Medium</td>
+<td>Time-box the experiment and use stop/change gates; the proposed eight-week MVP is not a delivery guarantee.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="d-compliance-notes-in-the-source-draft">D. Compliance notes in the source draft</h2>
+<ul>
+<li>For Taiwan or Vietnam, the archive proposes clear collection-purpose notices, account/data deletion and export. Applicable requirements depend on the actual jurisdiction and data flows; seek local counsel.</li>
+<li>If subscriptions are tested, payment options such as Stripe, Lemon Squeezy or Paddle need a country-by-country availability, tax and terms review. Do not assume any provider can collect locally.</li>
+<li>If ticketing is introduced later, the archive favors clear all-in pricing. This is a product recommendation, not legal advice; check the rules in each market.</li>
+</ul></article>
+    <div class="doc-endnote">MeetUGo 2.0 is a proposal. Market and business claims are hypotheses unless independently verified.</div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f1e9">
+  <meta name="description" content="MeetUGo 2.0 project proposal document — 01 — 舊項目分析（MeetUGo 2018–2020）">
+  <title>01 — 舊項目分析（MeetUGo 2018–2020） · MeetUGo 2.0</title>
+  <link rel="stylesheet" href="../doc.css">
+</head>
+<body>
+  <header class="doc-header">
+    <a class="doc-brand" href="../../index.html"><span class="doc-mark">M</span><span>MeetUGo 2.0</span></a>
+    <nav aria-label="Document navigation">
+      <a href="../../index.html">項目介紹</a>
+      <a href="README.html">文件索引</a>
+      <a class="doc-language" href="01-legacy-analysis.en.html">English</a>
+    </nav>
+  </header>
+  <main class="doc-main">
+    <div class="doc-kicker">項目提案 · 繁體中文</div>
+    <article class="markdown-body"><blockquote>
+<p><strong>編輯註記｜提案草稿</strong>：本文取自使用者提供的 MeetUGo 2.0 ZIP，經整理供雙語閱讀；不是已批准的開發規格，也不代表產品已上線。市場、競品、營收、價格、法規、成本及時程等主張未在本次翻譯中逐項獨立核實，請視為來源陳述或待驗證假設。可與<a href="../research-sources.html">研究來源索引</a>及<a href="../strategy.zh-TW.html">策略評估</a>交叉閱讀。</p>
+</blockquote>
+<h1 id="01-meetugo-20182020">01 — 舊項目分析（MeetUGo 2018–2020）</h1>
+<p>來源：<a href="https://github.com/SweetVinegar/MeetUGo">SweetVinegar/MeetUGo</a>（最後 commit 2020-05-26，共 8 個 commit，2 個 branches）</p>
+<hr>
+<h2 id="1">1. 技術棧</h2>
+<table>
+<thead>
+<tr>
+<th>層</th>
+<th>技術</th>
+<th>現況（2026）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Framework</td>
+<td>KeystoneJS <code>4.0.0-beta.5</code></td>
+<td>❌ KeystoneJS 已於 2020 年左右停止維護，beta 版本不可再用</td>
+</tr>
+<tr>
+<td>資料庫</td>
+<td>MongoDB（Mongoose 由 Keystone 內建）</td>
+<td>⚠️ 可用但與 Keystone 綁死</td>
+</tr>
+<tr>
+<td>模板</td>
+<td>Pug <code>2.0.0-beta11</code></td>
+<td>伺服器端渲染，無 SPA、無行動 App</td>
+</tr>
+<tr>
+<td>檔案儲存</td>
+<td>AWS S3（keystone-storage-adapter-s3）</td>
+<td>仍可用</td>
+</tr>
+<tr>
+<td>信件</td>
+<td>nodemailer 系列</td>
+<td>仍可用</td>
+</tr>
+<tr>
+<td>部署</td>
+<td><code>Procfile</code>（Heroku 風格）+ <code>.env</code></td>
+<td>Heroku 免費方案已死</td>
+</tr>
+<tr>
+<td>程式碼品質</td>
+<td>有 ESLint（eslint-config-keystone）</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>結論：整個技術棧不可復用，只能當「規格書」讀。資料模型與產品概念才是遺產。</strong></p>
+<h2 id="2">2. 目錄結構</h2>
+<pre><code>MeetUGo/
+├── keystone.js        # 入口：註冊 lists、routes、nav、updates
+├── models/            # 資料模型（核心資產）
+├── routes/
+│   ├── index.js       # 路由註冊
+│   ├── middleware.js  # 驗證、本地化、導覽
+│   ├── emails.js
+│   └── views/         # 各頁面 controller
+│       ├── auth/  calendar/  discovers/  session/  setting/
+│       ├── blog.js  contact*.js  post.js  picture.js  rsvp.js
+│       └── test.js  test2.js  test3.js   ← 測試頁留在正式碼裡
+├── templates/         # Pug 模板
+├── updates/           # Keystone seed（管理員初始化）
+├── public/            # 靜態資源
+└── Procfile / .env.example / package.json
+</code></pre>
+<h2 id="3">3. 資料模型（產品語意讀解）</h2>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>欄位重點</th>
+<th>產品語意</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Calendar</strong></td>
+<td><code>who</code>(User)、<code>title</code>、<code>time</code>、<code>location</code>、<code>class</code> = <code>Public Schedule / Event / Private Schedule / Exhibition</code>、<code>attending</code></td>
+<td>⭐ <strong>這是「社交行程表」的原型</strong>：每個人一本行程簿，活動只是行程的一種類型，可公開或私密</td>
+</tr>
+<tr>
+<td><strong>Event</strong></td>
+<td><code>eventTitle</code>、<code>eventTime</code>、<code>freeEvent</code>、<code>ticketLink</code>、<code>flyer</code>(S3)、<code>cities</code>→EventCity、<code>state</code>(apply/archived/draft/hidden/published)、<code>author</code>、<code>isOrganiser</code>、<code>rsvpOnMeetUGo</code>、<code>follower</code>(many User)、<code>maxRSVPs</code>、<code>totalRSVPs</code></td>
+<td>活動頁 + 限額 RSVP + 追蹤者；<code>rsvpOnMeetUGo</code> 表示當時就想過「有些活動只導流去外部票連結」</td>
+</tr>
+<tr>
+<td><strong>RSVP</strong></td>
+<td><code>event</code>、<code>who</code>、<code>attending</code>(bool)</td>
+<td>最小出席意願記錄（⚠️ 與 Calendar.attending 雙寫，容易不一致）</td>
+</tr>
+<tr>
+<td><strong>User</strong></td>
+<td><code>friends</code>(many User)、<code>userName</code>、<code>profilePic</code>、<code>introduction</code>、<code>type</code> = <code>person / community / official</code>、<code>isAdmin/isVerified</code></td>
+<td>⭐ 朋友圖譜 + <strong>社區帳號類型</strong>（community）——「社區」概念早已存在，只是沒做成產品主軸</td>
+</tr>
+<tr>
+<td><strong>Discover / DiscoverCategory</strong></td>
+<td>title、content、state、categories</td>
+<td>編輯精選內容（Discover 頁）</td>
+</tr>
+<tr>
+<td><strong>Post / PostCategory</strong></td>
+<td>部落格</td>
+<td>部落格/動態</td>
+</tr>
+<tr>
+<td><strong>Exhibition</strong></td>
+<td>展覽</td>
+<td>展覽型活動</td>
+</tr>
+<tr>
+<td><strong>EventCity</strong></td>
+<td>城市</td>
+<td>活動的城市維度</td>
+</tr>
+<tr>
+<td><strong>Enquiry / Token</strong></td>
+<td>詢問表單 / 金鑰</td>
+<td>聯絡與重設密碼</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_1">舊碼中的三個「做對了的種子」</h3>
+<ol>
+<li><strong>Calendar 是一等公民</strong>（不是活動的附屬）：個人行程 = 公開行程 + 私人行程 + 活動 RSVP 的合體。這正是「社交行程表」的雛形。</li>
+<li><strong>出席是社交訊號</strong>：<code>follower</code>、<code>totalRSVPs</code>、<code>maxRSVPs</code>、<code>remainingRSVPs</code>——當時已理解「誰要去」本身就是內容。</li>
+<li><strong>Community 是使用者類型</strong>：<code>user.type=community</code> 說明當初就想過社區帳號，但沒有做出「社區 → 成員 → 活動 → 意願」的完整閉環。</li>
+</ol>
+<h2 id="4">4. 舊版為什麼沒成（產品面）</h2>
+<ol>
+<li><strong>供給側單一依賴組織者</strong>：活動幾乎全是組織者自行上架（User 註解裡 <code>attendees</code> 關係甚至被註解掉），一般使用者沒有加入的理由 → 沒有雙邊網路效應。</li>
+<li><strong>沒有商業模式</strong>：無票務抽成、無訂閱、無促銷版位；<code>ticketLink</code> 只是導外連結，等於幫別人做流量。</li>
+<li><strong>「社交」只有 friends 關係，沒有運用</strong>：朋友圖譜存在，但行程表沒有呈現「朋友這週去哪」，也沒有「誰想跟你一起去」。</li>
+<li><strong>發現機制是編輯制</strong>（Discover 靠人工發文），不是社群制。</li>
+</ol>
+<h2 id="5">5. 技術債（若重寫需注意）</h2>
+<ul>
+<li><code>Event.schema.pre('save')</code> 有多個 hook 重複呼叫 <code>next()</code>（同段 code 裡 <code>next()</code> 出現兩次），MongoDB 寫入行為不可預期。</li>
+<li>RSVP 與 Calendar 雙向維持計數（<code>refreshRSVPs</code>），沒有交易性保證 → 新架構應以單一事實來源（Postgres 一個 table + view/trigger）取代。</li>
+<li><code>RSVP.autokey from 'event.eventTitle'</code> 且 <code>unique</code>：同名活動會撞 key。</li>
+<li><code>User.js</code> 有兩次 <code>var User = new keystone.List('User')</code>（demo 保護段前後各一次），後者覆蓋前者。</li>
+<li>測試路由（test.js/test2/test3）直接掛在正式 routes。</li>
+</ul>
+<h2 id="6-20">6. 給 2.0 的繼承清單</h2>
+<table>
+<thead>
+<tr>
+<th>繼承</th>
+<th>棄用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>「社交行程表」為核心物件（Calendar DNA）</td>
+<td>KeystoneJS / Pug / Heroku 全棧</td>
+</tr>
+<tr>
+<td>RSVP + 限額 + 追蹤者 的出席語意</td>
+<td>以編輯為中心的 Discover 發現機制</td>
+</tr>
+<tr>
+<td>Community 帳號類型 → 升級為產品主軸</td>
+<td>雙寫式計數、hook 鏈</td>
+</tr>
+<tr>
+<td>friends 圖譜 → 用於「朋友也想去」訊號</td>
+<td>全站活動 listing 的野心</td>
+</tr>
+<tr>
+<td><code>ticketLink</code> 外鏈語意 → 2.0 的「匯入外部活動」</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></article>
+    <div class="doc-endnote">MeetUGo 2.0 仍是提案；市場與商業主張除非另有核實，皆應視為假設。</div>
+  </main>
+</body>
+</html>
