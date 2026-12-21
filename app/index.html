@@ -206,9 +206,25 @@
 
   <dialog class="modal" id="eventDialog" aria-labelledby="eventDialogTitle">
     <form class="modal-card" id="eventForm" method="dialog">
-      <div class="modal-heading"><div><p class="eyebrow eyebrow-muted" data-i18n="eventDialogKicker">MAKE A PLAN</p><h2 id="eventDialogTitle" data-i18n="eventDialogTitle">Create a shared plan</h2></div><button class="icon-button" type="button" data-close-dialog="eventDialog" data-i18n-aria-label="closeDialog">×</button></div>
-      <p class="modal-copy" data-i18n="eventDialogCopy">Start with an event link. We’ll prefill public details when the source allows it; ticketing stays on the original platform.</p>
-      <div class="event-link-import">
+      <div class="modal-heading"><div><p class="eyebrow eyebrow-muted" data-i18n="eventDialogKicker">MAKE A PLAN</p><h2 id="eventDialogTitle" data-i18n="eventDialogTitle">Create a plan</h2></div><button class="icon-button" type="button" data-close-dialog="eventDialog" data-i18n-aria-label="closeDialog">×</button></div>
+      <p class="modal-copy" data-i18n="eventDialogCopy">Choose a private plan for yourself or an activity for your community.</p>
+      <fieldset class="plan-type-picker">
+        <legend class="field-label" data-i18n="planTypeLegend">Plan type</legend>
+        <label class="plan-type-card" for="planTypePersonal">
+          <input id="planTypePersonal" name="planType" type="radio" value="personal" checked>
+          <span class="plan-type-card-copy"><strong data-i18n="personalPlanOptionTitle">Private plan</strong><small data-i18n="personalPlanOptionCopy">Only you can see it. Saved to your account.</small></span>
+        </label>
+        <label class="plan-type-card" for="planTypeActivity" id="communityActivityOption">
+          <input id="planTypeActivity" name="planType" type="radio" value="activity">
+          <span class="plan-type-card-copy"><strong data-i18n="communityActivityOptionTitle">Community activity</strong><small data-i18n="communityActivityOptionCopy">Shared with a community. Organizer access is required.</small></span>
+        </label>
+      </fieldset>
+      <p class="plan-type-status" id="planTypeStatus" role="status" aria-live="polite" hidden></p>
+      <div class="plan-type-actions">
+        <button class="button button-plain" id="requestOrganizerFromPlan" type="button" hidden data-i18n="requestOrganizerButton">Request organizer access</button>
+        <button class="button button-plain" id="createCommunityFromPlan" type="button" hidden data-i18n="createCommunity">Create a community</button>
+      </div>
+      <div class="event-link-import" id="eventLinkImport">
         <label class="field-label" for="eventLinkUrl" data-i18n="eventLinkLabel">Event page or ticket link (optional)</label>
         <div class="event-link-row">
           <input class="field-control" id="eventLinkUrl" name="sourceUrl" type="url" inputmode="url" autocomplete="url" maxlength="2000" aria-describedby="eventLinkHint linkImportStatus" data-i18n-placeholder="eventLinkPlaceholder" placeholder="Paste an event page URL">
@@ -219,16 +235,16 @@
       </div>
       <label class="field-label" for="eventTitle"><span data-i18n="planName">Plan name</span> <span>*</span></label>
       <input class="field-control" id="eventTitle" name="title" maxlength="90" data-i18n-placeholder="planNamePlaceholder" placeholder="For example: Saturday bookshop visit" required>
-      <div class="field-row">
-        <div class="field-group"><label class="field-label" for="eventCommunity"><span data-i18n="communityLabel">Community</span> <span>*</span></label><select class="field-control" id="eventCommunity" name="communityId" required></select></div>
+      <div class="field-row" id="eventSchedulingFields">
+        <div class="field-group" id="eventCommunityField"><label class="field-label" for="eventCommunity"><span data-i18n="communityLabel">Community</span> <span>*</span></label><select class="field-control" id="eventCommunity" name="communityId"></select></div>
         <div class="field-group"><label class="field-label" for="eventStart" data-i18n="dateTimeLabel">Date and time (optional)</label><input class="field-control" id="eventStart" name="startsAt" type="datetime-local"></div>
       </div>
       <label class="field-label" for="eventLocation" data-i18n="locationLabel">Location or meeting point</label>
       <input class="field-control" id="eventLocation" name="location" maxlength="120" data-i18n-placeholder="locationPlaceholder" placeholder="For example: District 1; meeting point to be confirmed">
       <label class="field-label" for="eventDescription" data-i18n="descriptionLabel">More details</label>
       <textarea class="field-control field-textarea" id="eventDescription" name="description" maxlength="500" rows="3" data-i18n-placeholder="eventDescriptionPlaceholder" placeholder="What would you like to do? Anything to bring?"></textarea>
-      <div class="modal-actions"><button class="button button-plain" type="button" data-close-dialog="eventDialog" data-i18n="cancel">Cancel</button><button class="button button-primary" type="submit"><span data-i18n="createPlan">Create a plan</span> <span aria-hidden="true">→</span></button></div>
-      <p class="form-footnote" id="eventFormFootnote" data-i18n="eventFormFootnote">Signed-in organizers publish shared plans; demo plans stay in this browser.</p>
+      <div class="modal-actions"><button class="button button-plain" type="button" data-close-dialog="eventDialog" data-i18n="cancel">Cancel</button><button class="button button-primary" type="submit"><span id="eventSubmitLabel" data-i18n="personalPlanSaveButton">Save private plan</span> <span aria-hidden="true">→</span></button></div>
+      <p class="form-footnote" id="eventFormFootnote" data-i18n="eventFormPrivateFootnote">This private plan is saved to your account and only you can see it.</p>
     </form>
   </dialog>
 

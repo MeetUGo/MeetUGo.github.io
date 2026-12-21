@@ -8,7 +8,7 @@
 - Authentication: open email/password signup with email confirmation; phone and social providers are not enabled.
 - Redirect allowlist: `https://meetugo.vercel.app/**`, the current branch preview alias, local testing on port `4175`, and this session's exact Arena preview origin. Remove the temporary Arena origin when it is no longer needed.
 - The project currently reports a six-character password minimum while the UI requires eight. The client-side check is not a server security boundary; raise Supabase Auth's password minimum to eight before the pilot.
-- Migration `meetugo_auth_roles_shared_plans` and follow-up `restrict_community_visibility_to_public` are applied. Their sources are [`migrations/20261221093037_meetugo_accounts_roles.sql`](migrations/20261221093037_meetugo_accounts_roles.sql) and [`migrations/20261221094728_public_communities_only.sql`](migrations/20261221094728_public_communities_only.sql).
+- The account/role migration and public-visibility hardening are applied, along with `private_personal_plans` (`20261221115451`), which adds authenticated, owner-only personal plans. Sources: [`migrations/20261221093037_meetugo_accounts_roles.sql`](migrations/20261221093037_meetugo_accounts_roles.sql), [`migrations/20261221094728_public_communities_only.sql`](migrations/20261221094728_public_communities_only.sql), and [`migrations/20261221115451_private_personal_plans.sql`](migrations/20261221115451_private_personal_plans.sql).
 
 The frontend config in `app/supabase-config.js` includes the project URL and a **publishable** key. This key is intended to be visible in browser code. Access control depends on the database policies in the migration. A Supabase service-role/secret key must never be copied into the app, Git, or a client-side environment variable.
 
@@ -16,19 +16,21 @@ The frontend config in `app/supabase-config.js` includes the project URL and a *
 
 ## Role model / 權限設計
 
-- **Member / 一般會員:** can read public communities/plans, join public communities, save or remove their own RSVP, and submit an organizer request.
-- **Organizer / 主辦人:** can manage public communities/plans they created. Database RLS permits reading individual RSVP rows for managed communities, but the Alpha UI does not display an attendee roster yet.
+- **Member / 一般會員:** can create private personal plans visible only to their own account, read and join public communities, save or remove their own RSVP, and submit an organizer request. Every new plan requires sign-in.
+- **Organizer / 主辦人:** has member permissions and can manage public communities/plans they created or are assigned to organize. Database RLS permits reading individual RSVP rows for managed communities, but the Alpha UI does not display an attendee roster yet.
 - **Admin / 管理員:** can manage all communities/plans and approve or decline organizer-access requests.
 - New registrations always get `member`; sign-up metadata cannot select a higher role. The app never updates the role column directly.
-- Individual RSVP rows are private to the person who responded and the relevant organizer/admin. Public counts expose only aggregate totals for active public plans.
+- Personal plans live in `personal_plans`, with owner-only RLS. Community activities live in `plans` and require organizer/admin permissions for the selected community.
+- Individual RSVP rows are private to the person who responded and the relevant organizer/admin. Public counts expose only aggregate totals for active public activities.
 
-- **一般會員：** 可讀取公開社群／計畫、加入公開社群、儲存或取消自己的 RSVP，並申請主辦人權限。
-- **主辦人：** 可管理自己建立的公開社群／計畫。資料庫 RLS 允許讀取所管理社群的個別 RSVP，但 Alpha 介面尚未顯示參加者名單。
+- **一般會員：** 登入後可建立僅本人帳號可見的私人行程、讀取及加入公開社群、儲存或取消自己的 RSVP，並申請主辦人權限。建立任何行程都必須登入。
+- **主辦人：** 除會員權限外，可管理自己建立或獲授主辦人身分的公開社群／計畫。資料庫 RLS 允許讀取所管理社群的個別 RSVP，但 Alpha 介面尚未顯示參加者名單。
 - **管理員：** 可管理所有社群／計畫，並核准或婉拒主辦人申請。
 - 新帳號一律為 `member`；註冊 metadata 不能指定較高權限，App 也不會直接更新 role 欄位。
-- 個別 RSVP 只對本人及相關主辦人／管理員可見；公開統計只回傳進行中的公開計畫總數。
+- 私人行程存放於 `personal_plans`，僅擁有者可透過 RLS 存取；社群活動存放於 `plans`，需要所選社群的主辦人／管理員權限。
+- 個別 RSVP 只對本人及相關主辦人／管理員可見；公開統計只回傳進行中的公開活動總數。
 
-RLS is enabled on profiles, communities, community membership, plans, RSVPs, and organizer requests. Sensitive actions use fixed-search-path `SECURITY DEFINER` functions with execute grants limited to the required roles. The browser only receives the publishable key; do not create or embed a service-role key for the static app.
+RLS is enabled on profiles, communities, community membership, plans, personal plans, RSVPs, and organizer requests. Sensitive actions use fixed-search-path `SECURITY DEFINER` functions with execute grants limited to the required roles. The browser only receives the publishable key; do not create or embed a service-role key for the static app.
 
 所有資料表均啟用 RLS。敏感操作使用固定 `search_path` 的 `SECURITY DEFINER` 函式，並限制 execute 權限；靜態 App 只使用 publishable 公開金鑰，不建立或嵌入 service-role 金鑰。
 

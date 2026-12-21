@@ -134,3 +134,53 @@
   .auth-confirmation-panel { padding: 15px; }
   .auth-confirmation-panel p { font-size: 13px; }
 }
+
+.plan-type-picker {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  min-width: 0;
+  margin: 0 0 11px;
+  padding: 0;
+  border: 0;
+}
+.plan-type-picker legend { grid-column: 1 / -1; float: none; width: 100%; margin: 0 0 1px; padding: 0; }
+.plan-type-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  min-height: 91px;
+  padding: 12px;
+  border: 1px solid #dce3dc;
+  border-radius: 12px;
+  background: #fffefa;
+  color: #405b4d;
+  cursor: pointer;
+  transition: border-color .18s ease, background .18s ease, box-shadow .18s ease, opacity .18s ease;
+}
+.plan-type-card:has(input:checked) { border-color: #85a17e; background: #f0f5ed; box-shadow: 0 0 0 2px rgba(126,154,120,.11); }
+.plan-type-card:focus-within { outline: 3px solid rgba(239,135,97,.5); outline-offset: 2px; }
+.plan-type-card.is-disabled { background: #f6f7f3; color: #89958d; opacity: .78; cursor: not-allowed; }
+.plan-type-card input { width: 16px; height: 16px; flex: 0 0 auto; margin: 2px 0 0; accent-color: #4f7655; }
+.plan-type-card input:disabled { cursor: not-allowed; }
+.plan-type-card-copy { display: grid; gap: 4px; min-width: 0; }
+.plan-type-card-copy strong { color: #304c40; font-size: 12px; line-height: 1.35; }
+.plan-type-card-copy small { color: #78877f; font-size: 10px; line-height: 1.5; }
+.plan-type-card.is-disabled .plan-type-card-copy strong { color: #6f7e75; }
+.plan-type-status { margin: 0 0 3px; padding: 10px 12px; border-radius: 10px; background: #f4f6f1; color: #68786e; font-size: 12px; line-height: 1.55; }
+.plan-type-actions { display: flex; flex-wrap: wrap; gap: 5px 10px; margin: -2px 0 10px; }
+.plan-type-actions .button { min-height: 40px; padding: 8px 5px; color: #527055; font-size: 11px; text-decoration: underline; text-underline-offset: 3px; }
+.plan-type-actions .button:hover { transform: none; color: #2d513d; }
+.event-tag-private { background: #eceaf4; color: #62577c; }
+.event-private-label { color: #62577c; }
+.event-private-note { color: #62577c; font-size: 11px; font-weight: 700; }
+.event-private-actions { display: flex; align-items: center; gap: 9px; }
+.field-row.is-single { grid-template-columns: 1fr; }
+
+@media (max-width: 600px) {
+  .plan-type-picker { grid-template-columns: 1fr; gap: 7px; }
+  .plan-type-card { min-height: 66px; padding: 10px 11px; }
+  .plan-type-card-copy strong { font-size: 12px; }
+  .plan-type-card-copy small { font-size: 10px; }
+  .plan-type-status { font-size: 11px; }
+}

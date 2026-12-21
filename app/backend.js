@@ -116,8 +116,9 @@
     let memberships = [];
     let rsvps = [];
     let organizerRequests = [];
+    let personalPlans = [];
     if (userId) {
-      const [profileResult, membershipsResult, rsvpsResult, requestsResult] = await Promise.all([
+      const [profileResult, membershipsResult, rsvpsResult, requestsResult, personalPlansResult] = await Promise.all([
         db.from('profiles')
           .select('id,display_name,avatar_url,locale,role')
           .eq('id', userId)
@@ -132,15 +133,21 @@
           .select('id,user_id,message,status,created_at')
           .order('created_at', { ascending: false })
           .limit(100),
+        db.from('personal_plans')
+          .select('id,user_id,title,starts_at,location,description,source_url,created_at')
+          .eq('user_id', userId)
+          .order('starts_at', { ascending: true, nullsFirst: false }),
       ]);
       if (profileResult.error) throw profileResult.error;
       if (membershipsResult.error) throw membershipsResult.error;
       if (rsvpsResult.error) throw rsvpsResult.error;
       if (requestsResult.error) throw requestsResult.error;
+      if (personalPlansResult.error) throw personalPlansResult.error;
       profile = profileResult.data;
       memberships = membershipsResult.data || [];
       rsvps = rsvpsResult.data || [];
       organizerRequests = requestsResult.data || [];
+      personalPlans = personalPlansResult.data || [];
       if (!profile) throw new Error('Your MeetUGo profile is not ready. Please try signing in again.');
     }
 
@@ -159,6 +166,7 @@
       plans: plansResult.data || [],
       rsvps,
       organizerRequests,
+      personalPlans,
       interestCounts,
     };
   }
@@ -186,6 +194,19 @@
       source_url: values.sourceUrl || null,
       created_by: userId,
     }).select('id,community_id,title,starts_at,location,description,source_url,status,created_by,created_at').single();
+    if (error) throw error;
+    return data;
+  }
+
+  async function createPersonalPlan(values, userId) {
+    const { data, error } = await requireClient().from('personal_plans').insert({
+      user_id: userId,
+      title: values.title,
+      starts_at: values.startsAt || null,
+      location: values.location,
+      description: values.description,
+      source_url: values.sourceUrl || null,
+    }).select('id,user_id,title,starts_at,location,description,source_url,created_at').single();
     if (error) throw error;
     return data;
   }
@@ -228,6 +249,11 @@
     if (error) throw error;
   }
 
+  async function deletePersonalPlan(planId) {
+    const { error } = await requireClient().from('personal_plans').delete().eq('id', planId);
+    if (error) throw error;
+  }
+
   async function requestOrganizerAccess(message) {
     const { data, error } = await requireClient().rpc('request_organizer_access', {
       request_message: message,
@@ -265,10 +291,12 @@
     loadWorkspace,
     createCommunity,
     createPlan,
+    createPersonalPlan,
     joinCommunity,
     leaveCommunity,
     saveRsvp,
     deletePlan,
+    deletePersonalPlan,
     requestOrganizerAccess,
     reviewOrganizerRequest,
     saveLocale,
