@@ -14,7 +14,13 @@
       metaDescription: 'MeetUGo Alpha — Find a plan in your community and make it easier to go together.',
       skipLink: 'Skip to main content', brandHome: 'MeetUGo home', mainNavigation: 'Main navigation',
       navPlans: 'Plans', navCommunities: 'Communities', navProgress: 'Build log', languageLabel: 'Language',
-      createPlan: 'Create a plan', alphaNoticeLead: 'Alpha preview:',
+      createPlan: 'Create a plan', myScheduleTitle: 'My schedule', discoverActivitiesTitle: 'Discover activities',
+      myScheduleEyebrow: 'YOUR SCHEDULE', discoverActivitiesEyebrow: 'OPEN ACTIVITIES', filterByPeriod: 'Filter activities by time',
+      upcomingFilterLabel: 'Upcoming', pastFilterLabel: 'Past',
+      myScheduleEmptyTitle: 'Your schedule is clear', myScheduleEmptyCopy: 'Plans you create and activities you join will appear here.',
+      discoverEmptyTitle: 'No activities in this time range', discoverEmptyCopy: 'Try the other time range or check back later.',
+      sampleReadOnly: 'Sample preview · interactions are disabled', sampleReadOnlyShort: 'Preview only',
+      alphaNoticeLead: 'Alpha preview:',
       alphaNotice: 'MeetUGo is an early Alpha. Use test data and avoid entering sensitive personal information; ticket purchases stay on the original platform.',
       dismissNotice: 'Dismiss notice', heroKicker: 'Good plans are better together',
       heroTitleFirst: 'Turn “I want to go”', heroTitleSecond: 'into “let’s go together.”',
@@ -118,7 +124,13 @@
       metaDescription: 'MeetUGo Alpha — 在信任的社群裡找到計畫，約人一起出發。',
       skipLink: '跳到主要內容', brandHome: 'MeetUGo 首頁', mainNavigation: '主要導覽',
       navPlans: '行程', navCommunities: '社群', navProgress: '開發進度', languageLabel: '語言',
-      createPlan: '建立計畫', alphaNoticeLead: 'Alpha 試用版：',
+      createPlan: '建立計畫', myScheduleTitle: '我的行程', discoverActivitiesTitle: '發現活動',
+      myScheduleEyebrow: '我的行程', discoverActivitiesEyebrow: '公開活動', filterByPeriod: '依活動時間篩選',
+      upcomingFilterLabel: '即將到來', pastFilterLabel: '過去行程',
+      myScheduleEmptyTitle: '目前還沒有你的行程', myScheduleEmptyCopy: '你建立或加入的活動會顯示在這裡。可先探索活動，或新增計畫。',
+      discoverEmptyTitle: '這個時段沒有活動', discoverEmptyCopy: '可以切換時間範圍，或稍後再來看看。',
+      sampleReadOnly: '示範預覽・無法互動', sampleReadOnlyShort: '僅供預覽',
+      alphaNoticeLead: 'Alpha 試用版：',
       alphaNotice: 'MeetUGo 仍在 Alpha 測試。請只用測試資料，勿輸入敏感個資；購票仍在原票務平台完成。',
       dismissNotice: '收起提醒', heroKicker: '社群裡的計畫，不必一個人去',
       heroTitleFirst: '把「想去」', heroTitleSecond: '變成「一起出發」。',
@@ -221,7 +233,13 @@
       metaDescription: 'MeetUGo Alpha — Tìm kế hoạch trong cộng đồng và rủ mọi người cùng tham gia.',
       skipLink: 'Bỏ qua đến nội dung chính', brandHome: 'Trang chủ MeetUGo', mainNavigation: 'Điều hướng chính',
       navPlans: 'Kế hoạch', navCommunities: 'Cộng đồng', navProgress: 'Nhật ký phát triển', languageLabel: 'Ngôn ngữ',
-      createPlan: 'Tạo kế hoạch', alphaNoticeLead: 'Bản thử nghiệm Alpha:',
+      createPlan: 'Tạo kế hoạch', myScheduleTitle: 'Lịch của tôi', discoverActivitiesTitle: 'Khám phá hoạt động',
+      myScheduleEyebrow: 'LỊCH CỦA TÔI', discoverActivitiesEyebrow: 'HOẠT ĐỘNG CÔNG KHAI', filterByPeriod: 'Lọc hoạt động theo thời gian',
+      upcomingFilterLabel: 'Sắp diễn ra', pastFilterLabel: 'Đã qua',
+      myScheduleEmptyTitle: 'Lịch của bạn đang trống', myScheduleEmptyCopy: 'Kế hoạch bạn tạo và hoạt động bạn tham gia sẽ xuất hiện ở đây.',
+      discoverEmptyTitle: 'Không có hoạt động trong khoảng thời gian này', discoverEmptyCopy: 'Hãy thử khoảng thời gian khác hoặc quay lại sau.',
+      sampleReadOnly: 'Bản xem trước · không thể tương tác', sampleReadOnlyShort: 'Chỉ xem trước',
+      alphaNoticeLead: 'Bản thử nghiệm Alpha:',
       alphaNotice: 'MeetUGo vẫn đang ở giai đoạn Alpha. Chỉ dùng dữ liệu thử nghiệm, không nhập thông tin nhạy cảm; việc mua vé vẫn ở nền tảng gốc.',
       dismissNotice: 'Ẩn thông báo', heroKicker: 'Kế hoạch vui hơn khi có bạn đồng hành',
       heroTitleFirst: 'Biến “muốn đi”', heroTitleSecond: 'thành “cùng nhau lên đường.”',
@@ -334,7 +352,9 @@
   };
 
   let language = i18n.initial();
-  let activeFilter = 'all';
+  let planListMode = 'discover';
+  let planListModeChosen = false;
+  let activePeriod = 'upcoming';
   let toastTimeout;
   let isReadingEventLink = false;
   let linkImportStatusCopy = null;
@@ -675,27 +695,80 @@
     return { month, day, full, time };
   }
 
-  function upcomingEvents() {
-    const now = Date.now();
+  function activityStartTime(event) {
+    return event.startsAt ? Date.parse(event.startsAt) : Number.NaN;
+  }
+
+  function accessibleEvents() {
     const joined = new Set(state.communities.filter((community) => community.joined).map((community) => community.id));
     const communityById = new Map(state.communities.map((community) => [community.id, community]));
-    const timestamp = (event) => event.startsAt ? Date.parse(event.startsAt) : Number.NaN;
-    return state.events
-      .filter((event) => {
-        const startsAt = timestamp(event);
-        const community = communityById.get(event.communityId);
-        const isPublicCloudPlan = event.cloud && community?.visibility === 'public';
-        const isPublicCompanionPlan = event.cloud && event.companionActivity;
-        const isMyPrivatePlan = event.personal && event.userId === account.user?.id;
-        return (isMyPrivatePlan || joined.has(event.communityId) || event.canManage || isPublicCloudPlan || isPublicCompanionPlan)
-          && (!Number.isFinite(startsAt) || startsAt >= now);
-      })
-      .sort((a, b) => {
-        const aTime = timestamp(a);
-        const bTime = timestamp(b);
-        return (Number.isFinite(aTime) ? aTime : Number.POSITIVE_INFINITY)
-          - (Number.isFinite(bTime) ? bTime : Number.POSITIVE_INFINITY);
-      });
+    return state.events.filter((event) => {
+      if (event.personal) return Boolean(event.localCreated || event.userId === account.user?.id);
+      const community = communityById.get(event.communityId);
+      const isPublicCloudPlan = event.cloud && community?.visibility === 'public';
+      const isPublicCompanionPlan = event.cloud && event.companionActivity;
+      return Boolean(event.sample || event.localCreated || joined.has(event.communityId) || event.canManage
+        || isPublicCloudPlan || isPublicCompanionPlan);
+    });
+  }
+
+  function isMyScheduleEvent(event) {
+    if (event.sample) return false;
+    if (event.personal) return Boolean(event.localCreated || event.userId === account.user?.id);
+    if (event.localCreated) return true;
+    if (!isSignedIn()) return false;
+    return Boolean(event.intent || event.created_by === account.user.id
+      || (event.companionActivity && event.canManage));
+  }
+
+  function hasPersonalSchedule() {
+    return accessibleEvents().some(isMyScheduleEvent);
+  }
+
+  function syncPlanListMode() {
+    const hasSchedule = hasPersonalSchedule();
+    if (planListMode === 'mine' && !hasSchedule) {
+      planListMode = 'discover';
+      planListModeChosen = false;
+    } else if (!planListModeChosen) {
+      planListMode = hasSchedule ? 'mine' : 'discover';
+    }
+  }
+
+  function showMySchedule() {
+    planListMode = 'mine';
+    planListModeChosen = false;
+    activePeriod = 'upcoming';
+    $('#communityFilter').value = 'all';
+  }
+
+  function planEventsForCurrentMode(period = activePeriod) {
+    const accessible = accessibleEvents();
+    const hasRealActivities = accessible.some((event) => !event.sample);
+    let events = planListMode === 'mine'
+      ? accessible.filter(isMyScheduleEvent)
+      : accessible.filter((event) => !event.personal);
+
+    if (planListMode === 'discover') {
+      if (hasRealActivities) events = events.filter((event) => !event.sample);
+      else if (period === 'upcoming') events = events.filter((event) => event.sample);
+      else events = events.filter((event) => !event.sample);
+    }
+
+    const now = Date.now();
+    events = events.filter((event) => {
+      const startsAt = activityStartTime(event);
+      return period === 'past'
+        ? Number.isFinite(startsAt) && startsAt < now
+        : !Number.isFinite(startsAt) || startsAt >= now;
+    });
+    return events.sort((a, b) => {
+      const aTime = activityStartTime(a);
+      const bTime = activityStartTime(b);
+      const aOrder = Number.isFinite(aTime) ? aTime : Number.POSITIVE_INFINITY;
+      const bOrder = Number.isFinite(bTime) ? bTime : Number.POSITIVE_INFINITY;
+      return period === 'past' ? bOrder - aOrder : aOrder - bOrder;
+    });
   }
 
   function roleLabel(role) {
@@ -727,7 +800,7 @@
   }
 
   function renderStats() {
-    const events = upcomingEvents();
+    const events = planEventsForCurrentMode('upcoming');
     $('#statUpcoming').textContent = events.length;
     $('#statCommunities').textContent = state.communities.filter((community) => community.joined).length;
     $('#statIntents').textContent = events.filter((event) => event.intent).length;
@@ -824,7 +897,7 @@
       : isPrivatePlan ? t('privatePlanTag')
         : event.companionActivity ? t('companionPlanTag')
           : event.cloud ? t('sharedTag') : t('createdTag');
-    const isSample = isPrivatePlan || event.companionActivity ? ''
+    const isSampleTag = isPrivatePlan || event.companionActivity ? ''
       : `<span class="event-tag ${event.cloud ? 'event-tag-shared' : event.sample ? '' : 'event-tag-created'}">${escapeHTML(tagText)}</span>`;
     const topLabel = isPrivatePlan
       ? `<span class="event-community event-private-label"><span aria-hidden="true">🔒</span>${escapeHTML(tagText)}</span>`
@@ -854,12 +927,14 @@
     const removeButton = event.localCreated || event.canManage || isPrivatePlan
       ? `<button class="delete-event" type="button" data-delete-event="${escapeHTML(event.id)}" aria-label="${escapeHTML(t('deleteEventLabel', { title }))}">${escapeHTML(t('deleteEvent'))}</button>`
       : '';
-    const eventActions = isPrivatePlan
+    const eventActions = event.sample ? '' : isPrivatePlan
       ? `<div class="event-private-actions">${removeButton}</div>`
       : `<div class="intent-actions"><button class="intent-button ${intent === 'going' ? 'is-on' : ''}" type="button" data-intent="going" data-event-id="${escapeHTML(event.id)}" aria-pressed="${intent === 'going'}">${escapeHTML(intentGoing)}</button><button class="intent-button is-together ${intent === 'together' ? 'is-on' : ''}" type="button" data-intent="together" data-event-id="${escapeHTML(event.id)}" aria-pressed="${intent === 'together'}">${escapeHTML(intentTogether)}</button>${removeButton}</div>`;
-    const bottomNote = isPrivatePlan
-      ? `<span class="intent-note event-private-note">${escapeHTML(t('privatePlanVisibleToYou'))}</span>`
-      : `<span class="intent-note ${intent ? 'has-intent' : ''}">${escapeHTML(intentText)}</span>`;
+    const bottomNote = event.sample
+      ? `<span class="intent-note sample-readonly-note">${escapeHTML(t('sampleReadOnly'))}</span>`
+      : isPrivatePlan
+        ? `<span class="intent-note event-private-note">${escapeHTML(t('privatePlanVisibleToYou'))}</span>`
+        : `<span class="intent-note ${intent ? 'has-intent' : ''}">${escapeHTML(intentText)}</span>`;
     const canSetVisibility = isSignedIn() && !event.sample && (isPrivatePlan
       ? Boolean(sourceUrl && event.userId === account.user?.id)
       : Boolean(event.intent));
@@ -883,8 +958,8 @@
         return `<article class="event-companion"><div class="event-companion-profile"><span class="event-companion-avatar">${avatarMarkup}</span><strong>${escapeHTML(participantName)}</strong></div><h5>${escapeHTML(person.plan_title || t('planName'))}</h5><p class="event-companion-meta">${escapeHTML(participantWhen ? `${participantWhen.full} · ${participantWhen.time}` : t('dateTbd'))}${participantLocation ? ` · ${escapeHTML(participantLocation)}` : ''}</p>${participantDescription ? `<p class="event-companion-description">${escapeHTML(participantDescription)}</p>` : ''}</article>`;
       }).join('')}</div></section>`
       : '';
-    return `<article class="event-card">
-      <div class="event-topline">${topLabel}${isSample}</div>
+    return `<article class="event-card ${event.sample ? 'is-sample' : ''}">
+      <div class="event-topline">${topLabel}${isSampleTag}</div>
       <div class="event-main">${dateMarkup}
         <div class="event-copy"><h3>${escapeHTML(title)}</h3>
           <div class="event-meta">${dateMeta}<span><span aria-hidden="true">⌖</span>${escapeHTML(location)}</span></div>
@@ -934,17 +1009,34 @@
   }
 
   function renderEvents() {
+    const hasSchedule = hasPersonalSchedule();
+    const isScheduleView = planListMode === 'mine';
+    const headingKey = isScheduleView ? 'myScheduleTitle' : 'discoverActivitiesTitle';
+    $('#plansHeading').textContent = t(headingKey);
+    $('#plansEyebrow').textContent = t(isScheduleView ? 'myScheduleEyebrow' : 'discoverActivitiesEyebrow');
+    const modeToggle = $('#planModeToggle');
+    modeToggle.hidden = !hasSchedule;
+    modeToggle.textContent = t(isScheduleView ? 'discoverActivitiesTitle' : 'myScheduleTitle');
+    modeToggle.setAttribute('aria-label', t(isScheduleView ? 'discoverActivitiesTitle' : 'myScheduleTitle'));
+    $('#communityFilterWrap').hidden = isScheduleView;
+    $$('[data-period]').forEach((button) => {
+      const selected = button.dataset.period === activePeriod;
+      button.classList.toggle('is-selected', selected);
+      button.setAttribute('aria-pressed', String(selected));
+    });
+
     const selectedCommunity = $('#communityFilter').value;
-    let events = upcomingEvents();
-    if (activeFilter === 'mine') events = events.filter((event) => event.intent);
-    if (selectedCommunity !== 'all') events = events.filter((event) => event.communityId === selectedCommunity);
+    let events = planEventsForCurrentMode(activePeriod);
+    if (!isScheduleView && selectedCommunity !== 'all') {
+      events = events.filter((event) => event.communityId === selectedCommunity);
+    }
     const count = new Intl.NumberFormat(i18n.locales[language]).format(events.length);
     $('#eventCount').textContent = `${count} ${t(events.length === 1 ? 'eventCountOne' : 'eventCountMany')}`;
     const list = $('#eventList');
     if (!events.length) {
-      const mine = activeFilter === 'mine';
-      list.innerHTML = `<div class="empty-state"><span class="empty-icon" aria-hidden="true">✳</span><h3>${escapeHTML(t(mine ? 'eventEmptyMineTitle' : 'eventEmptyTitle'))}</h3><p>${escapeHTML(t(mine ? 'eventEmptyMineCopy' : 'eventEmptyCopy'))}</p><button class="button button-secondary" type="button" id="emptyCreateButton">${escapeHTML(t('firstPlan'))} <span aria-hidden="true">→</span></button></div>`;
-      $('#emptyCreateButton')?.addEventListener('click', openEventDialog);
+      const titleKey = isScheduleView ? 'myScheduleEmptyTitle' : 'discoverEmptyTitle';
+      const copyKey = isScheduleView ? 'myScheduleEmptyCopy' : 'discoverEmptyCopy';
+      list.innerHTML = `<div class="empty-state"><span class="empty-icon" aria-hidden="true">✳</span><h3>${escapeHTML(t(titleKey))}</h3><p>${escapeHTML(t(copyKey))}</p></div>`;
       return;
     }
     list.innerHTML = events.map(eventCard).join('');
@@ -969,12 +1061,13 @@
       const city = communityValue(community, 'city') || t('defaultCity');
       const kind = community.sample ? t('sampleCommunity') : community.cloud ? t('sharedCommunity') : t('localCreated');
       const isOrganizerMembership = community.cloud && community.joined && community.memberRole === 'organizer';
-      const membershipLabel = isOrganizerMembership ? t('roleOrganizer') : community.joined ? t('joinedButton') : t('joinButton');
-      return `<article class="community-card ${community.joined ? 'is-joined' : ''}">
+      const membershipLabel = community.sample ? t('sampleReadOnlyShort')
+        : isOrganizerMembership ? t('roleOrganizer') : community.joined ? t('joinedButton') : t('joinButton');
+      return `<article class="community-card ${community.joined ? 'is-joined' : ''} ${community.sample ? 'is-sample' : ''}">
         <div class="community-card-top"><span class="community-icon" aria-hidden="true">${['✳', '⌁', '◒', '◇'][index % 4]}</span><span class="community-topic">${escapeHTML(topic)}</span></div>
         <h3>${escapeHTML(name)}</h3><p>${escapeHTML(description)}</p>
         <span class="community-details">⌖ ${escapeHTML(city)} · ${escapeHTML(kind)}</span>
-        <button class="button ${community.joined ? 'is-joined' : 'button-secondary'}" type="button" data-community-id="${escapeHTML(community.id)}" data-joined="${community.joined}" ${isOrganizerMembership ? 'disabled' : ''}>${escapeHTML(membershipLabel)}</button>
+        <button class="button ${community.sample ? 'sample-readonly-action' : community.joined ? 'is-joined' : 'button-secondary'}" type="button" data-community-id="${escapeHTML(community.id)}" data-joined="${community.joined}" ${isOrganizerMembership || community.sample ? 'disabled' : ''}>${escapeHTML(membershipLabel)}</button>
       </article>`;
     }).join('');
     $$('[data-community-id]', $('#communityList')).forEach((button) => button.addEventListener('click', () => toggleCommunity(button.dataset.communityId)));
@@ -1176,6 +1269,7 @@
   }
 
   function render() {
+    syncPlanListMode();
     renderCommunityFilters();
     renderStats();
     renderEvents();
@@ -1302,6 +1396,12 @@
 
   async function refreshAccountWorkspace(session) {
     const sequence = ++accountLoadSequence;
+    const nextUserId = session?.user?.id || null;
+    if (nextUserId !== (account.user?.id || null)) {
+      planListMode = 'discover';
+      planListModeChosen = false;
+      activePeriod = 'upcoming';
+    }
     account.user = session?.user || null;
     if (!account.user) {
       const registrationDialog = $('#registrationReminderDialog');
@@ -1739,7 +1839,7 @@
 
   async function setIntent(eventId, intent) {
     const event = state.events.find((item) => item.id === eventId);
-    if (!event || event.personal) return;
+    if (!event || event.personal || event.sample) return;
     const nextIntent = event.intent === intent ? '' : intent;
     if (safeEventUrl(event.sourceUrl) && !isSignedIn()) {
       if (account.user) showToast(t('accountServiceUnavailable'));
@@ -1767,6 +1867,10 @@
           await backend.saveRsvp(event.id, account.user.id, nextIntent, event.companionVisible !== false);
         }
         await refreshAccountWorkspace(await backend.getSession());
+        if (nextIntent) {
+          showMySchedule();
+          render();
+        }
         const reminderShown = nextIntent ? openRegistrationReminder(event) : false;
         if (!reminderShown) showToast(nextIntent ? t('cloudResponseSaved') : t('responseRemovedToast'));
       } catch (error) {
@@ -1776,6 +1880,7 @@
     }
     event.intent = nextIntent;
     if (!(account.user && event.sample)) saveState();
+    if (nextIntent) showMySchedule();
     render();
     const reminderShown = event.intent ? openRegistrationReminder(event) : false;
     if (!reminderShown) {
@@ -1818,7 +1923,7 @@
 
   async function toggleCommunity(id) {
     const community = getCommunity(id);
-    if (!community) return;
+    if (!community || community.sample) return;
     if (community.cloud) {
       if (!isSignedIn()) {
         if (account.user) showToast(t('accountServiceUnavailable'));
@@ -2077,13 +2182,17 @@
     $$('[data-close-dialog]').forEach((button) => button.addEventListener('click', () => $(`#${button.dataset.closeDialog}`).close()));
     $('#registrationReminderDialog').addEventListener('close', clearRegistrationReminder);
     $('#communityFilter').addEventListener('change', renderEvents);
-    $$('.filter-button').forEach((button) => button.addEventListener('click', () => {
-      activeFilter = button.dataset.filter;
-      $$('.filter-button').forEach((item) => {
-        const selected = item === button;
-        item.classList.toggle('is-selected', selected);
-        item.setAttribute('aria-pressed', String(selected));
-      });
+    $('#planModeToggle').addEventListener('click', () => {
+      if (!hasPersonalSchedule()) return;
+      planListMode = planListMode === 'mine' ? 'discover' : 'mine';
+      planListModeChosen = true;
+      activePeriod = 'upcoming';
+      $('#communityFilter').value = 'all';
+      render();
+    });
+    $$('[data-period]').forEach((button) => button.addEventListener('click', () => {
+      activePeriod = button.dataset.period;
+      renderStats();
       renderEvents();
     }));
 
@@ -2157,13 +2266,7 @@
           return;
         }
       }
-      activeFilter = 'all';
-      $('#communityFilter').value = 'all';
-      $$('.filter-button').forEach((button) => {
-        const selected = button.dataset.filter === 'all';
-        button.classList.toggle('is-selected', selected);
-        button.setAttribute('aria-pressed', String(selected));
-      });
+      showMySchedule();
       submittedForm.reset();
       planType = 'personal';
       Object.keys(autoPrefilled).forEach((key) => { delete autoPrefilled[key]; });

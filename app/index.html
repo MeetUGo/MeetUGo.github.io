@@ -74,15 +74,20 @@
       <section class="content-section" aria-labelledby="plansHeading">
         <div class="section-heading">
           <div>
-            <p class="eyebrow eyebrow-muted">MY WEEK, MY PEOPLE</p>
-            <h2 id="plansHeading" data-i18n="recentPlans">Upcoming plans</h2>
+            <p class="eyebrow eyebrow-muted" id="plansEyebrow">YOUR SCHEDULE</p>
+            <h2 id="plansHeading">My schedule</h2>
           </div>
-          <button class="button button-secondary" id="openEventDialogSmall" type="button"><span aria-hidden="true">＋</span><span data-i18n="addPlan">Add a plan</span></button>
+          <div class="plan-actions">
+            <button class="button button-secondary" id="planModeToggle" type="button" hidden>Discover activities</button>
+            <button class="button button-primary" id="openEventDialogSmall" type="button"><span aria-hidden="true">＋</span><span data-i18n="addPlan">Add a plan</span></button>
+          </div>
         </div>
-        <div class="filter-row" role="group" data-i18n-aria-label="filterPlans">
-          <button class="filter-button is-selected" type="button" data-filter="all" aria-pressed="true" data-i18n="filterAll">All plans</button>
-          <button class="filter-button" type="button" data-filter="mine" aria-pressed="false" data-i18n="filterMine">My responses</button>
-          <label class="select-wrap"><span class="sr-only" data-i18n="filterByCommunity">Filter by community</span><select id="communityFilter"><option value="all" data-i18n="allCommunities">All communities</option></select></label>
+        <div class="filter-row">
+          <div class="period-filters" role="group" data-i18n-aria-label="filterByPeriod">
+            <button class="filter-button is-selected" type="button" data-period="upcoming" aria-pressed="true" data-i18n="upcomingFilterLabel">Upcoming</button>
+            <button class="filter-button" type="button" data-period="past" aria-pressed="false" data-i18n="pastFilterLabel">Past</button>
+          </div>
+          <label class="select-wrap" id="communityFilterWrap"><span class="sr-only" data-i18n="filterByCommunity">Filter by community</span><select id="communityFilter"><option value="all" data-i18n="allCommunities">All communities</option></select></label>
           <span class="result-count" id="eventCount" aria-live="polite"></span>
         </div>
         <div class="event-grid" id="eventList" aria-live="polite"></div>
