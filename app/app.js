@@ -742,6 +742,17 @@
     $('#communityFilter').value = 'all';
   }
 
+  function syncSchedulePresentation(hasSchedule = hasPersonalSchedule()) {
+    const scheduleOnly = hasSchedule && planListMode === 'mine';
+    const plansActive = !$('#plansView').hidden;
+    $('#plansView').classList.toggle('is-schedule-only', scheduleOnly);
+    document.body.classList.toggle('is-schedule-focused', scheduleOnly && plansActive);
+    const notice = $('.local-notice');
+    if (notice) notice.hidden = scheduleOnly && plansActive;
+    const footer = $('.app-footer');
+    if (footer) footer.hidden = scheduleOnly && plansActive;
+  }
+
   function planEventsForCurrentMode(period = activePeriod) {
     const accessible = accessibleEvents();
     const hasRealActivities = accessible.some((event) => !event.sample);
@@ -1011,6 +1022,7 @@
   function renderEvents() {
     const hasSchedule = hasPersonalSchedule();
     const isScheduleView = planListMode === 'mine';
+    syncSchedulePresentation(hasSchedule);
     const headingKey = isScheduleView ? 'myScheduleTitle' : 'discoverActivitiesTitle';
     $('#plansHeading').textContent = t(headingKey);
     $('#plansEyebrow').textContent = t(isScheduleView ? 'myScheduleEyebrow' : 'discoverActivitiesEyebrow');
@@ -1834,6 +1846,7 @@
       if (selected) button.setAttribute('aria-current', 'page');
       else button.removeAttribute('aria-current');
     });
+    syncSchedulePresentation();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 

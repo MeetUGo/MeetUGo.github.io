@@ -295,3 +295,53 @@
   .filter-row { align-items: center; }
   .filter-row .result-count { margin-left: auto; }
 }
+
+/* A personal schedule is the primary workspace; keep discovery and marketing one tap away. */
+#plansView.is-schedule-only > .hero-row,
+#plansView.is-schedule-only > .stats-grid,
+#plansView.is-schedule-only > .bottom-callout {
+  display: none !important;
+}
+#plansView.is-schedule-only #plansEyebrow,
+#plansView.is-schedule-only #eventCount {
+  display: none !important;
+}
+#plansView.is-schedule-only .content-section { padding-bottom: 20px; }
+#plansView.is-schedule-only .section-heading h2 { white-space: nowrap; }
+body.is-schedule-focused .app-footer,
+body.is-schedule-focused .app-topbar .top-create {
+  display: none !important;
+}
+
+@media (max-width: 600px) {
+  #plansView.is-schedule-only .section-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 10px;
+  }
+  #plansView.is-schedule-only .section-heading h2 { font-size: 23px; }
+  #plansView.is-schedule-only .plan-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 8px;
+  }
+  #plansView.is-schedule-only .plan-actions .button {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 8px;
+    font-size: 13px;
+    line-height: 1.25;
+    white-space: normal;
+  }
+  #plansView.is-schedule-only .period-filters { width: auto; }
+  body.is-schedule-focused .app-topbar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "brand language" "nav nav";
+  }
+  body.is-schedule-focused .app-topbar .main-nav [data-view="communities"],
+  body.is-schedule-focused .app-topbar .main-nav .nav-link { display: none; }
+  body.is-schedule-focused .app-topbar .main-nav .account-nav-button { margin-left: auto; }
+}
