@@ -1,0 +1,28 @@
+# MeetUGo Alpha
+
+This folder contains the first runnable product build, separate from the project's bilingual overview site. Vercel is configured to serve this folder as a static application.
+
+## Run locally
+
+From the repository root:
+
+```bash
+python3 -m http.server 4173 --bind 0.0.0.0 --directory app
+```
+
+Then open `http://localhost:4173/`. No package installation or build step is needed.
+
+## Alpha 0.1 scope
+
+- Browse the sample community and upcoming-plan cards.
+- Create a local community and a local plan.
+- Record this browser's intent as “想去” or “找人同行”.
+- Review the visible development timeline at [`progress.html`](progress.html).
+
+## Data and privacy boundary
+
+This version has no account, backend, cloud sync, or shared RSVP list. It stores data in the current browser's Local Storage. Other devices and browsers have separate data. Sample communities and plans are fictional interface examples; do not enter sensitive or real attendee data.
+
+## Next milestone
+
+Before enabling shared use, design and test account flows, invite/visibility rules, database Row Level Security, deletion/export, and a small organizer pilot. Supabase is a candidate from the proposal, not yet connected to this Alpha.
