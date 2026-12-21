@@ -99,17 +99,22 @@
 
   async function loadWorkspace(userId = null) {
     const db = requireClient();
+    const planFields = 'id,community_id,title,starts_at,location,description,status,created_by,created_at';
+    const companionPlanFields = 'id,title,starts_at,location,description,status,created_at';
+    // Source URLs are private to signed-in viewers; anonymous requests never fetch them.
+    const planColumns = userId ? `${planFields},source_url` : planFields;
+    const companionPlanColumns = userId ? `${companionPlanFields},source_url` : companionPlanFields;
     const [communitiesResult, plansResult, companionPlansResult] = await Promise.all([
       db.from('communities')
         .select('id,name,city,topic,description,visibility,status,created_by,created_at')
         .eq('status', 'active')
         .order('created_at', { ascending: false }),
       db.from('plans')
-        .select('id,community_id,title,starts_at,location,description,source_url,status,created_by,created_at')
+        .select(planColumns)
         .eq('status', 'published')
         .order('starts_at', { ascending: true, nullsFirst: false }),
       db.from('companion_plans')
-        .select('id,title,starts_at,location,description,source_url,status,created_at')
+        .select(companionPlanColumns)
         .eq('status', 'published')
         .order('starts_at', { ascending: true, nullsFirst: false }),
     ]);

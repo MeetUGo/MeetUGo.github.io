@@ -8,7 +8,7 @@
 - Authentication: open email/password signup with email confirmation; phone and social providers are not enabled.
 - Redirect allowlist: `https://meetugo.vercel.app/**`, the current branch preview alias, local testing on port `4175`, and this session's exact Arena preview origin. Remove the temporary Arena origin when it is no longer needed.
 - The project currently reports a six-character password minimum while the UI requires eight. The client-side check is not a server security boundary; raise Supabase Auth's password minimum to eight before the pilot.
-- The account/role migration, public-visibility hardening, `private_personal_plans` (`20261221115451`), and cross-type companion-intentions migration (`20261221131049`) are applied. The production app at `https://meetugo.vercel.app` includes the matching UI/RPC calls. Sources: [`migrations/20261221093037_meetugo_accounts_roles.sql`](migrations/20261221093037_meetugo_accounts_roles.sql), [`migrations/20261221094728_public_communities_only.sql`](migrations/20261221094728_public_communities_only.sql), [`migrations/20261221115451_private_personal_plans.sql`](migrations/20261221115451_private_personal_plans.sql), and [`migrations/20261221131049_cross_type_activity_intentions.sql`](migrations/20261221131049_cross_type_activity_intentions.sql).
+- The account/role migration, public-visibility hardening, `private_personal_plans` (`20261221115451`), cross-type companion-intentions migration (`20261221131049`), and signed-in-only event-link migration (`20261221144512`) are applied. Sources: [`migrations/20261221093037_meetugo_accounts_roles.sql`](migrations/20261221093037_meetugo_accounts_roles.sql), [`migrations/20261221094728_public_communities_only.sql`](migrations/20261221094728_public_communities_only.sql), [`migrations/20261221115451_private_personal_plans.sql`](migrations/20261221115451_private_personal_plans.sql), [`migrations/20261221131049_cross_type_activity_intentions.sql`](migrations/20261221131049_cross_type_activity_intentions.sql), and [`migrations/20261221144512_event_links_require_login.sql`](migrations/20261221144512_event_links_require_login.sql). Anonymous visitors can still load public activity-card fields and aggregate counts; only authenticated users can select the source/registration URLs.
 
 The frontend config in `app/supabase-config.js` includes the project URL and a **publishable** key. This key is intended to be visible in browser code. Access control depends on the database policies in the migration. A Supabase service-role/secret key must never be copied into the app, Git, or a client-side environment variable.
 
@@ -16,15 +16,16 @@ The frontend config in `app/supabase-config.js` includes the project URL and a *
 
 ## Role model / 權限設計
 
-The privacy rules below are active in the live schema after migration `20261221131049_cross_type_activity_intentions.sql`. Direct table reads are owner-only for individual RSVP rows; aggregate counts and participant details use separate RPCs with distinct access rules. The matching app is deployed to `https://meetugo.vercel.app` (Vercel deployment `dpl_BcjvrLmZpXTX5Meo7adtknPvYDn9`); browser end-to-end behavior still needs user testing.
+The privacy rules below are active in the live schema after migrations `20261221131049_cross_type_activity_intentions.sql` and `20261221144512_event_links_require_login.sql`. Direct table reads are owner-only for individual RSVP rows; aggregate counts and participant details use separate RPCs with distinct access rules. Anonymous roles cannot select `source_url` from public activity tables; authenticated roles retain that access. Browser end-to-end behavior still needs user testing.
 
-以下權限已透過 `20261221131049_cross_type_activity_intentions.sql` 套用至線上 schema。個別 RSVP 資料表僅允許擁有者直接讀取；聚合人數與同行者資料分別使用存取規則不同的 RPC。相應 App 已部署至 `https://meetugo.vercel.app`（Vercel deployment `dpl_BcjvrLmZpXTX5Meo7adtknPvYDn9`）；瀏覽器端對端行為仍待實際試用。
+以下權限已透過 `20261221131049_cross_type_activity_intentions.sql` 與 `20261221144512_event_links_require_login.sql` 套用至線上 schema。個別 RSVP 資料表僅允許擁有者直接讀取；聚合人數與同行者資料分別使用存取規則不同的 RPC。匿名角色無法查詢公開活動資料表的 `source_url`，登入角色則保留讀取權限；瀏覽器端對端行為仍待實際試用。
 
 - **Member / 一般會員:** can create private personal plans, publish public member activities to find companions, read/join public communities, save/remove their own responses, and request organizer access. Every new plan requires sign-in.
 - **Organizer / 主辦人:** has member permissions and can manage public communities/activities they created or are assigned to organize. Organizer status alone does not expose participant identities or private-plan details.
 - **Admin / 管理員:** can manage public communities/activities and approve or decline organizer-access requests. Participant details remain subject to the companion opt-in.
 - New registrations always get `member`; sign-up metadata cannot select a higher role. The app never updates the role column directly.
 - Personal plans live in `personal_plans`, with owner-only RLS; member companion activities live in `companion_plans`; organizer-run community activities live in `plans` and require organizer/admin permissions for the selected community.
+- Anonymous `SELECT` grants on `plans` and `companion_plans` are column-limited to public card data. The `source_url` column is available only to the authenticated role.
 - Direct RSVP rows are owner-readable only. Public count RPCs return aggregate totals; the companion-detail RPC is limited to authenticated users who also intend to attend and returns only participants who opted in, with their matching plan entry.
 - The new UI checks sharing on for new entries and sends that choice explicitly. Database defaults keep legacy rows and older clients that omit the field hidden until the owner opts in.
 
@@ -33,6 +34,7 @@ The privacy rules below are active in the live schema after migration `202612211
 - **管理員：** 可管理公開社群／活動，並核准或婉拒主辦人申請；參加者資料仍受同行者分享設定限制。
 - 新帳號一律為 `member`；註冊 metadata 不能指定較高權限，App 也不會直接更新 role 欄位。
 - 私人行程存放於 `personal_plans` 並僅本人可讀；會員揪伴活動存放於 `companion_plans`；主辦人社群活動存放於 `plans`。
+- `plans` 與 `companion_plans` 給匿名角色的 `SELECT` 權限限於公開活動卡片欄位；只有 authenticated 角色可讀取 `source_url`。
 - 參加回應的 RLS 僅允許本人讀取。公開統計 RPC 只回傳聚合人數；同行者明細 RPC 僅向同一活動的已登入意願者提供選擇分享的個資／該筆行程。
 - 新介面新增資料時預設勾選分享並明確送出設定；資料庫預設會將舊資料及未傳入此欄位的舊版用戶端保持隱藏，直到擁有者主動開啟。
 

@@ -200,6 +200,22 @@
   color: var(--orange-ink);
 }
 
+.registration-reminder-event {
+  margin: 0 0 15px;
+  padding: 11px 13px;
+  border: 1px solid #efddc8;
+  border-radius: 11px;
+  background: #fff9f2;
+  color: var(--ink);
+  font-weight: 800;
+}
+.registration-reminder-link { width: 100%; }
+.registration-reminder-link:focus-visible {
+  outline: 3px solid rgba(182, 81, 28, .78);
+  outline-offset: 3px;
+}
+.registration-reminder-card .modal-actions { margin-top: 16px; }
+
 /* The event-source handoff is a distinctive MeetUGo moment, not a new color block. */
 .event-link-import {
   border-color: #efddc8;

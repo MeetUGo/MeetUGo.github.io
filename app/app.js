@@ -67,6 +67,10 @@
       eventLinkInvalid: 'Enter a valid event link beginning with http:// or https://.',
       eventLinkReadFailed: 'Could not read the event page. The link stays in this draft; please add only what is missing.',
       eventLinkSource: 'View event and tickets on {provider}', eventLinkSourceGeneric: 'View event and tickets on original site',
+      eventLinkRequiresAccount: 'Sign in to view the official event and registration link.',
+      registrationReminderKicker: 'BEFORE YOU GO', registrationReminderTitle: 'Remember to register on the official event page',
+      registrationReminderCopy: 'Your MeetUGo response records interest in going together; it is not an event registration or ticket purchase. Complete registration on the organizer’s official event page.',
+      registrationReminderLink: 'Open the event page on {provider}', registrationReminderDismiss: 'Back to MeetUGo',
       planName: 'Plan name', planNamePlaceholder: 'For example: Saturday bookshop visit', communityLabel: 'Community', dateTimeLabel: 'Date and time (optional)',
       dateTbd: 'Date not listed', dateTbdShort: 'TBD',
       locationLabel: 'Location or meeting point', locationPlaceholder: 'For example: District 1; meeting point to be confirmed',
@@ -167,6 +171,10 @@
       eventLinkInvalid: '請輸入以 http:// 或 https:// 開頭的有效活動連結。',
       eventLinkReadFailed: '目前無法讀取活動頁；連結仍會保留在這份草稿，只需補上尚缺的資訊。',
       eventLinkSource: '前往 {provider} 查看活動／票務', eventLinkSourceGeneric: '前往原網站查看活動／票務',
+      eventLinkRequiresAccount: '請先登入，才能查看活動官網與報名連結。',
+      registrationReminderKicker: '參加前請留意', registrationReminderTitle: '請至活動官網完成報名',
+      registrationReminderCopy: 'MeetUGo 只會記錄你的同行意願，不等於完成活動報名或購票。若要正式報名或購票，請前往主辦單位的活動官網完成。',
+      registrationReminderLink: '前往 {provider} 活動頁／報名頁', registrationReminderDismiss: '返回 MeetUGo',
       planName: '計畫名稱', planNamePlaceholder: '例如：週六一起去逛書店', communityLabel: '所屬社群', dateTimeLabel: '日期與時間（選填）',
       dateTbd: '未提供日期', dateTbdShort: '待確認',
       locationLabel: '地點或集合點', locationPlaceholder: '例如：第一郡，集合點稍後確認',
@@ -266,6 +274,10 @@
       eventLinkInvalid: 'Vui lòng nhập liên kết sự kiện hợp lệ bắt đầu bằng http:// hoặc https://.',
       eventLinkReadFailed: 'Không thể đọc trang sự kiện lúc này. Liên kết vẫn nằm trong bản nháp; chỉ cần bổ sung thông tin còn thiếu.',
       eventLinkSource: 'Xem sự kiện và vé trên {provider}', eventLinkSourceGeneric: 'Xem sự kiện và vé trên trang gốc',
+      eventLinkRequiresAccount: 'Hãy đăng nhập để xem liên kết sự kiện và đăng ký chính thức.',
+      registrationReminderKicker: 'TRƯỚC KHI THAM GIA', registrationReminderTitle: 'Hãy đăng ký trên trang sự kiện chính thức',
+      registrationReminderCopy: 'Phản hồi trên MeetUGo chỉ ghi nhận mong muốn đi cùng, không phải đăng ký sự kiện hay mua vé. Hãy hoàn tất đăng ký trên trang chính thức của ban tổ chức.',
+      registrationReminderLink: 'Mở trang sự kiện trên {provider}', registrationReminderDismiss: 'Quay lại MeetUGo',
       planName: 'Tên kế hoạch', planNamePlaceholder: 'Ví dụ: Thứ Bảy cùng ghé hiệu sách', communityLabel: 'Cộng đồng', dateTimeLabel: 'Ngày và giờ (không bắt buộc)',
       dateTbd: 'Chưa có ngày', dateTbdShort: 'Chưa rõ',
       locationLabel: 'Địa điểm hoặc điểm hẹn', locationPlaceholder: 'Ví dụ: Quận 1; sẽ xác nhận điểm hẹn sau',
@@ -822,7 +834,7 @@
     const title = eventValue(event, 'title');
     const location = eventValue(event, 'location') || t('locationTbd');
     const description = eventValue(event, 'description');
-    const sourceUrl = safeEventUrl(event.sourceUrl)?.href || '';
+    const sourceUrl = isSignedIn() ? safeEventUrl(event.sourceUrl)?.href || '' : '';
     const sourceDetails = sourceUrl ? eventProvider(new URL(sourceUrl)) : null;
     const sourceLabel = sourceDetails?.supported
       ? t('eventLinkSource', { provider: sourceDetails.label })
@@ -885,6 +897,40 @@
       ${visibilityControl}
       ${companionMarkup}
     </article>`;
+  }
+
+  function clearRegistrationReminder() {
+    const link = $('#registrationReminderLink');
+    if (!link) return;
+    link.removeAttribute('href');
+    link.hidden = true;
+    $('#registrationReminderLinkLabel').textContent = '';
+    const eventTitle = $('#registrationReminderEvent');
+    eventTitle.textContent = '';
+    eventTitle.hidden = true;
+  }
+
+  function openRegistrationReminder(event) {
+    if (!isSignedIn()) return false;
+    const sourceUrl = safeEventUrl(event?.sourceUrl);
+    if (!sourceUrl) return false;
+
+    const dialog = $('#registrationReminderDialog');
+    const link = $('#registrationReminderLink');
+    const eventTitle = $('#registrationReminderEvent');
+    const title = eventValue(event, 'title');
+    eventTitle.textContent = title;
+    eventTitle.hidden = !title;
+    link.href = sourceUrl.href;
+    link.hidden = false;
+    $('#registrationReminderLinkLabel').textContent = t('registrationReminderLink', {
+      provider: eventProvider(sourceUrl).label,
+    });
+    if (!dialog.open) dialog.showModal();
+    window.setTimeout(() => {
+      if (dialog.open && !link.hidden) link.focus();
+    }, 0);
+    return true;
   }
 
   function renderEvents() {
@@ -1257,6 +1303,11 @@
   async function refreshAccountWorkspace(session) {
     const sequence = ++accountLoadSequence;
     account.user = session?.user || null;
+    if (!account.user) {
+      const registrationDialog = $('#registrationReminderDialog');
+      if (registrationDialog?.open) registrationDialog.close();
+      clearRegistrationReminder();
+    }
     account.profile = null;
     account.organizerRequests = [];
     account.error = null;
@@ -1690,6 +1741,11 @@
     const event = state.events.find((item) => item.id === eventId);
     if (!event || event.personal) return;
     const nextIntent = event.intent === intent ? '' : intent;
+    if (safeEventUrl(event.sourceUrl) && !isSignedIn()) {
+      if (account.user) showToast(t('accountServiceUnavailable'));
+      else openAccountDialog('eventLinkRequiresAccount');
+      return;
+    }
     if (event.cloud) {
       if (!isSignedIn()) {
         if (account.user) showToast(t('accountServiceUnavailable'));
@@ -1711,7 +1767,8 @@
           await backend.saveRsvp(event.id, account.user.id, nextIntent, event.companionVisible !== false);
         }
         await refreshAccountWorkspace(await backend.getSession());
-        showToast(nextIntent ? t('cloudResponseSaved') : t('responseRemovedToast'));
+        const reminderShown = nextIntent ? openRegistrationReminder(event) : false;
+        if (!reminderShown) showToast(nextIntent ? t('cloudResponseSaved') : t('responseRemovedToast'));
       } catch (error) {
         showToast(t(accountErrorKey(error)));
       }
@@ -1720,9 +1777,12 @@
     event.intent = nextIntent;
     if (!(account.user && event.sample)) saveState();
     render();
-    showToast(account.user && event.sample
-      ? t('sampleResponseLocal')
-      : event.intent ? t(intent === 'going' ? 'goingToast' : 'togetherToast') : t('responseRemovedToast'));
+    const reminderShown = event.intent ? openRegistrationReminder(event) : false;
+    if (!reminderShown) {
+      showToast(account.user && event.sample
+        ? t('sampleResponseLocal')
+        : event.intent ? t(intent === 'going' ? 'goingToast' : 'togetherToast') : t('responseRemovedToast'));
+    }
   }
 
   async function setCompanionVisibility(eventId, visible) {
@@ -2015,6 +2075,7 @@
     $('#openEventDialogSmall').addEventListener('click', openEventDialog);
     $('#openCommunityDialog').addEventListener('click', openCommunityDialog);
     $$('[data-close-dialog]').forEach((button) => button.addEventListener('click', () => $(`#${button.dataset.closeDialog}`).close()));
+    $('#registrationReminderDialog').addEventListener('close', clearRegistrationReminder);
     $('#communityFilter').addEventListener('change', renderEvents);
     $$('.filter-button').forEach((button) => button.addEventListener('click', () => {
       activeFilter = button.dataset.filter;

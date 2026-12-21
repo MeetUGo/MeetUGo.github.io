@@ -1,8 +1,8 @@
 # MeetUGo Alpha 0.2 / MeetUGo Alpha 0.2
 
-This is the runnable product build, separate from the static bilingual project overview and proposal archive. The dedicated Supabase project has the account/role, owner-only personal-plan, and cross-type companion-intentions schema applied (migration version `20261221131049`). The updated app is deployed to the production alias `https://meetugo.vercel.app` (Vercel deployment `dpl_BcjvrLmZpXTX5Meo7adtknPvYDn9`, commit `af9bd67`). Browser sign-up, email delivery, and full end-to-end permissions still need testing. Vercel SSO protection remains enabled for non-custom domains. This is a test Alpha—not a formal launch.
+This is the runnable product build, separate from the static bilingual project overview and proposal archive. The dedicated Supabase project has the account/role, owner-only personal-plan, cross-type companion-intentions, and signed-in-only event-link migrations applied through `20261221144512`. The production alias is `https://meetugo.vercel.app`. Browser sign-up, email delivery, and full end-to-end permissions still need testing. Vercel SSO protection remains enabled for non-custom domains. This is a test Alpha—not a formal launch.
 
-這是獨立於雙語介紹網站與提案資料的可執行產品版本。專用 Supabase 專案已套用帳號／角色、僅擁有者可讀的私人行程，以及跨類型同行意願 schema（migration 版本 `20261221131049`）。更新版 App 已部署至正式 alias `https://meetugo.vercel.app`（Vercel deployment `dpl_BcjvrLmZpXTX5Meo7adtknPvYDn9`，commit `af9bd67`）。瀏覽器註冊、郵件寄送及完整端對端權限仍待測試。非自訂網域仍啟用 Vercel SSO 保護。這是測試 Alpha，並非正式發布。
+這是獨立於雙語介紹網站與提案資料的可執行產品版本。專用 Supabase 專案已套用帳號／角色、僅擁有者可讀的私人行程、跨類型同行意願及登入後才能讀取活動連結的 migrations（至 `20261221144512`）。正式 alias 為 `https://meetugo.vercel.app`。瀏覽器註冊、郵件寄送及完整端對端權限仍待測試。非自訂網域仍啟用 Vercel SSO 保護。這是測試 Alpha，並非正式發布。
 
 ## Local run / 本機執行
 
@@ -18,15 +18,15 @@ Open `http://localhost:4175/`. The app uses no local build step. Sign-in loads t
 
 ## Implemented in this branch / 本分支已整合（尚未端對端驗證）
 
-The cross-type matching, companion activities, visibility controls, and RPCs are included in the deployed app, and their Supabase migration is applied. The complete browser flows have not been end-to-end verified yet; use test data and share any issues you find.
+The cross-type matching, companion activities, visibility controls, signed-in-only event links, registration reminder, and RPCs are included in the app, and the Supabase migrations are applied. The complete browser flows have not been end-to-end verified yet; use test data and share any issues you find.
 
-跨類型連結比對、揪伴活動、可見性設定與 RPC 已包含於部署版本，Supabase migration 也已套用。完整瀏覽器流程尚未端對端驗證；請先使用測試資料，並回報實際使用時發現的問題。
+跨類型連結比對、揪伴活動、可見性設定、登入後才可查看活動連結及報名提醒已整合，Supabase migrations 也已套用。完整瀏覽器流程尚未端對端驗證；請先使用測試資料，並回報實際使用時發現的問題。
 
 - Email/password sign-up, email confirmation, sign-in, password reset, and sign-out. New accounts start as **members**.
 - Every plan requires sign-in. The creation form defaults to a private plan; publishing is an explicit choice. Members can create private personal plans or public member activities, join public communities, and respond to activities. Publishing a community-hosted activity still requires organizer access.
 - Organizer activities are shared with a selected public community. Members can request organizer access; an administrator approves requests. Organizers can create public communities and publish activities there; administrators can manage shared content and review requests.
 - Public activities with the same normalized event link share one unique-person interest count across private plans, member activities, and organizer activities. Private plans contribute only an anonymous count when a matching public activity already exists; a private link alone never creates a public listing.
-- Public visitors see activity details and aggregate counts only. Signed-in people who also intend to attend may see another participant’s profile and the one plan entry they opted to share. The new UI defaults sharing on for new entries; legacy rows and older clients that omit the setting stay hidden until the owner opts in. Sharing can be turned off per entry, and hidden interests still count. Other private plans and email addresses are never shared.
+- Public visitors see activity details and aggregate counts, but activity/registration URLs are withheld from anonymous queries and views. Signed-in people can see the link; after saving a positive response to a linked activity, MeetUGo reminds them that the response is not official registration and offers the event page. Activities without a link skip the external handoff. Signed-in people who also intend to attend may see another participant’s profile and the one plan entry they opted to share. The new UI defaults sharing on for new entries; legacy rows and older clients that omit the setting stay hidden until the owner opts in. Sharing can be turned off per entry, and hidden interests still count. Other private plans and email addresses are never shared.
 - Public event/ticket links can still prefill details where available. MeetUGo links back to the original provider; it does not sell tickets or process payment.
 - The app and build log support English, Traditional Chinese, and Vietnamese. English is the fallback; browser-language detection and a manual selector are retained.
 - Sample plans remain clearly labeled. Guest demo edits stay in the current browser.
@@ -35,7 +35,7 @@ The cross-type matching, companion activities, visibility controls, and RPCs are
 - 建立任何行程都必須登入；建立表單預設為私人行程，發布內容需要明確選擇。一般會員可建立私人行程或公開會員揪伴活動、加入公開社群並回應活動；發布社群主辦活動仍需主辦人權限。
 - 主辦人活動會分享給選定的公開社群。會員可申請主辦人權限，由管理員核准；主辦人可建立公開社群並發布活動，管理員可管理共享內容及審核申請。
 - 同一個正規化活動連結會跨私人行程、會員揪伴活動及主辦人活動合併計算不重複人數。私人行程只在已有相同連結的公開活動時匿名納入人數，私人連結本身不會建立公開活動。
-- 公開訪客只能看到活動資料與聚合人數。登入且也想參加的人，可查看其他參加者選擇分享的個人資料及該筆行程；新介面建立的新資料預設開啟分享；舊資料或未傳入設定的舊版用戶端會保持隱藏，直到擁有者主動開啟。可逐筆關閉分享，隱藏的意願仍會計數。其他私人行程與電子郵件不會分享。
+- 公開訪客可查看活動資料與聚合人數，但匿名查詢與介面不會取得或顯示活動／報名連結；登入後才能查看。對有連結的活動送出參加意願後，MeetUGo 會提醒這不等於官網報名，並提供活動頁連結；沒有連結的活動不會跳轉外部平台。登入且也想參加的人，可查看其他參加者選擇分享的個人資料及該筆行程；新介面建立的新資料預設開啟分享；舊資料或未傳入設定的舊版用戶端會保持隱藏，直到擁有者主動開啟。可逐筆關閉分享，隱藏的意願仍會計數。其他私人行程與電子郵件不會分享。
 - 可貼上既有活動或票務連結帶入可取得的資料；MeetUGo 只導回原平台，不售票、不處理付款。
 - App 與開發紀錄支援英文、繁體中文、越南文；英文為預設回退語言，保留裝置語言偵測與手動切換。
 - 示範計畫會明確標記；訪客示範操作只保存在目前瀏覽器。
