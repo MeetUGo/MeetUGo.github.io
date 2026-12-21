@@ -12,6 +12,7 @@ const assetFiles = [
   'styles.css',
   'readability-responsive.css',
   'account.css',
+  'brand-accent.css',
   'i18n.js',
   'account-copy.js',
   'supabase-config.js',

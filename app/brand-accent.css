@@ -1,0 +1,217 @@
+/* MeetUGo's legacy orange, softened for the current cream-and-forest interface. */
+:root {
+  --orange-brand: #d78337;
+  --orange-primary: #b6511c;
+  --orange-primary-hover: #984416;
+  --orange-ink: #8f471d;
+  --orange-soft: #fff2e3;
+  --orange-wash: #f7e6d1;
+  --orange-line: #edc8a1;
+  --coral: var(--orange-brand);
+  --peach: #f4e4d3;
+}
+
+/* Keep the forest-green wordmark, using a small orange signal as the bridge. */
+.brand-mark::after { background: var(--orange-brand); }
+.alpha-chip {
+  color: var(--orange-ink);
+  background: var(--orange-soft);
+}
+
+.nav-button:hover,
+.nav-button.is-active {
+  background: var(--orange-soft);
+  color: var(--orange-ink);
+}
+.account-nav-button:hover {
+  background: var(--orange-soft);
+  color: var(--orange-ink);
+}
+
+/* Orange is reserved for the main action; deep green remains the supporting anchor. */
+.button-primary {
+  background: var(--orange-primary);
+  box-shadow: 0 5px 14px rgba(182, 81, 28, .16);
+}
+.button-primary:hover { background: var(--orange-primary-hover); }
+.button-primary:focus-visible,
+.button-secondary:focus-visible,
+.button-dark:focus-visible,
+.button-plain:focus-visible,
+.brand:focus-visible,
+.app-footer a:focus-visible,
+.nav-button:focus-visible,
+.intent-button:focus-visible,
+.filter-button:focus-visible,
+.icon-button:focus-visible,
+.language-select:focus-visible,
+.select-wrap select:focus-visible {
+  outline: 3px solid rgba(182, 81, 28, .78);
+  outline-offset: 3px;
+}
+
+.local-notice {
+  border-color: var(--orange-line);
+  background: #fff8f0;
+}
+.local-notice strong,
+.notice-icon { color: var(--orange-ink); }
+.notice-icon { background: var(--orange-wash); }
+.eyebrow-pulse {
+  background: var(--orange-brand);
+  box-shadow: 0 0 0 4px rgba(215, 131, 55, .18);
+}
+.hero-copy h1 span,
+.community-hero h1 span { color: var(--orange-ink); }
+.hero-note-icon,
+.hero-note a { color: var(--orange-ink); }
+.stat-peach { background: #f6e7d5; }
+.stat-peach .stat-symbol { color: rgba(143, 71, 29, .2); }
+
+.filter-button:hover,
+.filter-button.is-selected {
+  background: var(--orange-soft);
+  color: var(--orange-ink);
+}
+.event-tag {
+  background: var(--orange-soft);
+  color: var(--orange-ink);
+}
+.community-dot { background: var(--orange-brand); }
+.date-block {
+  background: var(--orange-soft);
+  color: var(--orange-ink);
+}
+.intent-note.has-intent { color: var(--orange-ink); }
+.intent-button:hover {
+  border-color: var(--orange-brand);
+  color: var(--orange-ink);
+}
+.intent-button.is-on {
+  border-color: var(--orange-primary);
+  background: var(--orange-soft);
+  color: var(--orange-ink);
+}
+.intent-button.is-together.is-on {
+  border-color: #6c956d;
+  background: #ebf2e9;
+  color: #3d6547;
+}
+.empty-icon { color: var(--orange-brand); }
+.app-footer a,
+.progress-back { color: var(--orange-ink); }
+
+.field-label span { color: var(--orange-ink); }
+.field-control:focus {
+  border-color: var(--orange-primary);
+  box-shadow: 0 0 0 3px rgba(182, 81, 28, .16);
+}
+.language-select:focus-visible { outline-color: rgba(182, 81, 28, .78); }
+
+/* Warm highlights on the build log, with green retained for completed/success states. */
+.progress-status {
+  border-color: var(--orange-line);
+  background: var(--orange-soft);
+  color: var(--orange-ink);
+}
+.progress-status:before { background: var(--orange-brand); }
+.summary-pill {
+  border-color: rgba(255, 235, 211, .42);
+  color: #ffe4c7;
+}
+.timeline li:before {
+  background: var(--orange-brand);
+  box-shadow: 0 0 0 1px var(--orange-brand);
+}
+.timeline li.is-next:before {
+  background: var(--orange-soft);
+  box-shadow: 0 0 0 1px var(--orange-primary);
+}
+.timeline-date { color: var(--orange-ink); }
+.status-badge.is-next {
+  background: var(--orange-soft);
+  color: var(--orange-ink);
+}
+.alpha-limit {
+  border-color: var(--orange-line);
+  background: #fff8f0;
+}
+.alpha-limit strong { color: var(--orange-ink); }
+.live-deploy a { color: var(--orange-ink); }
+
+/* Account controls share the same accent, while success and privacy states stay calm green. */
+.auth-tabs { background: #f9eee2; }
+.auth-tab.is-active {
+  color: var(--orange-ink);
+  box-shadow: 0 2px 8px rgba(182, 81, 28, .12);
+}
+.auth-tab:focus-visible,
+.account-nav-button:focus-visible,
+.admin-request-actions .button:focus-visible {
+  outline: 3px solid rgba(182, 81, 28, .78);
+  outline-offset: 3px;
+}
+.auth-forgot { color: var(--orange-ink); }
+.account-role-chip {
+  background: var(--orange-soft);
+  color: var(--orange-ink);
+}
+.auth-flow-hint {
+  border-color: var(--orange-line);
+  border-left-color: var(--orange-brand);
+  background: #fff8f0;
+}
+.auth-confirmation-panel {
+  border-color: var(--orange-line);
+  background: #fffaf4;
+}
+.auth-confirmation-icon {
+  background: var(--orange-wash);
+  color: var(--orange-ink);
+}
+.auth-confirmation-panel h3 { color: var(--orange-ink); }
+.auth-confirmation-panel h3:focus {
+  outline-color: rgba(182, 81, 28, .78);
+}
+
+.plan-type-card:has(input:checked) {
+  border-color: var(--orange-brand);
+  background: var(--orange-soft);
+  box-shadow: 0 0 0 2px rgba(182, 81, 28, .12);
+}
+.plan-type-card:focus-within {
+  outline: 3px solid rgba(182, 81, 28, .72);
+  outline-offset: 3px;
+}
+.plan-type-card input,
+.companion-visibility-choice input,
+.event-visibility-control input { accent-color: var(--orange-primary); }
+.plan-type-actions .button { color: var(--orange-ink); }
+.plan-type-actions .button:hover { color: var(--orange-primary-hover); }
+.companion-visibility-field,
+.event-visibility-wrap {
+  border-color: #f0dfcb;
+  background: #fff9f2;
+}
+.event-visibility-note { color: var(--orange-ink); }
+.event-companions h4 { color: var(--orange-ink); }
+.event-companion-avatar {
+  background: var(--orange-soft);
+  color: var(--orange-ink);
+}
+
+/* The event-source handoff is a distinctive MeetUGo moment, not a new color block. */
+.event-link-import {
+  border-color: #efddc8;
+  background: #fff9f2;
+}
+.link-import-status[data-state="warning"],
+.link-import-status[data-state="error"] {
+  background: var(--orange-soft);
+  color: var(--orange-ink);
+}
+.event-source-link {
+  background: var(--orange-soft);
+  color: var(--orange-ink);
+}
+.event-source-link:hover { background: var(--orange-wash); }
