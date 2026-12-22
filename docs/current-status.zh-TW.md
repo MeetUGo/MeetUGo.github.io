@@ -6,22 +6,22 @@
 
 ## 一句話
 
-MeetUGo Alpha 0.2 已有可執行的社群同行計畫流程、Supabase 帳號與資料庫權限、主辦人及社群審核，以及獨立社群管理工作區。接下來先驗證真實角色與深連結權限，再做小規模試用；好友關係及 AI agent / MCP 都是未來探索，不在目前產品中。
+MeetUGo Alpha 0.2 已有可執行的社群同行計畫流程、Supabase 帳號與資料庫權限、主辦人及社群審核，以及獨立社群管理工作區；目前分支新增了行程時區選擇、儲存與依行程時區顯示。接下來先驗證真實角色、時區及深連結權限，再做小規模試用；好友關係及 AI agent / MCP 都是未來探索，不在目前產品中。
 
 ## 目前已完成
 
 - **網站分工：**GitHub Pages 提供產品介紹、研究與本路線圖；Vercel 托管獨立的 `app/` Alpha。
-- **同行流程：**探索已核准社群、建立個人私人行程或公開活動、表達參加意願、查看自己的行程；事件／售票連結仍回到原平台。
+- **同行流程與時區：**探索已核准社群、建立個人私人行程或公開活動、表達參加意願、查看自己的行程；事件／售票連結仍回到原平台。建立行程可選 IANA 時區（預設設備時區），本地輸入會依所選時區轉成時間點，活動卡、管理活動與同行者詳情依行程時區顯示並標示偏移量。DST 不存在的本地時間會拒絕；重複時間採較早的一次。舊資料無法還原來源時區，明確以 UTC 為 fallback。
 - **社群管理：**主辦人及管理員使用獨立管理工作區，可管理多個有權限的社群；各社群有獨立詳情網址與活動清單。個人行程及社群探索不與管理清單混在一起。
 - **帳號與審核：**Supabase Auth/Postgres/RLS；會員可申請主辦人權限，管理員可審核申請與新社群；新社群先待審核，核准前不公開、不開放加入，也不能發布社群活動。已核准社群的公開資料變更會重新送審。
 - **URL 權限：**`?view=manage&community=<id>` 的 ID 只是定位資料，不是權限。訪客／一般會員不能進入管理頁；主辦人只能管理自己建立或明確指派的社群；管理員可管理專案內社群。未授權 ID 會拒絕存取，不以是否存在來洩漏資料。資料庫 RLS 才是最終權限邊界。
-- **已套用的社群審核 migration：**Supabase 專案 `meetugo-alpha` 已套用 migration 版本 `20261221175351`，本地 SQL 為 `supabase/migrations/20261221175351_organizer_intake_community_review.sql`。
-- **部署：**Vercel `meetugo.vercel.app` 的 production deployment 回報 READY / PROMOTED，來源 commit `9b7f6c7`。`.vercel.app` 網域仍有 SSO 保護，須有權限才能測試；這不等於公開發布。
-- **已跑過的自動檢查：**JavaScript 語法檢查、Node 測試（8 項）、SQL 解析（25 個 statements）；另以匿名角色做過 RLS smoke test，非 active 社群未出現在匿名查詢結果中。
+- **已套用的最新 migration：**Supabase 專案 `meetugo-alpha` 已套用行程時區 migration `20261222033501`，本地 SQL 為 `supabase/migrations/20261222033501_plan_time_zones.sql`；新增 `plans`、`personal_plans`、`companion_plans` 時區欄位及同行者 RPC 時區欄位。匿名 SELECT 與登入後的新增權限已確認。
+- **部署：**Vercel `meetugo.vercel.app` 目前仍由舊 commit `9b7f6c7` 提供，production deployment 回報 READY / PROMOTED；本分支的時區前端尚未部署。`.vercel.app` 網域仍有 SSO 保護，須有權限才能測試；這不等於公開發布。
+- **已跑過的自動檢查：**JavaScript 語法檢查、Node 測試（15 項）、時區 migration SQL 解析（16 statements）；Supabase schema 欄位、IANA 名稱檢查、SELECT／INSERT 權限及同行者 RPC 回傳形狀已確認。瀏覽器端對端流程仍未驗證。
 
 ## 尚未完成／限制
 
-- 尚未以獨立的訪客、會員、主辦人、非擁有主辦人及管理員帳號完整跑過瀏覽器端到端權限測試；尤其要測試偽造／過期社群 ID、待審核／婉拒／重新送審及活動寫入。
+- 尚未以獨立的訪客、會員、主辦人、非擁有主辦人及管理員帳號完整跑過瀏覽器端到端權限測試；尤其要測試偽造／過期社群 ID、待審核／婉拒／重新送審及活動寫入。行程時區的完整瀏覽器填寫、跨時區檢視與真實同行者 RPC 流程也尚未 E2E 驗證。
 - 電子郵件確認及密碼重設流程仍待瀏覽器驗證；正式 SMTP、速率限制與防濫用措施也需檢查。開放註冊目前沒有 CAPTCHA。Supabase Auth 回報的密碼最低長度是 6 字元，介面要求 8 字元；需修正並驗證伺服器端設定。第一位管理員由專案擁有者手動指派。
 - 尚未實作好友圖譜／好友邀請、聊天、通知、私人社群、帳號刪除／資料匯出、完整檢舉與內容審核工具，亦沒有外部行事曆同步。
 - 新增及讀取真實個人資料前，先完成隱私、資料保留、封鎖／檢舉、刪除與匯出規則；目前只用測試資料。
@@ -56,8 +56,9 @@ MCP（Model Context Protocol）可以作為日後讓使用者授權的 AI agent 
 ## 主要位置
 
 - `app/index.html`、`app/app.js`：Alpha 介面、行程／社群流程與路由。
+- `app/time-zones.js`：IANA 時區偵測、牆上時間與時間點轉換、DST 處理及格式化。
 - `app/community-access.js`：前端管理路由的角色／社群存取判斷；後端 RLS 仍為最終防線。
 - `app/backend.js`：Supabase workspace 讀寫。
-- `supabase/migrations/`：版本化資料庫政策與 schema；目前最新社群審核 migration 為 `20261221175351`。
+- `supabase/migrations/`：版本化資料庫政策與 schema；目前最新時區 migration 為 `20261222033501_plan_time_zones.sql`。
 - `app/progress.html`、`app/progress.js`：Alpha build log 與驗證狀態。
 - `tests/`：Node 測試；執行 `node --test tests/*.test.js`。

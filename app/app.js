@@ -6,6 +6,7 @@
   const backend = window.MeetUGoBackend;
   const communityAccess = window.MeetUGoCommunityAccess;
   const eventLinks = window.MeetUGoEventLinks || { normalizeEventUrl: () => null };
+  const timeZones = window.MeetUGoTimeZones;
   const $ = (selector, scope = document) => scope.querySelector(selector);
   const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
 
@@ -103,6 +104,8 @@
       registrationReminderCopy: 'Your MeetUGo response records interest in going together; it is not an event registration or ticket purchase. Complete registration on the organizer’s official event page.',
       registrationReminderLink: 'Open the event page on {provider}', registrationReminderDismiss: 'Back to MeetUGo',
       planName: 'Plan name', planNamePlaceholder: 'For example: Saturday bookshop visit', communityLabel: 'Community', dateTimeLabel: 'Date and time (optional)',
+      timeZoneLabel: 'Time zone', timeZoneHint: 'Enter and view this plan’s time in the selected zone. The default is detected from this device.',
+      invalidTimeInZone: 'That local time does not exist in the selected time zone because of a clock change. Choose another time.',
       dateTbd: 'Date not listed', dateTbdShort: 'TBD',
       locationLabel: 'Location or meeting point', locationPlaceholder: 'For example: District 1; meeting point to be confirmed',
       descriptionLabel: 'More details', eventDescriptionPlaceholder: 'What would you like to do? Anything to bring?',
@@ -237,6 +240,8 @@
       registrationReminderCopy: 'MeetUGo 只會記錄你的同行意願，不等於完成活動報名或購票。若要正式報名或購票，請前往主辦單位的活動官網完成。',
       registrationReminderLink: '前往 {provider} 活動頁／報名頁', registrationReminderDismiss: '返回 MeetUGo',
       planName: '計畫名稱', planNamePlaceholder: '例如：週六一起去逛書店', communityLabel: '所屬社群', dateTimeLabel: '日期與時間（選填）',
+      timeZoneLabel: '時區', timeZoneHint: '日期時間會依所選時區填寫與顯示；預設使用這台裝置偵測到的時區。',
+      invalidTimeInZone: '時鐘切換使所選時區中沒有這個本地時間，請改選其他時間。',
       dateTbd: '未提供日期', dateTbdShort: '待確認',
       locationLabel: '地點或集合點', locationPlaceholder: '例如：第一郡，集合點稍後確認',
       descriptionLabel: '補充說明', eventDescriptionPlaceholder: '想做什麼、需要帶什麼？',
@@ -370,6 +375,8 @@
       registrationReminderCopy: 'Phản hồi trên MeetUGo chỉ ghi nhận mong muốn đi cùng, không phải đăng ký sự kiện hay mua vé. Hãy hoàn tất đăng ký trên trang chính thức của ban tổ chức.',
       registrationReminderLink: 'Mở trang sự kiện trên {provider}', registrationReminderDismiss: 'Quay lại MeetUGo',
       planName: 'Tên kế hoạch', planNamePlaceholder: 'Ví dụ: Thứ Bảy cùng ghé hiệu sách', communityLabel: 'Cộng đồng', dateTimeLabel: 'Ngày và giờ (không bắt buộc)',
+      timeZoneLabel: 'Múi giờ', timeZoneHint: 'Nhập và xem giờ của kế hoạch theo múi giờ đã chọn. Mặc định là múi giờ phát hiện trên thiết bị này.',
+      invalidTimeInZone: 'Thời gian địa phương này không tồn tại trong múi giờ đã chọn do đổi giờ. Vui lòng chọn thời gian khác.',
       dateTbd: 'Chưa có ngày', dateTbdShort: 'Chưa rõ',
       locationLabel: 'Địa điểm hoặc điểm hẹn', locationPlaceholder: 'Ví dụ: Quận 1; sẽ xác nhận điểm hẹn sau',
       descriptionLabel: 'Thông tin thêm', eventDescriptionPlaceholder: 'Bạn muốn làm gì? Cần mang theo gì không?',
@@ -475,9 +482,9 @@
       { id: 'demo-reading', name: 'The City’s Reading Corner', city: 'Ho Chi Minh City', topic: 'Books · Culture', description: 'Swap a recent favorite and meet new people who love to read.', joined: false, sample: true },
     ],
     events: [
-      { id: 'demo-event-1', communityId: 'demo-design', title: 'A slow coffee: let’s try a new café', startsAt: dateAt(2, 9, 30), location: 'Thao Dien · Meeting point to be confirmed', description: 'Pick a café that is new to everyone, enjoy a coffee, and catch up.', sample: true },
-      { id: 'demo-event-2', communityId: 'demo-outdoors', title: 'Riverside walk and sunset', startsAt: dateAt(4, 16, 0), location: 'Riverside path, District 2', description: 'An easy stroll with no special gear needed. We can reschedule if it rains.', sample: true },
-      { id: 'demo-event-3', communityId: 'demo-design', title: 'Browse a weekend design market', startsAt: dateAt(6, 14, 0), location: 'District 1 · Market entrance', description: 'See what local creators are making; stay for as long as you like.', sample: true },
+      { id: 'demo-event-1', communityId: 'demo-design', title: 'A slow coffee: let’s try a new café', startsAt: dateAt(2, 9, 30), timeZone: timeZones.deviceTimeZone(), location: 'Thao Dien · Meeting point to be confirmed', description: 'Pick a café that is new to everyone, enjoy a coffee, and catch up.', sample: true },
+      { id: 'demo-event-2', communityId: 'demo-outdoors', title: 'Riverside walk and sunset', startsAt: dateAt(4, 16, 0), timeZone: timeZones.deviceTimeZone(), location: 'Riverside path, District 2', description: 'An easy stroll with no special gear needed. We can reschedule if it rains.', sample: true },
+      { id: 'demo-event-3', communityId: 'demo-design', title: 'Browse a weekend design market', startsAt: dateAt(6, 14, 0), timeZone: timeZones.deviceTimeZone(), location: 'District 1 · Market entrance', description: 'See what local creators are making; stay for as long as you like.', sample: true },
     ],
   });
 
@@ -586,27 +593,36 @@
 
   function parseEventLinkDate(value) {
     const raw = String(value || '').trim();
-    if (!raw || /^\d{4}-\d{2}-\d{2}$/.test(raw)) return '';
-    let date;
+    const result = (startsAt = '', localDateTime = '') => ({ startsAt, localDateTime });
+    if (!raw || /^\d{4}-\d{2}-\d{2}$/.test(raw)) return result();
     if (/^\d{10,13}$/.test(raw)) {
       const stamp = Number(raw) * (raw.length === 10 ? 1000 : 1);
-      date = new Date(stamp);
-    } else if (/\d[Tt ]\d{1,2}:\d{2}/.test(raw)) {
-      date = new Date(raw);
-    } else {
-      return '';
+      const date = new Date(stamp);
+      return Number.isNaN(date.getTime()) ? result() : result(date.toISOString());
     }
-    return Number.isNaN(date.getTime()) ? '' : toLocalInput(date.toISOString());
+
+    const naiveLocal = /^(\d{4,6})-(\d{2})-(\d{2})[Tt ](\d{1,2}):(\d{2})(?::\d{2}(?:\.\d+)?)?$/.exec(raw);
+    if (naiveLocal) {
+      const [, year, month, day, hour, minute] = naiveLocal;
+      const localDateTime = `${year}-${month}-${day}T${hour.padStart(2, '0')}:${minute}`;
+      const startsAt = timeZones.localDateTimeToIso(localDateTime, getSelectedTimeZone());
+      return startsAt ? result(startsAt, localDateTime) : result();
+    }
+
+    if (!/\d[Tt ]\d{1,2}:\d{2}/.test(raw)) return result();
+    const date = new Date(raw);
+    return Number.isNaN(date.getTime()) ? result() : result(date.toISOString());
   }
 
   function eventDetailsFromUrl(url, provider) {
     const title = queryValue(url, ['title', 'eventTitle', 'event_name', 'eventName', 'name']) || titleFromEventUrl(url, provider);
-    const startsAt = parseEventLinkDate(queryValue(url, ['startDate', 'start_date', 'startsAt', 'startAt', 'event_start', 'eventStart', 'start', 'datetime', 'date']));
+    const parsedStart = parseEventLinkDate(queryValue(url, ['startDate', 'start_date', 'startsAt', 'startAt', 'event_start', 'eventStart', 'start', 'datetime', 'date']));
     const location = queryValue(url, ['location', 'venue', 'place', 'address']);
     const description = queryValue(url, ['description', 'summary']);
     return {
       title: tidyEventText(title, 90),
-      startsAt,
+      startsAt: parsedStart.startsAt,
+      startsAtLocal: parsedStart.localDateTime,
       location: tidyEventText(location, 120),
       description: tidyEventText(description, 500),
     };
@@ -651,9 +667,11 @@
     });
     const pageTitle = parsed.querySelector('title')?.textContent || '';
     const location = structuredLocation(structured?.location);
+    const parsedStart = parseEventLinkDate(structured?.startDate || meta('meta[property="event:start_time"]'));
     return {
       title: tidyEventText(structured?.name || meta('meta[property="og:title"]', 'meta[name="twitter:title"]') || pageTitle, 90),
-      startsAt: parseEventLinkDate(structured?.startDate || meta('meta[property="event:start_time"]')),
+      startsAt: parsedStart.startsAt,
+      startsAtLocal: parsedStart.localDateTime,
       location: tidyEventText(location || meta('meta[property="event:location"]'), 120),
       description: tidyEventText(structured?.description || meta('meta[property="og:description"]', 'meta[name="description"]'), 500),
     };
@@ -696,9 +714,32 @@
 
   function applyEventPrefill(details) {
     prefillEventField('eventTitle', details.title);
-    prefillEventField('eventStart', details.startsAt);
+    const startField = $('#eventStart');
+    const previousAutoStart = autoPrefilled.eventStart || '';
+    const canPrefillStart = Boolean(startField && (!startField.value.trim() || startField.value === previousAutoStart));
+    const importedStart = details.startsAt
+      ? details.startsAtLocal || toLocalInput(details.startsAt, getSelectedTimeZone())
+      : '';
+    prefillEventField('eventStart', importedStart);
+    if (canPrefillStart && importedStart && details.startsAt && startField.value === importedStart) {
+      autoPrefilled.eventStartInstant = details.startsAt;
+      autoPrefilled.eventStartLocal = details.startsAtLocal || '';
+    } else {
+      delete autoPrefilled.eventStartInstant;
+      delete autoPrefilled.eventStartLocal;
+    }
     prefillEventField('eventLocation', details.location);
     prefillEventField('eventDescription', details.description);
+  }
+
+  function updateImportedEventTimeForZone() {
+    const field = $('#eventStart');
+    if (!field || !autoPrefilled.eventStart || field.value !== autoPrefilled.eventStart) return;
+    const nextValue = autoPrefilled.eventStartLocal
+      || toLocalInput(autoPrefilled.eventStartInstant, getSelectedTimeZone());
+    if (!nextValue) return;
+    field.value = nextValue;
+    autoPrefilled.eventStart = nextValue;
   }
 
   function setLinkImportStatus(key = '', values = {}, state = 'info') {
@@ -759,16 +800,8 @@
     }
   }
 
-  function dateParts(value) {
-    const date = new Date(value);
-    const locale = i18n.locales[language];
-    const month = new Intl.DateTimeFormat(locale, { month: 'short' }).format(date);
-    const day = new Intl.DateTimeFormat(locale, { day: '2-digit' }).format(date);
-    const full = new Intl.DateTimeFormat(locale, { month: 'long', day: 'numeric', weekday: 'short' }).format(date);
-    const time = new Intl.DateTimeFormat(locale, language === 'en'
-      ? { hour: 'numeric', minute: '2-digit', hour12: true }
-      : { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(date);
-    return { month, day, full, time };
+  function dateParts(value, timeZone = '') {
+    return timeZones.formatDateParts(value, timeZone, i18n.locales[language]);
   }
 
   function activityStartTime(event) {
@@ -1024,7 +1057,7 @@
   function eventCard(event) {
     const community = getCommunity(event.communityId);
     const startsAt = event.startsAt ? Date.parse(event.startsAt) : Number.NaN;
-    const date = Number.isFinite(startsAt) ? dateParts(startsAt) : null;
+    const date = Number.isFinite(startsAt) ? dateParts(startsAt, event.timeZone) : null;
     const intent = event.intent || '';
     const intentText = intent === 'going' ? t('intentGoingStatus') : intent === 'together' ? t('intentTogetherStatus') : t('intentEmptyStatus');
     const intentGoing = intent === 'going' ? t('intentGoingSelected') : t('intentGoingButton');
@@ -1055,12 +1088,14 @@
     const interestCountMarkup = event.interestCounts
       ? `<span class="interest-count">${escapeHTML(t('interestCounts', { total: event.interestCounts.total, going: event.interestCounts.going, together: event.interestCounts.together }))}</span>`
       : '';
+    const displayedTimeZone = date?.timeZone || timeZones.resolveTimeZone(event.timeZone);
+    const zoneLabel = date?.timeZoneLabel || displayedTimeZone;
     const dateMarkup = date
-      ? `<div class="date-block" aria-label="${escapeHTML(date.full)}"><span class="date-month">${escapeHTML(date.month)}</span><span class="date-day">${escapeHTML(date.day)}</span></div>`
-      : `<div class="date-block date-block-tbd" aria-label="${escapeHTML(t('dateTbd'))}"><span class="date-month">${escapeHTML(t('dateTbdShort'))}</span><span class="date-day" aria-hidden="true">—</span></div>`;
+      ? `<div class="date-block" aria-label="${escapeHTML(date.full)} · ${escapeHTML(date.time)} · ${escapeHTML(date.timeZoneLabel)}"><span class="date-month">${escapeHTML(date.month)}</span><span class="date-day">${escapeHTML(date.day)}</span></div>`
+      : `<div class="date-block date-block-tbd" aria-label="${escapeHTML(t('dateTbd'))} · ${escapeHTML(t('timeZoneLabel'))}: ${escapeHTML(displayedTimeZone)}"><span class="date-month">${escapeHTML(t('dateTbdShort'))}</span><span class="date-day" aria-hidden="true">—</span></div>`;
     const dateMeta = date
-      ? `<span><span aria-hidden="true">◷</span>${escapeHTML(date.full)} · ${escapeHTML(date.time)}</span>`
-      : `<span><span aria-hidden="true">◷</span>${escapeHTML(t('dateTbd'))}</span>`;
+      ? `<span><span aria-hidden="true">◷</span>${escapeHTML(date.full)} · ${escapeHTML(date.time)}</span><span class="event-time-zone" aria-label="${escapeHTML(t('timeZoneLabel'))}: ${escapeHTML(zoneLabel)}">${escapeHTML(zoneLabel)}</span>`
+      : `<span><span aria-hidden="true">◷</span>${escapeHTML(t('dateTbd'))}</span><span class="event-time-zone" aria-label="${escapeHTML(t('timeZoneLabel'))}: ${escapeHTML(displayedTimeZone)}">${escapeHTML(t('timeZoneLabel'))}: ${escapeHTML(displayedTimeZone)}</span>`;
     const removeButton = event.localCreated || event.canManage || isPrivatePlan
       ? `<button class="delete-event" type="button" data-delete-event="${escapeHTML(event.id)}" aria-label="${escapeHTML(t('deleteEventLabel', { title }))}">${escapeHTML(t('deleteEvent'))}</button>`
       : '';
@@ -1084,7 +1119,9 @@
       ? `<section class="event-companions" aria-label="${escapeHTML(t('companionListHeading'))}"><h4>${escapeHTML(t('companionListHeading'))}</h4><div class="event-companion-list">${participants.map((person) => {
         const participantName = String(person.display_name || t('roleMember'));
         const participantDate = person.plan_starts_at ? Date.parse(person.plan_starts_at) : Number.NaN;
-        const participantWhen = Number.isFinite(participantDate) ? dateParts(participantDate) : null;
+        const participantWhen = Number.isFinite(participantDate) ? dateParts(participantDate, person.plan_time_zone) : null;
+        const participantTimeZone = timeZones.resolveTimeZone(person.plan_time_zone);
+        const participantTimeZoneLabel = participantWhen?.timeZoneLabel || participantTimeZone;
         const participantLocation = String(person.plan_location || '').trim();
         const participantDescription = String(person.plan_description || '').trim();
         const avatarUrl = safeEventUrl(person.avatar_url);
@@ -1092,7 +1129,7 @@
         const avatarMarkup = safeAvatar
           ? `<img src="${escapeHTML(safeAvatar)}" alt="" loading="lazy" referrerpolicy="no-referrer">`
           : `<span aria-hidden="true">${escapeHTML(participantName.trim().slice(0, 1).toUpperCase() || 'M')}</span>`;
-        return `<article class="event-companion"><div class="event-companion-profile"><span class="event-companion-avatar">${avatarMarkup}</span><strong>${escapeHTML(participantName)}</strong></div><h5>${escapeHTML(person.plan_title || t('planName'))}</h5><p class="event-companion-meta">${escapeHTML(participantWhen ? `${participantWhen.full} · ${participantWhen.time}` : t('dateTbd'))}${participantLocation ? ` · ${escapeHTML(participantLocation)}` : ''}</p>${participantDescription ? `<p class="event-companion-description">${escapeHTML(participantDescription)}</p>` : ''}</article>`;
+        return `<article class="event-companion"><div class="event-companion-profile"><span class="event-companion-avatar">${avatarMarkup}</span><strong>${escapeHTML(participantName)}</strong></div><h5>${escapeHTML(person.plan_title || t('planName'))}</h5><p class="event-companion-meta">${escapeHTML(participantWhen ? `${participantWhen.full} · ${participantWhen.time} · ${participantTimeZoneLabel}` : `${t('dateTbd')} · ${t('timeZoneLabel')}: ${participantTimeZone}`)}${participantLocation ? ` · ${escapeHTML(participantLocation)}` : ''}</p>${participantDescription ? `<p class="event-companion-description">${escapeHTML(participantDescription)}</p>` : ''}</article>`;
       }).join('')}</div></section>`
       : '';
     return `<article class="event-card ${event.sample ? 'is-sample' : ''}">
@@ -1291,8 +1328,11 @@
     } else {
       activityList.innerHTML = activities.map((activity) => {
         const timestamp = activity.startsAt ? Date.parse(activity.startsAt) : Number.NaN;
-        const date = Number.isFinite(timestamp) ? dateParts(timestamp) : null;
-        const when = date ? `${date.full} · ${date.time}` : t('dateTbd');
+        const date = Number.isFinite(timestamp) ? dateParts(timestamp, activity.timeZone) : null;
+        const activityTimeZone = timeZones.resolveTimeZone(activity.timeZone);
+        const when = date
+          ? `${date.full} · ${date.time} · ${date.timeZoneLabel}`
+          : `${t('dateTbd')} · ${t('timeZoneLabel')}: ${activityTimeZone}`;
         const location = eventValue(activity, 'location') || t('locationTbd');
         return `<article class="managed-community-activity-card">
           <div class="managed-community-activity-copy"><h3>${escapeHTML(eventValue(activity, 'title'))}</h3><p class="managed-community-activity-meta">${escapeHTML(when)} · ${escapeHTML(location)}</p>${activity.description ? `<p class="managed-community-activity-description">${escapeHTML(eventValue(activity, 'description'))}</p>` : ''}</div>
@@ -1608,6 +1648,7 @@
         communityId: row.community_id,
         title: row.title,
         startsAt: row.starts_at || '',
+        timeZone: row.time_zone || '',
         location: row.location || '',
         description: row.description || '',
         sourceUrl: row.source_url || '',
@@ -1626,6 +1667,7 @@
         id: row.id,
         title: row.title,
         startsAt: row.starts_at || '',
+        timeZone: row.time_zone || '',
         location: row.location || '',
         description: row.description || '',
         sourceUrl: row.source_url || '',
@@ -1650,6 +1692,7 @@
         userId: row.user_id,
         title: row.title,
         startsAt: row.starts_at || '',
+        timeZone: row.time_zone || '',
         location: row.location || '',
         description: row.description || '',
         sourceUrl,
@@ -2447,6 +2490,7 @@
         applyEventPrefill({
           title: pageDetails.title || urlDetails.title,
           startsAt: pageDetails.startsAt || urlDetails.startsAt,
+          startsAtLocal: pageDetails.startsAt ? pageDetails.startsAtLocal : urlDetails.startsAtLocal,
           location: pageDetails.location || urlDetails.location,
           description: pageDetails.description || urlDetails.description,
         });
@@ -2504,10 +2548,21 @@
     $('#communityEditName').focus();
   }
 
-  function toLocalInput(isoValue) {
-    const date = new Date(isoValue);
-    const offsetDate = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
-    return offsetDate.toISOString().slice(0, 16);
+  function getSelectedTimeZone() {
+    return timeZones.resolveTimeZone($('#eventTimeZone')?.value || timeZones.deviceTimeZone());
+  }
+
+  function initializeTimeZoneSelect() {
+    const select = $('#eventTimeZone');
+    if (!select) return;
+    const defaultZone = timeZones.deviceTimeZone();
+    select.innerHTML = timeZones.supportedTimeZones().map((zone) =>
+      `<option value="${escapeHTML(zone)}"${zone === defaultZone ? ' selected' : ''}>${escapeHTML(zone)}</option>`).join('');
+    select.value = defaultZone;
+  }
+
+  function toLocalInput(isoValue, timeZone = getSelectedTimeZone()) {
+    return timeZones.instantToLocalDateTime(isoValue, timeZone);
   }
 
   function bindEvents() {
@@ -2590,6 +2645,7 @@
       if (raw && !safeEventUrl(raw)) setLinkImportStatus('eventLinkInvalid', {}, 'error');
     });
     $('#readEventLink').addEventListener('click', readEventLinkDetails);
+    $('#eventTimeZone').addEventListener('change', updateImportedEventTimeForZone);
     $('#planTypePersonal').addEventListener('change', (event) => {
       if (event.currentTarget.checked) {
         planType = 'personal';
@@ -2658,18 +2714,24 @@
         return;
       }
       const startsAtText = String(form.get('startsAt') || '').trim();
+      const selectedTimeZone = timeZones.resolveTimeZone(String(form.get('timeZone') || ''));
       let startsAt = '';
       if (startsAtText) {
-        const parsedStart = new Date(startsAtText);
-        if (Number.isNaN(parsedStart.getTime()) || parsedStart.getTime() < Date.now()) {
+        startsAt = timeZones.localDateTimeToIso(startsAtText, selectedTimeZone) || '';
+        if (!startsAt) {
+          showToast(t('invalidTimeInZone'));
+          $('#eventStart').focus();
+          return;
+        }
+        if (Date.parse(startsAt) < Date.now()) {
           showToast(t('futureDateToast'));
           return;
         }
-        startsAt = parsedStart.toISOString();
       }
       const plan = {
         title: String(form.get('title') || '').trim(),
         startsAt,
+        timeZone: selectedTimeZone,
         location: String(form.get('location') || '').trim(),
         description: String(form.get('description') || '').trim(),
         sourceUrl: sourceUrl?.href || '',
@@ -2783,6 +2845,7 @@
     if (changed) saveState();
   }
 
+  initializeTimeZoneSelect();
   applyTranslations();
   bindEvents();
   refreshExpiredSamples();

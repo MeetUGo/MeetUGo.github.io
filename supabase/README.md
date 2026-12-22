@@ -8,7 +8,7 @@
 - Authentication: open email/password signup with email confirmation; phone and social providers are not enabled.
 - Redirect allowlist: `https://meetugo.vercel.app/**`, the current branch preview alias, local testing on port `4175`, and this session's exact Arena preview origin. Remove the temporary Arena origin when it is no longer needed.
 - The project currently reports a six-character password minimum while the UI requires eight. The client-side check is not a server security boundary; raise Supabase Auth's password minimum to eight before the pilot.
-- The account/role, public-visibility, private-plan, cross-type companion-intention, signed-in event-link, and organizer-intake/community-review migrations are applied. The community-review migration is recorded in Supabase as version `20261221175351` and is mirrored locally at [`migrations/20261221175351_organizer_intake_community_review.sql`](migrations/20261221175351_organizer_intake_community_review.sql). Anonymous visitors can load approved public activity-card fields and aggregate counts; only authenticated users can select source/registration URLs.
+- The account/role, public-visibility, private-plan, cross-type companion-intention, signed-in event-link, organizer-intake/community-review, and plan-time-zone migrations are applied. The latest Supabase migration is `20261222033501` and is mirrored locally at [`migrations/20261222033501_plan_time_zones.sql`](migrations/20261222033501_plan_time_zones.sql). Anonymous visitors can load approved public activity-card fields, time zones, and aggregate counts; only authenticated users can select source/registration URLs. Existing plans with no recoverable source zone use an explicit `UTC` fallback; new plans save the selected IANA zone.
 
 The frontend config in `app/supabase-config.js` includes the project URL and a **publishable** key. This key is intended to be visible in browser code. Access control depends on the database policies in the migration. A Supabase service-role/secret key must never be copied into the app, Git, or a client-side environment variable.
 
@@ -16,15 +16,15 @@ The frontend config in `app/supabase-config.js` includes the project URL and a *
 
 ## Role model / 權限設計
 
-The privacy rules below are active in the live schema after migrations `20261221131049_cross_type_activity_intentions.sql`, `20261221144512_event_links_require_login.sql`, and `20261221175351_organizer_intake_community_review.sql`. Direct table reads are owner-only for individual RSVP rows; aggregate counts and participant details use separate RPCs with distinct access rules. Community rows and activities are filtered by status and role through RLS. Anonymous roles cannot select `source_url` from public activity tables; authenticated roles retain that access. Browser end-to-end behavior still needs user testing.
+The privacy rules below are active in the live schema after migrations `20261221131049_cross_type_activity_intentions.sql`, `20261221144512_event_links_require_login.sql`, `20261221175351_organizer_intake_community_review.sql`, and `20261222033501_plan_time_zones.sql`. Direct table reads are owner-only for individual RSVP rows; aggregate counts and participant details use separate RPCs with distinct access rules. Community rows and activities are filtered by status and role through RLS. Anonymous roles can select approved card fields including the activity time zone, but not `source_url`; authenticated roles retain URL access. Browser end-to-end behavior still needs user testing.
 
-以下權限已透過 `20261221131049_cross_type_activity_intentions.sql`、`20261221144512_event_links_require_login.sql` 與 `20261221175351_organizer_intake_community_review.sql` 套用至線上 schema。個別 RSVP 資料表僅允許擁有者直接讀取；聚合人數與同行者資料分別使用存取規則不同的 RPC；社群與活動則依狀態和角色由 RLS 篩選。匿名角色無法查詢公開活動資料表的 `source_url`，登入角色則保留讀取權限；瀏覽器端對端行為仍待實際試用。
+以下權限已透過 `20261221131049_cross_type_activity_intentions.sql`、`20261221144512_event_links_require_login.sql`、`20261221175351_organizer_intake_community_review.sql` 與 `20261222033501_plan_time_zones.sql` 套用至線上 schema。個別 RSVP 資料表僅允許擁有者直接讀取；聚合人數與同行者資料分別使用存取規則不同的 RPC；社群與活動則依狀態和角色由 RLS 篩選。匿名角色可讀取核准活動卡所需欄位（含時區），但無法查詢 `source_url`；登入角色保留連結讀取權限。瀏覽器端對端行為仍待實際試用。
 
 - **Member / 一般會員:** can create private personal plans, publish public member activities to find companions, read/join public communities, save/remove their own responses, and request organizer access. Every new plan requires sign-in.
 - **Organizer / 主辦人:** has member permissions and can create communities for review, edit communities they created or are assigned to organize, and publish community activities only after approval. Editing public details sends the community back for review. Organizer status alone does not expose participant identities or private-plan details.
 - **Admin / 管理員:** can manage shared communities/activities, review structured organizer applications, and approve or decline community submissions. New communities are not publicly discoverable or joinable until approved. Participant details remain subject to the companion opt-in.
 - New registrations always get `member`; sign-up metadata cannot select a higher role. The app never updates the role column directly.
-- Personal plans live in `personal_plans`, with owner-only RLS; member companion activities live in `companion_plans`; organizer-run community activities live in `plans` and require organizer/admin permissions for the selected community.
+- Personal plans live in `personal_plans`, with owner-only RLS; member companion activities live in `companion_plans`; organizer-run community activities live in `plans` and require organizer/admin permissions for the selected community. All three tables store an IANA `time_zone` beside `starts_at`; the form defaults to the device zone, while cards and companion details display each plan's saved zone and offset. Legacy rows default to UTC because their original zone cannot be inferred.
 - Anonymous `SELECT` grants on `plans` and `companion_plans` are column-limited to public card data. The `source_url` column is available only to the authenticated role.
 - Direct RSVP rows are owner-readable only. Public count RPCs return aggregate totals; the companion-detail RPC is limited to authenticated users who also intend to attend and returns only participants who opted in, with their matching plan entry.
 - The new UI checks sharing on for new entries and sends that choice explicitly. Database defaults keep legacy rows and older clients that omit the field hidden until the owner opts in.
@@ -33,8 +33,8 @@ The privacy rules below are active in the live schema after migrations `20261221
 - **主辦人：** 可建立社群並送交審核，管理自己建立或獲授主辦人身分的社群；新社群通過審核後才能發布社群活動。變更公開資料會重新送審。主辦人身分本身不會揭露參加者個資或私人行程。
 - **管理員：** 可審核結構化主辦人申請及新社群，並管理共享社群／活動。社群核准前不會公開探索或開放加入；參加者資料仍受同行者分享設定限制。
 - 新帳號一律為 `member`；註冊 metadata 不能指定較高權限，App 也不會直接更新 role 欄位。
-- 私人行程存放於 `personal_plans` 並僅本人可讀；會員揪伴活動存放於 `companion_plans`；主辦人社群活動存放於 `plans`。
-- `plans` 與 `companion_plans` 給匿名角色的 `SELECT` 權限限於公開活動卡片欄位；只有 authenticated 角色可讀取 `source_url`。
+- 私人行程存放於 `personal_plans` 並僅本人可讀；會員揪伴活動存放於 `companion_plans`；主辦人社群活動存放於 `plans`。三種資料表都會在 `starts_at` 旁保存 IANA `time_zone`；填寫表單預設採用設備時區，活動卡與同行者詳情則依各自行程儲存的時區和該時刻偏移量顯示。舊資料無法推知原始時區，因此明確以 UTC 為 fallback。
+- `plans` 與 `companion_plans` 給匿名角色的 `SELECT` 權限限於公開活動卡片欄位與時區；只有 authenticated 角色可讀取 `source_url`。
 - 參加回應的 RLS 僅允許本人讀取。公開統計 RPC 只回傳聚合人數；同行者明細 RPC 僅向同一活動的已登入意願者提供選擇分享的個資／該筆行程。
 - 新介面新增資料時預設勾選分享並明確送出設定；資料庫預設會將舊資料及未傳入此欄位的舊版用戶端保持隱藏，直到擁有者主動開啟。
 

@@ -25,21 +25,21 @@
 <p>This record is the current entry point for product and engineering context. It is intended for collaborators and future AI agents. Planned features are not implemented or committed deliverables. Update this page and the root <code>AGENTS.md</code> after meaningful releases.</p>
 </blockquote>
 <h2 id="in-one-sentence">In one sentence</h2>
-<p>MeetUGo Alpha 0.2 now has a runnable community-plan flow, Supabase accounts and database permissions, organizer/community review, and a separate community-management workspace. The next priority is testing real role boundaries and deep links, then a small pilot; friend relationships and AI-agent/MCP support remain future exploration, not current product features.</p>
+<p>MeetUGo Alpha 0.2 now has a runnable community-plan flow, Supabase accounts and database permissions, organizer/community review, and a separate community-management workspace; the current branch adds plan time-zone selection, storage, and plan-zone display. The next priority is testing real role boundaries, time-zone flows, and deep links, then a small pilot; friend relationships and AI-agent/MCP support remain future exploration, not current product features.</p>
 <h2 id="what-exists-now">What exists now</h2>
 <ul>
 <li><strong>Separate surfaces:</strong> GitHub Pages hosts the product overview, research, and roadmap; Vercel hosts the runnable <code>app/</code> Alpha.</li>
-<li><strong>Plan flow:</strong> discover approved communities, create private personal plans or public activities, express attendance intent, and view a personal schedule. Event and ticket purchases remain on their source platforms.</li>
+<li><strong>Plan flow and time zones:</strong> discover approved communities, create private personal plans or public activities, express attendance intent, and view a personal schedule. New plans can select an IANA zone (default: the device’s detected zone); wall-clock input is converted in that zone, while cards, managed activities, and companion details display the plan’s zone and offset. DST-gap times are rejected; ambiguous fall-back times use the earlier occurrence. Legacy rows use UTC because their source zone cannot be recovered. Event and ticket purchases remain on their source platforms.</li>
 <li><strong>Community management:</strong> organizers and administrators have a separate manager workspace for multiple communities, with an individual detail URL and activity list per community. Personal plans and community discovery are kept separate from management.</li>
 <li><strong>Accounts and review:</strong> Supabase Auth/Postgres/RLS; members can request organizer access, admins review requests and community submissions, and new communities remain pending until approved. Pending communities are not public or joinable and cannot host activities. Changes to approved public details return to review.</li>
 <li><strong>URL authorization:</strong> <code>?view=manage&amp;community=&lt;id&gt;</code> is a locator, never a credential. Guests and members cannot enter the manager. Organizers can manage only communities they created or are explicitly assigned to; admins can manage communities in the project. Unauthorized IDs fail closed without revealing whether another user's community exists. Database RLS is authoritative.</li>
-<li><strong>Applied review migration:</strong> Supabase project <code>meetugo-alpha</code> has migration version <code>20261221175351</code> applied. The local SQL is <code>supabase/migrations/20261221175351_organizer_intake_community_review.sql</code>.</li>
-<li><strong>Deployment:</strong> Vercel production alias <code>meetugo.vercel.app</code> reported READY / PROMOTED, built from commit <code>9b7f6c7</code>. <code>.vercel.app</code> remains behind SSO, so access is limited to authorized users; this is not a public launch.</li>
-<li><strong>Checks run:</strong> JavaScript syntax checks, eight Node tests, SQL parsing (25 statements), and an anonymous-role RLS smoke test. The anonymous query showed no non-active communities.</li>
+<li><strong>Latest applied migration:</strong> Supabase project <code>meetugo-alpha</code> has plan time-zone migration <code>20261222033501</code> applied at <code>supabase/migrations/20261222033501_plan_time_zones.sql</code>. It adds the zone column to <code>plans</code>, <code>personal_plans</code>, and <code>companion_plans</code>, and includes the companion-detail RPC zone field. Anonymous SELECT and signed-in INSERT grants have been verified.</li>
+<li><strong>Deployment:</strong> Vercel production alias <code>meetugo.vercel.app</code> still serves the previous commit <code>9b7f6c7</code> (READY / PROMOTED); the current branch’s time-zone UI has not been deployed. <code>.vercel.app</code> remains behind SSO, so access is limited to authorized users; this is not a public launch.</li>
+<li><strong>Checks run:</strong> JavaScript syntax checks, 15 Node tests, and parsing the time-zone migration (16 statements). The live Supabase columns, IANA validator, grants, and companion-RPC return shape were checked; browser E2E remains unverified.</li>
 </ul>
 <h2 id="not-done-current-limits">Not done / current limits</h2>
 <ul>
-<li>Full browser E2E permission testing has not yet been completed with separate guest, member, organizer, non-owner organizer, and admin accounts. In particular, test forged/stale community IDs, pending/declined/resubmitted states, and activity writes.</li>
+<li>Full browser E2E permission testing has not yet been completed with separate guest, member, organizer, non-owner organizer, and admin accounts. In particular, test forged/stale community IDs, pending/declined/resubmitted states, and activity writes. The complete time-zone form flow, cross-zone display, and real companion-detail RPC flow also still need browser E2E verification.</li>
 <li>Email confirmation and password-reset flows still need browser validation; reliable production SMTP, rate limits, and abuse protection need review. Open signup currently has no CAPTCHA. The reported Supabase Auth minimum is six characters while the UI asks for eight; correct and verify the server-side setting. The first admin is provisioned manually by the project owner.</li>
 <li>There is no friend graph or friend invitation flow, chat, notifications, private communities, self-serve account deletion/export, full report/moderation tooling, or external calendar sync.</li>
 <li>Complete privacy, retention, block/report, deletion, and export rules before entering real personal data. Use test data only for now.</li>
@@ -72,9 +72,10 @@
 <h2 id="key-files">Key files</h2>
 <ul>
 <li><code>app/index.html</code>, <code>app/app.js</code> — Alpha UI, plan/community flows, and routes.</li>
+<li><code>app/time-zones.js</code> — device-zone detection, wall-time/instant conversion, DST handling, and formatting.</li>
 <li><code>app/community-access.js</code> — client-side manager-route role checks; database RLS remains the final boundary.</li>
 <li><code>app/backend.js</code> — Supabase workspace reads/writes.</li>
-<li><code>supabase/migrations/</code> — versioned schema and policies; latest community-review migration is <code>20261221175351</code>.</li>
+<li><code>supabase/migrations/</code> — versioned schema and policies; latest plan-time-zone migration is <code>20261222033501_plan_time_zones.sql</code>.</li>
 <li><code>app/progress.html</code>, <code>app/progress.js</code> — Alpha build log and validation status.</li>
 <li><code>tests/</code> — Node tests; run <code>node --test tests/*.test.js</code>.</li>
 </ul></article>

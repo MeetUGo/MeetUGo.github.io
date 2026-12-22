@@ -17,6 +17,7 @@
   <script src="/event-links.js" defer></script>
   <script src="/backend.js" defer></script>
   <script src="/community-access.js" defer></script>
+  <script src="/time-zones.js" defer></script>
   <script src="/app.js" defer></script>
 </head>
 <body class="app-shell">
@@ -304,7 +305,7 @@
       <input class="field-control" id="eventTitle" name="title" maxlength="90" data-i18n-placeholder="planNamePlaceholder" placeholder="For example: Saturday bookshop visit" required>
       <div class="field-row" id="eventSchedulingFields">
         <div class="field-group" id="eventCommunityField"><label class="field-label" for="eventCommunity"><span data-i18n="communityLabel">Community</span> <span>*</span></label><select class="field-control" id="eventCommunity" name="communityId"></select></div>
-        <div class="field-group"><label class="field-label" for="eventStart" data-i18n="dateTimeLabel">Date and time (optional)</label><input class="field-control" id="eventStart" name="startsAt" type="datetime-local"></div>
+        <div class="field-group"><label class="field-label" for="eventStart" data-i18n="dateTimeLabel">Date and time (optional)</label><input class="field-control" id="eventStart" name="startsAt" type="datetime-local" aria-describedby="eventTimeZoneHint"><label class="field-label" for="eventTimeZone" data-i18n="timeZoneLabel">Time zone</label><select class="field-control" id="eventTimeZone" name="timeZone" aria-describedby="eventTimeZoneHint" required></select><p class="time-zone-hint" id="eventTimeZoneHint" data-i18n="timeZoneHint">Times are entered and shown in this time zone. The default is detected from this device.</p></div>
       </div>
       <label class="field-label" for="eventLocation" data-i18n="locationLabel">Location or meeting point</label>
       <input class="field-control" id="eventLocation" name="location" maxlength="120" data-i18n-placeholder="locationPlaceholder" placeholder="For example: District 1; meeting point to be confirmed">
