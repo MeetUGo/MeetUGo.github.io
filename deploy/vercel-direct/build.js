@@ -19,6 +19,7 @@ const assetFiles = [
   'event-links.js',
   'backend.js',
   'app.js',
+  'time-zones.js',
   'progress.js',
   'icon.svg',
 ];

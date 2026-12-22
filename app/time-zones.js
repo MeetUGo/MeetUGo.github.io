@@ -25,6 +25,30 @@
     return isValidTimeZone(detected) ? detected : 'UTC';
   }
 
+  async function networkTimeZone(fetcher = globalThis.fetch) {
+    if (typeof fetcher !== 'function') return null;
+    const controller = typeof AbortController === 'function' ? new AbortController() : null;
+    const timeout = controller ? setTimeout(() => controller.abort(), 2500) : null;
+    try {
+      const response = await fetcher.call(globalThis, 'https://ipapi.co/timezone/', {
+        method: 'GET',
+        headers: { Accept: 'text/plain' },
+        mode: 'cors',
+        cache: 'no-store',
+        credentials: 'omit',
+        referrerPolicy: 'no-referrer',
+        ...(controller ? { signal: controller.signal } : {}),
+      });
+      if (!response?.ok || typeof response.text !== 'function') return null;
+      const zone = (await response.text()).trim();
+      return isValidTimeZone(zone) ? zone : null;
+    } catch (_) {
+      return null;
+    } finally {
+      if (timeout !== null) clearTimeout(timeout);
+    }
+  }
+
   function supportedTimeZones() {
     let zones = FALLBACK_TIME_ZONES;
     try {
@@ -157,6 +181,7 @@
 
   const api = Object.freeze({
     deviceTimeZone,
+    networkTimeZone,
     supportedTimeZones,
     isValidTimeZone,
     resolveTimeZone,

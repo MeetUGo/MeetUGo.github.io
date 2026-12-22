@@ -104,7 +104,12 @@
       registrationReminderCopy: 'Your MeetUGo response records interest in going together; it is not an event registration or ticket purchase. Complete registration on the organizer’s official event page.',
       registrationReminderLink: 'Open the event page on {provider}', registrationReminderDismiss: 'Back to MeetUGo',
       planName: 'Plan name', planNamePlaceholder: 'For example: Saturday bookshop visit', communityLabel: 'Community', dateTimeLabel: 'Date and time (optional)',
-      timeZoneLabel: 'Time zone', timeZoneHint: 'Enter and view this plan’s time in the selected zone. The default is detected from this device.',
+      timeZoneLabel: 'Time zone', timeZoneHint: 'Times in this plan use the selected zone. The default is estimated from your network IP by ipapi.co, which receives your IP; VPN or mobile routing can affect it. If unavailable, this device’s zone is used. You can change it.',
+      networkTimeZoneChecking: 'Estimating your time zone from your network…',
+      networkTimeZoneApplied: 'Network estimate: {zone}. You can change it manually.',
+      networkTimeZonePreserved: 'Detected {zone}, but kept your current choice because you already chose a zone or entered a time.',
+      networkTimeZoneFallback: 'Could not estimate your network time zone; using this device’s setting ({zone}).',
+      networkTimeZoneManual: 'Your manual time-zone choice is kept.',
       invalidTimeInZone: 'That local time does not exist in the selected time zone because of a clock change. Choose another time.',
       dateTbd: 'Date not listed', dateTbdShort: 'TBD',
       locationLabel: 'Location or meeting point', locationPlaceholder: 'For example: District 1; meeting point to be confirmed',
@@ -240,7 +245,12 @@
       registrationReminderCopy: 'MeetUGo 只會記錄你的同行意願，不等於完成活動報名或購票。若要正式報名或購票，請前往主辦單位的活動官網完成。',
       registrationReminderLink: '前往 {provider} 活動頁／報名頁', registrationReminderDismiss: '返回 MeetUGo',
       planName: '計畫名稱', planNamePlaceholder: '例如：週六一起去逛書店', communityLabel: '所屬社群', dateTimeLabel: '日期與時間（選填）',
-      timeZoneLabel: '時區', timeZoneHint: '日期時間會依所選時區填寫與顯示；預設使用這台裝置偵測到的時區。',
+      timeZoneLabel: '時區', timeZoneHint: '行程時間依所選時區填寫與顯示。新行程預設由 ipapi.co 依網路 IP 推估；該服務會收到你的 IP，VPN 或行動網路路由可能影響結果。查詢失敗時使用裝置時區，也可手動更改。',
+      networkTimeZoneChecking: '正在依網路 IP 推估時區…',
+      networkTimeZoneApplied: '網路推估時區：{zone}。你可以手動更改。',
+      networkTimeZonePreserved: '偵測到 {zone}，但你已選擇時區或輸入時間，因此保留目前選擇。',
+      networkTimeZoneFallback: '無法依網路推估時區，改用裝置時區（{zone}）。',
+      networkTimeZoneManual: '已保留你手動選擇的時區。',
       invalidTimeInZone: '時鐘切換使所選時區中沒有這個本地時間，請改選其他時間。',
       dateTbd: '未提供日期', dateTbdShort: '待確認',
       locationLabel: '地點或集合點', locationPlaceholder: '例如：第一郡，集合點稍後確認',
@@ -375,7 +385,12 @@
       registrationReminderCopy: 'Phản hồi trên MeetUGo chỉ ghi nhận mong muốn đi cùng, không phải đăng ký sự kiện hay mua vé. Hãy hoàn tất đăng ký trên trang chính thức của ban tổ chức.',
       registrationReminderLink: 'Mở trang sự kiện trên {provider}', registrationReminderDismiss: 'Quay lại MeetUGo',
       planName: 'Tên kế hoạch', planNamePlaceholder: 'Ví dụ: Thứ Bảy cùng ghé hiệu sách', communityLabel: 'Cộng đồng', dateTimeLabel: 'Ngày và giờ (không bắt buộc)',
-      timeZoneLabel: 'Múi giờ', timeZoneHint: 'Nhập và xem giờ của kế hoạch theo múi giờ đã chọn. Mặc định là múi giờ phát hiện trên thiết bị này.',
+      timeZoneLabel: 'Múi giờ', timeZoneHint: 'Giờ của kế hoạch dùng múi giờ đã chọn. Mặc định mới được ipapi.co ước tính từ IP mạng (dịch vụ này nhận IP của bạn); VPN hoặc định tuyến di động có thể ảnh hưởng. Nếu không khả dụng, dùng múi giờ thiết bị; bạn có thể đổi thủ công.',
+      networkTimeZoneChecking: 'Đang ước tính múi giờ từ IP mạng…',
+      networkTimeZoneApplied: 'Múi giờ ước tính qua mạng: {zone}. Bạn có thể đổi thủ công.',
+      networkTimeZonePreserved: 'Đã phát hiện {zone}, nhưng giữ lựa chọn hiện tại vì bạn đã chọn múi giờ hoặc nhập thời gian.',
+      networkTimeZoneFallback: 'Không thể ước tính múi giờ mạng; dùng cài đặt thiết bị ({zone}).',
+      networkTimeZoneManual: 'Đã giữ lựa chọn múi giờ thủ công của bạn.',
       invalidTimeInZone: 'Thời gian địa phương này không tồn tại trong múi giờ đã chọn do đổi giờ. Vui lòng chọn thời gian khác.',
       dateTbd: 'Chưa có ngày', dateTbdShort: 'Chưa rõ',
       locationLabel: 'Địa điểm hoặc điểm hẹn', locationPlaceholder: 'Ví dụ: Quận 1; sẽ xác nhận điểm hẹn sau',
@@ -454,6 +469,11 @@
   let passwordUpdateBusy = false;
   let confirmationResendBusy = false;
   let planType = 'personal';
+  let networkTimeZoneLookupStarted = false;
+  let networkTimeZoneLookupComplete = false;
+  let networkTimeZoneLookupPromise = null;
+  let networkPlanTimeZone = '';
+  let timeZoneSelectionChanged = false;
   let editingCommunityId = null;
   let resetResendBusy = false;
   let showResendConfirmation = false;
@@ -2520,6 +2540,7 @@
     syncPlanTypeUI();
     if (initialCommunityId) $('#eventCommunity').value = initialCommunityId;
     dialog.showModal();
+    void syncPlanTimeZoneFromNetwork();
     $('#eventTitle').focus();
   }
 
@@ -2552,13 +2573,61 @@
     return timeZones.resolveTimeZone($('#eventTimeZone')?.value || timeZones.deviceTimeZone());
   }
 
+  function setTimeZoneFormDefault(zone, applyToCurrentSelection = true) {
+    const select = $('#eventTimeZone');
+    if (!select || !timeZones.isValidTimeZone(zone)) return;
+    const currentSelection = select.value;
+    let selectedOption = [...select.options].find((option) => option.value === zone);
+    if (!selectedOption) {
+      selectedOption = document.createElement('option');
+      selectedOption.value = zone;
+      selectedOption.textContent = zone;
+      select.append(selectedOption);
+    }
+    [...select.options].forEach((option) => { option.defaultSelected = option === selectedOption; });
+    select.value = applyToCurrentSelection ? zone : currentSelection;
+  }
+
+  async function syncPlanTimeZoneFromNetwork() {
+    if (networkTimeZoneLookupStarted) return networkTimeZoneLookupPromise;
+    networkTimeZoneLookupStarted = true;
+    const fallbackZone = timeZones.deviceTimeZone();
+    const status = $('#eventTimeZoneStatus');
+    if (status) status.textContent = t('networkTimeZoneChecking');
+
+    networkTimeZoneLookupPromise = timeZones.networkTimeZone().then((zone) => {
+      networkTimeZoneLookupComplete = true;
+      if (!zone) {
+        if (status) {
+          status.textContent = t(timeZoneSelectionChanged ? 'networkTimeZoneManual' : 'networkTimeZoneFallback', { zone: fallbackZone });
+        }
+        return null;
+      }
+      networkPlanTimeZone = zone;
+      const hasEnteredDate = Boolean($('#eventStart')?.value.trim());
+      const applyToCurrentSelection = !timeZoneSelectionChanged && !hasEnteredDate;
+      setTimeZoneFormDefault(zone, applyToCurrentSelection);
+      if (status) {
+        status.textContent = t(applyToCurrentSelection ? 'networkTimeZoneApplied' : 'networkTimeZonePreserved', { zone });
+      }
+      return zone;
+    }).catch(() => {
+      networkTimeZoneLookupComplete = true;
+      if (status) {
+        status.textContent = t(timeZoneSelectionChanged ? 'networkTimeZoneManual' : 'networkTimeZoneFallback', { zone: fallbackZone });
+      }
+      return null;
+    });
+    return networkTimeZoneLookupPromise;
+  }
+
   function initializeTimeZoneSelect() {
     const select = $('#eventTimeZone');
     if (!select) return;
-    const defaultZone = timeZones.deviceTimeZone();
+    const deviceZone = timeZones.deviceTimeZone();
     select.innerHTML = timeZones.supportedTimeZones().map((zone) =>
-      `<option value="${escapeHTML(zone)}"${zone === defaultZone ? ' selected' : ''}>${escapeHTML(zone)}</option>`).join('');
-    select.value = defaultZone;
+      `<option value="${escapeHTML(zone)}">${escapeHTML(zone)}</option>`).join('');
+    setTimeZoneFormDefault(deviceZone);
   }
 
   function toLocalInput(isoValue, timeZone = getSelectedTimeZone()) {
@@ -2645,7 +2714,21 @@
       if (raw && !safeEventUrl(raw)) setLinkImportStatus('eventLinkInvalid', {}, 'error');
     });
     $('#readEventLink').addEventListener('click', readEventLinkDetails);
-    $('#eventTimeZone').addEventListener('change', updateImportedEventTimeForZone);
+    $('#eventTimeZone').addEventListener('change', () => {
+      timeZoneSelectionChanged = true;
+      const status = $('#eventTimeZoneStatus');
+      if (status && networkTimeZoneLookupStarted) status.textContent = t('networkTimeZoneManual');
+      updateImportedEventTimeForZone();
+    });
+    $('#eventForm').addEventListener('reset', () => {
+      timeZoneSelectionChanged = false;
+      const status = $('#eventTimeZoneStatus');
+      if (!status) return;
+      if (!networkTimeZoneLookupStarted) status.textContent = '';
+      else if (!networkTimeZoneLookupComplete) status.textContent = t('networkTimeZoneChecking');
+      else if (networkPlanTimeZone) status.textContent = t('networkTimeZoneApplied', { zone: networkPlanTimeZone });
+      else status.textContent = t('networkTimeZoneFallback', { zone: timeZones.deviceTimeZone() });
+    });
     $('#planTypePersonal').addEventListener('change', (event) => {
       if (event.currentTarget.checked) {
         planType = 'personal';

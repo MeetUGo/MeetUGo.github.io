@@ -29,17 +29,17 @@
 <h2 id="_2">目前已完成</h2>
 <ul>
 <li><strong>網站分工：</strong>GitHub Pages 提供產品介紹、研究與本路線圖；Vercel 托管獨立的 <code>app/</code> Alpha。</li>
-<li><strong>同行流程與時區：</strong>探索已核准社群、建立個人私人行程或公開活動、表達參加意願、查看自己的行程；事件／售票連結仍回到原平台。建立行程可選 IANA 時區（預設設備時區），本地輸入會依所選時區轉成時間點，活動卡、管理活動與同行者詳情依行程時區顯示並標示偏移量。DST 不存在的本地時間會拒絕；重複時間採較早的一次。舊資料無法還原來源時區，明確以 UTC 為 fallback。</li>
+<li><strong>同行流程與時區：</strong>探索已核准社群、建立個人私人行程或公開活動、表達參加意願、查看自己的行程；事件／售票連結仍回到原平台。建立行程可選 IANA 時區；登入者開啟建立表單時，預設才會透過 ipapi.co 依網路 IP 推估。該服務會收到請求 IP，App 只讀取時區結果、不儲存 IP；VPN／行動網路路由可能影響推估，查詢失敗則回退至瀏覽器／設備時區，使用者也可手動更改。日期時間輸入會依所選行程時區轉換；活動卡、管理活動與同行者詳情仍依行程時區顯示並標示偏移量，不會轉成瀏覽者所在地時區。DST 不存在的本地時間會拒絕；重複時間採較早的一次。舊資料無法還原來源時區，明確以 UTC 為 fallback。</li>
 <li><strong>社群管理：</strong>主辦人及管理員使用獨立管理工作區，可管理多個有權限的社群；各社群有獨立詳情網址與活動清單。個人行程及社群探索不與管理清單混在一起。</li>
 <li><strong>帳號與審核：</strong>Supabase Auth/Postgres/RLS；會員可申請主辦人權限，管理員可審核申請與新社群；新社群先待審核，核准前不公開、不開放加入，也不能發布社群活動。已核准社群的公開資料變更會重新送審。</li>
 <li><strong>URL 權限：</strong><code>?view=manage&amp;community=&lt;id&gt;</code> 的 ID 只是定位資料，不是權限。訪客／一般會員不能進入管理頁；主辦人只能管理自己建立或明確指派的社群；管理員可管理專案內社群。未授權 ID 會拒絕存取，不以是否存在來洩漏資料。資料庫 RLS 才是最終權限邊界。</li>
 <li><strong>已套用的最新 migration：</strong>Supabase 專案 <code>meetugo-alpha</code> 已套用行程時區 migration <code>20261222033501</code>，本地 SQL 為 <code>supabase/migrations/20261222033501_plan_time_zones.sql</code>；新增 <code>plans</code>、<code>personal_plans</code>、<code>companion_plans</code> 時區欄位及同行者 RPC 時區欄位。匿名 SELECT 與登入後的新增權限已確認。</li>
 <li><strong>部署：</strong>Vercel production 已包含 commit <code>38fdaf0</code> 引入的行程時區功能（READY／PROMOTED）。包含 <code>https://meetugo.vercel.app</code> 在內的 production aliases 目前指向正式部署。<code>.vercel.app</code> 網域仍有 SSO 保護，須有權限才能測試；這不等於公開發布。</li>
-<li><strong>已跑過的自動檢查：</strong>JavaScript 語法檢查、Node 測試（15 項）、時區 migration SQL 解析（16 statements）；Supabase schema 欄位、IANA 名稱檢查、SELECT／INSERT 權限及同行者 RPC 回傳形狀已確認。瀏覽器端對端流程仍未驗證。</li>
+<li><strong>已跑過的自動檢查：</strong>JavaScript 語法檢查、Node 測試（17 項）、時區 migration SQL 解析（16 statements）；Supabase schema 欄位、IANA 名稱檢查、SELECT／INSERT 權限及同行者 RPC 回傳形狀已確認。瀏覽器端對端流程仍未驗證。</li>
 </ul>
 <h2 id="_3">尚未完成／限制</h2>
 <ul>
-<li>尚未以獨立的訪客、會員、主辦人、非擁有主辦人及管理員帳號完整跑過瀏覽器端到端權限測試；尤其要測試偽造／過期社群 ID、待審核／婉拒／重新送審及活動寫入。行程時區的完整瀏覽器填寫、跨時區檢視與真實同行者 RPC 流程也尚未 E2E 驗證。</li>
+<li>尚未以獨立的訪客、會員、主辦人、非擁有主辦人及管理員帳號完整跑過瀏覽器端到端權限測試；尤其要測試偽造／過期社群 ID、待審核／婉拒／重新送審及活動寫入。行程時區表單（包含 IP 推估與 fallback）、跨時區檢視及真實同行者 RPC 流程也尚未做瀏覽器 E2E 驗證。</li>
 <li>電子郵件確認及密碼重設流程仍待瀏覽器驗證；正式 SMTP、速率限制與防濫用措施也需檢查。開放註冊目前沒有 CAPTCHA。Supabase Auth 回報的密碼最低長度是 6 字元，介面要求 8 字元；需修正並驗證伺服器端設定。第一位管理員由專案擁有者手動指派。</li>
 <li>尚未實作好友圖譜／好友邀請、聊天、通知、私人社群、帳號刪除／資料匯出、完整檢舉與內容審核工具，亦沒有外部行事曆同步。</li>
 <li>新增及讀取真實個人資料前，先完成隱私、資料保留、封鎖／檢舉、刪除與匯出規則；目前只用測試資料。</li>

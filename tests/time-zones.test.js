@@ -9,6 +9,25 @@ test('device time zone is valid and included in the selectable zones', () => {
   assert.ok(timeZones.supportedTimeZones().includes('UTC'));
 });
 
+test('network time-zone lookup accepts only a valid IANA zone and sends no referrer or credentials', async () => {
+  let request;
+  const detected = await timeZones.networkTimeZone(async (url, options) => {
+    request = { url, options };
+    return { ok: true, text: async () => '\nAsia/Ho_Chi_Minh\n' };
+  });
+  assert.equal(detected, 'Asia/Ho_Chi_Minh');
+  assert.equal(request.url, 'https://ipapi.co/timezone/');
+  assert.equal(request.options.credentials, 'omit');
+  assert.equal(request.options.referrerPolicy, 'no-referrer');
+});
+
+test('network time-zone lookup falls back safely for invalid responses and failures', async () => {
+  assert.equal(await timeZones.networkTimeZone(async () => ({ ok: true, text: async () => 'unknown-zone' })), null);
+  assert.equal(await timeZones.networkTimeZone(async () => ({ ok: false, text: async () => '429' })), null);
+  assert.equal(await timeZones.networkTimeZone(async () => { throw new Error('offline'); }), null);
+  assert.equal(await timeZones.networkTimeZone(null), null);
+});
+
 test('local date-time is converted using the selected IANA time zone', () => {
   assert.equal(
     timeZones.localDateTimeToIso('2027-01-02T09:00', 'Asia/Ho_Chi_Minh'),
