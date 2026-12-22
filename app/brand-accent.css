@@ -97,6 +97,11 @@
   background: #ebf2e9;
   color: #3d6547;
 }
+.intent-button.is-joining:not(.is-on) {
+  border-color: #b9cdb3;
+  background: #f0f5ee;
+  color: #41664f;
+}
 .empty-icon { color: var(--orange-brand); }
 .app-footer a,
 .progress-back { color: var(--orange-ink); }

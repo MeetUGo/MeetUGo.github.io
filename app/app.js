@@ -31,7 +31,7 @@
       alphaNoticeLead: 'Alpha preview:',
       alphaNotice: 'MeetUGo is an early Alpha. Use test data and avoid entering sensitive personal information; ticket purchases stay on the original platform.',
       dismissNotice: 'Dismiss notice', heroKicker: 'Good plans are better together',
-      heroTitleFirst: 'Turn “I want to go”', heroTitleSecond: 'into “let’s go together.”',
+      heroTitleFirst: 'Turn “I’m interested”', heroTitleSecond: 'into “let’s go together.”',
       heroDescription: 'Bring an event link from a ticketing site, organize who wants to go with your community, and keep ticket purchases on the original platform.',
       productDirectionLabel: 'MeetUGo product direction', productOriginTitle: 'THE IDEA BEHIND MEETUGO',
       productOriginLine1: 'Not more events,', productOriginLine2: 'more people to go with.', projectAbout: 'About MeetUGo',
@@ -129,16 +129,16 @@
       communityFormFootnote: 'Organizers share public communities; this form stays local in demo mode.',
       eventCountOne: 'plan', eventCountMany: 'plans',
       communityCount: '{joined} joined · {discover} to explore', sampleTag: 'Sample', createdTag: 'Your plan',
-      intentGoingStatus: 'You marked “Going”', intentTogetherStatus: 'You are looking for company', intentEmptyStatus: 'No response yet',
-      intentGoingButton: 'I’m going', intentGoingSelected: '✓ Going', intentTogetherButton: 'Looking for company', intentTogetherSelected: '✓ Looking',
+      intentGoingStatus: 'You’re interested, but attendance isn’t confirmed', intentTogetherStatus: 'You are looking for company', intentTogetherJoinedStatus: 'You joined the group', intentEmptyStatus: 'No response yet',
+      intentGoingButton: 'Interested, not confirmed', intentGoingSelected: '✓ Interested', intentTogetherButton: 'Looking for company', intentTogetherJoinButton: 'Join the group', intentTogetherSelected: '✓ Looking', intentTogetherJoinedSelected: '✓ Joined',
       deleteEvent: 'Delete', deleteEventLabel: 'Delete {title}', unclassified: 'Uncategorized community',
       locationTbd: 'Location to be confirmed', eventEmptyMineTitle: 'You have not responded to a plan yet',
-      eventEmptyMineCopy: 'Choose “I’m going” or “Looking for company” on a plan that interests you.',
+      eventEmptyMineCopy: 'Choose “Interested, not confirmed” or “Looking for company” on a plan that interests you.',
       eventEmptyTitle: 'No upcoming plans here yet', eventEmptyCopy: 'Start a small plan and invite people in your community.',
       firstPlan: 'Create the first plan', sampleCommunityFallback: 'Interest community', communityDescriptionFallback: 'Add a short introduction so people know what this community might do together.',
       sampleCommunity: 'Sample community', localCreated: 'Created on this device', joinedButton: '✓ Joined', joinButton: 'Join community',
       storageUnavailable: 'Your browser could not save the data. Check available storage or privacy settings.',
-      goingToast: 'Your interest in going has been recorded.', togetherToast: 'Your request to find company has been recorded.',
+      goingToast: 'Your interest was saved; attendance is not confirmed.', togetherToast: 'You are now looking for company.', togetherJoinedToast: 'You joined the group.',
       responseRemovedToast: 'Your response has been removed.',
       communityJoinedToast: 'You joined “{name}”.', communityLeftToast: 'You left “{name}”.',
       planRemovedToast: 'The plan was removed from this device.', joinBeforePlanToast: 'Join or create a community before adding a plan.',
@@ -177,7 +177,7 @@
       alphaNoticeLead: 'Alpha 試用版：',
       alphaNotice: 'MeetUGo 仍在 Alpha 測試。請只用測試資料，勿輸入敏感個資；購票仍在原票務平台完成。',
       dismissNotice: '收起提醒', heroKicker: '社群裡的計畫，不必一個人去',
-      heroTitleFirst: '把「想去」', heroTitleSecond: '變成「一起出發」。',
+      heroTitleFirst: '把「有興趣」', heroTitleSecond: '變成「一起出發」。',
       heroDescription: '貼上既有活動或票務連結，在社群裡約同行、整理意願；購票仍回到原平台完成。',
       productDirectionLabel: 'MeetUGo 產品方向', productOriginTitle: 'MEETUGO 的起點',
       productOriginLine1: '不是更多活動，', productOriginLine2: '而是有人陪你去。', projectAbout: '認識 MeetUGo',
@@ -275,16 +275,16 @@
       communityFormFootnote: '主辦人可建立公開社群；示範模式下，此表單只會建立本機資料。',
       eventCountOne: '個計畫', eventCountMany: '個計畫',
       communityCount: '已加入 {joined} 個 · 可探索 {discover} 個', sampleTag: '示範資料', createdTag: '社群計畫',
-      intentGoingStatus: '你已標記「想去」', intentTogetherStatus: '你正在找人同行', intentEmptyStatus: '尚未回應',
-      intentGoingButton: '我想去', intentGoingSelected: '✓ 想去', intentTogetherButton: '找人同行', intentTogetherSelected: '✓ 同行',
+      intentGoingStatus: '你有興趣，但尚未確定出席', intentTogetherStatus: '你正在找人同行', intentTogetherJoinedStatus: '你已加入同行', intentEmptyStatus: '尚未回應',
+      intentGoingButton: '有興趣，尚未確定', intentGoingSelected: '✓ 有興趣', intentTogetherButton: '找人同行', intentTogetherJoinButton: '加入同行', intentTogetherSelected: '✓ 正在找人', intentTogetherJoinedSelected: '✓ 已加入同行',
       deleteEvent: '刪除', deleteEventLabel: '刪除「{title}」', unclassified: '未分類社群',
       locationTbd: '地點待確認', eventEmptyMineTitle: '你還沒有回應任何計畫',
-      eventEmptyMineCopy: '看到有興趣的活動，先按「我想去」或「找人同行」。',
+      eventEmptyMineCopy: '看到有興趣的活動，可先按「有興趣，尚未確定」或「找人同行」。',
       eventEmptyTitle: '這裡還沒有即將到來的計畫', eventEmptyCopy: '先建立一個小計畫，邀請社群裡的人一起參與。',
       firstPlan: '建立第一個計畫', sampleCommunityFallback: '興趣社群', communityDescriptionFallback: '為這個社群寫一段簡介，讓新成員知道可以一起做什麼。',
       sampleCommunity: '示範社群', localCreated: '本機建立', joinedButton: '✓ 已加入', joinButton: '加入社群',
       storageUnavailable: '瀏覽器無法儲存資料；可檢查儲存空間或隱私設定。',
-      goingToast: '已記下你的想去意願。', togetherToast: '已記下你想找人同行。', responseRemovedToast: '已取消這個回應。',
+      goingToast: '已記下你的興趣，但這不代表已確認出席。', togetherToast: '已開始替你尋找同行者。', togetherJoinedToast: '你已加入同行。', responseRemovedToast: '已取消這個回應。',
       communityJoinedToast: '已加入「{name}」。', communityLeftToast: '已離開「{name}」。',
       planRemovedToast: '計畫已從這台裝置移除。', joinBeforePlanToast: '先加入或建立一個社群，再新增計畫。',
       joinCommunityToRespond: '請先在「社群」頁加入「{name}」，再回應其中的計畫。',
@@ -322,7 +322,7 @@
       alphaNoticeLead: 'Bản thử nghiệm Alpha:',
       alphaNotice: 'MeetUGo vẫn đang ở giai đoạn Alpha. Chỉ dùng dữ liệu thử nghiệm, không nhập thông tin nhạy cảm; việc mua vé vẫn ở nền tảng gốc.',
       dismissNotice: 'Ẩn thông báo', heroKicker: 'Kế hoạch vui hơn khi có bạn đồng hành',
-      heroTitleFirst: 'Biến “muốn đi”', heroTitleSecond: 'thành “cùng nhau lên đường.”',
+      heroTitleFirst: 'Biến “quan tâm”', heroTitleSecond: 'thành “cùng nhau lên đường.”',
       heroDescription: 'Dán liên kết sự kiện có sẵn, rủ cộng đồng đi cùng và ghi nhận mong muốn tham gia; vé vẫn được mua trên nền tảng gốc.',
       productDirectionLabel: 'Định hướng sản phẩm MeetUGo', productOriginTitle: 'Ý TƯỞNG CỦA MEETUGO',
       productOriginLine1: 'Không cần thêm sự kiện,', productOriginLine2: 'chỉ cần thêm bạn đồng hành.', projectAbout: 'Giới thiệu MeetUGo',
@@ -420,16 +420,16 @@
       communityFormFootnote: 'Người tổ chức có thể tạo cộng đồng công khai; ở chế độ minh họa, biểu mẫu chỉ lưu dữ liệu trên thiết bị.',
       eventCountOne: 'kế hoạch', eventCountMany: 'kế hoạch',
       communityCount: '{joined} đã tham gia · {discover} có thể khám phá', sampleTag: 'Dữ liệu mẫu', createdTag: 'Kế hoạch của bạn',
-      intentGoingStatus: 'Bạn đã chọn “Sẽ tham gia”', intentTogetherStatus: 'Bạn đang tìm người đi cùng', intentEmptyStatus: 'Chưa có phản hồi',
-      intentGoingButton: 'Tôi sẽ tham gia', intentGoingSelected: '✓ Sẽ tham gia', intentTogetherButton: 'Tìm người đi cùng', intentTogetherSelected: '✓ Đang tìm bạn',
+      intentGoingStatus: 'Bạn quan tâm nhưng chưa xác nhận tham gia', intentTogetherStatus: 'Bạn đang tìm người đi cùng', intentTogetherJoinedStatus: 'Bạn đã tham gia cùng mọi người', intentEmptyStatus: 'Chưa có phản hồi',
+      intentGoingButton: 'Quan tâm, chưa xác nhận', intentGoingSelected: '✓ Quan tâm', intentTogetherButton: 'Tìm người đi cùng', intentTogetherJoinButton: 'Tham gia nhóm', intentTogetherSelected: '✓ Đang tìm bạn', intentTogetherJoinedSelected: '✓ Đã tham gia nhóm',
       deleteEvent: 'Xóa', deleteEventLabel: 'Xóa {title}', unclassified: 'Cộng đồng chưa phân loại',
       locationTbd: 'Địa điểm sẽ được xác nhận', eventEmptyMineTitle: 'Bạn chưa phản hồi kế hoạch nào',
-      eventEmptyMineCopy: 'Chọn “Tôi sẽ tham gia” hoặc “Tìm người đi cùng” ở kế hoạch bạn quan tâm.',
+      eventEmptyMineCopy: 'Chọn “Quan tâm, chưa xác nhận” hoặc “Tìm người đi cùng” ở kế hoạch bạn quan tâm.',
       eventEmptyTitle: 'Chưa có kế hoạch sắp tới', eventEmptyCopy: 'Hãy tạo một kế hoạch nhỏ và rủ mọi người trong cộng đồng tham gia.',
       firstPlan: 'Tạo kế hoạch đầu tiên', sampleCommunityFallback: 'Cộng đồng sở thích', communityDescriptionFallback: 'Thêm phần giới thiệu ngắn để mọi người biết cộng đồng này có thể cùng làm gì.',
       sampleCommunity: 'Cộng đồng mẫu', localCreated: 'Tạo trên thiết bị này', joinedButton: '✓ Đã tham gia', joinButton: 'Tham gia cộng đồng',
       storageUnavailable: 'Không thể lưu dữ liệu trong trình duyệt. Hãy kiểm tra dung lượng hoặc cài đặt quyền riêng tư.',
-      goingToast: 'Đã ghi nhận mong muốn tham gia của bạn.', togetherToast: 'Đã ghi nhận yêu cầu tìm người đi cùng.', responseRemovedToast: 'Đã hủy phản hồi này.',
+      goingToast: 'Đã ghi nhận sự quan tâm; bạn chưa xác nhận tham gia.', togetherToast: 'Bạn đang tìm người đi cùng.', togetherJoinedToast: 'Bạn đã tham gia cùng mọi người.', responseRemovedToast: 'Đã hủy phản hồi này.',
       communityJoinedToast: 'Đã tham gia “{name}”.', communityLeftToast: 'Đã rời “{name}”.',
       planRemovedToast: 'Kế hoạch đã được xóa khỏi thiết bị này.', joinBeforePlanToast: 'Hãy tham gia hoặc tạo cộng đồng trước khi thêm kế hoạch.',
       joinCommunityToRespond: 'Hãy tham gia cộng đồng “{name}” trong mục Cộng đồng trước khi phản hồi kế hoạch.',
@@ -1131,9 +1131,10 @@
     const startsAt = event.startsAt ? Date.parse(event.startsAt) : Number.NaN;
     const date = Number.isFinite(startsAt) ? dateParts(startsAt, event.timeZone) : null;
     const intent = event.intent || '';
-    const intentText = intent === 'going' ? t('intentGoingStatus') : intent === 'together' ? t('intentTogetherStatus') : t('intentEmptyStatus');
-    const intentGoing = intent === 'going' ? t('intentGoingSelected') : t('intentGoingButton');
-    const intentTogether = intent === 'together' ? t('intentTogetherSelected') : t('intentTogetherButton');
+    const intentPresentation = window.MeetUGoIntentPresentation.forEvent(event);
+    const intentText = t(intentPresentation.statusKey);
+    const intentGoing = t(intentPresentation.goingButtonKey);
+    const intentTogether = t(intentPresentation.togetherButtonKey);
     const isPrivatePlan = Boolean(event.personal);
     const tagText = event.sample ? t('sampleTag')
       : isPrivatePlan ? t('privatePlanTag')
@@ -1176,7 +1177,7 @@
       : '';
     const eventActions = event.sample ? '' : isPrivatePlan
       ? `<div class="event-private-actions">${editButton}${removeButton}</div>`
-      : `<div class="intent-actions"><button class="intent-button ${intent === 'going' ? 'is-on' : ''}" type="button" data-intent="going" data-event-id="${escapeHTML(event.id)}" aria-pressed="${intent === 'going'}">${escapeHTML(intentGoing)}</button><button class="intent-button is-together ${intent === 'together' ? 'is-on' : ''}" type="button" data-intent="together" data-event-id="${escapeHTML(event.id)}" aria-pressed="${intent === 'together'}">${escapeHTML(intentTogether)}</button>${editButton}${removeButton}</div>`;
+      : `<div class="intent-actions"><button class="intent-button ${intent === 'going' ? 'is-on' : ''}" type="button" data-intent="going" data-event-id="${escapeHTML(event.id)}" aria-pressed="${intent === 'going'}">${escapeHTML(intentGoing)}</button><button class="intent-button is-together ${intent === 'together' ? 'is-on' : ''} ${intentPresentation.hasOtherPeopleLooking ? 'is-joining' : ''}" type="button" data-intent="together" data-event-id="${escapeHTML(event.id)}" aria-pressed="${intent === 'together'}">${escapeHTML(intentTogether)}</button>${editButton}${removeButton}</div>`;
     const bottomNote = event.sample
       ? `<span class="intent-note sample-readonly-note">${escapeHTML(t('sampleReadOnly'))}</span>`
       : isPrivatePlan
@@ -2371,6 +2372,10 @@
     const event = state.events.find((item) => item.id === eventId);
     if (!event || event.personal || event.sample) return;
     const nextIntent = event.intent === intent ? '' : intent;
+    const currentPresentation = window.MeetUGoIntentPresentation.forEvent(event);
+    const savedResponseToastKey = intent === 'together'
+      ? currentPresentation.hasOtherPeopleLooking ? 'togetherJoinedToast' : 'togetherToast'
+      : event.cloud ? 'cloudResponseSaved' : 'goingToast';
     if (safeEventUrl(event.sourceUrl) && !isSignedIn()) {
       if (account.user) showToast(t('accountServiceUnavailable'));
       else openAccountDialog('eventLinkRequiresAccount');
@@ -2402,7 +2407,7 @@
           render();
         }
         const reminderShown = nextIntent ? openRegistrationReminder(event) : false;
-        if (!reminderShown) showToast(nextIntent ? t('cloudResponseSaved') : t('responseRemovedToast'));
+        if (!reminderShown) showToast(t(nextIntent ? savedResponseToastKey : 'responseRemovedToast'));
       } catch (error) {
         showToast(t(accountErrorKey(error)));
       }
@@ -2414,9 +2419,7 @@
     render();
     const reminderShown = event.intent ? openRegistrationReminder(event) : false;
     if (!reminderShown) {
-      showToast(account.user && event.sample
-        ? t('sampleResponseLocal')
-        : event.intent ? t(intent === 'going' ? 'goingToast' : 'togetherToast') : t('responseRemovedToast'));
+      showToast(event.intent ? t(savedResponseToastKey) : t('responseRemovedToast'));
     }
   }
 
