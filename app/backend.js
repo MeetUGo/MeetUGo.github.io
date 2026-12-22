@@ -99,8 +99,8 @@
 
   async function loadWorkspace(userId = null) {
     const db = requireClient();
-    const planFields = 'id,community_id,title,starts_at,time_zone,location,description,status,created_by,created_at';
-    const companionPlanFields = 'id,title,starts_at,time_zone,location,description,status,created_at';
+    const planFields = 'id,community_id,title,starts_at,ends_at,time_zone,location,description,status,created_by,created_at';
+    const companionPlanFields = 'id,title,starts_at,ends_at,time_zone,location,description,status,created_at';
     // Source URLs are private to signed-in viewers; anonymous requests never fetch them.
     const planColumns = userId ? `${planFields},source_url` : planFields;
     const companionPlanColumns = userId ? `${companionPlanFields},source_url` : companionPlanFields;
@@ -148,7 +148,7 @@
           .order('created_at', { ascending: false })
           .limit(100),
         db.from('personal_plans')
-          .select('id,user_id,title,starts_at,time_zone,location,description,source_url,companion_visible,created_at')
+          .select('id,user_id,title,starts_at,ends_at,time_zone,location,description,source_url,companion_visible,created_at')
           .eq('user_id', userId)
           .order('starts_at', { ascending: true, nullsFirst: false }),
         db.rpc('get_my_companion_plan_ids'),
@@ -238,12 +238,13 @@
       community_id: values.communityId,
       title: values.title,
       starts_at: values.startsAt || null,
+      ends_at: values.endsAt || null,
       time_zone: values.timeZone || 'UTC',
       location: values.location,
       description: values.description,
       source_url: values.sourceUrl || null,
       created_by: userId,
-    }).select('id,community_id,title,starts_at,time_zone,location,description,source_url,status,created_by,created_at').single();
+    }).select('id,community_id,title,starts_at,ends_at,time_zone,location,description,source_url,status,created_by,created_at').single();
     if (error) throw error;
     return data;
   }
@@ -252,6 +253,7 @@
     const updates = {
       title: values.title,
       starts_at: values.startsAt || null,
+      ends_at: values.endsAt || null,
       time_zone: values.timeZone || 'UTC',
       location: values.location,
       description: values.description,
@@ -259,7 +261,7 @@
     };
     if (Object.prototype.hasOwnProperty.call(values, 'communityId')) updates.community_id = values.communityId;
     const { data, error } = await requireClient().from('plans').update(updates).eq('id', planId)
-      .select('id,community_id,title,starts_at,time_zone,location,description,source_url,status,created_by,created_at').single();
+      .select('id,community_id,title,starts_at,ends_at,time_zone,location,description,source_url,status,created_by,created_at').single();
     if (error) throw error;
     return data;
   }
@@ -269,12 +271,13 @@
       user_id: userId,
       title: values.title,
       starts_at: values.startsAt || null,
+      ends_at: values.endsAt || null,
       time_zone: values.timeZone || 'UTC',
       location: values.location,
       description: values.description,
       source_url: values.sourceUrl || null,
       companion_visible: values.companionVisible !== false,
-    }).select('id,user_id,title,starts_at,time_zone,location,description,source_url,companion_visible,created_at').single();
+    }).select('id,user_id,title,starts_at,ends_at,time_zone,location,description,source_url,companion_visible,created_at').single();
     if (error) throw error;
     return data;
   }
@@ -283,13 +286,14 @@
     const { data, error } = await requireClient().from('personal_plans').update({
       title: values.title,
       starts_at: values.startsAt || null,
+      ends_at: values.endsAt || null,
       time_zone: values.timeZone || 'UTC',
       location: values.location,
       description: values.description,
       source_url: values.sourceUrl || null,
       companion_visible: values.companionVisible !== false,
     }).eq('id', planId)
-      .select('id,user_id,title,starts_at,time_zone,location,description,source_url,companion_visible,created_at').single();
+      .select('id,user_id,title,starts_at,ends_at,time_zone,location,description,source_url,companion_visible,created_at').single();
     if (error) throw error;
     return data;
   }
@@ -299,12 +303,13 @@
       created_by: userId,
       title: values.title,
       starts_at: values.startsAt || null,
+      ends_at: values.endsAt || null,
       time_zone: values.timeZone || 'UTC',
       location: values.location,
       description: values.description,
       source_url: values.sourceUrl || null,
       creator_companion_visible: values.companionVisible !== false,
-    }).select('id,title,starts_at,time_zone,location,description,source_url,status,created_at').single();
+    }).select('id,title,starts_at,ends_at,time_zone,location,description,source_url,status,created_at').single();
     if (error) throw error;
     return data;
   }
@@ -313,12 +318,13 @@
     const { data, error } = await requireClient().from('companion_plans').update({
       title: values.title,
       starts_at: values.startsAt || null,
+      ends_at: values.endsAt || null,
       time_zone: values.timeZone || 'UTC',
       location: values.location,
       description: values.description,
       source_url: values.sourceUrl || null,
     }).eq('id', planId)
-      .select('id,title,starts_at,time_zone,location,description,source_url,status,created_at').single();
+      .select('id,title,starts_at,ends_at,time_zone,location,description,source_url,status,created_at').single();
     if (error) throw error;
     return data;
   }

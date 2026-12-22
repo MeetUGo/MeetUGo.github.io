@@ -20,6 +20,7 @@
   <script src="/community-access.js" defer></script>
   <script src="/plan-editor.js" defer></script>
   <script src="/time-zones.js" defer></script>
+  <script src="/plan-times.js" defer></script>
   <script src="/intent-presentation.js" defer></script>
   <script src="/app.js" defer></script>
 </head>
@@ -309,8 +310,17 @@
       <div class="field-row" id="eventSchedulingFields">
         <div class="field-group" id="eventCommunityField"><label class="field-label" for="eventCommunity"><span data-i18n="communityLabel">Community</span> <span>*</span></label><select class="field-control" id="eventCommunity" name="communityId"></select></div>
         <div class="field-group">
-          <label class="field-label" for="eventStart" data-i18n="dateTimeLabel">Date and time (optional)</label>
-          <input class="field-control" id="eventStart" name="startsAt" type="datetime-local" aria-describedby="eventTimeZoneHint eventTimeZoneStatus">
+          <div class="field-row plan-time-range-fields">
+            <div class="field-group">
+              <label class="field-label" for="eventStart" data-i18n="dateTimeLabel">Start date and time (optional)</label>
+              <input class="field-control" id="eventStart" name="startsAt" type="datetime-local" aria-describedby="eventTimeZoneHint eventTimeZoneStatus">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="eventEnd" data-i18n="endDateTimeLabel">End date and time (optional)</label>
+              <input class="field-control" id="eventEnd" name="endsAt" type="datetime-local" aria-describedby="endTimeHint eventTimeZoneHint eventTimeZoneStatus" disabled>
+              <p class="time-zone-hint" id="endTimeHint" data-i18n="endTimeHint">Leave blank to end the plan 2 hours after its start.</p>
+            </div>
+          </div>
           <label class="field-label" for="eventTimeZone" data-i18n="timeZoneLabel">Time zone</label>
           <select class="field-control" id="eventTimeZone" name="timeZone" aria-describedby="eventTimeZoneHint eventTimeZoneStatus" required></select>
           <p class="time-zone-hint" id="eventTimeZoneHint" data-i18n="timeZoneHint">For a new plan, ipapi.co estimates the time zone from your network IP and receives the request IP. If unavailable, this device’s zone is used; you can change it.</p>

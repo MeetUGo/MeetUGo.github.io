@@ -8,6 +8,7 @@
   const planEditor = window.MeetUGoPlanEditor;
   const eventLinks = window.MeetUGoEventLinks || { normalizeEventUrl: () => null };
   const timeZones = window.MeetUGoTimeZones;
+  const planTimes = window.MeetUGoPlanTimes;
   const $ = (selector, scope = document) => scope.querySelector(selector);
   const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
 
@@ -109,7 +110,8 @@
       registrationReminderKicker: 'BEFORE YOU GO', registrationReminderTitle: 'Remember to register on the official event page',
       registrationReminderCopy: 'Your MeetUGo response records interest in going together; it is not an event registration or ticket purchase. Complete registration on the organizer’s official event page.',
       registrationReminderLink: 'Open the event page on {provider}', registrationReminderDismiss: 'Back to MeetUGo',
-      planName: 'Plan name', planNamePlaceholder: 'For example: Saturday bookshop visit', communityLabel: 'Community', dateTimeLabel: 'Date and time (optional)',
+      planName: 'Plan name', planNamePlaceholder: 'For example: Saturday bookshop visit', communityLabel: 'Community', dateTimeLabel: 'Start date and time (optional)', endDateTimeLabel: 'End date and time (optional)',
+      endTimeHint: 'Leave blank to end the plan 2 hours after its start.', eventEndBeforeStart: 'The end time must be later than the start time.',
       timeZoneLabel: 'Time zone', timeZoneHint: 'Times in this plan use the selected zone. The default is estimated from your network IP by ipapi.co, which receives your IP; VPN or mobile routing can affect it. If unavailable, this device’s zone is used. You can change it.',
       networkTimeZoneChecking: 'Estimating your time zone from your network…',
       networkTimeZoneApplied: 'Network estimate: {zone}. You can change it manually.',
@@ -255,7 +257,8 @@
       registrationReminderKicker: '參加前請留意', registrationReminderTitle: '請至活動官網完成報名',
       registrationReminderCopy: 'MeetUGo 只會記錄你的同行意願，不等於完成活動報名或購票。若要正式報名或購票，請前往主辦單位的活動官網完成。',
       registrationReminderLink: '前往 {provider} 活動頁／報名頁', registrationReminderDismiss: '返回 MeetUGo',
-      planName: '計畫名稱', planNamePlaceholder: '例如：週六一起去逛書店', communityLabel: '所屬社群', dateTimeLabel: '日期與時間（選填）',
+      planName: '計畫名稱', planNamePlaceholder: '例如：週六一起去逛書店', communityLabel: '所屬社群', dateTimeLabel: '開始日期與時間（選填）', endDateTimeLabel: '結束日期與時間（選填）',
+      endTimeHint: '留空時，行程預設於開始後兩小時結束。', eventEndBeforeStart: '結束時間必須晚於開始時間。',
       timeZoneLabel: '時區', timeZoneHint: '行程時間依所選時區填寫與顯示。新行程預設由 ipapi.co 依網路 IP 推估；該服務會收到你的 IP，VPN 或行動網路路由可能影響結果。查詢失敗時使用裝置時區，也可手動更改。',
       networkTimeZoneChecking: '正在依網路 IP 推估時區…',
       networkTimeZoneApplied: '網路推估時區：{zone}。你可以手動更改。',
@@ -400,7 +403,8 @@
       registrationReminderKicker: 'TRƯỚC KHI THAM GIA', registrationReminderTitle: 'Hãy đăng ký trên trang sự kiện chính thức',
       registrationReminderCopy: 'Phản hồi trên MeetUGo chỉ ghi nhận mong muốn đi cùng, không phải đăng ký sự kiện hay mua vé. Hãy hoàn tất đăng ký trên trang chính thức của ban tổ chức.',
       registrationReminderLink: 'Mở trang sự kiện trên {provider}', registrationReminderDismiss: 'Quay lại MeetUGo',
-      planName: 'Tên kế hoạch', planNamePlaceholder: 'Ví dụ: Thứ Bảy cùng ghé hiệu sách', communityLabel: 'Cộng đồng', dateTimeLabel: 'Ngày và giờ (không bắt buộc)',
+      planName: 'Tên kế hoạch', planNamePlaceholder: 'Ví dụ: Thứ Bảy cùng ghé hiệu sách', communityLabel: 'Cộng đồng', dateTimeLabel: 'Ngày và giờ bắt đầu (không bắt buộc)', endDateTimeLabel: 'Ngày và giờ kết thúc (không bắt buộc)',
+      endTimeHint: 'Để trống nếu muốn kế hoạch kết thúc sau giờ bắt đầu 2 tiếng.', eventEndBeforeStart: 'Giờ kết thúc phải sau giờ bắt đầu.',
       timeZoneLabel: 'Múi giờ', timeZoneHint: 'Giờ của kế hoạch dùng múi giờ đã chọn. Mặc định mới được ipapi.co ước tính từ IP mạng (dịch vụ này nhận IP của bạn); VPN hoặc định tuyến di động có thể ảnh hưởng. Nếu không khả dụng, dùng múi giờ thiết bị; bạn có thể đổi thủ công.',
       networkTimeZoneChecking: 'Đang ước tính múi giờ từ IP mạng…',
       networkTimeZoneApplied: 'Múi giờ ước tính qua mạng: {zone}. Bạn có thể đổi thủ công.',
@@ -492,6 +496,7 @@
   let timeZoneSelectionChanged = false;
   let editingEventId = null;
   let editingCommunityId = null;
+  let eventEndWasAutoFilled = false;
   let resetResendBusy = false;
   let showResendConfirmation = false;
   let organizerRequestFormOpen = false;
@@ -526,12 +531,28 @@
     ],
   });
 
+  function normalizeLocalPlanTimes(savedState) {
+    let changed = false;
+    const events = savedState.events.map((event) => {
+      const endsAt = planTimes.normalizeEndAt(event?.startsAt, event?.endsAt);
+      if (endsAt !== String(event?.endsAt || '')) changed = true;
+      return { ...event, endsAt };
+    });
+    return { state: { ...savedState, events }, changed };
+  }
+
   function readState() {
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-      if (saved && saved.version === 1 && Array.isArray(saved.communities) && Array.isArray(saved.events)) return saved;
+      if (saved && saved.version === 1 && Array.isArray(saved.communities) && Array.isArray(saved.events)) {
+        const normalized = normalizeLocalPlanTimes(saved);
+        if (normalized.changed) {
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized.state)); } catch (_) { /* Keep the in-memory migration. */ }
+        }
+        return normalized.state;
+      }
     } catch (_) { /* Recover from disabled storage or an older/corrupt local value. */ }
-    return seedState();
+    return normalizeLocalPlanTimes(seedState()).state;
   }
 
   localState = readState();
@@ -768,6 +789,7 @@
     }
     prefillEventField('eventLocation', details.location);
     prefillEventField('eventDescription', details.description);
+    syncPlanEndTime();
   }
 
   function updateImportedEventTimeForZone() {
@@ -778,6 +800,7 @@
     if (!nextValue) return;
     field.value = nextValue;
     autoPrefilled.eventStart = nextValue;
+    syncPlanEndTime();
   }
 
   function setLinkImportStatus(key = '', values = {}, state = 'info') {
@@ -842,8 +865,32 @@
     return timeZones.formatDateParts(value, timeZone, i18n.locales[language]);
   }
 
+  function dateTimeRange(startsAt, endsAt, timeZone = '') {
+    const start = startsAt ? dateParts(startsAt, timeZone) : null;
+    if (!start) return null;
+    const normalizedEndAt = planTimes.normalizeEndAt(startsAt, endsAt);
+    const end = normalizedEndAt ? dateParts(normalizedEndAt, timeZone) : null;
+    if (!end) return { start, end: null, text: `${start.full} · ${start.time}`, timeZoneLabel: start.timeZoneLabel };
+    const sameDate = start.full === end.full;
+    return {
+      start,
+      end,
+      text: sameDate
+        ? `${start.full} · ${start.time}–${end.time}`
+        : `${start.full} · ${start.time} – ${end.full} · ${end.time}`,
+      timeZoneLabel: start.timeZoneLabel === end.timeZoneLabel
+        ? start.timeZoneLabel
+        : `${start.timeZoneLabel} → ${end.timeZoneLabel}`,
+    };
+  }
+
   function activityStartTime(event) {
     return event.startsAt ? Date.parse(event.startsAt) : Number.NaN;
+  }
+
+  function activityEndTime(event) {
+    const endsAt = planTimes.normalizeEndAt(event.startsAt, event.endsAt);
+    return endsAt ? Date.parse(endsAt) : Number.NaN;
   }
 
   function accessibleEvents() {
@@ -916,10 +963,10 @@
 
     const now = Date.now();
     events = events.filter((event) => {
-      const startsAt = activityStartTime(event);
+      const endsAt = activityEndTime(event);
       return period === 'past'
-        ? Number.isFinite(startsAt) && startsAt < now
-        : !Number.isFinite(startsAt) || startsAt >= now;
+        ? Number.isFinite(endsAt) && endsAt < now
+        : !Number.isFinite(endsAt) || endsAt >= now;
     });
     return events.sort((a, b) => {
       const aTime = activityStartTime(a);
@@ -1128,8 +1175,8 @@
 
   function eventCard(event) {
     const community = getCommunity(event.communityId);
-    const startsAt = event.startsAt ? Date.parse(event.startsAt) : Number.NaN;
-    const date = Number.isFinite(startsAt) ? dateParts(startsAt, event.timeZone) : null;
+    const schedule = dateTimeRange(event.startsAt, event.endsAt, event.timeZone);
+    const date = schedule?.start || null;
     const intent = event.intent || '';
     const intentPresentation = window.MeetUGoIntentPresentation.forEvent(event);
     const intentText = t(intentPresentation.statusKey);
@@ -1162,12 +1209,12 @@
       ? `<span class="interest-count">${escapeHTML(t('interestCounts', { total: event.interestCounts.total, going: event.interestCounts.going, together: event.interestCounts.together }))}</span>`
       : '';
     const displayedTimeZone = date?.timeZone || timeZones.resolveTimeZone(event.timeZone);
-    const zoneLabel = date?.timeZoneLabel || displayedTimeZone;
+    const zoneLabel = schedule?.timeZoneLabel || displayedTimeZone;
     const dateMarkup = date
-      ? `<div class="date-block" aria-label="${escapeHTML(date.full)} · ${escapeHTML(date.time)} · ${escapeHTML(date.timeZoneLabel)}"><span class="date-month">${escapeHTML(date.month)}</span><span class="date-day">${escapeHTML(date.day)}</span></div>`
+      ? `<div class="date-block" aria-label="${escapeHTML(schedule.text)} · ${escapeHTML(zoneLabel)}"><span class="date-month">${escapeHTML(date.month)}</span><span class="date-day">${escapeHTML(date.day)}</span></div>`
       : `<div class="date-block date-block-tbd" aria-label="${escapeHTML(t('dateTbd'))} · ${escapeHTML(t('timeZoneLabel'))}: ${escapeHTML(displayedTimeZone)}"><span class="date-month">${escapeHTML(t('dateTbdShort'))}</span><span class="date-day" aria-hidden="true">—</span></div>`;
     const dateMeta = date
-      ? `<span><span aria-hidden="true">◷</span>${escapeHTML(date.full)} · ${escapeHTML(date.time)}</span><span class="event-time-zone" aria-label="${escapeHTML(t('timeZoneLabel'))}: ${escapeHTML(zoneLabel)}">${escapeHTML(zoneLabel)}</span>`
+      ? `<span><span aria-hidden="true">◷</span>${escapeHTML(schedule.text)}</span><span class="event-time-zone" aria-label="${escapeHTML(t('timeZoneLabel'))}: ${escapeHTML(zoneLabel)}">${escapeHTML(zoneLabel)}</span>`
       : `<span><span aria-hidden="true">◷</span>${escapeHTML(t('dateTbd'))}</span><span class="event-time-zone" aria-label="${escapeHTML(t('timeZoneLabel'))}: ${escapeHTML(displayedTimeZone)}">${escapeHTML(t('timeZoneLabel'))}: ${escapeHTML(displayedTimeZone)}</span>`;
     const editButton = canEditEvent(event)
       ? `<button class="edit-event" type="button" data-edit-event="${escapeHTML(event.id)}" aria-label="${escapeHTML(t('editPlanLabel', { title }))}">${escapeHTML(t('editPlan'))}</button>`
@@ -1194,10 +1241,9 @@
     const companionMarkup = participants.length
       ? `<section class="event-companions" aria-label="${escapeHTML(t('companionListHeading'))}"><h4>${escapeHTML(t('companionListHeading'))}</h4><div class="event-companion-list">${participants.map((person) => {
         const participantName = String(person.display_name || t('roleMember'));
-        const participantDate = person.plan_starts_at ? Date.parse(person.plan_starts_at) : Number.NaN;
-        const participantWhen = Number.isFinite(participantDate) ? dateParts(participantDate, person.plan_time_zone) : null;
+        const participantSchedule = dateTimeRange(person.plan_starts_at, person.plan_ends_at, person.plan_time_zone);
         const participantTimeZone = timeZones.resolveTimeZone(person.plan_time_zone);
-        const participantTimeZoneLabel = participantWhen?.timeZoneLabel || participantTimeZone;
+        const participantTimeZoneLabel = participantSchedule?.timeZoneLabel || participantTimeZone;
         const participantLocation = String(person.plan_location || '').trim();
         const participantDescription = String(person.plan_description || '').trim();
         const avatarUrl = safeEventUrl(person.avatar_url);
@@ -1205,7 +1251,7 @@
         const avatarMarkup = safeAvatar
           ? `<img src="${escapeHTML(safeAvatar)}" alt="" loading="lazy" referrerpolicy="no-referrer">`
           : `<span aria-hidden="true">${escapeHTML(participantName.trim().slice(0, 1).toUpperCase() || 'M')}</span>`;
-        return `<article class="event-companion"><div class="event-companion-profile"><span class="event-companion-avatar">${avatarMarkup}</span><strong>${escapeHTML(participantName)}</strong></div><h5>${escapeHTML(person.plan_title || t('planName'))}</h5><p class="event-companion-meta">${escapeHTML(participantWhen ? `${participantWhen.full} · ${participantWhen.time} · ${participantTimeZoneLabel}` : `${t('dateTbd')} · ${t('timeZoneLabel')}: ${participantTimeZone}`)}${participantLocation ? ` · ${escapeHTML(participantLocation)}` : ''}</p>${participantDescription ? `<p class="event-companion-description">${escapeHTML(participantDescription)}</p>` : ''}</article>`;
+        return `<article class="event-companion"><div class="event-companion-profile"><span class="event-companion-avatar">${avatarMarkup}</span><strong>${escapeHTML(participantName)}</strong></div><h5>${escapeHTML(person.plan_title || t('planName'))}</h5><p class="event-companion-meta">${escapeHTML(participantSchedule ? `${participantSchedule.text} · ${participantTimeZoneLabel}` : `${t('dateTbd')} · ${t('timeZoneLabel')}: ${participantTimeZone}`)}${participantLocation ? ` · ${escapeHTML(participantLocation)}` : ''}</p>${participantDescription ? `<p class="event-companion-description">${escapeHTML(participantDescription)}</p>` : ''}</article>`;
       }).join('')}</div></section>`
       : '';
     return `<article class="event-card ${event.sample ? 'is-sample' : ''}">
@@ -1404,11 +1450,10 @@
       activityList.innerHTML = `<div class="empty-state"><span class="empty-icon" aria-hidden="true">◷</span><h3>${escapeHTML(t('communityManagerActivityEmpty'))}</h3></div>`;
     } else {
       activityList.innerHTML = activities.map((activity) => {
-        const timestamp = activity.startsAt ? Date.parse(activity.startsAt) : Number.NaN;
-        const date = Number.isFinite(timestamp) ? dateParts(timestamp, activity.timeZone) : null;
+        const schedule = dateTimeRange(activity.startsAt, activity.endsAt, activity.timeZone);
         const activityTimeZone = timeZones.resolveTimeZone(activity.timeZone);
-        const when = date
-          ? `${date.full} · ${date.time} · ${date.timeZoneLabel}`
+        const when = schedule
+          ? `${schedule.text} · ${schedule.timeZoneLabel}`
           : `${t('dateTbd')} · ${t('timeZoneLabel')}: ${activityTimeZone}`;
         const location = eventValue(activity, 'location') || t('locationTbd');
         const activityTitle = eventValue(activity, 'title');
@@ -1735,6 +1780,7 @@
         communityId: row.community_id,
         title: row.title,
         startsAt: row.starts_at || '',
+        endsAt: planTimes.normalizeEndAt(row.starts_at || '', row.ends_at || ''),
         timeZone: row.time_zone || '',
         location: row.location || '',
         description: row.description || '',
@@ -1754,6 +1800,7 @@
         id: row.id,
         title: row.title,
         startsAt: row.starts_at || '',
+        endsAt: planTimes.normalizeEndAt(row.starts_at || '', row.ends_at || ''),
         timeZone: row.time_zone || '',
         location: row.location || '',
         description: row.description || '',
@@ -1779,6 +1826,7 @@
         userId: row.user_id,
         title: row.title,
         startsAt: row.starts_at || '',
+        endsAt: planTimes.normalizeEndAt(row.starts_at || '', row.ends_at || ''),
         timeZone: row.time_zone || '',
         location: row.location || '',
         description: row.description || '',
@@ -2606,6 +2654,8 @@
     const dialog = $('#eventDialog');
     editingEventId = null;
     $('#eventForm').reset();
+    eventEndWasAutoFilled = false;
+    syncPlanEndTime();
     Object.keys(autoPrefilled).forEach((key) => { delete autoPrefilled[key]; });
     setLinkImportStatus();
     $('#readEventLink').disabled = true;
@@ -2638,10 +2688,14 @@
     $('#eventTitle').value = eventValue(plan, 'title');
     $('#eventLinkUrl').value = safeEventUrl(plan.sourceUrl)?.href || '';
     $('#eventStart').value = plan.startsAt ? toLocalInput(plan.startsAt, timeZone) : '';
+    $('#eventEnd').value = plan.endsAt ? toLocalInput(plan.endsAt, timeZone) : '';
+    eventEndWasAutoFilled = Boolean(plan.startsAt)
+      && (!plan.endsAt || planTimes.isDefaultDuration(plan.startsAt, plan.endsAt));
     $('#eventLocation').value = eventValue(plan, 'location');
     $('#eventDescription').value = eventValue(plan, 'description');
     $('#eventCommunity').value = plan.communityId || '';
     selectTimeZone(timeZone);
+    syncPlanEndTime();
     $('#planCompanionVisibility').checked = plan.companionVisible !== false;
     timeZoneSelectionChanged = false;
     $('#eventTimeZoneStatus').textContent = '';
@@ -2753,6 +2807,28 @@
     return timeZones.instantToLocalDateTime(isoValue, timeZone);
   }
 
+  function syncPlanEndTime() {
+    const start = $('#eventStart');
+    const end = $('#eventEnd');
+    if (!start || !end) return;
+    const startValue = start.value.trim();
+    end.disabled = !startValue;
+    if (!startValue) {
+      end.value = '';
+      end.removeAttribute('min');
+      eventEndWasAutoFilled = false;
+      return;
+    }
+    end.min = startValue;
+    if (eventEndWasAutoFilled || !end.value.trim()) {
+      const defaultEnd = planTimes.defaultEndLocalDateTime(startValue, getSelectedTimeZone(), timeZones);
+      if (defaultEnd) {
+        end.value = defaultEnd;
+        eventEndWasAutoFilled = true;
+      }
+    }
+  }
+
   function bindEvents() {
     $$('[data-view]').forEach((button) => button.addEventListener('click', () => {
       if (button.dataset.view === 'management') openCommunityManager();
@@ -2832,6 +2908,8 @@
         setAccountMessage(accountErrorKey(error), 'error');
       }
     });
+    $('#eventStart').addEventListener('input', syncPlanEndTime);
+    $('#eventEnd').addEventListener('input', () => { eventEndWasAutoFilled = false; });
     $('#eventLinkUrl').addEventListener('input', previewEventLink);
     $('#eventLinkUrl').addEventListener('blur', () => {
       const raw = $('#eventLinkUrl').value.trim();
@@ -2843,6 +2921,7 @@
       const status = $('#eventTimeZoneStatus');
       if (status && networkTimeZoneLookupStarted) status.textContent = t('networkTimeZoneManual');
       updateImportedEventTimeForZone();
+      syncPlanEndTime();
     });
     $('#eventForm').addEventListener('reset', () => {
       timeZoneSelectionChanged = false;
@@ -2934,12 +3013,14 @@
         return;
       }
       const startsAtText = String(form.get('startsAt') || '').trim();
+      const endsAtText = String(form.get('endsAt') || '').trim();
       const selectedTimeZone = timeZones.resolveTimeZone(String(form.get('timeZone') || ''));
+      const originalTimeZone = editingEvent
+        ? timeZones.resolveTimeZone(editingEvent.timeZone || timeZones.deviceTimeZone())
+        : '';
       let startsAt = '';
+      let endsAt = '';
       if (startsAtText) {
-        const originalTimeZone = editingEvent
-          ? timeZones.resolveTimeZone(editingEvent.timeZone || timeZones.deviceTimeZone())
-          : '';
         const unchangedExistingTime = Boolean(editingEvent?.startsAt
           && selectedTimeZone === originalTimeZone
           && startsAtText === toLocalInput(editingEvent.startsAt, originalTimeZone));
@@ -2955,10 +3036,31 @@
           showToast(t('futureDateToast'));
           return;
         }
+        if (!endsAtText || eventEndWasAutoFilled) {
+          endsAt = planTimes.defaultEndAt(startsAt);
+        } else {
+          const unchangedExistingEnd = Boolean(editingEvent?.endsAt
+            && selectedTimeZone === originalTimeZone
+            && endsAtText === toLocalInput(editingEvent.endsAt, originalTimeZone));
+          endsAt = unchangedExistingEnd
+            ? editingEvent.endsAt
+            : timeZones.localDateTimeToIso(endsAtText, selectedTimeZone) || '';
+          if (!endsAt) {
+            showToast(t('invalidTimeInZone'));
+            $('#eventEnd').focus();
+            return;
+          }
+        }
+        if (!planTimes.isValidRange(startsAt, endsAt)) {
+          showToast(t('eventEndBeforeStart'));
+          $('#eventEnd').focus();
+          return;
+        }
       }
       const plan = {
         title: String(form.get('title') || '').trim(),
         startsAt,
+        endsAt,
         timeZone: selectedTimeZone,
         location: String(form.get('location') || '').trim(),
         description: String(form.get('description') || '').trim(),
@@ -3016,7 +3118,7 @@
       showMySchedule();
       if (isEditing) {
         const updatedEvent = state.events.find((item) => item.id === editingEvent.id);
-        if (updatedEvent?.startsAt) activePeriod = Date.parse(updatedEvent.startsAt) < Date.now() ? 'past' : 'upcoming';
+        if (updatedEvent?.startsAt) activePeriod = activityEndTime(updatedEvent) < Date.now() ? 'past' : 'upcoming';
       }
       submittedForm.reset();
       planType = 'personal';
@@ -3095,6 +3197,7 @@
     state.events.forEach((event, index) => {
       if (event.sample && new Date(event.startsAt).getTime() < now) {
         event.startsAt = dateAt(index + 2, [9, 16, 14][index % 3]);
+        event.endsAt = planTimes.defaultEndAt(event.startsAt);
         changed = true;
       }
     });

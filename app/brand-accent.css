@@ -107,6 +107,7 @@
 .progress-back { color: var(--orange-ink); }
 
 .field-label span { color: var(--orange-ink); }
+.plan-time-range-fields { grid-template-columns: minmax(0, 1fr); gap: 0; }
 .field-control:focus {
   border-color: var(--orange-primary);
   box-shadow: 0 0 0 3px rgba(182, 81, 28, .16);
