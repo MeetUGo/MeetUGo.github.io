@@ -340,39 +340,15 @@
   }
 
   async function saveRsvp(planId, userId, intent, companionVisible = true) {
-    const db = requireClient();
-    if (!intent) {
-      const { error } = await db.from('rsvps').delete()
-        .eq('plan_id', planId)
-        .eq('user_id', userId);
-      if (error) throw error;
-      return;
-    }
-    const { error } = await db.from('rsvps').upsert({
-      plan_id: planId,
-      user_id: userId,
-      intent,
-      companion_visible: companionVisible,
-    }, { onConflict: 'plan_id,user_id' });
-    if (error) throw error;
+    await window.MeetUGoRsvpWrites.saveOwnedRsvp(
+      requireClient(), 'rsvps', planId, userId, intent, companionVisible,
+    );
   }
 
   async function saveCompanionRsvp(planId, userId, intent, companionVisible = true) {
-    const db = requireClient();
-    if (!intent) {
-      const { error } = await db.from('companion_rsvps').delete()
-        .eq('plan_id', planId)
-        .eq('user_id', userId);
-      if (error) throw error;
-      return;
-    }
-    const { error } = await db.from('companion_rsvps').upsert({
-      plan_id: planId,
-      user_id: userId,
-      intent,
-      companion_visible: companionVisible,
-    }, { onConflict: 'plan_id,user_id' });
-    if (error) throw error;
+    await window.MeetUGoRsvpWrites.saveOwnedRsvp(
+      requireClient(), 'companion_rsvps', planId, userId, intent, companionVisible,
+    );
   }
 
   async function setPlanCompanionVisibility(planId, userId, visible) {
