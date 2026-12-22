@@ -336,8 +336,8 @@
 .managed-community-activity-card { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 16px 18px; border: 1px solid #e0e7de; border-radius: 13px; background: #fffefa; }
 .managed-community-activity-copy { min-width: 0; }
 .managed-community-activity-copy h3 { margin: 0 0 5px; color: #304c40; font: 800 16px/1.35 Manrope, sans-serif; overflow-wrap: anywhere; }
-.managed-community-activity-meta { margin: 0; color: #849188; font-size: 12px; line-height: 1.55; }
-.managed-community-activity-description { margin: 8px 0 0; color: #64766b; font-size: 13px; line-height: 1.55; white-space: pre-wrap; }
+.managed-community-activity-meta { margin: 0; color: #849188; font-size: 12px; line-height: 1.55; overflow-wrap: anywhere; }
+.managed-community-activity-description { margin: 8px 0 0; color: #64766b; font-size: 13px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
 .managed-community-activity-actions { display: flex; flex: 0 0 auto; align-items: center; gap: 7px; }
 .managed-community-activity-card .delete-event,
 .managed-community-activity-card .edit-event { min-height: 40px; padding: 8px 10px; border: 1px solid #e7e7df; border-radius: 25px; flex: 0 0 auto; font-size: 12px; }

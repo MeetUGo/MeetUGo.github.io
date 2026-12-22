@@ -1210,7 +1210,7 @@
       <div class="event-topline">${topLabel}${isSampleTag}</div>
       <div class="event-main">${dateMarkup}
         <div class="event-copy"><h3>${escapeHTML(title)}</h3>
-          <div class="event-meta">${dateMeta}<span><span aria-hidden="true">⌖</span>${escapeHTML(location)}</span></div>
+          <div class="event-meta">${dateMeta}<span class="event-location"><span aria-hidden="true">⌖</span>${escapeHTML(location)}</span></div>
           ${description ? `<p class="event-description">${escapeHTML(description)}</p>` : ''}
         </div>
       </div>

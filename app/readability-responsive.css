@@ -36,8 +36,17 @@ body {
 .event-tag { font-size: 12px; }
 .date-month { font-size: 12px; }
 .event-meta { font-size: 13px; line-height: 1.5; }
+.event-meta > span { min-width: 0; max-width: 100%; }
+.event-location {
+  flex: 1 1 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.event-location > span[aria-hidden="true"] { flex: 0 0 auto; }
 .event-time-zone { color: #61776a; font-weight: 700; overflow-wrap: anywhere; }
-.event-description { font-size: 14px; line-height: 1.65; }
+.event-description { font-size: 14px; line-height: 1.65; overflow-wrap: anywhere; }
 .intent-note { font-size: 13px; }
 .intent-button { font-size: 13px; min-height: 44px; }
 .delete-event { font-size: 13px; min-height: 44px; padding-inline: 10px; }
