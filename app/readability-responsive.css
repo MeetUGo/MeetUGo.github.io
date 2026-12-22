@@ -1,4 +1,18 @@
 /* Readability and responsive interaction refresh. Keep all touch controls comfortably large. */
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+}
+
+body.app-shell { min-width: 320px; }
+.app-topbar,
+body.app-shell > .shell,
+body > .progress-shell {
+  width: 100%;
+  min-width: 0;
+}
+
 body {
   font-size: 16px;
   line-height: 1.6;
@@ -47,6 +61,35 @@ body {
 .event-location > span[aria-hidden="true"] { flex: 0 0 auto; }
 .event-time-zone { color: #61776a; font-weight: 700; overflow-wrap: anywhere; }
 .event-description { font-size: 14px; line-height: 1.65; overflow-wrap: anywhere; }
+
+.local-notice p,
+.hero-description,
+.hero-note-copy,
+.stat-label,
+.stat-foot,
+.event-community,
+.community-card h3,
+.community-card p,
+.community-details,
+.community-topic,
+.community-manager-meta,
+.community-manager-description,
+.community-manager-review-note,
+.progress-summary p,
+.timeline-description,
+.next-list li {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.app-shell .stats-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.app-shell .community-card { min-width: 0; }
+.app-shell .event-topline { flex-wrap: wrap; }
+.app-shell .event-community { max-width: 100%; }
+.app-shell .community-topic {
+  max-width: calc(100% - 44px);
+  white-space: normal;
+}
 .intent-note { font-size: 13px; }
 .intent-button { font-size: 13px; min-height: 44px; }
 .delete-event { font-size: 13px; min-height: 44px; padding-inline: 10px; }
