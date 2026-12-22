@@ -16,9 +16,9 @@ MeetUGo Alpha 0.2 已有可執行的社群同行計畫流程、Supabase 帳號�
 - **帳號與審核：**Supabase Auth/Postgres/RLS；會員可申請主辦人權限，管理員可審核申請與新社群；新社群先待審核，核准前不公開、不開放加入，也不能發布社群活動。已核准社群的公開資料變更會重新送審。
 - **URL 權限：**`?view=manage&community=<id>` 的 ID 只是定位資料，不是權限。訪客／一般會員不能進入管理頁；主辦人只能管理自己建立或明確指派的社群；管理員可管理專案內社群。未授權 ID 會拒絕存取，不以是否存在來洩漏資料。資料庫 RLS 才是最終權限邊界。
 - **已套用的最新 migration：**Supabase 專案 `meetugo-alpha` 已在行程時區 migration `20261222033501_plan_time_zones.sql` 後套用 `20261222063502_plan_edit_community_assignment.sql`。新 migration 只授予 `authenticated` 更新 `plans.community_id` 欄位；live 檢查確認 authenticated 可更新、anon 不可更新，既有 `plans_update_by_community_manager` RLS policy 仍有效。
-- **行程編輯（目前分支，尚未部署）：**此分支新增個人行程擁有者、同行活動建立者／管理者、社群管理者及本機建立行程的原地編輯，不會建立副本。表單會預填原資料，包括來源連結、社群、日期時間與已儲存的 IANA 時區；既有行程仍依儲存時區顯示。所需 migration 已套用，但應用程式功能尚未部署。
-- **部署：**Vercel production 仍只包含 commit `38fdaf0` 引入的行程時區功能（READY／PROMOTED）。包含 `https://meetugo.vercel.app` 在內的 production aliases 目前指向該正式部署。`.vercel.app` 網域仍有 SSO 保護，須有權限才能測試；這不等於公開發布。
-- **已跑過的自動檢查：**目前分支 JavaScript 語法檢查及 `git diff --check` 通過，Node 測試 22 項全數通過。新 migration SQL 解析成功，live grant 與既有 RLS policy 已驗證；瀏覽器端對端流程仍未驗證。
+- **行程編輯（已部署）：**個人行程擁有者、同行活動建立者／管理者、社群管理者及本機建立行程可原地編輯，不會建立副本；表單會預填原資料（來源連結、社群、日期時間與 IANA 時區），並保留行程時區顯示行為。所需 grant migration 已套用；瀏覽器 E2E 尚未執行。
+- **部署：**目前 Vercel production deployment 狀態為 READY／PROMOTED，已包含最初加入於 commit `f4167751a073ba84c2ea258d9a1fe93c9764b59d` 的行程編輯；`https://meetugo.vercel.app` production alias 已指向此 deployment。`.vercel.app` 網域仍有 SSO 保護；這不等於公開發布。
+- **已跑過的自動檢查：**所有 `app/*.js` 通過 `node --check`；22 項 Node 測試全數通過；migration SQL 解析成功；文件建置及 `git diff --check` 通過。live 欄位授權及既有 RLS policy 已驗證；瀏覽器 E2E 尚未驗證。
 
 ## 尚未完成／限制
 
