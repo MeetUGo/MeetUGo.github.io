@@ -494,6 +494,7 @@
   let editingCommunityId = null;
   let resetResendBusy = false;
   let showResendConfirmation = false;
+  let organizerRequestFormOpen = false;
   let account = { user: null, profile: null, organizerRequests: [], adminRequests: [], error: null };
 
   const t = (key, values = {}) => {
@@ -1530,13 +1531,14 @@
     const dialogTitleKey = passwordResetView
       ? 'authResetTitle'
       : signupConfirmationView ? 'authCheckEmailTitle'
-        : resetRequestView || resetSentView ? 'authResetDialogTitle' : 'accountDialogTitle';
+        : resetRequestView || resetSentView ? 'authResetDialogTitle'
+          : loggedIn ? 'myAccount' : 'accountDialogTitle';
 
     $('#accountLoggedOut').hidden = loggedIn && !isAuthFlowView;
     $('#accountLoggedIn').hidden = !loggedIn || isAuthFlowView;
     $('#accountServiceStatus').hidden = loggedIn || !credentialsView;
     $('#accountDialogTitle').textContent = t(dialogTitleKey);
-    $('#accountDialogCopy').hidden = !credentialsView;
+    $('#accountDialogCopy').hidden = !credentialsView || loggedIn;
     if (!loggedIn && credentialsView) {
       const serviceStatus = $('#accountServiceStatus');
       serviceStatus.textContent = accountServiceReady
@@ -1597,7 +1599,6 @@
     $('#accountSignedInAs').textContent = t('accountSignedInAs', { name });
     $('#accountEmail').textContent = account.user?.email || '';
     $('#accountRoleChip').textContent = roleLabel(role);
-    $('#accountRoleText').textContent = roleLabel(role);
     $('#accountRoleDescription').textContent = t(role === 'admin'
       ? 'roleAdminDescription'
       : role === 'organizer' ? 'roleOrganizerDescription' : 'roleMemberDescription');
@@ -1606,7 +1607,12 @@
     const canRequestOrganizer = loggedIn && role === 'member';
     $('#organizerAccessSection').hidden = !canRequestOrganizer;
     const hasPendingRequest = latestRequest?.status === 'pending';
-    $('#organizerRequestForm').hidden = hasPendingRequest;
+    if (!canRequestOrganizer || hasPendingRequest) organizerRequestFormOpen = false;
+    const organizerRequestToggle = $('#toggleOrganizerRequestForm');
+    organizerRequestToggle.hidden = !canRequestOrganizer || hasPendingRequest;
+    organizerRequestToggle.textContent = t(organizerRequestFormOpen ? 'requestOrganizerHide' : 'requestOrganizerStart');
+    organizerRequestToggle.setAttribute('aria-expanded', String(organizerRequestFormOpen));
+    $('#organizerRequestForm').hidden = !canRequestOrganizer || hasPendingRequest || !organizerRequestFormOpen;
     $('#organizerRequestStatus').hidden = !latestRequest || !canRequestOrganizer;
     if (latestRequest && canRequestOrganizer) {
       const statusKey = latestRequest.status === 'pending'
@@ -2207,6 +2213,7 @@
     try {
       await backend.requestOrganizerAccess(application);
       form.reset();
+      organizerRequestFormOpen = false;
       await refreshAccountWorkspace(await backend.getSession());
       setAccountMessage('requestOrganizerSent', 'success');
     } catch (error) {
@@ -2805,6 +2812,11 @@
       }
     });
     $('#passwordResetForm').addEventListener('submit', handlePasswordReset);
+    $('#toggleOrganizerRequestForm').addEventListener('click', () => {
+      organizerRequestFormOpen = !organizerRequestFormOpen;
+      renderAccount();
+      if (organizerRequestFormOpen) $('#organizerRequestIdea').focus();
+    });
     $('#organizerRequestForm').addEventListener('submit', handleOrganizerRequest);
     $('#adminRequestsList').addEventListener('click', handleOrganizerReview);
     $('#adminCommunityRequestsList').addEventListener('click', handleCommunityReview);

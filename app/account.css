@@ -41,6 +41,7 @@
 .organizer-access h3,
 .admin-requests h3 { margin: 0 0 5px; color: #29483d; font: 800 17px/1.35 Manrope, sans-serif; letter-spacing: -.025em; }
 .organizer-access .modal-copy { margin: 7px 0 12px; }
+.organizer-request-toggle { width: 100%; min-height: 44px; margin: 3px 0 2px; }
 .organizer-access .field-label { margin-top: 10px; }
 .organizer-access .field-textarea { min-height: 90px; }
 .account-request-status { margin: 9px 0; }

@@ -220,16 +220,16 @@
         </div>
         <dl class="account-details">
           <div><dt data-i18n="accountEmailLabel">Email</dt><dd id="accountEmail"></dd></div>
-          <div><dt data-i18n="accountRoleLabel">Account role</dt><dd id="accountRoleText"></dd></div>
         </dl>
         <p class="account-role-description" id="accountRoleDescription"></p>
         <p class="account-privacy-note" id="accountPrivacyNote" data-i18n="accountPrivacyNote">Your individual response is visible to you and the relevant community organizers. Public views show aggregate counts, not attendee names.</p>
 
         <section class="organizer-access" id="organizerAccessSection" hidden>
           <h3 data-i18n="requestOrganizerTitle">Become an organizer</h3>
-          <p class="modal-copy" data-i18n="requestOrganizerCopy">Request organizer access. An administrator reviews requests; choosing a role during sign-up never grants extra permissions.</p>
+          <p class="modal-copy" data-i18n="requestOrganizerCopy">Tell us about the community you want to host and how you will keep it welcoming and safe. An administrator reviews each request; organizer access is granted after approval.</p>
           <p class="account-request-status" id="organizerRequestStatus" role="status" hidden></p>
-          <form id="organizerRequestForm">
+          <button class="button button-secondary organizer-request-toggle" id="toggleOrganizerRequestForm" type="button" aria-expanded="false" aria-controls="organizerRequestForm" data-i18n="requestOrganizerStart">Apply to become an organizer</button>
+          <form id="organizerRequestForm" hidden>
             <label class="field-label" for="organizerRequestIdea"><span data-i18n="organizerRequestIdeaLabel">What community do you want to organize, and for whom?</span> <span>*</span></label>
             <input class="field-control" id="organizerRequestIdea" name="communityIdea" minlength="10" maxlength="180" required data-i18n-placeholder="organizerRequestIdeaPlaceholder" placeholder="A weekend walking group for newcomers in Ho Chi Minh City.">
             <label class="field-label" for="organizerRequestActivities"><span data-i18n="organizerRequestActivitiesLabel">What activities do you plan to host?</span> <span>*</span></label>
