@@ -6,10 +6,10 @@ This file is the repository-level guide for future coding agents. Read [`docs/cu
 
 ## Current baseline
 
-- The active Alpha has a Supabase-backed schedule/community flow, organizer onboarding and community review, with RLS as the final authorization boundary. The current branch adds IANA time-zone selection, storage, and plan-zone display; the database migration is applied, but this UI is not yet deployed to Vercel.
+- The active Alpha has a Supabase-backed schedule/community flow, organizer onboarding and community review, with RLS as the final authorization boundary. IANA time-zone selection, storage, and plan-zone display (introduced in feature commit `38fdaf0`) are deployed to Vercel production.
 - The latest recorded migration is `20261222033501_plan_time_zones.sql`; legacy rows use an explicit UTC fallback because their source zone cannot be recovered.
 - Fifteen Node tests, JavaScript syntax checks, migration SQL parsing, and live schema/grant/RPC checks have passed. Full browser E2E across roles and time zones, email delivery, and signup-abuse controls remain to be verified. Do not claim they passed.
-- The Vercel production alias still serves commit `9b7f6c7` and is SSO-protected. A READY/PROMOTED deployment is not a public launch.
+- The Vercel production alias includes the plan time-zone feature and is READY/PROMOTED; it remains SSO-protected. This is not a public launch.
 - MCP, AI-agent access and friend-relationship management are future ideas only. There is no MCP server or agent integration in the current product.
 
 ## Working rules

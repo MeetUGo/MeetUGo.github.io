@@ -20,12 +20,12 @@
   <main class="doc-main">
     <div class="doc-kicker">CURRENT PRODUCT STATUS · AI-AGENT HANDOFF</div>
     <article class="markdown-body"><h1 id="meetugo-current-status-roadmap-and-handoff-record">MeetUGo Current Status, Roadmap, and Handoff Record</h1>
-<p><strong>Snapshot: 2026-12-20</strong> · <strong>Product: Alpha 0.2</strong> · <strong>The production alias is still protected by Vercel SSO; this is not a public launch.</strong></p>
+<p><strong>Snapshot: 2026-12-20</strong> · <strong>Product: Alpha 0.2</strong> · <strong>Plan time zones deployed to Vercel production (<code>38fdaf0</code>); the production alias remains protected by Vercel SSO, so this is not a public launch.</strong></p>
 <blockquote>
 <p>This record is the current entry point for product and engineering context. It is intended for collaborators and future AI agents. Planned features are not implemented or committed deliverables. Update this page and the root <code>AGENTS.md</code> after meaningful releases.</p>
 </blockquote>
 <h2 id="in-one-sentence">In one sentence</h2>
-<p>MeetUGo Alpha 0.2 now has a runnable community-plan flow, Supabase accounts and database permissions, organizer/community review, and a separate community-management workspace; the current branch adds plan time-zone selection, storage, and plan-zone display. The next priority is testing real role boundaries, time-zone flows, and deep links, then a small pilot; friend relationships and AI-agent/MCP support remain future exploration, not current product features.</p>
+<p>MeetUGo Alpha 0.2 now has a runnable community-plan flow, Supabase accounts and database permissions, organizer/community review, a separate community-management workspace, and deployed plan time-zone selection, storage, and plan-zone display. The next priority is testing real role boundaries, time-zone flows, and deep links, then a small pilot; friend relationships and AI-agent/MCP support remain future exploration, not current product features.</p>
 <h2 id="what-exists-now">What exists now</h2>
 <ul>
 <li><strong>Separate surfaces:</strong> GitHub Pages hosts the product overview, research, and roadmap; Vercel hosts the runnable <code>app/</code> Alpha.</li>
@@ -34,7 +34,7 @@
 <li><strong>Accounts and review:</strong> Supabase Auth/Postgres/RLS; members can request organizer access, admins review requests and community submissions, and new communities remain pending until approved. Pending communities are not public or joinable and cannot host activities. Changes to approved public details return to review.</li>
 <li><strong>URL authorization:</strong> <code>?view=manage&amp;community=&lt;id&gt;</code> is a locator, never a credential. Guests and members cannot enter the manager. Organizers can manage only communities they created or are explicitly assigned to; admins can manage communities in the project. Unauthorized IDs fail closed without revealing whether another user's community exists. Database RLS is authoritative.</li>
 <li><strong>Latest applied migration:</strong> Supabase project <code>meetugo-alpha</code> has plan time-zone migration <code>20261222033501</code> applied at <code>supabase/migrations/20261222033501_plan_time_zones.sql</code>. It adds the zone column to <code>plans</code>, <code>personal_plans</code>, and <code>companion_plans</code>, and includes the companion-detail RPC zone field. Anonymous SELECT and signed-in INSERT grants have been verified.</li>
-<li><strong>Deployment:</strong> Vercel production alias <code>meetugo.vercel.app</code> still serves the previous commit <code>9b7f6c7</code> (READY / PROMOTED); the current branch’s time-zone UI has not been deployed. <code>.vercel.app</code> remains behind SSO, so access is limited to authorized users; this is not a public launch.</li>
+<li><strong>Deployment:</strong> Vercel production now includes the plan time-zone feature introduced in commit <code>38fdaf0</code> (READY / PROMOTED). Production aliases, including <code>https://meetugo.vercel.app</code>, point to the current production deployment. <code>.vercel.app</code> remains behind SSO, so access is limited to authorized users; this is not a public launch.</li>
 <li><strong>Checks run:</strong> JavaScript syntax checks, 15 Node tests, and parsing the time-zone migration (16 statements). The live Supabase columns, IANA validator, grants, and companion-RPC return shape were checked; browser E2E remains unverified.</li>
 </ul>
 <h2 id="not-done-current-limits">Not done / current limits</h2>

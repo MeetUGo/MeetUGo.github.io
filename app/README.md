@@ -1,8 +1,8 @@
 # MeetUGo Alpha 0.2 / MeetUGo Alpha 0.2
 
-This is the runnable product build, separate from the static bilingual project overview and proposal archive. The dedicated Supabase project has the account/role, owner-only personal-plan, cross-type companion-intentions, signed-in-only event-link, organizer-intake/community-review, and plan-time-zone migrations applied through `20261222033501`. This branch adds IANA time-zone selection, storage, and rendering; that app code has not yet been deployed to Vercel. The existing production alias `https://meetugo.vercel.app` is READY / PROMOTED from commit `9b7f6c7`, but non-custom `.vercel.app` domains remain protected by Vercel SSO. Browser sign-up, email delivery, timezone flows, and full end-to-end permissions still need testing. This is a test Alpha—not a public launch.
+This is the runnable product build, separate from the static bilingual project overview and proposal archive. The dedicated Supabase project has the account/role, owner-only personal-plan, cross-type companion-intentions, signed-in-only event-link, organizer-intake/community-review, and plan-time-zone migrations applied through `20261222033501`. IANA time-zone selection, storage, and rendering are now included in Vercel production (feature commit `38fdaf0`; READY / PROMOTED). Non-custom `.vercel.app` domains remain protected by Vercel SSO. Browser sign-up, email delivery, timezone flows, and full end-to-end permissions still need testing. This is a test Alpha—not a public launch.
 
-這是獨立於雙語介紹網站與提案資料的可執行產品版本。專用 Supabase 專案已套用帳號／角色、僅擁有者可讀的私人行程、跨類型同行意願、登入後才能讀取活動連結、主辦人申請／社群審核，以及時區 migrations（至 `20261222033501`）。本分支新增 IANA 時區選擇、儲存與顯示；App 程式碼尚未部署至 Vercel。既有 production alias `https://meetugo.vercel.app` 仍由 commit `9b7f6c7` 提供並回報 READY／PROMOTED；非自訂網域仍受 Vercel SSO 保護。瀏覽器註冊、郵件寄送、時區流程及完整端對端權限仍待測試。這是測試 Alpha，並非公開發布。
+這是獨立於雙語介紹網站與提案資料的可執行產品版本。專用 Supabase 專案已套用帳號／角色、僅擁有者可讀的私人行程、跨類型同行意願、登入後才能讀取活動連結、主辦人申請／社群審核，以及時區 migrations（至 `20261222033501`）。Vercel production 已包含本分支新增的 IANA 時區選擇、儲存與顯示（功能 commit `38fdaf0`，READY／PROMOTED）。非自訂網域仍受 Vercel SSO 保護。瀏覽器註冊、郵件寄送、時區流程及完整端對端權限仍待測試。這是測試 Alpha，並非公開發布。
 
 ## Local run / 本機執行
 

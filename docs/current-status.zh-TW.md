@@ -1,12 +1,12 @@
 # MeetUGo 目前狀況、未來規劃與交接紀錄
 
-**狀態快照：2026-12-20** · **產品：Alpha 0.2** · **正式網域仍受 Vercel SSO 保護；不是公開正式上線**
+**狀態快照：2026-12-20** · **產品：Alpha 0.2** · **行程時區已部署至 Vercel production（`38fdaf0`）；正式 alias 仍受 Vercel SSO 保護，並非公開上線**
 
 > 這份紀錄是目前產品與工作脈絡的單一入口，供網站訪客、協作者及未來接手的 AI agent 參考。計畫中的功能不代表已實作或承諾交付；每次重要部署後應更新本頁與根目錄 `AGENTS.md`。
 
 ## 一句話
 
-MeetUGo Alpha 0.2 已有可執行的社群同行計畫流程、Supabase 帳號與資料庫權限、主辦人及社群審核，以及獨立社群管理工作區；目前分支新增了行程時區選擇、儲存與依行程時區顯示。接下來先驗證真實角色、時區及深連結權限，再做小規模試用；好友關係及 AI agent / MCP 都是未來探索，不在目前產品中。
+MeetUGo Alpha 0.2 已有可執行的社群同行計畫流程、Supabase 帳號與資料庫權限、主辦人及社群審核、獨立社群管理工作區，以及已部署的行程時區選擇、儲存與依行程時區顯示。接下來先驗證真實角色、時區及深連結權限，再做小規模試用；好友關係及 AI agent / MCP 都是未來探索，不在目前產品中。
 
 ## 目前已完成
 
@@ -16,7 +16,7 @@ MeetUGo Alpha 0.2 已有可執行的社群同行計畫流程、Supabase 帳號�
 - **帳號與審核：**Supabase Auth/Postgres/RLS；會員可申請主辦人權限，管理員可審核申請與新社群；新社群先待審核，核准前不公開、不開放加入，也不能發布社群活動。已核准社群的公開資料變更會重新送審。
 - **URL 權限：**`?view=manage&community=<id>` 的 ID 只是定位資料，不是權限。訪客／一般會員不能進入管理頁；主辦人只能管理自己建立或明確指派的社群；管理員可管理專案內社群。未授權 ID 會拒絕存取，不以是否存在來洩漏資料。資料庫 RLS 才是最終權限邊界。
 - **已套用的最新 migration：**Supabase 專案 `meetugo-alpha` 已套用行程時區 migration `20261222033501`，本地 SQL 為 `supabase/migrations/20261222033501_plan_time_zones.sql`；新增 `plans`、`personal_plans`、`companion_plans` 時區欄位及同行者 RPC 時區欄位。匿名 SELECT 與登入後的新增權限已確認。
-- **部署：**Vercel `meetugo.vercel.app` 目前仍由舊 commit `9b7f6c7` 提供，production deployment 回報 READY / PROMOTED；本分支的時區前端尚未部署。`.vercel.app` 網域仍有 SSO 保護，須有權限才能測試；這不等於公開發布。
+- **部署：**Vercel production 已包含 commit `38fdaf0` 引入的行程時區功能（READY／PROMOTED）。包含 `https://meetugo.vercel.app` 在內的 production aliases 目前指向正式部署。`.vercel.app` 網域仍有 SSO 保護，須有權限才能測試；這不等於公開發布。
 - **已跑過的自動檢查：**JavaScript 語法檢查、Node 測試（15 項）、時區 migration SQL 解析（16 statements）；Supabase schema 欄位、IANA 名稱檢查、SELECT／INSERT 權限及同行者 RPC 回傳形狀已確認。瀏覽器端對端流程仍未驗證。
 
 ## 尚未完成／限制

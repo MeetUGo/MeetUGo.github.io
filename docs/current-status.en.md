@@ -1,12 +1,12 @@
 # MeetUGo Current Status, Roadmap, and Handoff Record
 
-**Snapshot: 2026-12-20** · **Product: Alpha 0.2** · **The production alias is still protected by Vercel SSO; this is not a public launch.**
+**Snapshot: 2026-12-20** · **Product: Alpha 0.2** · **Plan time zones deployed to Vercel production (`38fdaf0`); the production alias remains protected by Vercel SSO, so this is not a public launch.**
 
 > This record is the current entry point for product and engineering context. It is intended for collaborators and future AI agents. Planned features are not implemented or committed deliverables. Update this page and the root `AGENTS.md` after meaningful releases.
 
 ## In one sentence
 
-MeetUGo Alpha 0.2 now has a runnable community-plan flow, Supabase accounts and database permissions, organizer/community review, and a separate community-management workspace; the current branch adds plan time-zone selection, storage, and plan-zone display. The next priority is testing real role boundaries, time-zone flows, and deep links, then a small pilot; friend relationships and AI-agent/MCP support remain future exploration, not current product features.
+MeetUGo Alpha 0.2 now has a runnable community-plan flow, Supabase accounts and database permissions, organizer/community review, a separate community-management workspace, and deployed plan time-zone selection, storage, and plan-zone display. The next priority is testing real role boundaries, time-zone flows, and deep links, then a small pilot; friend relationships and AI-agent/MCP support remain future exploration, not current product features.
 
 ## What exists now
 
@@ -16,7 +16,7 @@ MeetUGo Alpha 0.2 now has a runnable community-plan flow, Supabase accounts and 
 - **Accounts and review:** Supabase Auth/Postgres/RLS; members can request organizer access, admins review requests and community submissions, and new communities remain pending until approved. Pending communities are not public or joinable and cannot host activities. Changes to approved public details return to review.
 - **URL authorization:** `?view=manage&community=<id>` is a locator, never a credential. Guests and members cannot enter the manager. Organizers can manage only communities they created or are explicitly assigned to; admins can manage communities in the project. Unauthorized IDs fail closed without revealing whether another user's community exists. Database RLS is authoritative.
 - **Latest applied migration:** Supabase project `meetugo-alpha` has plan time-zone migration `20261222033501` applied at `supabase/migrations/20261222033501_plan_time_zones.sql`. It adds the zone column to `plans`, `personal_plans`, and `companion_plans`, and includes the companion-detail RPC zone field. Anonymous SELECT and signed-in INSERT grants have been verified.
-- **Deployment:** Vercel production alias `meetugo.vercel.app` still serves the previous commit `9b7f6c7` (READY / PROMOTED); the current branch’s time-zone UI has not been deployed. `.vercel.app` remains behind SSO, so access is limited to authorized users; this is not a public launch.
+- **Deployment:** Vercel production now includes the plan time-zone feature introduced in commit `38fdaf0` (READY / PROMOTED). Production aliases, including `https://meetugo.vercel.app`, point to the current production deployment. `.vercel.app` remains behind SSO, so access is limited to authorized users; this is not a public launch.
 - **Checks run:** JavaScript syntax checks, 15 Node tests, and parsing the time-zone migration (16 statements). The live Supabase columns, IANA validator, grants, and companion-RPC return shape were checked; browser E2E remains unverified.
 
 ## Not done / current limits
