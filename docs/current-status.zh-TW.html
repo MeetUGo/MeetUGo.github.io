@@ -33,9 +33,10 @@
 <li><strong>社群管理：</strong>主辦人及管理員使用獨立管理工作區，可管理多個有權限的社群；各社群有獨立詳情網址與活動清單。個人行程及社群探索不與管理清單混在一起。</li>
 <li><strong>帳號與審核：</strong>Supabase Auth/Postgres/RLS；會員可申請主辦人權限，管理員可審核申請與新社群；新社群先待審核，核准前不公開、不開放加入，也不能發布社群活動。已核准社群的公開資料變更會重新送審。</li>
 <li><strong>URL 權限：</strong><code>?view=manage&amp;community=&lt;id&gt;</code> 的 ID 只是定位資料，不是權限。訪客／一般會員不能進入管理頁；主辦人只能管理自己建立或明確指派的社群；管理員可管理專案內社群。未授權 ID 會拒絕存取，不以是否存在來洩漏資料。資料庫 RLS 才是最終權限邊界。</li>
-<li><strong>已套用的最新 migration：</strong>Supabase 專案 <code>meetugo-alpha</code> 已套用行程時區 migration <code>20261222033501</code>，本地 SQL 為 <code>supabase/migrations/20261222033501_plan_time_zones.sql</code>；新增 <code>plans</code>、<code>personal_plans</code>、<code>companion_plans</code> 時區欄位及同行者 RPC 時區欄位。匿名 SELECT 與登入後的新增權限已確認。</li>
-<li><strong>部署：</strong>Vercel production 已包含 commit <code>38fdaf0</code> 引入的行程時區功能（READY／PROMOTED）。包含 <code>https://meetugo.vercel.app</code> 在內的 production aliases 目前指向正式部署。<code>.vercel.app</code> 網域仍有 SSO 保護，須有權限才能測試；這不等於公開發布。</li>
-<li><strong>已跑過的自動檢查：</strong>JavaScript 語法檢查、Node 測試（17 項）、時區 migration SQL 解析（16 statements）；Supabase schema 欄位、IANA 名稱檢查、SELECT／INSERT 權限及同行者 RPC 回傳形狀已確認。瀏覽器端對端流程仍未驗證。</li>
+<li><strong>已套用的最新 migration：</strong>Supabase 專案 <code>meetugo-alpha</code> 已在行程時區 migration <code>20261222033501_plan_time_zones.sql</code> 後套用 <code>20261222063502_plan_edit_community_assignment.sql</code>。新 migration 只授予 <code>authenticated</code> 更新 <code>plans.community_id</code> 欄位；live 檢查確認 authenticated 可更新、anon 不可更新，既有 <code>plans_update_by_community_manager</code> RLS policy 仍有效。</li>
+<li><strong>行程編輯（目前分支，尚未部署）：</strong>此分支新增個人行程擁有者、同行活動建立者／管理者、社群管理者及本機建立行程的原地編輯，不會建立副本。表單會預填原資料，包括來源連結、社群、日期時間與已儲存的 IANA 時區；既有行程仍依儲存時區顯示。所需 migration 已套用，但應用程式功能尚未部署。</li>
+<li><strong>部署：</strong>Vercel production 仍只包含 commit <code>38fdaf0</code> 引入的行程時區功能（READY／PROMOTED）。包含 <code>https://meetugo.vercel.app</code> 在內的 production aliases 目前指向該正式部署。<code>.vercel.app</code> 網域仍有 SSO 保護，須有權限才能測試；這不等於公開發布。</li>
+<li><strong>已跑過的自動檢查：</strong>目前分支 JavaScript 語法檢查及 <code>git diff --check</code> 通過，Node 測試 22 項全數通過。新 migration SQL 解析成功，live grant 與既有 RLS policy 已驗證；瀏覽器端對端流程仍未驗證。</li>
 </ul>
 <h2 id="_3">尚未完成／限制</h2>
 <ul>
@@ -74,8 +75,9 @@
 <li><code>app/index.html</code>、<code>app/app.js</code>：Alpha 介面、行程／社群流程與路由。</li>
 <li><code>app/time-zones.js</code>：IANA 時區偵測、牆上時間與時間點轉換、DST 處理及格式化。</li>
 <li><code>app/community-access.js</code>：前端管理路由的角色／社群存取判斷；後端 RLS 仍為最終防線。</li>
-<li><code>app/backend.js</code>：Supabase workspace 讀寫。</li>
-<li><code>supabase/migrations/</code>：版本化資料庫政策與 schema；目前最新時區 migration 為 <code>20261222033501_plan_time_zones.sql</code>。</li>
+<li><code>app/plan-editor.js</code>：行程類型與編輯資格判斷；前端權限檢查不能取代 RLS。</li>
+<li><code>app/backend.js</code>：Supabase workspace 讀寫，包含行程更新。</li>
+<li><code>supabase/migrations/</code>：版本化資料庫政策與 schema；最新已套用 migration 為 <code>20261222063502_plan_edit_community_assignment.sql</code>。</li>
 <li><code>app/progress.html</code>、<code>app/progress.js</code>：Alpha build log 與驗證狀態。</li>
 <li><code>tests/</code>：Node 測試；執行 <code>node --test tests/*.test.js</code>。</li>
 </ul></article>

@@ -248,6 +248,22 @@
     return data;
   }
 
+  async function updatePlan(planId, values) {
+    const updates = {
+      title: values.title,
+      starts_at: values.startsAt || null,
+      time_zone: values.timeZone || 'UTC',
+      location: values.location,
+      description: values.description,
+      source_url: values.sourceUrl || null,
+    };
+    if (Object.prototype.hasOwnProperty.call(values, 'communityId')) updates.community_id = values.communityId;
+    const { data, error } = await requireClient().from('plans').update(updates).eq('id', planId)
+      .select('id,community_id,title,starts_at,time_zone,location,description,source_url,status,created_by,created_at').single();
+    if (error) throw error;
+    return data;
+  }
+
   async function createPersonalPlan(values, userId) {
     const { data, error } = await requireClient().from('personal_plans').insert({
       user_id: userId,
@@ -263,6 +279,21 @@
     return data;
   }
 
+  async function updatePersonalPlan(planId, values) {
+    const { data, error } = await requireClient().from('personal_plans').update({
+      title: values.title,
+      starts_at: values.startsAt || null,
+      time_zone: values.timeZone || 'UTC',
+      location: values.location,
+      description: values.description,
+      source_url: values.sourceUrl || null,
+      companion_visible: values.companionVisible !== false,
+    }).eq('id', planId)
+      .select('id,user_id,title,starts_at,time_zone,location,description,source_url,companion_visible,created_at').single();
+    if (error) throw error;
+    return data;
+  }
+
   async function createCompanionPlan(values, userId) {
     const { data, error } = await requireClient().from('companion_plans').insert({
       created_by: userId,
@@ -274,6 +305,20 @@
       source_url: values.sourceUrl || null,
       creator_companion_visible: values.companionVisible !== false,
     }).select('id,title,starts_at,time_zone,location,description,source_url,status,created_at').single();
+    if (error) throw error;
+    return data;
+  }
+
+  async function updateCompanionPlan(planId, values) {
+    const { data, error } = await requireClient().from('companion_plans').update({
+      title: values.title,
+      starts_at: values.startsAt || null,
+      time_zone: values.timeZone || 'UTC',
+      location: values.location,
+      description: values.description,
+      source_url: values.sourceUrl || null,
+    }).eq('id', planId)
+      .select('id,title,starts_at,time_zone,location,description,source_url,status,created_at').single();
     if (error) throw error;
     return data;
   }
@@ -417,8 +462,11 @@
     createCommunity,
     updateCommunity,
     createPlan,
+    updatePlan,
     createPersonalPlan,
+    updatePersonalPlan,
     createCompanionPlan,
+    updateCompanionPlan,
     joinCommunity,
     leaveCommunity,
     saveRsvp,

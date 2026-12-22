@@ -176,6 +176,7 @@
 .event-private-label { color: #62577c; }
 .event-private-note { color: #62577c; font-size: 11px; font-weight: 700; }
 .event-private-actions { display: flex; align-items: center; gap: 9px; }
+.edit-event:focus-visible, .delete-event:focus-visible { outline: 3px solid rgba(239, 135, 97, .6); outline-offset: 2px; border-radius: 5px; }
 .field-row.is-single { grid-template-columns: 1fr; }
 
 @media (max-width: 600px) {
@@ -337,7 +338,9 @@
 .managed-community-activity-copy h3 { margin: 0 0 5px; color: #304c40; font: 800 16px/1.35 Manrope, sans-serif; overflow-wrap: anywhere; }
 .managed-community-activity-meta { margin: 0; color: #849188; font-size: 12px; line-height: 1.55; }
 .managed-community-activity-description { margin: 8px 0 0; color: #64766b; font-size: 13px; line-height: 1.55; white-space: pre-wrap; }
-.managed-community-activity-card .delete-event { min-height: 40px; padding: 8px 10px; border: 1px solid #e7e7df; border-radius: 25px; flex: 0 0 auto; font-size: 12px; }
+.managed-community-activity-actions { display: flex; flex: 0 0 auto; align-items: center; gap: 7px; }
+.managed-community-activity-card .delete-event,
+.managed-community-activity-card .edit-event { min-height: 40px; padding: 8px 10px; border: 1px solid #e7e7df; border-radius: 25px; flex: 0 0 auto; font-size: 12px; }
 
 @media (max-width: 900px) {
   .community-manager-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -354,5 +357,7 @@
   .community-manager-actions { display: grid; grid-template-columns: minmax(0, 1fr); }
   .community-manager-actions .button { width: 100%; }
   .managed-community-activity-card { align-items: flex-start; gap: 8px; padding: 14px; }
-  .managed-community-activity-card .delete-event { padding: 7px 9px; }
+  .managed-community-activity-actions { flex-direction: column; align-items: stretch; }
+  .managed-community-activity-card .delete-event,
+  .managed-community-activity-card .edit-event { padding: 7px 9px; }
 }

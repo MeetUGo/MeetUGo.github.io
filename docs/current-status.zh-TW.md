@@ -15,9 +15,10 @@ MeetUGo Alpha 0.2 已有可執行的社群同行計畫流程、Supabase 帳號�
 - **社群管理：**主辦人及管理員使用獨立管理工作區，可管理多個有權限的社群；各社群有獨立詳情網址與活動清單。個人行程及社群探索不與管理清單混在一起。
 - **帳號與審核：**Supabase Auth/Postgres/RLS；會員可申請主辦人權限，管理員可審核申請與新社群；新社群先待審核，核准前不公開、不開放加入，也不能發布社群活動。已核准社群的公開資料變更會重新送審。
 - **URL 權限：**`?view=manage&community=<id>` 的 ID 只是定位資料，不是權限。訪客／一般會員不能進入管理頁；主辦人只能管理自己建立或明確指派的社群；管理員可管理專案內社群。未授權 ID 會拒絕存取，不以是否存在來洩漏資料。資料庫 RLS 才是最終權限邊界。
-- **已套用的最新 migration：**Supabase 專案 `meetugo-alpha` 已套用行程時區 migration `20261222033501`，本地 SQL 為 `supabase/migrations/20261222033501_plan_time_zones.sql`；新增 `plans`、`personal_plans`、`companion_plans` 時區欄位及同行者 RPC 時區欄位。匿名 SELECT 與登入後的新增權限已確認。
-- **部署：**Vercel production 已包含 commit `38fdaf0` 引入的行程時區功能（READY／PROMOTED）。包含 `https://meetugo.vercel.app` 在內的 production aliases 目前指向正式部署。`.vercel.app` 網域仍有 SSO 保護，須有權限才能測試；這不等於公開發布。
-- **已跑過的自動檢查：**JavaScript 語法檢查、Node 測試（17 項）、時區 migration SQL 解析（16 statements）；Supabase schema 欄位、IANA 名稱檢查、SELECT／INSERT 權限及同行者 RPC 回傳形狀已確認。瀏覽器端對端流程仍未驗證。
+- **已套用的最新 migration：**Supabase 專案 `meetugo-alpha` 已在行程時區 migration `20261222033501_plan_time_zones.sql` 後套用 `20261222063502_plan_edit_community_assignment.sql`。新 migration 只授予 `authenticated` 更新 `plans.community_id` 欄位；live 檢查確認 authenticated 可更新、anon 不可更新，既有 `plans_update_by_community_manager` RLS policy 仍有效。
+- **行程編輯（目前分支，尚未部署）：**此分支新增個人行程擁有者、同行活動建立者／管理者、社群管理者及本機建立行程的原地編輯，不會建立副本。表單會預填原資料，包括來源連結、社群、日期時間與已儲存的 IANA 時區；既有行程仍依儲存時區顯示。所需 migration 已套用，但應用程式功能尚未部署。
+- **部署：**Vercel production 仍只包含 commit `38fdaf0` 引入的行程時區功能（READY／PROMOTED）。包含 `https://meetugo.vercel.app` 在內的 production aliases 目前指向該正式部署。`.vercel.app` 網域仍有 SSO 保護，須有權限才能測試；這不等於公開發布。
+- **已跑過的自動檢查：**目前分支 JavaScript 語法檢查及 `git diff --check` 通過，Node 測試 22 項全數通過。新 migration SQL 解析成功，live grant 與既有 RLS policy 已驗證；瀏覽器端對端流程仍未驗證。
 
 ## 尚未完成／限制
 
@@ -58,7 +59,8 @@ MCP（Model Context Protocol）可以作為日後讓使用者授權的 AI agent 
 - `app/index.html`、`app/app.js`：Alpha 介面、行程／社群流程與路由。
 - `app/time-zones.js`：IANA 時區偵測、牆上時間與時間點轉換、DST 處理及格式化。
 - `app/community-access.js`：前端管理路由的角色／社群存取判斷；後端 RLS 仍為最終防線。
-- `app/backend.js`：Supabase workspace 讀寫。
-- `supabase/migrations/`：版本化資料庫政策與 schema；目前最新時區 migration 為 `20261222033501_plan_time_zones.sql`。
+- `app/plan-editor.js`：行程類型與編輯資格判斷；前端權限檢查不能取代 RLS。
+- `app/backend.js`：Supabase workspace 讀寫，包含行程更新。
+- `supabase/migrations/`：版本化資料庫政策與 schema；最新已套用 migration 為 `20261222063502_plan_edit_community_assignment.sql`。
 - `app/progress.html`、`app/progress.js`：Alpha build log 與驗證狀態。
 - `tests/`：Node 測試；執行 `node --test tests/*.test.js`。

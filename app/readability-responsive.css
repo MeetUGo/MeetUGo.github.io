@@ -233,6 +233,7 @@ body {
   .intent-actions { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; }
   .intent-button { flex: 1 1 145px; min-height: 46px; padding: 9px 12px; font-size: 14px; }
   .delete-event { min-height: 44px; margin-left: auto; font-size: 14px; }
+  .edit-event { min-height: 44px; font-size: 14px; }
   .empty-state { padding: 32px 18px; }
   .empty-state p { font-size: 14px; }
   .bottom-callout { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 12px; padding: 17px; }

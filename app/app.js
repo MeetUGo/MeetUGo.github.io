@@ -5,6 +5,7 @@
   const accountCopy = window.MeetUGoAccountCopy || {};
   const backend = window.MeetUGoBackend;
   const communityAccess = window.MeetUGoCommunityAccess;
+  const planEditor = window.MeetUGoPlanEditor;
   const eventLinks = window.MeetUGoEventLinks || { normalizeEventUrl: () => null };
   const timeZones = window.MeetUGoTimeZones;
   const $ = (selector, scope = document) => scope.querySelector(selector);
@@ -16,7 +17,12 @@
       metaDescription: 'MeetUGo Alpha — Find a plan in your community and make it easier to go together.',
       skipLink: 'Skip to main content', brandHome: 'MeetUGo home', mainNavigation: 'Main navigation',
       navPlans: 'Plans', navCommunities: 'Communities', navManageCommunities: 'Manage', navProgress: 'Build log', languageLabel: 'Language',
-      createPlan: 'Create a plan', myScheduleTitle: 'My schedule', discoverActivitiesTitle: 'Discover activities',
+      createPlan: 'Create a plan', editPlan: 'Edit', editPlanLabel: 'Edit {title}', editPlanTitle: 'Edit plan',
+      eventDialogEditCopy: 'Update the details below to change this existing plan.', savePlanChanges: 'Save changes',
+      privatePlanUpdatedToast: 'Private plan updated.', companionPlanUpdatedToast: 'Companion activity updated.',
+      communityPlanUpdatedToast: 'Community activity updated.', localPlanUpdatedToast: 'Plan updated on this device.',
+      currentCommunityUnavailable: 'Current community (kept as-is)',
+      myScheduleTitle: 'My schedule', discoverActivitiesTitle: 'Discover activities',
       myScheduleEyebrow: 'YOUR SCHEDULE', discoverActivitiesEyebrow: 'OPEN ACTIVITIES', filterByPeriod: 'Filter activities by time',
       upcomingFilterLabel: 'Upcoming', pastFilterLabel: 'Past',
       myScheduleEmptyTitle: 'Your schedule is clear', myScheduleEmptyCopy: 'Plans you create and activities you join will appear here.',
@@ -157,7 +163,12 @@
       metaDescription: 'MeetUGo Alpha — 在信任的社群裡找到計畫，約人一起出發。',
       skipLink: '跳到主要內容', brandHome: 'MeetUGo 首頁', mainNavigation: '主要導覽',
       navPlans: '行程', navCommunities: '社群', navManageCommunities: '管理', navProgress: '開發進度', languageLabel: '語言',
-      createPlan: '建立計畫', myScheduleTitle: '我的行程', discoverActivitiesTitle: '發現活動',
+      createPlan: '建立計畫', editPlan: '編輯', editPlanLabel: '編輯「{title}」', editPlanTitle: '編輯行程',
+      eventDialogEditCopy: '修改下方內容，變更會直接更新這筆既有行程。', savePlanChanges: '儲存變更',
+      privatePlanUpdatedToast: '私人行程已更新。', companionPlanUpdatedToast: '揪伴活動已更新。',
+      communityPlanUpdatedToast: '社群活動已更新。', localPlanUpdatedToast: '本機行程已更新。',
+      currentCommunityUnavailable: '目前社群（保留原設定）',
+      myScheduleTitle: '我的行程', discoverActivitiesTitle: '發現活動',
       myScheduleEyebrow: '我的行程', discoverActivitiesEyebrow: '公開活動', filterByPeriod: '依活動時間篩選',
       upcomingFilterLabel: '即將到來', pastFilterLabel: '過去行程',
       myScheduleEmptyTitle: '目前還沒有你的行程', myScheduleEmptyCopy: '你建立或加入的活動會顯示在這裡。可先探索活動，或新增計畫。',
@@ -297,7 +308,12 @@
       metaDescription: 'MeetUGo Alpha — Tìm kế hoạch trong cộng đồng và rủ mọi người cùng tham gia.',
       skipLink: 'Bỏ qua đến nội dung chính', brandHome: 'Trang chủ MeetUGo', mainNavigation: 'Điều hướng chính',
       navPlans: 'Kế hoạch', navCommunities: 'Cộng đồng', navManageCommunities: 'Quản lý', navProgress: 'Nhật ký phát triển', languageLabel: 'Ngôn ngữ',
-      createPlan: 'Tạo kế hoạch', myScheduleTitle: 'Lịch của tôi', discoverActivitiesTitle: 'Khám phá hoạt động',
+      createPlan: 'Tạo kế hoạch', editPlan: 'Sửa', editPlanLabel: 'Sửa {title}', editPlanTitle: 'Chỉnh sửa kế hoạch',
+      eventDialogEditCopy: 'Cập nhật nội dung bên dưới để thay đổi kế hoạch hiện có này.', savePlanChanges: 'Lưu thay đổi',
+      privatePlanUpdatedToast: 'Đã cập nhật kế hoạch riêng tư.', companionPlanUpdatedToast: 'Đã cập nhật hoạt động tìm bạn đồng hành.',
+      communityPlanUpdatedToast: 'Đã cập nhật hoạt động cộng đồng.', localPlanUpdatedToast: 'Đã cập nhật kế hoạch trên thiết bị này.',
+      currentCommunityUnavailable: 'Cộng đồng hiện tại (giữ nguyên)',
+      myScheduleTitle: 'Lịch của tôi', discoverActivitiesTitle: 'Khám phá hoạt động',
       myScheduleEyebrow: 'LỊCH CỦA TÔI', discoverActivitiesEyebrow: 'HOẠT ĐỘNG CÔNG KHAI', filterByPeriod: 'Lọc hoạt động theo thời gian',
       upcomingFilterLabel: 'Sắp diễn ra', pastFilterLabel: 'Đã qua',
       myScheduleEmptyTitle: 'Lịch của bạn đang trống', myScheduleEmptyCopy: 'Kế hoạch bạn tạo và hoạt động bạn tham gia sẽ xuất hiện ở đây.',
@@ -474,6 +490,7 @@
   let networkTimeZoneLookupPromise = null;
   let networkPlanTimeZone = '';
   let timeZoneSelectionChanged = false;
+  let editingEventId = null;
   let editingCommunityId = null;
   let resetResendBusy = false;
   let showResendConfirmation = false;
@@ -936,6 +953,17 @@
     }));
   }
 
+  function canEditEvent(event) {
+    return Boolean(planEditor?.canEdit(event, {
+      signedIn: isSignedIn(),
+      userId: account.user?.id || '',
+    }));
+  }
+
+  function eventPlanType(event) {
+    return planEditor?.planTypeFor(event) || 'personal';
+  }
+
   // A URL id is only a locator, never an authorization token. The workspace list
   // is already constrained by Supabase RLS; re-check the current role and owner
   // relationship before resolving a deep link to any community details.
@@ -960,6 +988,16 @@
       return state.communities.filter((community) => community.cloud && community.status === 'active' && canManageCommunityRecord(community));
     }
     return state.communities.filter((community) => community.joined);
+  }
+
+  function communitiesForCurrentPlanForm() {
+    const communities = communitiesForPlanCreation();
+    const editingEvent = editingEventId ? state.events.find((event) => event.id === editingEventId) : null;
+    const currentCommunity = editingEvent?.communityId ? getCommunity(editingEvent.communityId) : null;
+    if (currentCommunity && !communities.some((community) => community.id === currentCommunity.id)) {
+      communities.push(currentCommunity);
+    }
+    return communities;
   }
 
   function renderStats() {
@@ -1005,10 +1043,15 @@
     if ([...select.options].some((option) => option.value === selected)) select.value = selected;
 
     const eventCommunity = $('#eventCommunity');
-    const planCommunities = communitiesForPlanCreation();
-    eventCommunity.innerHTML = planCommunities.map((community) =>
-      `<option value="${escapeHTML(community.id)}">${escapeHTML(communityValue(community, 'name'))}</option>`).join('');
-    eventCommunity.disabled = planType !== 'activity' || planCommunities.length === 0;
+    const planCommunities = communitiesForCurrentPlanForm();
+    const editingEvent = editingEventId ? state.events.find((event) => event.id === editingEventId) : null;
+    const communityOptions = planCommunities.map((community) =>
+      `<option value="${escapeHTML(community.id)}">${escapeHTML(communityValue(community, 'name'))}</option>`);
+    if (editingEvent?.communityId && !planCommunities.some((community) => community.id === editingEvent.communityId)) {
+      communityOptions.push(`<option value="${escapeHTML(editingEvent.communityId)}">${escapeHTML(t('currentCommunityUnavailable'))}</option>`);
+    }
+    eventCommunity.innerHTML = communityOptions.join('');
+    eventCommunity.disabled = planType !== 'activity' || (!planCommunities.length && !editingEvent?.communityId);
     $('#openEventDialog').disabled = false;
     $('#openEventDialogSmall').disabled = false;
   }
@@ -1018,16 +1061,19 @@
     const companionRadio = $('#planTypeCompanion');
     const activityRadio = $('#planTypeActivity');
     if (!personalRadio || !companionRadio || !activityRadio) return;
-    const planCommunities = communitiesForPlanCreation();
+    const editingEvent = editingEventId ? state.events.find((event) => event.id === editingEventId) : null;
+    const isEditing = Boolean(editingEventId);
+    const planCommunities = communitiesForCurrentPlanForm();
     const canCreateActivity = planCommunities.length > 0;
     const signedIn = isSignedIn();
-    personalRadio.disabled = !signedIn;
-    companionRadio.disabled = !signedIn;
-    activityRadio.disabled = !canCreateActivity;
-    $('#companionActivityOption').classList.toggle('is-disabled', !signedIn);
-    $('#communityActivityOption').classList.toggle('is-disabled', !canCreateActivity);
-    if (planType === 'activity' && !canCreateActivity) planType = signedIn ? 'companion' : 'personal';
-    if (planType === 'companion' && !signedIn) planType = 'personal';
+    personalRadio.disabled = isEditing || !signedIn;
+    companionRadio.disabled = isEditing || !signedIn;
+    activityRadio.disabled = isEditing || !canCreateActivity;
+    $('#planTypePersonal').closest('.plan-type-card').classList.toggle('is-disabled', isEditing || !signedIn);
+    $('#companionActivityOption').classList.toggle('is-disabled', isEditing || !signedIn);
+    $('#communityActivityOption').classList.toggle('is-disabled', isEditing || !canCreateActivity);
+    if (!isEditing && planType === 'activity' && !canCreateActivity) planType = signedIn ? 'companion' : 'personal';
+    if (!isEditing && planType === 'companion' && !signedIn) planType = 'personal';
     personalRadio.checked = planType === 'personal';
     companionRadio.checked = planType === 'companion';
     activityRadio.checked = planType === 'activity';
@@ -1037,8 +1083,11 @@
     $('#eventCommunityField').hidden = planType !== 'activity';
     $('#eventSchedulingFields').classList.toggle('is-single', planType !== 'activity');
     $('#eventCommunity').required = planType === 'activity';
-    $('#eventCommunity').disabled = planType !== 'activity' || !canCreateActivity;
-    $('#companionVisibilityField').hidden = !['personal', 'companion'].includes(planType);
+    $('#eventCommunity').disabled = planType !== 'activity'
+      || (!canCreateActivity && !(isEditing && editingEvent?.communityId));
+    const canEditCompanionVisibility = !isEditing || !editingEvent?.cloud || Boolean(editingEvent?.intent);
+    $('#companionVisibilityField').hidden = !['personal', 'companion'].includes(planType)
+      || (planType === 'companion' && !canEditCompanionVisibility);
     $('#privateLinkPrivacyNote').hidden = planType !== 'personal';
     const submitKey = planType === 'personal'
       ? 'personalPlanSaveButton'
@@ -1046,16 +1095,18 @@
     const footnoteKey = planType === 'personal'
       ? 'eventFormPrivateFootnote'
       : planType === 'companion' ? 'eventFormCompanionFootnote' : 'eventFormActivityFootnote';
-    $('#eventSubmitLabel').textContent = t(submitKey);
+    $('#eventDialogTitle').textContent = t(isEditing ? 'editPlanTitle' : 'eventDialogTitle');
+    $('#eventDialogCopy').textContent = t(isEditing ? 'eventDialogEditCopy' : 'eventDialogCopy');
+    $('#eventSubmitLabel').textContent = t(isEditing ? 'savePlanChanges' : submitKey);
     $('#eventFormFootnote').textContent = t(footnoteKey);
     $('#companionVisibilityHint').textContent = t('companionVisibilityHint');
 
     let statusKey = '';
     let showOrganizerRequest = false;
     let showCreateCommunity = false;
-    if (account.user && !signedIn) {
+    if (!isEditing && account.user && !signedIn) {
       statusKey = 'accountServiceUnavailable';
-    } else if (signedIn && !canCreateActivity) {
+    } else if (!isEditing && signedIn && !canCreateActivity) {
       if (account.profile.role === 'member') {
         const hasPendingRequest = account.organizerRequests.some((request) => request.status === 'pending');
         statusKey = hasPendingRequest ? 'requestOrganizerPending' : 'activityNeedsOrganizer';
@@ -1116,12 +1167,15 @@
     const dateMeta = date
       ? `<span><span aria-hidden="true">◷</span>${escapeHTML(date.full)} · ${escapeHTML(date.time)}</span><span class="event-time-zone" aria-label="${escapeHTML(t('timeZoneLabel'))}: ${escapeHTML(zoneLabel)}">${escapeHTML(zoneLabel)}</span>`
       : `<span><span aria-hidden="true">◷</span>${escapeHTML(t('dateTbd'))}</span><span class="event-time-zone" aria-label="${escapeHTML(t('timeZoneLabel'))}: ${escapeHTML(displayedTimeZone)}">${escapeHTML(t('timeZoneLabel'))}: ${escapeHTML(displayedTimeZone)}</span>`;
+    const editButton = canEditEvent(event)
+      ? `<button class="edit-event" type="button" data-edit-event="${escapeHTML(event.id)}" aria-label="${escapeHTML(t('editPlanLabel', { title }))}">${escapeHTML(t('editPlan'))}</button>`
+      : '';
     const removeButton = event.localCreated || event.canManage || isPrivatePlan
       ? `<button class="delete-event" type="button" data-delete-event="${escapeHTML(event.id)}" aria-label="${escapeHTML(t('deleteEventLabel', { title }))}">${escapeHTML(t('deleteEvent'))}</button>`
       : '';
     const eventActions = event.sample ? '' : isPrivatePlan
-      ? `<div class="event-private-actions">${removeButton}</div>`
-      : `<div class="intent-actions"><button class="intent-button ${intent === 'going' ? 'is-on' : ''}" type="button" data-intent="going" data-event-id="${escapeHTML(event.id)}" aria-pressed="${intent === 'going'}">${escapeHTML(intentGoing)}</button><button class="intent-button is-together ${intent === 'together' ? 'is-on' : ''}" type="button" data-intent="together" data-event-id="${escapeHTML(event.id)}" aria-pressed="${intent === 'together'}">${escapeHTML(intentTogether)}</button>${removeButton}</div>`;
+      ? `<div class="event-private-actions">${editButton}${removeButton}</div>`
+      : `<div class="intent-actions"><button class="intent-button ${intent === 'going' ? 'is-on' : ''}" type="button" data-intent="going" data-event-id="${escapeHTML(event.id)}" aria-pressed="${intent === 'going'}">${escapeHTML(intentGoing)}</button><button class="intent-button is-together ${intent === 'together' ? 'is-on' : ''}" type="button" data-intent="together" data-event-id="${escapeHTML(event.id)}" aria-pressed="${intent === 'together'}">${escapeHTML(intentTogether)}</button>${editButton}${removeButton}</div>`;
     const bottomNote = event.sample
       ? `<span class="intent-note sample-readonly-note">${escapeHTML(t('sampleReadOnly'))}</span>`
       : isPrivatePlan
@@ -1237,6 +1291,7 @@
     list.innerHTML = events.map(eventCard).join('');
     $$('[data-intent]', list).forEach((button) => button.addEventListener('click', () => setIntent(button.dataset.eventId, button.dataset.intent)));
     $$('[data-event-visibility]', list).forEach((input) => input.addEventListener('change', () => setCompanionVisibility(input.dataset.eventVisibility, input.checked)));
+    $$('[data-edit-event]', list).forEach((button) => button.addEventListener('click', () => openEventEditDialog(button.dataset.editEvent)));
     $$('[data-delete-event]', list).forEach((button) => button.addEventListener('click', () => deleteEvent(button.dataset.deleteEvent)));
   }
 
@@ -1354,11 +1409,16 @@
           ? `${date.full} · ${date.time} · ${date.timeZoneLabel}`
           : `${t('dateTbd')} · ${t('timeZoneLabel')}: ${activityTimeZone}`;
         const location = eventValue(activity, 'location') || t('locationTbd');
+        const activityTitle = eventValue(activity, 'title');
+        const editButton = canEditEvent(activity)
+          ? `<button class="edit-event" type="button" data-edit-event="${escapeHTML(activity.id)}" aria-label="${escapeHTML(t('editPlanLabel', { title: activityTitle }))}">${escapeHTML(t('editPlan'))}</button>`
+          : '';
         return `<article class="managed-community-activity-card">
-          <div class="managed-community-activity-copy"><h3>${escapeHTML(eventValue(activity, 'title'))}</h3><p class="managed-community-activity-meta">${escapeHTML(when)} · ${escapeHTML(location)}</p>${activity.description ? `<p class="managed-community-activity-description">${escapeHTML(eventValue(activity, 'description'))}</p>` : ''}</div>
-          <button class="delete-event" type="button" data-delete-managed-event="${escapeHTML(activity.id)}" aria-label="${escapeHTML(t('deleteEventLabel', { title: eventValue(activity, 'title') }))}">${escapeHTML(t('deleteEvent'))}</button>
+          <div class="managed-community-activity-copy"><h3>${escapeHTML(activityTitle)}</h3><p class="managed-community-activity-meta">${escapeHTML(when)} · ${escapeHTML(location)}</p>${activity.description ? `<p class="managed-community-activity-description">${escapeHTML(eventValue(activity, 'description'))}</p>` : ''}</div>
+          <div class="managed-community-activity-actions">${editButton}<button class="delete-event" type="button" data-delete-managed-event="${escapeHTML(activity.id)}" aria-label="${escapeHTML(t('deleteEventLabel', { title: activityTitle }))}">${escapeHTML(t('deleteEvent'))}</button></div>
         </article>`;
       }).join('');
+      $$('[data-edit-event]', activityList).forEach((button) => button.addEventListener('click', () => openEventEditDialog(button.dataset.editEvent)));
       $$('[data-delete-managed-event]', activityList).forEach((button) => button.addEventListener('click', () => deleteEvent(button.dataset.deleteManagedEvent)));
     }
   }
@@ -2534,13 +2594,49 @@
       return;
     }
     const dialog = $('#eventDialog');
+    editingEventId = null;
+    $('#eventForm').reset();
+    Object.keys(autoPrefilled).forEach((key) => { delete autoPrefilled[key]; });
+    setLinkImportStatus();
+    $('#readEventLink').disabled = true;
     // Keep general plan creation private; a community card can preselect an approved community activity.
     planType = initialCommunityId ? 'activity' : 'personal';
     $('#planCompanionVisibility').checked = true;
+    renderCommunityFilters();
     syncPlanTypeUI();
     if (initialCommunityId) $('#eventCommunity').value = initialCommunityId;
     dialog.showModal();
     void syncPlanTimeZoneFromNetwork();
+    $('#eventTitle').focus();
+  }
+
+  function openEventEditDialog(eventId) {
+    const plan = state.events.find((event) => event.id === eventId);
+    if (!canEditEvent(plan)) {
+      showToast(t('authPermissionError'));
+      return;
+    }
+    editingEventId = plan.id;
+    planType = eventPlanType(plan);
+    $('#eventForm').reset();
+    Object.keys(autoPrefilled).forEach((key) => { delete autoPrefilled[key]; });
+    setLinkImportStatus();
+    renderCommunityFilters();
+    syncPlanTypeUI();
+
+    const timeZone = timeZones.resolveTimeZone(plan.timeZone || timeZones.deviceTimeZone());
+    $('#eventTitle').value = eventValue(plan, 'title');
+    $('#eventLinkUrl').value = safeEventUrl(plan.sourceUrl)?.href || '';
+    $('#eventStart').value = plan.startsAt ? toLocalInput(plan.startsAt, timeZone) : '';
+    $('#eventLocation').value = eventValue(plan, 'location');
+    $('#eventDescription').value = eventValue(plan, 'description');
+    $('#eventCommunity').value = plan.communityId || '';
+    selectTimeZone(timeZone);
+    $('#planCompanionVisibility').checked = plan.companionVisible !== false;
+    timeZoneSelectionChanged = false;
+    $('#eventTimeZoneStatus').textContent = '';
+    $('#readEventLink').disabled = !$('#eventLinkUrl').value.trim();
+    $('#eventDialog').showModal();
     $('#eventTitle').focus();
   }
 
@@ -2571,6 +2667,19 @@
 
   function getSelectedTimeZone() {
     return timeZones.resolveTimeZone($('#eventTimeZone')?.value || timeZones.deviceTimeZone());
+  }
+
+  function selectTimeZone(zone) {
+    const select = $('#eventTimeZone');
+    const timeZone = timeZones.resolveTimeZone(zone);
+    if (!select) return;
+    if (![...select.options].some((option) => option.value === timeZone)) {
+      const option = document.createElement('option');
+      option.value = timeZone;
+      option.textContent = timeZone;
+      select.append(option);
+    }
+    select.value = timeZone;
   }
 
   function setTimeZoneFormDefault(zone, applyToCurrentSelection = true) {
@@ -2605,7 +2714,7 @@
       }
       networkPlanTimeZone = zone;
       const hasEnteredDate = Boolean($('#eventStart')?.value.trim());
-      const applyToCurrentSelection = !timeZoneSelectionChanged && !hasEnteredDate;
+      const applyToCurrentSelection = !editingEventId && !timeZoneSelectionChanged && !hasEnteredDate;
       setTimeZoneFormDefault(zone, applyToCurrentSelection);
       if (status) {
         status.textContent = t(applyToCurrentSelection ? 'networkTimeZoneApplied' : 'networkTimeZonePreserved', { zone });
@@ -2729,6 +2838,12 @@
       else if (networkPlanTimeZone) status.textContent = t('networkTimeZoneApplied', { zone: networkPlanTimeZone });
       else status.textContent = t('networkTimeZoneFallback', { zone: timeZones.deviceTimeZone() });
     });
+    $('#eventDialog').addEventListener('close', () => {
+      if (!editingEventId) return;
+      editingEventId = null;
+      planType = 'personal';
+      syncPlanTypeUI();
+    });
     $('#planTypePersonal').addEventListener('change', (event) => {
       if (event.currentTarget.checked) {
         planType = 'personal';
@@ -2778,7 +2893,14 @@
     $('#eventForm').addEventListener('submit', async (event) => {
       event.preventDefault();
       const submittedForm = event.currentTarget;
-      if (!isSignedIn()) {
+      const editingEvent = editingEventId ? state.events.find((item) => item.id === editingEventId) : null;
+      const isEditing = Boolean(editingEventId);
+      const isLocalEdit = Boolean(editingEvent?.localCreated && !editingEvent.cloud);
+      if (isEditing && (!editingEvent || !canEditEvent(editingEvent))) {
+        showToast(t('authPermissionError'));
+        return;
+      }
+      if (!isEditing && !isSignedIn()) {
         if (account.user) showToast(t('accountServiceUnavailable'));
         else {
           $('#eventDialog').close();
@@ -2787,7 +2909,7 @@
         return;
       }
       const form = new FormData(submittedForm);
-      const selectedType = String(form.get('planType') || planType);
+      const selectedType = isEditing ? eventPlanType(editingEvent) : String(form.get('planType') || planType);
       if (!['personal', 'companion', 'activity'].includes(selectedType)) return;
       const sourceUrlText = String(form.get('sourceUrl') || '').trim();
       const sourceUrl = sourceUrlText ? safeEventUrl(sourceUrlText) : null;
@@ -2800,13 +2922,21 @@
       const selectedTimeZone = timeZones.resolveTimeZone(String(form.get('timeZone') || ''));
       let startsAt = '';
       if (startsAtText) {
-        startsAt = timeZones.localDateTimeToIso(startsAtText, selectedTimeZone) || '';
+        const originalTimeZone = editingEvent
+          ? timeZones.resolveTimeZone(editingEvent.timeZone || timeZones.deviceTimeZone())
+          : '';
+        const unchangedExistingTime = Boolean(editingEvent?.startsAt
+          && selectedTimeZone === originalTimeZone
+          && startsAtText === toLocalInput(editingEvent.startsAt, originalTimeZone));
+        startsAt = unchangedExistingTime
+          ? editingEvent.startsAt
+          : timeZones.localDateTimeToIso(startsAtText, selectedTimeZone) || '';
         if (!startsAt) {
           showToast(t('invalidTimeInZone'));
           $('#eventStart').focus();
           return;
         }
-        if (Date.parse(startsAt) < Date.now()) {
+        if (!isEditing && Date.parse(startsAt) < Date.now()) {
           showToast(t('futureDateToast'));
           return;
         }
@@ -2818,40 +2948,61 @@
         location: String(form.get('location') || '').trim(),
         description: String(form.get('description') || '').trim(),
         sourceUrl: sourceUrl?.href || '',
-        companionVisible: form.get('companionVisible') === 'on',
       };
-      if (selectedType === 'personal') {
-        try {
+      const visibilityField = $('#companionVisibilityField');
+      const hasCompanionVisibility = !visibilityField.hidden;
+      if (hasCompanionVisibility) plan.companionVisible = form.get('companionVisible') === 'on';
+
+      const communityId = String(form.get('communityId') || editingEvent?.communityId || '');
+      const selectedCommunity = selectedType === 'activity' ? getCommunity(communityId) : null;
+      if (selectedType === 'activity' && !isLocalEdit
+        && (!selectedCommunity || selectedCommunity.status !== 'active' || !canManageCommunityRecord(selectedCommunity))) {
+        showToast(t('organizerRequired'));
+        return;
+      }
+
+      try {
+        if (isEditing) {
+          if (isLocalEdit) {
+            Object.assign(editingEvent, plan);
+            if (selectedType === 'activity' && communityId) editingEvent.communityId = communityId;
+            if (hasCompanionVisibility) editingEvent.companionVisible = plan.companionVisible;
+            if (!saveState()) return;
+          } else if (selectedType === 'personal') {
+            await backend.updatePersonalPlan(editingEvent.id, plan);
+            await refreshAccountWorkspace(await backend.getSession());
+          } else if (selectedType === 'companion') {
+            await backend.updateCompanionPlan(editingEvent.id, plan);
+            if (hasCompanionVisibility && plan.companionVisible !== (editingEvent.companionVisible !== false)) {
+              await backend.setCompanionRsvpVisibility(editingEvent.id, account.user.id, plan.companionVisible);
+            }
+            await refreshAccountWorkspace(await backend.getSession());
+          } else {
+            const updates = { ...plan };
+            if (communityId !== editingEvent.communityId) updates.communityId = communityId;
+            await backend.updatePlan(editingEvent.id, updates);
+            await refreshAccountWorkspace(await backend.getSession());
+          }
+        } else if (selectedType === 'personal') {
           await backend.createPersonalPlan(plan, account.user.id);
           await refreshAccountWorkspace(await backend.getSession());
-        } catch (error) {
-          showToast(t(accountErrorKey(error)));
-          return;
-        }
-      } else if (selectedType === 'companion') {
-        try {
+        } else if (selectedType === 'companion') {
           await backend.createCompanionPlan(plan, account.user.id);
           await refreshAccountWorkspace(await backend.getSession());
-        } catch (error) {
-          showToast(t(accountErrorKey(error)));
-          return;
-        }
-      } else {
-        const communityId = String(form.get('communityId') || '');
-        const selectedCommunity = getCommunity(communityId);
-        if (!selectedCommunity || selectedCommunity.status !== 'active' || !canManageCommunityRecord(selectedCommunity)) {
-          showToast(t('organizerRequired'));
-          return;
-        }
-        try {
+        } else {
           await backend.createPlan({ ...plan, communityId }, account.user.id);
           await refreshAccountWorkspace(await backend.getSession());
-        } catch (error) {
-          showToast(t(accountErrorKey(error)));
-          return;
         }
+      } catch (error) {
+        showToast(t(accountErrorKey(error)));
+        return;
       }
+
       showMySchedule();
+      if (isEditing) {
+        const updatedEvent = state.events.find((item) => item.id === editingEvent.id);
+        if (updatedEvent?.startsAt) activePeriod = Date.parse(updatedEvent.startsAt) < Date.now() ? 'past' : 'upcoming';
+      }
       submittedForm.reset();
       planType = 'personal';
       Object.keys(autoPrefilled).forEach((key) => { delete autoPrefilled[key]; });
@@ -2859,9 +3010,16 @@
       $('#readEventLink').disabled = true;
       $('#eventDialog').close();
       render();
-      showToast(t(selectedType === 'personal'
-        ? 'privatePlanCreatedToast'
-        : selectedType === 'companion' ? 'companionPlanCreatedToast' : 'cloudPlanCreated'));
+      if (isEditing) {
+        const updatedKey = isLocalEdit ? 'localPlanUpdatedToast'
+          : selectedType === 'personal' ? 'privatePlanUpdatedToast'
+            : selectedType === 'companion' ? 'companionPlanUpdatedToast' : 'communityPlanUpdatedToast';
+        showToast(t(updatedKey));
+      } else {
+        showToast(t(selectedType === 'personal'
+          ? 'privatePlanCreatedToast'
+          : selectedType === 'companion' ? 'companionPlanCreatedToast' : 'cloudPlanCreated'));
+      }
     });
 
     $('#communityForm').addEventListener('submit', async (event) => {

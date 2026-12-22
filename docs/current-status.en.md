@@ -15,9 +15,10 @@ MeetUGo Alpha 0.2 now has a runnable community-plan flow, Supabase accounts and 
 - **Community management:** organizers and administrators have a separate manager workspace for multiple communities, with an individual detail URL and activity list per community. Personal plans and community discovery are kept separate from management.
 - **Accounts and review:** Supabase Auth/Postgres/RLS; members can request organizer access, admins review requests and community submissions, and new communities remain pending until approved. Pending communities are not public or joinable and cannot host activities. Changes to approved public details return to review.
 - **URL authorization:** `?view=manage&community=<id>` is a locator, never a credential. Guests and members cannot enter the manager. Organizers can manage only communities they created or are explicitly assigned to; admins can manage communities in the project. Unauthorized IDs fail closed without revealing whether another user's community exists. Database RLS is authoritative.
-- **Latest applied migration:** Supabase project `meetugo-alpha` has plan time-zone migration `20261222033501` applied at `supabase/migrations/20261222033501_plan_time_zones.sql`. It adds the zone column to `plans`, `personal_plans`, and `companion_plans`, and includes the companion-detail RPC zone field. Anonymous SELECT and signed-in INSERT grants have been verified.
-- **Deployment:** Vercel production now includes the plan time-zone feature introduced in commit `38fdaf0` (READY / PROMOTED). Production aliases, including `https://meetugo.vercel.app`, point to the current production deployment. `.vercel.app` remains behind SSO, so access is limited to authorized users; this is not a public launch.
-- **Checks run:** JavaScript syntax checks, 17 Node tests, and parsing the time-zone migration (16 statements). The live Supabase columns, IANA validator, grants, and companion-RPC return shape were checked; browser E2E remains unverified.
+- **Latest applied migration:** Supabase project `meetugo-alpha` has applied `20261222063502_plan_edit_community_assignment.sql` after the plan time-zone migration `20261222033501_plan_time_zones.sql`. The new migration adds only the `authenticated` column-level UPDATE grant for `plans.community_id`; live checks confirm `authenticated` can update it, `anon` cannot, and the existing `plans_update_by_community_manager` RLS policy remains in force.
+- **Plan editing (active branch, not deployed):** The current branch adds in-place editing for owner-managed personal plans, companion activities, community activities, and local-created plans. The editor pre-fills the saved data, including source link, community, date/time, and IANA zone; it keeps existing plan-zone display behavior and does not create a duplicate. The grant migration is applied; the application feature has not yet been deployed.
+- **Deployment:** Vercel production still includes only the plan time-zone feature introduced in commit `38fdaf0` (READY / PROMOTED). Production aliases, including `https://meetugo.vercel.app`, point to that deployment. `.vercel.app` remains behind SSO, so access is limited to authorized users; this is not a public launch.
+- **Checks run:** Current branch JavaScript syntax checks and all 22 Node tests pass; `git diff --check` passes. The new migration SQL parses, and its live grant plus existing RLS policy were verified. Browser E2E remains unverified.
 
 ## Not done / current limits
 
@@ -58,7 +59,8 @@ Security requirements if explored:
 - `app/index.html`, `app/app.js` — Alpha UI, plan/community flows, and routes.
 - `app/time-zones.js` — device-zone detection, wall-time/instant conversion, DST handling, and formatting.
 - `app/community-access.js` — client-side manager-route role checks; database RLS remains the final boundary.
-- `app/backend.js` — Supabase workspace reads/writes.
-- `supabase/migrations/` — versioned schema and policies; latest plan-time-zone migration is `20261222033501_plan_time_zones.sql`.
+- `app/plan-editor.js` — plan type and edit-eligibility helpers; frontend checks supplement, not replace, RLS.
+- `app/backend.js` — Supabase workspace reads/writes, including plan updates.
+- `supabase/migrations/` — versioned schema and policies; latest applied is `20261222063502_plan_edit_community_assignment.sql`.
 - `app/progress.html`, `app/progress.js` — Alpha build log and validation status.
 - `tests/` — Node tests; run `node --test tests/*.test.js`.

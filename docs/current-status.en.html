@@ -33,9 +33,10 @@
 <li><strong>Community management:</strong> organizers and administrators have a separate manager workspace for multiple communities, with an individual detail URL and activity list per community. Personal plans and community discovery are kept separate from management.</li>
 <li><strong>Accounts and review:</strong> Supabase Auth/Postgres/RLS; members can request organizer access, admins review requests and community submissions, and new communities remain pending until approved. Pending communities are not public or joinable and cannot host activities. Changes to approved public details return to review.</li>
 <li><strong>URL authorization:</strong> <code>?view=manage&amp;community=&lt;id&gt;</code> is a locator, never a credential. Guests and members cannot enter the manager. Organizers can manage only communities they created or are explicitly assigned to; admins can manage communities in the project. Unauthorized IDs fail closed without revealing whether another user's community exists. Database RLS is authoritative.</li>
-<li><strong>Latest applied migration:</strong> Supabase project <code>meetugo-alpha</code> has plan time-zone migration <code>20261222033501</code> applied at <code>supabase/migrations/20261222033501_plan_time_zones.sql</code>. It adds the zone column to <code>plans</code>, <code>personal_plans</code>, and <code>companion_plans</code>, and includes the companion-detail RPC zone field. Anonymous SELECT and signed-in INSERT grants have been verified.</li>
-<li><strong>Deployment:</strong> Vercel production now includes the plan time-zone feature introduced in commit <code>38fdaf0</code> (READY / PROMOTED). Production aliases, including <code>https://meetugo.vercel.app</code>, point to the current production deployment. <code>.vercel.app</code> remains behind SSO, so access is limited to authorized users; this is not a public launch.</li>
-<li><strong>Checks run:</strong> JavaScript syntax checks, 17 Node tests, and parsing the time-zone migration (16 statements). The live Supabase columns, IANA validator, grants, and companion-RPC return shape were checked; browser E2E remains unverified.</li>
+<li><strong>Latest applied migration:</strong> Supabase project <code>meetugo-alpha</code> has applied <code>20261222063502_plan_edit_community_assignment.sql</code> after the plan time-zone migration <code>20261222033501_plan_time_zones.sql</code>. The new migration adds only the <code>authenticated</code> column-level UPDATE grant for <code>plans.community_id</code>; live checks confirm <code>authenticated</code> can update it, <code>anon</code> cannot, and the existing <code>plans_update_by_community_manager</code> RLS policy remains in force.</li>
+<li><strong>Plan editing (active branch, not deployed):</strong> The current branch adds in-place editing for owner-managed personal plans, companion activities, community activities, and local-created plans. The editor pre-fills the saved data, including source link, community, date/time, and IANA zone; it keeps existing plan-zone display behavior and does not create a duplicate. The grant migration is applied; the application feature has not yet been deployed.</li>
+<li><strong>Deployment:</strong> Vercel production still includes only the plan time-zone feature introduced in commit <code>38fdaf0</code> (READY / PROMOTED). Production aliases, including <code>https://meetugo.vercel.app</code>, point to that deployment. <code>.vercel.app</code> remains behind SSO, so access is limited to authorized users; this is not a public launch.</li>
+<li><strong>Checks run:</strong> Current branch JavaScript syntax checks and all 22 Node tests pass; <code>git diff --check</code> passes. The new migration SQL parses, and its live grant plus existing RLS policy were verified. Browser E2E remains unverified.</li>
 </ul>
 <h2 id="not-done-current-limits">Not done / current limits</h2>
 <ul>
@@ -74,8 +75,9 @@
 <li><code>app/index.html</code>, <code>app/app.js</code> — Alpha UI, plan/community flows, and routes.</li>
 <li><code>app/time-zones.js</code> — device-zone detection, wall-time/instant conversion, DST handling, and formatting.</li>
 <li><code>app/community-access.js</code> — client-side manager-route role checks; database RLS remains the final boundary.</li>
-<li><code>app/backend.js</code> — Supabase workspace reads/writes.</li>
-<li><code>supabase/migrations/</code> — versioned schema and policies; latest plan-time-zone migration is <code>20261222033501_plan_time_zones.sql</code>.</li>
+<li><code>app/plan-editor.js</code> — plan type and edit-eligibility helpers; frontend checks supplement, not replace, RLS.</li>
+<li><code>app/backend.js</code> — Supabase workspace reads/writes, including plan updates.</li>
+<li><code>supabase/migrations/</code> — versioned schema and policies; latest applied is <code>20261222063502_plan_edit_community_assignment.sql</code>.</li>
 <li><code>app/progress.html</code>, <code>app/progress.js</code> — Alpha build log and validation status.</li>
 <li><code>tests/</code> — Node tests; run <code>node --test tests/*.test.js</code>.</li>
 </ul></article>
