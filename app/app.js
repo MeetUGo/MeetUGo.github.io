@@ -21,7 +21,7 @@
       metaDescription: 'MeetUGo Alpha — Find a plan in your community and make it easier to go together.',
       skipLink: 'Skip to main content', brandHome: 'MeetUGo home', mainNavigation: 'Main navigation',
       navPlans: 'Plans', navCommunities: 'Communities', navFriends: 'Friends', navManageCommunities: 'Manage', navToolStore: 'Tools', navProgress: 'Build log', languageLabel: 'Language',
-      eventVotingAction: 'Vote',
+      eventVotingAction: 'Vote', eventCheckinAction: 'Check in',
       createPlan: 'Create a plan', editPlan: 'Edit', editPlanLabel: 'Edit {title}', editPlanTitle: 'Edit plan',
       eventDialogEditCopy: 'Update the details below to change this existing plan.', savePlanChanges: 'Save changes',
       privatePlanUpdatedToast: 'Private plan updated.', companionPlanUpdatedToast: 'Companion activity updated.',
@@ -193,7 +193,7 @@
       metaDescription: 'MeetUGo Alpha — 在信任的社群裡找到計畫，約人一起出發。',
       skipLink: '跳到主要內容', brandHome: 'MeetUGo 首頁', mainNavigation: '主要導覽',
       navPlans: '行程', navCommunities: '社群', navFriends: '好友', navManageCommunities: '管理', navToolStore: '工具市集', navProgress: '開發進度', languageLabel: '語言',
-      eventVotingAction: '投票',
+      eventVotingAction: '投票', eventCheckinAction: '簽到',
       createPlan: '建立計畫', editPlan: '編輯', editPlanLabel: '編輯「{title}」', editPlanTitle: '編輯行程',
       eventDialogEditCopy: '修改下方內容，變更會直接更新這筆既有行程。', savePlanChanges: '儲存變更',
       privatePlanUpdatedToast: '私人行程已更新。', companionPlanUpdatedToast: '揪伴活動已更新。',
@@ -364,7 +364,7 @@
       metaDescription: 'MeetUGo Alpha — Tìm kế hoạch trong cộng đồng và rủ mọi người cùng tham gia.',
       skipLink: 'Bỏ qua đến nội dung chính', brandHome: 'Trang chủ MeetUGo', mainNavigation: 'Điều hướng chính',
       navPlans: 'Kế hoạch', navCommunities: 'Cộng đồng', navFriends: 'Bạn bè', navManageCommunities: 'Quản lý', navToolStore: 'Công cụ', navProgress: 'Nhật ký phát triển', languageLabel: 'Ngôn ngữ',
-      eventVotingAction: 'Bình chọn',
+      eventVotingAction: 'Bình chọn', eventCheckinAction: 'Điểm danh',
       createPlan: 'Tạo kế hoạch', editPlan: 'Sửa', editPlanLabel: 'Sửa {title}', editPlanTitle: 'Chỉnh sửa kế hoạch',
       eventDialogEditCopy: 'Cập nhật nội dung bên dưới để thay đổi kế hoạch hiện có này.', savePlanChanges: 'Lưu thay đổi',
       privatePlanUpdatedToast: 'Đã cập nhật kế hoạch riêng tư.', companionPlanUpdatedToast: 'Đã cập nhật hoạt động tìm bạn đồng hành.',
@@ -1355,7 +1355,7 @@
     const canOpenVoting = isSignedIn() && event.cloud && !isPrivatePlan && !isFriendsPlan && !event.companionActivity
       && Boolean(community?.joined || community?.canManage);
     const votingLink = canOpenVoting
-      ? `<div class="event-source-row"><button class="share-event-button" type="button" data-open-polls="${escapeHTML(event.id)}">${escapeHTML(t('eventVotingAction'))}</button></div>`
+      ? `<div class="event-source-row"><button class="share-event-button" type="button" data-open-polls="${escapeHTML(event.id)}">${escapeHTML(t('eventVotingAction'))}</button>${community?.canManage ? `<button class="share-event-button" type="button" data-open-checkin="${escapeHTML(event.id)}">${escapeHTML(t('eventCheckinAction'))}</button>` : ''}</div>`
       : '';
     const latitude = event.latitude === null || event.latitude === undefined || String(event.latitude).trim() === '' ? Number.NaN : Number(event.latitude);
     const longitude = event.longitude === null || event.longitude === undefined || String(event.longitude).trim() === '' ? Number.NaN : Number(event.longitude);
@@ -1550,6 +1550,7 @@
     list.innerHTML = events.map(eventCard).join('');
     $$('[data-share-plan]', list).forEach((button) => button.addEventListener('click', () => copyPublicPlanLink(button)));
     $$('[data-open-polls]', list).forEach((button) => button.addEventListener('click', () => openToolStore(button.dataset.openPolls)));
+    $$('[data-open-checkin]', list).forEach((button) => button.addEventListener('click', () => openToolStore(button.dataset.openCheckin)));
     $$('[data-friend-plan-response]', list).forEach((button) => button.addEventListener('click', () => respondToFriendPlan(button.dataset.eventId, button.dataset.friendPlanResponse)));
     $$('[data-intent]', list).forEach((button) => button.addEventListener('click', () => setIntent(button.dataset.eventId, button.dataset.intent)));
     $$('[data-event-visibility]', list).forEach((input) => input.addEventListener('change', () => setCompanionVisibility(input.dataset.eventVisibility, input.checked)));
@@ -1674,13 +1675,14 @@
         const editButton = canEditEvent(activity)
           ? `<button class="edit-event" type="button" data-edit-event="${escapeHTML(activity.id)}" aria-label="${escapeHTML(t('editPlanLabel', { title: activityTitle }))}">${escapeHTML(t('editPlan'))}</button>`
           : '';
-        const pollButton = `<button class="share-event-button" type="button" data-open-polls="${escapeHTML(activity.id)}">${escapeHTML(t('eventVotingAction'))}</button>`;
+        const activityToolButtons = `<button class="share-event-button" type="button" data-open-polls="${escapeHTML(activity.id)}">${escapeHTML(t('eventVotingAction'))}</button><button class="share-event-button" type="button" data-open-checkin="${escapeHTML(activity.id)}">${escapeHTML(t('eventCheckinAction'))}</button>`;
         return `<article class="managed-community-activity-card">
           <div class="managed-community-activity-copy"><h3>${escapeHTML(activityTitle)}</h3><p class="managed-community-activity-meta">${escapeHTML(when)} · ${escapeHTML(location)}</p>${activity.description ? `<p class="managed-community-activity-description">${escapeHTML(eventValue(activity, 'description'))}</p>` : ''}</div>
-          <div class="managed-community-activity-actions">${pollButton}${editButton}<button class="delete-event" type="button" data-delete-managed-event="${escapeHTML(activity.id)}" aria-label="${escapeHTML(t('deleteEventLabel', { title: activityTitle }))}">${escapeHTML(t('deleteEvent'))}</button></div>
+          <div class="managed-community-activity-actions">${activityToolButtons}${editButton}<button class="delete-event" type="button" data-delete-managed-event="${escapeHTML(activity.id)}" aria-label="${escapeHTML(t('deleteEventLabel', { title: activityTitle }))}">${escapeHTML(t('deleteEvent'))}</button></div>
         </article>`;
       }).join('');
       $$('[data-open-polls]', activityList).forEach((button) => button.addEventListener('click', () => openToolStore(button.dataset.openPolls)));
+      $$('[data-open-checkin]', activityList).forEach((button) => button.addEventListener('click', () => openToolStore(button.dataset.openCheckin)));
       $$('[data-edit-event]', activityList).forEach((button) => button.addEventListener('click', () => openEventEditDialog(button.dataset.editEvent)));
       $$('[data-delete-managed-event]', activityList).forEach((button) => button.addEventListener('click', () => deleteEvent(button.dataset.deleteManagedEvent)));
     }
@@ -2658,6 +2660,7 @@
     }
     if (name === 'tools' && selectedToolActivityId) url.searchParams.set('activity', selectedToolActivityId);
     else url.searchParams.delete('activity');
+    url.searchParams.delete('checkin_token');
     const nextUrl = `${url.pathname}${url.search}${url.hash}`;
     const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
     if (nextUrl === currentUrl && !replaceHistory) return;
@@ -2695,6 +2698,8 @@
     if (name === 'tools') {
       toolStoreController?.render();
       void toolStoreController?.load({ force: true });
+    } else {
+      toolStoreController?.stopScanner?.();
     }
     syncSchedulePresentation();
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2721,7 +2726,8 @@
       return;
     }
     if (activityId) {
-      const event = state.events.find((item) => String(item.id) === String(activityId));
+      const requestedActivityId = String(activityId);
+      const event = state.events.find((item) => String(item.id) === requestedActivityId);
       const community = event ? getCommunity(event.communityId) : null;
       if (!event?.cloud || event.personal || event.friendPlan || event.companionActivity
         || !(community?.joined || community?.canManage)) {
@@ -2729,7 +2735,7 @@
         showToast(t('communityManagerNotFound'));
         return;
       }
-      selectedToolActivityId = String(activityId);
+      selectedToolActivityId = requestedActivityId;
     }
     switchView('tools', options);
     return true;
@@ -2816,6 +2822,13 @@
       if (isSignedIn()) {
         const connectUrl = new URL('/connect.html', window.location.origin);
         connectUrl.searchParams.set('friend', requestedFriendCode);
+        const socialEventType = query.get('social_event_type') || '';
+        const socialEventId = query.get('social_event_id') || '';
+        const socialEventUuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+        if (['plan', 'companion', 'friend'].includes(socialEventType) && socialEventUuidPattern.test(socialEventId)) {
+          connectUrl.searchParams.set('social_event_type', socialEventType);
+          connectUrl.searchParams.set('social_event_id', socialEventId);
+        }
         window.location.replace(connectUrl.toString());
       } else {
         switchView('plans', { updateHistory: false });

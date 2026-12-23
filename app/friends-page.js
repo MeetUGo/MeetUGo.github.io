@@ -4,9 +4,8 @@
   const copy = window.MeetUGoSocialCopy;
   const languageSelect = document.querySelector('#friendLanguage');
   let language = i18n?.initial?.() || 'en';
-  let cameraStream = null;
-  let scanFrameId = 0;
-  let barcodeDetector = null;
+  let qrScanner = null;
+  let selectedSocialEventKey = '';
   let hub = null;
 
   const $ = (selector) => document.querySelector(selector);
@@ -41,10 +40,52 @@
     } catch (_) { return new Date(value).toLocaleString(); }
   }
 
-  function friendConnectUrl(code) {
+  function friendConnectUrl(code, socialOption = null) {
     const url = new URL('/connect.html', window.location.origin);
     url.searchParams.set('friend', code);
+    if (socialOption) {
+      url.searchParams.set('social_event_type', socialOption.event_type);
+      url.searchParams.set('social_event_id', socialOption.event_id);
+    }
     return url.toString();
+  }
+
+  function socialEventKey(option) {
+    return `${option.event_type}:${option.event_id}`;
+  }
+
+  function formatSocialEvent(option) {
+    const typeLabel = option.event_type === 'companion' ? t('companionActivity')
+      : option.event_type === 'friend' ? t('privateFriendPlan') : t('communityActivity');
+    const date = option.starts_at ? formatDate(option.starts_at, option.time_zone || '') : t('dateTbd');
+    return `${date} · ${option.title || typeLabel} · ${typeLabel}`;
+  }
+
+  function renderSocialCheckinOptions(options = []) {
+    const select = $('#socialCheckinEvent');
+    if (!select) return;
+    const requestedKey = selectedSocialEventKey || select.value;
+    select.replaceChildren();
+    const placeholder = document.createElement('option');
+    placeholder.value = '';
+    placeholder.textContent = t('chooseEvent');
+    select.append(placeholder);
+    options.forEach((option) => {
+      const entry = document.createElement('option');
+      entry.value = socialEventKey(option);
+      entry.textContent = formatSocialEvent(option);
+      select.append(entry);
+    });
+    const hasSelected = options.some((option) => socialEventKey(option) === requestedKey);
+    selectedSocialEventKey = hasSelected ? requestedKey : '';
+    select.value = selectedSocialEventKey;
+    select.disabled = options.length === 0;
+    $('#socialCheckinAvailability').hidden = options.length > 0;
+  }
+
+  function selectedSocialCheckinOption() {
+    const key = $('#socialCheckinEvent')?.value || selectedSocialEventKey;
+    return (hub?.socialCheckinOptions || []).find((option) => socialEventKey(option) === key) || null;
   }
 
   function renderQr(code) {
@@ -209,6 +250,7 @@
     renderFriends(value.friends || []);
     renderGuestContacts(value.guestContacts || []);
     renderEncounters(value.encounters || []);
+    renderSocialCheckinOptions(value.socialCheckinOptions || []);
     if (value.qrCode) renderQr(value.qrCode);
   }
 
@@ -219,6 +261,11 @@
       // The RPC returns zero when the account has no verified guest contact to claim.
     }
     hub = await backend.loadFriendHub();
+    try {
+      hub.socialCheckinOptions = await backend.getMyMeetupOptions();
+    } catch (_) {
+      hub.socialCheckinOptions = [];
+    }
     renderHub(hub);
   }
 
@@ -241,56 +288,47 @@
       return false;
     }
     stopCamera();
-    window.location.assign(friendConnectUrl(code));
+    window.location.assign(friendConnectUrl(code, selectedSocialCheckinOption()));
     return true;
   }
 
+  function ensureQrScanner() {
+    if (!qrScanner && window.MeetUGoQrScanner?.create) {
+      qrScanner = window.MeetUGoQrScanner.create({
+        video: $('#scanVideo'),
+        accept: (value) => Boolean(readCode(value)),
+        onScan: navigateToCode,
+        onState: (state) => {
+          const button = $('#startCamera');
+          if (button) button.textContent = t(state === 'scanning' || state === 'starting' ? 'stopCamera' : 'startCamera');
+        },
+      });
+    }
+    return qrScanner;
+  }
+
   function stopCamera() {
-    if (scanFrameId) cancelAnimationFrame(scanFrameId);
-    scanFrameId = 0;
-    if (cameraStream) cameraStream.getTracks().forEach((track) => track.stop());
-    cameraStream = null;
+    qrScanner?.stop();
     $('#scanVideo').srcObject = null;
     $('#scanVideo').hidden = true;
     $('#startCamera').textContent = t('startCamera');
   }
 
-  async function scanFrame() {
-    if (!cameraStream || !barcodeDetector) return;
-    const video = $('#scanVideo');
-    if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
-      try {
-        const codes = await barcodeDetector.detect(video);
-        const match = codes.find((entry) => readCode(entry.rawValue));
-        if (match) {
-          navigateToCode(match.rawValue);
-          return;
-        }
-      } catch (_) { /* Continue scanning the next frame. */ }
-    }
-    scanFrameId = requestAnimationFrame(scanFrame);
-  }
-
   async function startCamera() {
-    if (cameraStream) {
+    const scanner = ensureQrScanner();
+    if (scanner?.isScanning || scanner?.isStarting) {
       stopCamera();
       return;
     }
-    if (typeof window.BarcodeDetector !== 'function' || !navigator.mediaDevices?.getUserMedia) {
+    if (!scanner || !window.MeetUGoQrScanner?.supported()) {
       $('#scanStatus').textContent = t('cameraUnavailable');
       $('#scanStatus').dataset.state = 'error';
       return;
     }
     try {
-      barcodeDetector = new window.BarcodeDetector({ formats: ['qr_code'] });
-      cameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
-      const video = $('#scanVideo');
-      video.srcObject = cameraStream;
-      video.hidden = false;
-      await video.play();
-      $('#startCamera').textContent = t('stopCamera');
+      await scanner.start();
       $('#scanStatus').textContent = '';
-      scanFrameId = requestAnimationFrame(scanFrame);
+      delete $('#scanStatus').dataset.state;
     } catch (_) {
       stopCamera();
       $('#scanStatus').textContent = t('cameraUnavailable');
@@ -300,18 +338,15 @@
 
   async function scanImage(file) {
     if (!file) return;
-    if (typeof window.BarcodeDetector !== 'function' || typeof createImageBitmap !== 'function') {
+    const scanner = ensureQrScanner();
+    if (!scanner || !window.MeetUGoQrScanner?.supported()) {
       $('#scanStatus').textContent = t('cameraUnavailable');
       $('#scanStatus').dataset.state = 'error';
       return;
     }
     try {
-      const detector = new window.BarcodeDetector({ formats: ['qr_code'] });
-      const bitmap = await createImageBitmap(file);
-      const results = await detector.detect(bitmap);
-      bitmap.close?.();
-      const match = results.find((entry) => readCode(entry.rawValue));
-      if (!match || !navigateToCode(match.rawValue)) {
+      const value = await scanner.scanImage(file);
+      if (!value || !navigateToCode(value)) {
         $('#scanStatus').textContent = t('qrNotFound');
         $('#scanStatus').dataset.state = 'error';
       }
@@ -402,6 +437,9 @@
   }
 
   $('#copyFriendLink').addEventListener('click', copyFriendLink);
+  $('#socialCheckinEvent').addEventListener('change', (event) => {
+    selectedSocialEventKey = event.currentTarget.value;
+  });
   $('#startCamera').addEventListener('click', startCamera);
   $('#openFriendLink').addEventListener('click', () => navigateToCode($('#friendLinkInput').value));
   $('#friendLinkInput').addEventListener('keydown', (event) => {

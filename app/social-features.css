@@ -236,6 +236,42 @@
 .tool-developer-status.is-pending { border-color: #eadfc9; background: #fffaf0; color: #8c7349; }
 .tool-developer-status.is-approved { border-color: #dce7d8; background: #f1f6ee; color: #597352; }
 .tool-polls-content { display: grid; gap: 11px; }
+.activity-checkin-section,.activity-polls-section { margin-top: 16px; padding-top: 14px; border-top: 1px solid #e9ede7; }
+.activity-checkin-section > h3,.activity-polls-section > h3 { margin: 0; color: #3b5948; font: 800 14px/1.3 Manrope, sans-serif; }
+.checkin-admin-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
+.checkin-admin-controls .button,.checkin-member-panel .button { min-height: 40px; }
+.checkin-session-state { display: inline-flex; align-items: center; min-height: 26px; padding: 5px 9px; border-radius: 20px; background: #edf2e9; color: #5f755b; font-size: 9px; font-weight: 800; }
+.checkin-scan-panel { display: grid; gap: 10px; margin: 14px 0; padding: 14px; border: 1px solid #e2e9e0; border-radius: 12px; background: #f8faf6; }
+.checkin-scan-panel h4 { margin: 0; color: #526b58; font-size: 12px; font-weight: 800; }
+.checkin-scan-panel > p { margin: 0; color: #718178; font-size: 10px; line-height: 1.6; }
+.checkin-scan-video { width: min(100%, 480px); max-height: 340px; margin: 0 auto; border-radius: 12px; background: #172b24; object-fit: cover; }
+.checkin-scan-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.checkin-image-label { display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.checkin-file-input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; clip-path: inset(50%); }
+.checkin-manual-entry { display: grid; gap: 6px; }
+.checkin-manual-row { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 8px; }
+.checkin-manual-row .field-control { min-width: 0; min-height: 42px; }
+.checkin-scan-panel [data-checkin-scan-status][data-state="error"] { color: #925544; }
+.checkin-roster { margin-top: 14px; }
+.checkin-roster h4 { margin: 0 0 8px; color: #526b58; font-size: 10px; font-weight: 800; }
+.checkin-attendee-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.checkin-attendee { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 2px 9px; padding: 9px 10px; border: 1px solid #e4e9e2; border-radius: 9px; background: #fff; }
+.checkin-attendee-name { min-width: 0; color: #40594b; font-size: 10px; font-weight: 800; overflow-wrap: anywhere; }
+.checkin-attendee time { color: #8b978f; font-size: 8px; }
+.checkin-attendee .button { grid-column: 2; grid-row: 1 / span 2; padding: 7px 9px; font-size: 8px; }
+.checkin-member-panel { display: grid; gap: 8px; margin-top: 12px; padding: 13px; border: 1px solid #e2e9e0; border-radius: 11px; background: #f8faf6; }
+.checkin-member-panel p { margin: 0; color: #718178; font-size: 9px; line-height: 1.6; }
+.checkin-member-panel .checkin-member-success { color: #4e704d; font-weight: 800; }
+.checkin-count { margin: 8px 0; color: #789078; font-size: 9px; font-weight: 800; }
+.social-checkin-choice { display: grid; gap: 8px; margin: 12px 0 15px; padding: 14px; border: 1px solid #e0e9dc; border-radius: 13px; background: #f8faf6; }
+.social-checkin-choice h3 { margin: 0; color: #315643; font: 800 15px/1.3 Manrope,sans-serif; }
+.social-checkin-choice p { margin: 0; color: #748178; font-size: 10px; line-height: 1.6; }
+.social-checkin-event-title { color: #496b50; font-size: 11px; font-weight: 800; line-height: 1.6; }
+.social-checkin-result { padding: 10px; border-radius: 9px; background: #f2f7ef; color: #4e704d; font-size: 10px; line-height: 1.55; }
+@media (max-width: 560px) {
+  .checkin-manual-row { grid-template-columns: 1fr; }
+}
+.tool-included-default { margin: 10px 0 0; color: #567851; font-size: 9px; font-weight: 800; }
 .activity-poll-card { padding: 15px; border: 1px solid #e2e8df; border-radius: 13px; background: #fbfcf9; }
 .activity-poll-card.is-closed { background: #f8f9f6; }
 .activity-poll-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }

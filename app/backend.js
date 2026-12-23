@@ -57,8 +57,22 @@
   function authRedirectUrl(flow) {
     const redirectUrl = new URL(window.location.pathname, window.location.origin);
     const currentQuery = new URLSearchParams(window.location.search);
-    const friendCode = currentQuery.get('friend_code');
-    if (friendCode && /^[0-9a-f-]{36}$/i.test(friendCode)) redirectUrl.searchParams.set('friend_code', friendCode);
+    const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+    const friendCode = currentQuery.get('friend_code') || '';
+    if (uuidPattern.test(friendCode)) redirectUrl.searchParams.set('friend_code', friendCode);
+    const socialEventType = currentQuery.get('social_event_type') || '';
+    const socialEventId = currentQuery.get('social_event_id') || '';
+    if (['plan', 'companion', 'friend'].includes(socialEventType) && uuidPattern.test(socialEventId)) {
+      redirectUrl.searchParams.set('social_event_type', socialEventType);
+      redirectUrl.searchParams.set('social_event_id', socialEventId);
+    }
+    if (currentQuery.get('view') === 'tools') {
+      const activityId = currentQuery.get('activity') || '';
+      if (uuidPattern.test(activityId)) {
+        redirectUrl.searchParams.set('view', 'tools');
+        redirectUrl.searchParams.set('activity', activityId);
+      }
+    }
     window.MeetUGoShareJoin?.copyTargetToUrl(currentQuery, redirectUrl);
     redirectUrl.searchParams.set('auth_flow', flow);
     return redirectUrl.toString();
@@ -461,6 +475,25 @@
     return (data || [])[0] || null;
   }
 
+  async function recordSocialActivityCheckin(code, eventType, eventId) {
+    const { data, error } = await requireClient().rpc('record_social_activity_checkin', {
+      p_code: code,
+      p_event_type: eventType,
+      p_event_id: eventId,
+    });
+    if (error) throw error;
+    if (data && typeof data === 'object' && !Array.isArray(data)) return data;
+    if (typeof data === 'string') {
+      try {
+        const parsed = JSON.parse(data);
+        return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : null;
+      } catch (_) {
+        throw new Error('Social check-in could not be parsed.');
+      }
+    }
+    return null;
+  }
+
   async function recordGuestFriendScan(code, displayName, email, consent) {
     const { data, error } = await requireClient().rpc('record_guest_friend_scan', {
       p_code: code,
@@ -764,6 +797,57 @@
     if (error) throw error;
   }
 
+  async function getActivityCheckinStatus(planId) {
+    const { data, error } = await requireClient().rpc('get_activity_checkin_status', { p_plan_id: planId });
+    if (error) throw error;
+    if (data && typeof data === 'object' && !Array.isArray(data)) return data;
+    if (typeof data === 'string') {
+      try {
+        const parsed = JSON.parse(data);
+        return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : null;
+      } catch (_) {
+        throw new Error('Check-in status could not be parsed.');
+      }
+    }
+    return null;
+  }
+
+  async function openActivityCheckin(planId) {
+    const { error } = await requireClient().rpc('open_activity_checkin', { p_plan_id: planId });
+    if (error) throw error;
+  }
+
+  async function closeActivityCheckin(planId) {
+    const { error } = await requireClient().rpc('close_activity_checkin', { p_plan_id: planId });
+    if (error) throw error;
+  }
+
+  async function checkInActivityAttendee(planId, participantCode) {
+    const { data, error } = await requireClient().rpc('check_in_activity_attendee', {
+      p_plan_id: planId,
+      p_participant_code: participantCode,
+    });
+    if (error) throw error;
+    if (data && typeof data === 'object' && !Array.isArray(data)) return data;
+    if (typeof data === 'string') {
+      try {
+        const parsed = JSON.parse(data);
+        return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : null;
+      } catch (_) {
+        throw new Error('Attendee check-in could not be parsed.');
+      }
+    }
+    return null;
+  }
+
+  async function removeActivityCheckin(planId, userId) {
+    const { error } = await requireClient().rpc('remove_activity_checkin', {
+      p_plan_id: planId,
+      p_user_id: userId,
+    });
+    if (error) throw error;
+  }
+
   async function saveLocale(userId, locale) {
     const { error } = await requireClient().from('profiles')
       .update({ locale })
@@ -801,6 +885,7 @@
     getMyMeetupOptions,
     getQrMeetupOptions,
     connectFriendByCode,
+    recordSocialActivityCheckin,
     recordGuestFriendScan,
     requestGuestFriendInvite,
     claimGuestFriendContacts,
@@ -831,6 +916,11 @@
     createActivityPoll,
     submitActivityVote,
     closeActivityPoll,
+    getActivityCheckinStatus,
+    openActivityCheckin,
+    closeActivityCheckin,
+    checkInActivityAttendee,
+    removeActivityCheckin,
     saveLocale,
   });
 })();
