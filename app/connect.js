@@ -38,7 +38,7 @@
     }
     $('#friendPreview').hidden = false;
     $('#friendDisplayName').textContent = profile.display_name || t('navFriends');
-    $('#friendProfileHint').textContent = t('accountRequired');
+    $('#friendProfileHint').textContent = currentSession?.user ? t('friendRequestApprovalNotice') : t('accountRequired');
     $('#guestInviteCopy').textContent = t('guestCopy', { name: profile.display_name || t('navFriends') });
   }
 
@@ -145,9 +145,15 @@
     button.disabled = true;
     setStatus('');
     try {
-      await window.MeetUGoBackend.connectFriendByCode(friendCode, eventType, eventId);
-      if (eventId) setStatus(t('meetingRecorded', { name: friend.display_name || t('navFriends') }), 'success');
-      else setStatus(t('friendAdded', { name: friend.display_name || t('navFriends') }), 'success');
+      const result = await window.MeetUGoBackend.connectFriendByCode(friendCode, eventType, eventId);
+      const name = friend.display_name || t('navFriends');
+      if (result?.request_status === 'already_friends') {
+        setStatus(eventId ? t('meetingRecorded', { name }) : t('friendAlready', { name }), 'success');
+      } else if (result?.request_status === 'pending_incoming') {
+        setStatus(eventId ? t('meetingWhileRequestReceived', { name }) : t('friendRequestReceived', { name }), 'success');
+      } else {
+        setStatus(eventId ? t('meetingWithPendingFriendRequest', { name }) : t('friendRequestSent', { name }), 'success');
+      }
     } catch (_) {
       setStatus(t('friendError'), 'error');
     } finally {

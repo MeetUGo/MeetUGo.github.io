@@ -65,6 +65,11 @@
 .social-list-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 11px; border: 1px solid #e6ebe4; border-radius: 10px; background: #fff; }
 .social-list-item strong { display: block; color: #354f43; font-size: 12px; }
 .social-list-item small { display: block; margin-top: 2px; color: #87948d; font-size: 9px; }
+.friend-request-group + .friend-request-group { margin-top: 15px; padding-top: 14px; border-top: 1px solid #e9ede7; }
+.friend-request-group h3 { margin: 0 0 7px; color: #718178; font-size: 10px; font-weight: 800; }
+.friend-request-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.friend-request-actions .button { padding: 7px 10px; }
+.friend-request-incoming { border-color: #dbe8d7; background: #fbfdf9; }
 .social-empty { margin: 0; padding: 15px; border: 1px dashed #dce4d9; border-radius: 10px; color: #829087; font-size: 11px; text-align: center; }
 .encounter-pending { border-color: #ebd9c4; background: #fffaf4; }
 .encounter-actions { display: flex; flex-wrap: wrap; gap: 6px; }

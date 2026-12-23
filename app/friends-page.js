@@ -93,6 +93,51 @@
     });
   }
 
+  function renderFriendRequests(requests) {
+    const incoming = requests.filter((request) => request.request_direction === 'incoming');
+    const outgoing = requests.filter((request) => request.request_direction === 'outgoing');
+    const renderList = (entries, listSelector, emptySelector, direction) => {
+      const list = $(listSelector);
+      const empty = $(emptySelector);
+      list.replaceChildren();
+      empty.hidden = entries.length > 0;
+      entries.forEach((request) => {
+        const item = document.createElement('li');
+        item.className = `social-list-item friend-request-item ${direction === 'incoming' ? 'friend-request-incoming' : 'friend-request-outgoing'}`;
+        const details = document.createElement('div');
+        const name = document.createElement('strong');
+        const note = document.createElement('small');
+        name.textContent = request.other_name || t('navFriends');
+        note.textContent = direction === 'incoming'
+          ? t('friendRequestReceivedAt', { date: formatDate(request.created_at) })
+          : t('friendRequestWaiting');
+        details.append(name, note);
+        item.append(details);
+        if (direction === 'incoming') {
+          const actions = document.createElement('div');
+          actions.className = 'friend-request-actions';
+          for (const [decision, labelKey, buttonClass] of [
+            ['accept', 'approveFriendRequest', 'button button-primary'],
+            ['decline', 'declineFriendRequest', 'button button-secondary'],
+          ]) {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = buttonClass;
+            button.dataset.friendRequestAction = '';
+            button.dataset.friendRequestId = request.request_id;
+            button.dataset.friendRequestDecision = decision;
+            button.textContent = t(labelKey);
+            actions.append(button);
+          }
+          item.append(actions);
+        }
+        list.append(item);
+      });
+    };
+    renderList(incoming, '#incomingFriendRequests', '#incomingRequestsEmpty', 'incoming');
+    renderList(outgoing, '#outgoingFriendRequests', '#outgoingRequestsEmpty', 'outgoing');
+  }
+
   function renderGuestContacts(contacts) {
     const list = $('#guestContactList');
     const empty = $('#contactEmpty');
@@ -160,6 +205,7 @@
 
   function renderHub(value) {
     $('#friendHub').hidden = false;
+    renderFriendRequests(value.requests || []);
     renderFriends(value.friends || []);
     renderGuestContacts(value.guestContacts || []);
     renderEncounters(value.encounters || []);
@@ -293,6 +339,21 @@
   }
 
   async function handleHubAction(event) {
+    const friendRequestButton = event.target.closest('[data-friend-request-action]');
+    if (friendRequestButton) {
+      const requestItem = friendRequestButton.closest('.friend-request-item');
+      requestItem?.querySelectorAll('button').forEach((button) => { button.disabled = true; });
+      const decision = friendRequestButton.dataset.friendRequestDecision;
+      try {
+        await backend.reviewFriendRequest(friendRequestButton.dataset.friendRequestId, decision);
+        await loadHub();
+        setStatus(t(decision === 'accept' ? 'friendRequestAccepted' : 'friendRequestDeclined'), 'success');
+      } catch (_) {
+        setStatus(t('friendError'), 'error');
+        requestItem?.querySelectorAll('button').forEach((button) => { button.disabled = false; });
+      }
+      return;
+    }
     const decisionButton = event.target.closest('[data-encounter-decision]');
     if (decisionButton) {
       decisionButton.disabled = true;

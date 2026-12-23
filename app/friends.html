@@ -32,7 +32,7 @@
     <section class="social-hero">
       <p class="eyebrow">MeetUGo · Social</p>
       <h1 data-social-copy="friendsTitle">Friends & meetups</h1>
-      <p data-social-copy="friendsIntro">Add friends in person with a QR code, choose who can see your private plans, and confirm event meetups together.</p>
+      <p data-social-copy="friendsIntro">Connect in person with QR friend requests. Review incoming requests before anyone is added, choose who can see your private plans, and confirm event meetups together.</p>
     </section>
     <p class="social-alert" id="friendPageStatus" role="status" aria-live="polite" hidden></p>
 
@@ -48,7 +48,7 @@
         <div class="friend-qr-wrap">
           <div class="friend-qr-canvas" id="friendQrCanvas" aria-label="Your friend QR code"></div>
           <div class="friend-qr-copy">
-            <p data-social-copy="qrCopy">Show this code in person. Scanning it adds you as a friend. Keep the QR private to the people you want to connect with.</p>
+            <p data-social-copy="qrCopy">Show this code to people you want to connect with. They can request to add you, and you approve the request before you become friends.</p>
             <p class="friend-link-text" id="friendQrLinkText"></p>
             <button class="button button-secondary" id="copyFriendLink" type="button" data-social-copy="copyFriendLink">Copy QR link</button>
           </div>
@@ -56,7 +56,7 @@
       </section>
       <section class="social-card">
         <h2 data-social-copy="scanTitle">Scan a friend’s QR</h2>
-        <p data-social-copy="scanCopy">A scan adds the other person directly. If they do not have an account, they can enter their name and email to receive a sign-up link.</p>
+        <p data-social-copy="scanCopy">Scanning sends a friend request. You can approve or decline requests sent to you. If the other person has no account, they can leave a private sign-up request first.</p>
         <div class="friend-scan-tools">
           <button class="button button-primary" id="startCamera" type="button" data-social-copy="startCamera">Start camera</button>
           <video class="friend-scan-video" id="scanVideo" playsinline muted hidden></video>
@@ -68,6 +68,19 @@
             <button class="button button-secondary" id="openFriendLink" type="button" data-social-copy="openConnect">Continue</button>
           </div>
           <p class="field-status" id="scanStatus" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+      <section class="social-card" id="friendRequestsCard">
+        <h2 data-social-copy="friendRequestsTitle">Friend requests</h2>
+        <div class="friend-request-group">
+          <h3 data-social-copy="incomingFriendRequestsTitle">Received</h3>
+          <p class="social-empty" id="incomingRequestsEmpty" data-social-copy="noIncomingFriendRequests">No one is waiting for your approval.</p>
+          <ul class="social-list" id="incomingFriendRequests"></ul>
+        </div>
+        <div class="friend-request-group">
+          <h3 data-social-copy="outgoingFriendRequestsTitle">Sent</h3>
+          <p class="social-empty" id="outgoingRequestsEmpty" data-social-copy="noOutgoingFriendRequests">You have no pending requests.</p>
+          <ul class="social-list" id="outgoingFriendRequests"></ul>
         </div>
       </section>
       <section class="social-card">

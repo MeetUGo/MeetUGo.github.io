@@ -494,21 +494,32 @@
   }
 
   async function loadFriendHub() {
-    const [qrResult, friendsResult, contactsResult, encountersResult] = await Promise.all([
+    const [qrResult, friendsResult, requestsResult, contactsResult, encountersResult] = await Promise.all([
       requireClient().rpc('get_my_friend_qr_code'),
       requireClient().rpc('get_my_friends'),
+      requireClient().rpc('get_my_friend_requests'),
       requireClient().rpc('get_my_guest_friend_contacts'),
       requireClient().rpc('get_my_friend_encounters'),
     ]);
-    for (const result of [qrResult, friendsResult, contactsResult, encountersResult]) {
+    for (const result of [qrResult, friendsResult, requestsResult, contactsResult, encountersResult]) {
       if (result.error) throw result.error;
     }
     return {
       qrCode: qrResult.data,
       friends: friendsResult.data || [],
+      requests: requestsResult.data || [],
       guestContacts: contactsResult.data || [],
       encounters: encountersResult.data || [],
+
     };
+  }
+
+  async function reviewFriendRequest(requestId, decision) {
+    const { error } = await requireClient().rpc('review_friend_request', {
+      p_request_id: requestId,
+      p_decision: decision,
+    });
+    if (error) throw error;
   }
 
   async function resolveFriendEncounter(encounterId, decision) {
@@ -658,6 +669,7 @@
     requestGuestFriendInvite,
     claimGuestFriendContacts,
     loadFriendHub,
+    reviewFriendRequest,
     resolveFriendEncounter,
     deleteGuestFriendContact,
     joinCommunity,
