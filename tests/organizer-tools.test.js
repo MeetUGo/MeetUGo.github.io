@@ -6,6 +6,7 @@ const organizerTools = require('../app/organizer-tools.js');
 
 const read = (file) => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
 const migration = read('supabase/migrations/20261223105528_organizer_tools_marketplace_voting.sql');
+const checkinMigration = read('supabase/migrations/20261223121500_activity_checkin_preinstalled.sql');
 
 test('poll choices are trimmed, bounded, case-insensitively unique, and limited to 20', () => {
   assert.deepEqual(organizerTools.normalizeOptions(' Maya  \nLan\n'), ['Maya', 'Lan']);
@@ -33,6 +34,40 @@ test('poll response normalization exposes aggregate counts and only the viewer�
   assert.equal(Object.hasOwn(poll, 'voters'), false);
   assert.equal(organizerTools.percentage(1, 4), 25);
   assert.equal(organizerTools.normalizePoll({ id: 'bad', options: 'not-an-array' }), null);
+});
+
+test('check-in normalization keeps attendance private to members and exposes the roster only to organizers', () => {
+  const member = organizerTools.normalizeActivityCheckin({
+    plan_id: 'fd9be341-81d1-4a85-9b8c-e270f0b3a552',
+    can_manage: false,
+    is_open: true,
+    has_checked_in: false,
+    attendee_count: 7,
+    attendees: [{ user_id: '77d05ce1-3027-4da0-96a1-0f14a62d83fb', display_name: 'Another person', checked_in_at: '2026-12-20T10:00:00Z' }],
+  });
+  assert.equal(member.canManage, false);
+  assert.equal(member.isOpen, true);
+  assert.equal(member.hasCheckedIn, false);
+  assert.equal(member.attendeeCount, 0);
+  assert.deepEqual(member.attendees, []);
+  assert.equal(Object.hasOwn(member, 'token'), false);
+
+  const manager = organizerTools.normalizeActivityCheckin({
+    plan_id: 'fd9be341-81d1-4a85-9b8c-e270f0b3a552',
+    can_manage: true,
+    is_open: true,
+    has_checked_in: true,
+    checked_in_at: '2026-12-20T10:00:00Z',
+    attendee_count: 1,
+    attendees: [{ user_id: '77d05ce1-3027-4da0-96a1-0f14a62d83fb', display_name: 'Member', checked_in_at: '2026-12-20T10:00:00Z' }],
+  });
+  assert.equal(manager.hasCheckedIn, true);
+  assert.equal(manager.attendeeCount, 1);
+  assert.equal(manager.attendees[0].displayName, 'Member');
+  assert.equal(Object.hasOwn(manager, 'token'), false);
+  assert.equal(organizerTools.normalizeActivityCheckin(null), null);
+  assert.equal(organizerTools.canInstall({ status: 'published', pricing_model: 'free', tool_kind: 'native_checkin' },
+    { status: 'active', canManage: true }, false), false);
 });
 
 test('only a manager can install a published free native tool into an active community', () => {
@@ -136,4 +171,92 @@ test('the organizer marketplace plan records payment, third-party runtime, priva
   assert.match(plan, /不把 email、GitHub 名稱或固定 UUID 寫死/);
   assert.match(plan, /GitHub 403/);
   assert.match(plan, /RLS/);
+});
+
+test('activity check-in is seeded and preinstalled for existing and future communities', () => {
+  const html = read('app/index.html');
+  const toolsUi = read('app/organizer-tools.js');
+  assert.match(checkinMigration, /tool_kind in \('native_poll', 'native_checkin', 'catalog_only'\)/);
+  assert.match(checkinMigration, /'activity-check-in'[\s\S]+?'native_checkin'[\s\S]+?'published'/);
+  assert.match(checkinMigration, /insert into public\.community_tool_installations[\s\S]+?select community\.id, tool\.id, community\.created_by/);
+  assert.match(checkinMigration, /create trigger communities_preinstall_activity_checkin[\s\S]+?after insert on public\.communities/);
+  assert.match(toolsUi, /builtInCheckin[\s\S]+?includedByDefault[\s\S]+?includedNoInstall/);
+  assert.match(html, /<script src="\/qr-scanner\.js" defer><\/script>/);
+  assert.match(read('app/friends.html'), /<script src="\/vendor\/qrcode-generator\.js" defer><\/script>/);
+});
+
+test('activity attendance RPCs require an organizer scan of a community participant QR', () => {
+  const openFunction = checkinMigration.match(/create or replace function public\.open_activity_checkin\([\s\S]+?\n\$\$;/)?.[0] || '';
+  const statusFunction = checkinMigration.match(/create or replace function public\.get_activity_checkin_status\([\s\S]+?\n\$\$;/)?.[0] || '';
+  const scanFunction = checkinMigration.match(/create or replace function public\.check_in_activity_attendee\([\s\S]+?\n\$\$;/)?.[0] || '';
+  const frontend = read('app/organizer-tools.js');
+  const backend = read('app/backend.js');
+  assert.match(checkinMigration, /alter table public\.activity_checkin_sessions enable row level security/);
+  assert.match(checkinMigration, /alter table public\.activity_checkins enable row level security/);
+  assert.match(checkinMigration, /revoke all on table public\.activity_checkin_sessions,[\s\S]+?public\.activity_checkins,[\s\S]+?from public, anon, authenticated/);
+  assert.match(openFunction, /public\.can_manage_community\(selected_community_id\)/);
+  assert.match(openFunction, /plan\.status = 'published'/);
+  assert.match(statusFunction, /if not can_manage and not is_member then/);
+  assert.match(statusFunction, /'attendees', case when can_manage then attendee_rows else '\[\]'::jsonb end/);
+  assert.doesNotMatch(statusFunction, /'token'/);
+  assert.match(scanFunction, /p_participant_code uuid/);
+  assert.match(scanFunction, /from public\.friend_qr_codes as qr/);
+  assert.match(scanFunction, /public\.can_manage_community\(selected_community_id\)/);
+  assert.match(scanFunction, /participant_user_id = auth\.uid\(\)/);
+  assert.match(scanFunction, /member\.user_id = participant_user_id/);
+  assert.match(scanFunction, /session\.is_open/);
+  assert.match(scanFunction, /insert into public\.activity_checkins \(plan_id, user_id, checked_in_by\)/);
+  assert.match(checkinMigration, /grant execute on function public\.check_in_activity_attendee\(uuid, uuid\) to authenticated/);
+  assert.doesNotMatch(checkinMigration, /grant (?:select|insert|update|delete) on public\.activity_checkins to anon/i);
+  assert.doesNotMatch(checkinMigration, /function public\.check_in_activity\(/);
+  assert.match(frontend, /data-checkin-toggle/);
+  assert.match(frontend, /data-checkin-camera/);
+  assert.match(frontend, /data-checkin-manual/);
+  assert.doesNotMatch(frontend, /data-checkin-submit|checkin_token|checkinUrl/);
+  assert.match(frontend, /data-checkin-remove/);
+  assert.match(backend, /rpc\('get_activity_checkin_status'/);
+  assert.match(backend, /rpc\('check_in_activity_attendee'/);
+});
+
+test('social event check-in is a separate friend-pair flow with consent and shared-event validation', () => {
+  const socialFunction = checkinMigration.match(/create or replace function public\.record_social_activity_checkin\([\s\S]+?\n\$\$;/)?.[0] || '';
+  const frontend = read('app/organizer-tools.js');
+  const connect = read('app/connect.js');
+  const backend = read('app/backend.js');
+  assert.match(checkinMigration, /create table public\.social_activity_checkins/);
+  assert.match(checkinMigration, /unique \(event_type, event_id, user_low, user_high\)/);
+  assert.match(socialFunction, /public\.are_friends\(auth\.uid\(\), target_user_id\)/);
+  assert.match(socialFunction, /public\.get_qr_meetup_options\(p_code\)/);
+  assert.match(socialFunction, /insert into public\.social_activity_checkins/);
+  assert.match(socialFunction, /'already_checked_in', inserted_rows = 0/);
+  assert.match(checkinMigration, /revoke all on table public\.activity_checkin_sessions,[\s\S]+?public\.social_activity_checkins[\s\S]+?from public, anon, authenticated/);
+  assert.match(checkinMigration, /grant execute on function public\.record_social_activity_checkin\(uuid, text, uuid\) to authenticated/);
+  assert.match(connect, /window\.MeetUGoBackend\.recordSocialActivityCheckin\(/);
+  assert.match(connect, /socialCheckinConsent/);
+  assert.match(connect, /socialFriendStatus === 'friend'/);
+  assert.match(connect, /connectFriendByCode\(friendCode\)/);
+  assert.doesNotMatch(frontend, /socialCheckin|recordSocialActivityCheckin/);
+  assert.match(backend, /rpc\('record_social_activity_checkin'/);
+});
+
+test('check-in roster and viewer state are cleared when the signed-in role or visible activities change', () => {
+  const frontend = read('app/organizer-tools.js');
+  const workspaceLoad = frontend.match(/async function load\(\{ force = false \} = \{\}\)[\s\S]+?async function handleInstall/)?.[0] || '';
+  assert.match(workspaceLoad, /const activityIds = visibleActivities\(\)\.map\(\(activity\) => activity\.id\)\.sort\(\)/);
+  assert.match(workspaceLoad, /ctx\.profile\?\.role \|\| 'member'/);
+  assert.match(workspaceLoad, /if \(key !== lastLoadedKey\) \{[\s\S]+?polls = \[\];[\s\S]+?checkinStatus = null;[\s\S]+?checkinError = false;/);
+});
+
+test('activity scanning has no shared attendance token and preserves the selected activity route', () => {
+  const app = read('app/app.js');
+  const backend = read('app/backend.js');
+  const html = read('app/index.html');
+  assert.match(app, /url\.searchParams\.set\('activity', selectedToolActivityId\)/);
+  assert.match(app, /url\.searchParams\.delete\('checkin_token'\)/);
+  assert.match(app, /data-open-checkin=/);
+  assert.match(app, /toolStoreController\?\.stopScanner\?\.\(\)/);
+  assert.doesNotMatch(app, /selectedToolCheckinToken/);
+  assert.doesNotMatch(backend, /redirectUrl\.searchParams\.set\('checkin_token'/);
+  assert.match(backend, /checkInActivityAttendee/);
+  assert.match(html, /<script src="\/qr-scanner\.js" defer><\/script>/);
 });

@@ -17,6 +17,7 @@
   <script src="/supabase-config.js" defer></script>
   <script src="/backend.js" defer></script>
   <script src="/vendor/qrcode-generator.js" defer></script>
+  <script src="/qr-scanner.js" defer></script>
   <script src="/friends-page.js" defer></script>
 </head>
 <body>
@@ -57,6 +58,14 @@
       <section class="social-card">
         <h2 data-social-copy="scanTitle">Scan a friend’s QR</h2>
         <p data-social-copy="scanCopy">Scanning sends a friend request. You can approve or decline requests sent to you. If the other person has no account, they can leave a private sign-up request first.</p>
+        <section class="social-checkin-choice" aria-labelledby="socialCheckinTitle">
+          <h3 id="socialCheckinTitle" data-social-copy="socialCheckinTitle">Social check-in</h3>
+          <p data-social-copy="socialCheckinIntro">Choose an event, then scan a participant’s QR. If you are already friends, you can check in together; otherwise, send a friend request first.</p>
+          <p class="map-helper" data-social-copy="socialCheckinQrHint">Use your existing friend QR code; no separate event QR is created.</p>
+          <label class="field-label" for="socialCheckinEvent" data-social-copy="socialCheckinChooseEvent">Choose an active event</label>
+          <select class="social-select" id="socialCheckinEvent"><option value="" data-social-copy="chooseEvent">Choose an event</option></select>
+          <p class="map-helper" id="socialCheckinAvailability" data-social-copy="socialCheckinNoEvents" hidden>No eligible events are in your check-in window. You can still scan a QR to send a friend request.</p>
+        </section>
         <div class="friend-scan-tools">
           <button class="button button-primary" id="startCamera" type="button" data-social-copy="startCamera">Start camera</button>
           <video class="friend-scan-video" id="scanVideo" playsinline muted hidden></video>

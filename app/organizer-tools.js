@@ -14,6 +14,29 @@
       votingSummary: 'Create a single- or multi-choice poll for people or items on a community activity. Voters see aggregate results, never other people’s ballots.',
       platformTool: 'MeetUGo tool', supportedTool: 'Available now', futureRuntime: 'This tool runtime is not available yet.',
       activityPolls: 'Activity voting', activityPollsCopy: 'Choose an activity you belong to or manage to see its polls and results.',
+      activityTools: "Community tools", activityToolsCopy: "Voting and attendance for published activities in approved communities.",
+      checkinToolName: "Activity check-in", checkinToolSummary: "A built-in attendance register. Organizers scan participant QR codes; no installation is required.",
+      includedByDefault: "Included by default", includedNoInstall: "Available in every community · no installation needed",
+      activityCheckin: "Activity check-in", activityCheckinCopy: "Organizers scan each participant’s friend QR code to record arrival. This is separate from RSVP.",
+      checkinSessionOpen: "Check-in is open", checkinSessionClosed: "Check-in is closed",
+      openCheckin: "Open check-in", closeCheckin: "Close check-in", refreshCheckin: "Refresh list",
+      confirmCloseCheckin: "Close check-in now? Organizers will no longer be able to scan attendees.", checkinOpenSuccess: "Check-in is open. Scan each participant’s QR code to record arrival.",
+      checkinCloseSuccess: "Check-in is closed.", checkinRosterTitle: "Checked-in attendees",
+      checkinEmpty: "No one has checked in yet.", checkinScanTitle: "Scan a participant’s QR code",
+      checkinScanCopy: "Ask the participant to open Friends and show their personal QR code. Their name and check-in time will be visible to community organizers.",
+      checkinStartCamera: "Start camera", checkinStopCamera: "Stop camera", checkinScanImage: "Scan a QR image",
+      checkinPasteLabel: "Paste participant QR link or code", checkinPastePlaceholder: "Paste the friend QR link or UUID",
+      checkinScanButton: "Check in participant", checkinCameraUnavailable: "Camera QR scanning is unavailable here. Use the image picker or paste the participant’s QR link or code.",
+      checkinRecordSuccess: "Check-in recorded for {name}.", checkinAlreadyRecorded: "{name} is already checked in.",
+      checkinParticipantPrompt: "When an organizer opens check-in, show them your friend QR code from the Friends page. RSVP is separate.",
+      checkinMemberTitle: "Show your QR to check in", checkinMemberCopy: "The activity organizer records attendance by scanning your personal friend QR code. Open Friends to show your code; your name and check-in time are visible to the organizers.",
+      checkinSaved: "Your attendance is recorded.", checkinRecordedAt: "Checked in at {date}",
+      checkinClosedMember: "The organizer has not opened check-in, or has closed it.",
+      checkinCount: "{count} checked in", checkinRemove: "Remove check-in",
+      checkinRemoveConfirm: "Remove check-in for {name}?", checkinRemoved: "Check-in removed.",
+      checkinLoadFailed: "Check-in status could not be loaded. Please try again.", checkinInvalidCode: "This participant QR code is invalid or no longer active.",
+      checkinParticipantRequired: "This person must be a member of the activity’s community.", checkinOrganizerSelf: "Organizers cannot scan their own QR code.",
+      checkinMembershipRequired: "Join this community to see your check-in status.",
       chooseActivity: 'Activity', chooseActivityPlaceholder: 'Choose an activity', noActivities: 'No eligible community activities are available for this account yet.',
       installFirst: 'Install the free voting tool for this community to create polls.',
       pollLoadFailed: 'Polls could not be loaded. Check your account access and try again.',
@@ -74,6 +97,29 @@
       votingSummary: '在社群活動建立人物或項目投票，可單選或多選。投票者只會看到彙總結果，不會看到其他人的選票。',
       platformTool: 'MeetUGo 平台工具', supportedTool: '目前可使用', futureRuntime: '此工具執行環境尚未開放。',
       activityPolls: '活動投票', activityPollsCopy: '選擇你已加入或有權管理的活動，查看投票與結果。',
+      activityTools: "社群活動工具", activityToolsCopy: "在已核准社群的已發布活動中使用投票與簽到。",
+      checkinToolName: "活動簽到", checkinToolSummary: "內建出席登記工具，由主辦人掃描參加者 QR code；不需要安裝。",
+      includedByDefault: "預設內建", includedNoInstall: "每個社群都能使用 · 不需要安裝",
+      activityCheckin: "活動簽到", activityCheckinCopy: "主辦人掃描參加者的好友 QR code 來記錄出席。此功能與 RSVP 分開。",
+      checkinSessionOpen: "簽到開放中", checkinSessionClosed: "簽到已關閉",
+      openCheckin: "開放簽到", closeCheckin: "關閉簽到", refreshCheckin: "重新整理名單",
+      confirmCloseCheckin: "確定要關閉簽到嗎？關閉後主辦人就不能再掃描出席者。", checkinOpenSuccess: "簽到已開放，請掃描每位參加者的 QR code 來記錄到場。",
+      checkinCloseSuccess: "簽到已關閉。", checkinRosterTitle: "已簽到成員",
+      checkinEmpty: "目前還沒有人簽到。", checkinScanTitle: "掃描參加者的 QR code",
+      checkinScanCopy: "請參加者開啟好友頁面並出示個人 QR code。其姓名與簽到時間會顯示給社群主辦人。",
+      checkinStartCamera: "開啟相機", checkinStopCamera: "關閉相機", checkinScanImage: "掃描 QR 圖片",
+      checkinPasteLabel: "貼上參加者的 QR 連結或代碼", checkinPastePlaceholder: "貼上好友 QR 連結或 UUID",
+      checkinScanButton: "為參加者簽到", checkinCameraUnavailable: "目前無法使用相機掃描，請選擇 QR 圖片，或貼上參加者的 QR 連結或代碼。",
+      checkinRecordSuccess: "已為 {name} 記錄簽到。", checkinAlreadyRecorded: "{name} 已完成簽到。",
+      checkinParticipantPrompt: "主辦人開放簽到後，請在好友頁面出示個人 QR code。RSVP 與簽到分開。",
+      checkinMemberTitle: "出示 QR code 完成簽到", checkinMemberCopy: "活動主辦人會掃描你的個人好友 QR code 來記錄出席。請開啟好友頁面出示代碼；你的姓名與簽到時間會提供給主辦人。",
+      checkinSaved: "已記錄你的出席。", checkinRecordedAt: "簽到時間：{date}",
+      checkinClosedMember: "主辦人尚未開放簽到，或簽到已關閉。",
+      checkinCount: "{count} 人已簽到", checkinRemove: "移除簽到",
+      checkinRemoveConfirm: "要移除 {name} 的簽到紀錄嗎？", checkinRemoved: "已移除簽到紀錄。",
+      checkinLoadFailed: "無法載入簽到狀態，請再試一次。", checkinInvalidCode: "此參加者 QR code 無效或已不再啟用。",
+      checkinParticipantRequired: "此人必須是活動社群的成員。", checkinOrganizerSelf: "主辦人不能掃描自己的 QR code。",
+      checkinMembershipRequired: "請先加入此社群，才能查看簽到狀態。",
       chooseActivity: '活動', chooseActivityPlaceholder: '選擇活動', noActivities: '目前沒有可供此帳號查看的社群活動。',
       installFirst: '請先為此社群安裝免費投票工具，才能建立投票。',
       pollLoadFailed: '無法載入投票，請確認帳號權限後再試一次。',
@@ -134,6 +180,29 @@
       votingSummary: 'Tạo bình chọn một hoặc nhiều lựa chọn cho người hoặc hạng mục trong hoạt động cộng đồng. Người bình chọn chỉ thấy kết quả tổng hợp, không thấy phiếu của người khác.',
       platformTool: 'Công cụ MeetUGo', supportedTool: 'Có thể dùng ngay', futureRuntime: 'Môi trường chạy công cụ này chưa khả dụng.',
       activityPolls: 'Bình chọn hoạt động', activityPollsCopy: 'Chọn hoạt động bạn tham gia hoặc quản lý để xem bình chọn và kết quả.',
+      activityTools: "Công cụ hoạt động cộng đồng", activityToolsCopy: "Bình chọn và điểm danh cho các hoạt động đã đăng trong cộng đồng được duyệt.",
+      checkinToolName: "Điểm danh hoạt động", checkinToolSummary: "Công cụ điểm danh tích hợp, người tổ chức quét mã QR của người tham gia; không cần cài đặt.",
+      includedByDefault: "Được tích hợp sẵn", includedNoInstall: "Có sẵn trong mọi cộng đồng · không cần cài đặt",
+      activityCheckin: "Điểm danh hoạt động", activityCheckinCopy: "Người tổ chức quét mã QR bạn bè của người tham gia để ghi nhận có mặt. Tính năng này tách biệt với RSVP.",
+      checkinSessionOpen: "Đang mở điểm danh", checkinSessionClosed: "Đã đóng điểm danh",
+      openCheckin: "Mở điểm danh", closeCheckin: "Đóng điểm danh", refreshCheckin: "Làm mới danh sách",
+      confirmCloseCheckin: "Đóng điểm danh ngay? Người tổ chức sẽ không thể quét thêm người tham gia.", checkinOpenSuccess: "Đã mở điểm danh. Hãy quét mã QR của từng người tham gia để ghi nhận có mặt.",
+      checkinCloseSuccess: "Đã đóng điểm danh.", checkinRosterTitle: "Người đã điểm danh",
+      checkinEmpty: "Chưa có ai điểm danh.", checkinScanTitle: "Quét mã QR của người tham gia",
+      checkinScanCopy: "Yêu cầu người tham gia mở trang Bạn bè và hiển thị mã QR cá nhân. Tên và thời gian điểm danh sẽ hiển thị với người tổ chức cộng đồng.",
+      checkinStartCamera: "Mở camera", checkinStopCamera: "Tắt camera", checkinScanImage: "Quét ảnh QR",
+      checkinPasteLabel: "Dán liên kết hoặc mã QR của người tham gia", checkinPastePlaceholder: "Dán liên kết QR bạn bè hoặc UUID",
+      checkinScanButton: "Điểm danh người tham gia", checkinCameraUnavailable: "Không thể quét QR bằng camera tại đây. Hãy chọn ảnh hoặc dán liên kết hay mã QR của người tham gia.",
+      checkinRecordSuccess: "Đã ghi nhận điểm danh cho {name}.", checkinAlreadyRecorded: "{name} đã điểm danh rồi.",
+      checkinParticipantPrompt: "Khi người tổ chức mở điểm danh, hãy hiển thị mã QR bạn bè cá nhân trên trang Bạn bè. RSVP riêng với điểm danh.",
+      checkinMemberTitle: "Hiển thị QR để điểm danh", checkinMemberCopy: "Người tổ chức sẽ quét mã QR bạn bè cá nhân để ghi nhận có mặt. Mở trang Bạn bè để hiển thị mã; tên và thời gian điểm danh sẽ được chia sẻ với người tổ chức.",
+      checkinSaved: "Đã ghi nhận bạn có mặt.", checkinRecordedAt: "Đã điểm danh lúc {date}",
+      checkinClosedMember: "Người tổ chức chưa mở điểm danh hoặc đã đóng điểm danh.",
+      checkinCount: "{count} người đã điểm danh", checkinRemove: "Xóa điểm danh",
+      checkinRemoveConfirm: "Xóa điểm danh của {name}?", checkinRemoved: "Đã xóa điểm danh.",
+      checkinLoadFailed: "Không thể tải trạng thái điểm danh. Vui lòng thử lại.", checkinInvalidCode: "Mã QR người tham gia không hợp lệ hoặc không còn hoạt động.",
+      checkinParticipantRequired: "Người này cần là thành viên của cộng đồng tổ chức sự kiện.", checkinOrganizerSelf: "Người tổ chức không thể quét mã QR của chính mình.",
+      checkinMembershipRequired: "Hãy tham gia cộng đồng này để xem trạng thái điểm danh.",
       chooseActivity: 'Hoạt động', chooseActivityPlaceholder: 'Chọn hoạt động', noActivities: 'Tài khoản này hiện chưa có hoạt động cộng đồng phù hợp.',
       installFirst: 'Hãy cài công cụ bình chọn miễn phí cho cộng đồng này trước khi tạo bình chọn.',
       pollLoadFailed: 'Không thể tải bình chọn. Hãy kiểm tra quyền tài khoản rồi thử lại.',
@@ -228,6 +297,30 @@
     };
   }
 
+  function normalizeActivityCheckin(value) {
+    if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+    const canManage = value.can_manage === true;
+    const isOpen = value.is_open === true;
+    const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+    const attendees = canManage && Array.isArray(value.attendees)
+      ? value.attendees.map((attendee) => ({
+        userId: String(attendee?.user_id || ''),
+        displayName: String(attendee?.display_name || ''),
+        checkedInAt: String(attendee?.checked_in_at || ''),
+      })).filter((attendee) => uuidPattern.test(attendee.userId) && attendee.displayName && attendee.checkedInAt)
+      : [];
+    const checkinAt = String(value.checked_in_at || '');
+    return {
+      planId: String(value.plan_id || ''),
+      canManage,
+      isOpen,
+      hasCheckedIn: value.has_checked_in === true && Boolean(checkinAt),
+      checkedInAt: checkinAt,
+      attendeeCount: canManage ? Math.max(0, Number(value.attendee_count ?? attendees.length) || 0) : 0,
+      attendees,
+    };
+  }
+
   function canInstall(tool, community, alreadyInstalled) {
     if (!tool || !community || community.status !== 'active' || !community.canManage) return false;
     if (alreadyInstalled || tool.status !== 'published' || tool.pricing_model !== 'free') return false;
@@ -245,6 +338,10 @@
     let selectedActivityId = '';
     let polls = [];
     let pollsLoading = false;
+    let checkinStatus = null;
+    let checkinLoading = false;
+    let checkinError = false;
+    let checkinScanner = null;
     let marketplaceLoading = false;
     let marketplaceError = false;
     let pollsError = false;
@@ -254,6 +351,7 @@
     let activeLoadKey = '';
     let workspaceLoadSequence = 0;
     let pollLoadSequence = 0;
+    let checkinLoadSequence = 0;
 
     const context = () => getContext() || {};
     const langCopy = () => translations(context().language);
@@ -261,7 +359,7 @@
     const e = (value) => String(value ?? '').replace(/[&<>"']/g, (character) => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
     }[character]));
-    const setNotice = (key, state = 'success') => { notice = { key, state }; };
+    const setNotice = (key, state = 'success', values = {}) => { notice = { key, state, values }; };
 
     function managerCommunities() {
       return (context().managedCommunities || []).filter((community) => community?.cloud && community.status === 'active');
@@ -290,7 +388,7 @@
     }
 
     function renderNotice() {
-      return notice ? `<p class="tool-notice" data-state="${e(notice.state)}" role="status">${e(t(notice.key))}</p>` : '';
+      return notice ? `<p class="tool-notice" data-state="${e(notice.state)}" role="status">${e(t(notice.key, notice.values || {}))}</p>` : '';
     }
 
     function renderMarketplaceCard(tool, community) {
@@ -298,13 +396,17 @@
       const installed = Boolean(community && installedFor(community.id, tool.id));
       const hasManagerAccess = Boolean(community && community.canManage && community.status === 'active');
       const free = tool.pricing_model === 'free';
-      const availableRuntime = tool.tool_kind === 'native_poll';
+      const builtInCheckin = tool.slug === 'activity-check-in' && tool.tool_kind === 'native_checkin';
+      const availableRuntime = ['native_poll', 'native_checkin'].includes(tool.tool_kind);
       const installAllowed = canInstall(tool, community, installed);
-      const displayName = tool.slug === 'community-voting' ? t('toolName') : tool.name;
-      const summary = tool.slug === 'community-voting' ? t('votingSummary') : tool.summary;
+      const displayName = tool.slug === 'community-voting' ? t('toolName')
+        : builtInCheckin ? t('checkinToolName') : tool.name;
+      const summary = tool.slug === 'community-voting' ? t('votingSummary')
+        : builtInCheckin ? t('checkinToolSummary') : tool.summary;
       const runtimeLabel = availableRuntime ? t('supportedTool') : t('futureRuntime');
       let action = '';
-      if (installed) action = `<button class="button button-secondary tool-action" type="button" disabled>${e(t('installed'))}</button>`;
+      if (builtInCheckin) action = `<p class="tool-included-default">${e(t('includedByDefault'))}</p><p class="tool-card-hint">${e(t('includedNoInstall'))}</p>`;
+      else if (installed) action = `<button class="button button-secondary tool-action" type="button" disabled>${e(t('installed'))}</button>`;
       else if (!hasManagerAccess) action = `<p class="tool-card-hint">${e(t('organizerRequired'))}</p>`;
       else if (!free) action = `<button class="button button-secondary tool-action" type="button" disabled>${e(t('paymentsUnavailable'))}</button>`;
       else if (!availableRuntime) action = `<p class="tool-card-hint">${e(t('futureRuntime'))}</p>`;
@@ -314,7 +416,7 @@
       }
       const price = free ? t('free') : `${t('paid')} · ${e(tool.currency)} ${e(tool.price_amount)}`;
       return `<article class="marketplace-tool-card">
-        <div class="marketplace-tool-card-top"><span class="tool-category-mark" aria-hidden="true">${tool.slug === 'community-voting' ? '◉' : '✳'}</span><span class="tool-price-badge ${free ? 'is-free' : 'is-paid'}">${e(price)}</span></div>
+        <div class="marketplace-tool-card-top"><span class="tool-category-mark" aria-hidden="true">${tool.slug === 'community-voting' ? '◉' : builtInCheckin ? '◷' : '✳'}</span><span class="tool-price-badge ${free ? 'is-free' : 'is-paid'}">${e(builtInCheckin ? t('includedByDefault') : price)}</span></div>
         <p class="tool-card-publisher">${e(t('byPublisher', { name: tool.publisher_name || 'MeetUGo' }))}</p>
         <h3>${e(displayName)}</h3><p class="tool-card-summary">${e(summary)}</p>
         <div class="tool-card-foot"><span>${e(tool.is_platform ? t('platformTool') : t('developer'))}</span><span>${e(runtimeLabel)}</span></div>
@@ -458,8 +560,183 @@
       return `<div class="tool-polls-content">${activity.canManage && !installed ? `<p class="tool-notice" data-state="info">${e(t('installFirst'))}</p>` : ''}${pollCards}${renderCreatePoll(ctx, activity, installed)}</div>`;
     }
 
+    function formatCheckinDate(value) {
+      const date = new Date(value);
+      if (!Number.isFinite(date.getTime())) return '';
+      const locale = context().language === 'zh' ? 'zh-TW' : context().language === 'vi' ? 'vi-VN' : 'en-US';
+      return new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' }).format(date);
+    }
+
+    function participantCodeFromText(value) {
+      const input = String(value || '').trim();
+      if (!input) return '';
+      let candidate = input;
+      try {
+        const url = new URL(input, window.location.origin);
+        candidate = url.searchParams.get('friend') || url.searchParams.get('friend_code') || input;
+      } catch (_) {
+        // UUID-only friend QR values are accepted below.
+      }
+      return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(candidate) ? candidate : '';
+    }
+
+    function stopCheckinCamera() {
+      checkinScanner?.stop();
+      checkinScanner = null;
+      const video = root?.querySelector('[data-checkin-video]');
+      if (video) {
+        video.srcObject = null;
+        video.hidden = true;
+      }
+    }
+
+    function ensureCheckinScanner() {
+      if (checkinScanner || !root) return checkinScanner;
+      const video = root.querySelector('[data-checkin-video]');
+      if (!video || !window.MeetUGoQrScanner?.create) return null;
+      checkinScanner = window.MeetUGoQrScanner.create({
+        video,
+        accept: (value) => Boolean(participantCodeFromText(value)),
+        onScan: handleCheckinParticipant,
+        onState: (state) => {
+          const button = root?.querySelector('[data-checkin-camera]');
+          if (button) button.textContent = t(state === 'scanning' || state === 'starting' ? 'checkinStopCamera' : 'checkinStartCamera');
+        },
+      });
+      return checkinScanner;
+    }
+
+    async function startCheckinCamera() {
+      const scanner = ensureCheckinScanner();
+      if (scanner?.isScanning || scanner?.isStarting) {
+        stopCheckinCamera();
+        return;
+      }
+      if (!scanner || !window.MeetUGoQrScanner?.supported()) {
+        const status = root?.querySelector('[data-checkin-scan-status]');
+        if (status) {
+          status.textContent = t('checkinCameraUnavailable');
+          status.dataset.state = 'error';
+        }
+        return;
+      }
+      try {
+        await scanner.start();
+        const status = root?.querySelector('[data-checkin-scan-status]');
+        if (status) {
+          status.textContent = '';
+          delete status.dataset.state;
+        }
+      } catch (_) {
+        stopCheckinCamera();
+        const status = root?.querySelector('[data-checkin-scan-status]');
+        if (status) {
+          status.textContent = t('checkinCameraUnavailable');
+          status.dataset.state = 'error';
+        }
+      }
+    }
+
+    async function scanCheckinImage(file) {
+      if (!file) return;
+      const scanner = ensureCheckinScanner();
+      if (!scanner || !window.MeetUGoQrScanner?.supported()) {
+        const status = root?.querySelector('[data-checkin-scan-status]');
+        if (status) {
+          status.textContent = t('checkinCameraUnavailable');
+          status.dataset.state = 'error';
+        }
+        return;
+      }
+      try {
+        const value = await scanner.scanImage(file);
+        if (!value) {
+          const status = root?.querySelector('[data-checkin-scan-status]');
+          if (status) {
+            status.textContent = t('checkinInvalidCode');
+            status.dataset.state = 'error';
+          }
+          return;
+        }
+        await handleCheckinParticipant(value);
+      } catch (_) {
+        const status = root?.querySelector('[data-checkin-scan-status]');
+        if (status) {
+          status.textContent = t('checkinCameraUnavailable');
+          status.dataset.state = 'error';
+        }
+      }
+    }
+
+    function renderActivityCheckin() {
+      const box = root?.querySelector('[data-checkin]');
+      if (!box) return;
+      if (!selectedActivity()) {
+        box.innerHTML = `<p class="tool-empty-state">${e(t('noActivities'))}</p>`;
+        return;
+      }
+      if (checkinError) {
+        box.innerHTML = `<p class="tool-notice" data-state="error" role="alert">${e(t('checkinLoadFailed'))}</p>`;
+        return;
+      }
+      if (checkinLoading || !checkinStatus) {
+        box.innerHTML = `<p class="tool-empty-state" role="status">${e(t('working'))}</p>`;
+        return;
+      }
+      const status = normalizeActivityCheckin(checkinStatus);
+      if (!status) {
+        box.innerHTML = `<p class="tool-notice" data-state="error" role="alert">${e(t('checkinLoadFailed'))}</p>`;
+        return;
+      }
+      const attendees = status.attendees.map((attendee) => `
+        <li class="checkin-attendee">
+          <span class="checkin-attendee-name">${e(attendee.displayName)}</span>
+          <time datetime="${e(attendee.checkedInAt)}">${e(formatCheckinDate(attendee.checkedInAt))}</time>
+          <button type="button" class="button button-secondary" data-checkin-remove="${e(attendee.userId)}">${e(t('checkinRemove'))}</button>
+        </li>
+      `).join('');
+      const adminPanel = status.canManage ? `
+        <div class="checkin-admin-controls">
+          <button type="button" class="button button-primary" data-checkin-toggle ${busyAction === 'checkin' ? 'disabled' : ''}>${e(busyAction === 'checkin' ? t('working') : status.isOpen ? t('closeCheckin') : t('openCheckin'))}</button>
+          <button type="button" class="button button-secondary" data-checkin-refresh ${busyAction === 'checkin' || checkinLoading ? 'disabled' : ''}>${e(t('refreshCheckin'))}</button>
+          <span class="checkin-session-state" aria-live="polite">${e(status.isOpen ? t('checkinSessionOpen') : t('checkinSessionClosed'))}</span>
+        </div>
+        ${status.isOpen ? `<div class="checkin-scan-panel">
+          <h4>${e(t('checkinScanTitle'))}</h4>
+          <p>${e(t('checkinScanCopy'))}</p>
+          <video class="checkin-scan-video" data-checkin-video playsinline muted hidden aria-label="${e(t('checkinScanTitle'))}"></video>
+          <div class="checkin-scan-actions">
+            <button type="button" class="button button-primary" data-checkin-camera>${e(t('checkinStartCamera'))}</button>
+            <label class="button button-secondary checkin-image-label" for="checkinQrImage">${e(t('checkinScanImage'))}</label>
+            <input class="checkin-file-input" id="checkinQrImage" type="file" accept="image/*" data-checkin-image>
+          </div>
+          <div class="checkin-manual-entry">
+            <label class="field-label" for="checkinParticipantCode">${e(t('checkinPasteLabel'))}</label>
+            <div class="checkin-manual-row">
+              <input class="field-control" id="checkinParticipantCode" type="text" inputmode="text" autocomplete="off" placeholder="${e(t('checkinPastePlaceholder'))}" data-checkin-code>
+              <button type="button" class="button button-secondary" data-checkin-manual ${busyAction === 'checkin' ? 'disabled' : ''}>${e(t('checkinScanButton'))}</button>
+            </div>
+          </div>
+          <p class="map-helper" data-checkin-scan-status role="status" aria-live="polite"></p>
+        </div>` : ''}
+        <section class="checkin-roster" aria-labelledby="checkinRosterTitle">
+          <h4 id="checkinRosterTitle">${e(t('checkinRosterTitle'))} <span>(${status.attendeeCount})</span></h4>
+          ${attendees ? `<ul class="checkin-attendee-list">${attendees}</ul>` : `<p class="tool-empty-state">${e(t('checkinEmpty'))}</p>`}
+        </section>
+      ` : '';
+      const memberPanel = status.canManage ? '' : `
+        <div class="checkin-member-panel">
+          <p>${e(t('checkinMemberCopy'))}</p>
+          ${status.hasCheckedIn ? `<p class="checkin-member-success" role="status">${e(t('checkinSaved'))}<br>${e(t('checkinRecordedAt', { date: formatCheckinDate(status.checkedInAt) }))}</p>`
+            : `<p>${e(status.isOpen ? t('checkinParticipantPrompt') : t('checkinClosedMember'))}</p>`}
+        </div>
+      `;
+      box.innerHTML = `${status.canManage ? `<p class="checkin-count">${e(t('checkinCount', { count: status.attendeeCount }))}</p>` : ''}${adminPanel}${memberPanel}`;
+    }
+
     function render() {
       if (!root) return;
+      stopCheckinCamera();
       const ctx = context();
       if (!ctx.userId) {
         root.innerHTML = `<section class="tool-store-page"><header class="tool-store-hero"><div><p class="eyebrow">${e(t('eyebrow'))}</p><h1 id="toolStorePageTitle">${e(t('signedOutTitle'))}</h1><p class="hero-description">${e(t('signedOutCopy'))}</p><button class="button button-primary" type="button" data-open-account>${e(t('signIn'))}</button></div></header></section>`;
@@ -502,18 +779,28 @@
             <div class="marketplace-tool-grid">${marketplaceCards}</div>
             <p class="tool-paid-note">${e(t('paidNote'))}</p>
           </section>
-          <section class="tool-panel activity-polls-panel" aria-labelledby="activityPollsTitle">
-            <div class="tool-section-heading"><div><p class="eyebrow eyebrow-muted">${e(t('votingToolTitle'))}</p><h2 id="activityPollsTitle">${e(t('activityPolls'))}</h2></div></div>
-            <p class="tool-panel-copy">${e(t('activityPollsCopy'))}</p>
+          <section class="tool-panel community-activity-tools-panel" aria-labelledby="activityToolsTitle">
+            <div class="tool-section-heading"><div><p class="eyebrow eyebrow-muted">${e(t('activityTools'))}</p><h2 id="activityToolsTitle">${e(t('activityTools'))}</h2></div></div>
+            <p class="tool-panel-copy">${e(t('activityToolsCopy'))}</p>
             <div class="tool-activity-picker"><label class="field-label" for="toolActivitySelect">${e(t('chooseActivity'))}</label>${eventOptions}</div>
-            ${pollsError ? `<p class="tool-notice" data-state="error" role="status">${e(t('pollLoadFailed'))}</p>` : ''}
-            ${pollsLoading ? `<p class="tool-card-hint" role="status">${e(t('activityPolls'))}…</p>` : renderPollArea(ctx, activity, activityCommunity)}
+            <section class="activity-checkin-section" aria-labelledby="activityCheckinTitle">
+              <h3 id="activityCheckinTitle">${e(t('activityCheckin'))}</h3>
+              <p class="tool-panel-copy">${e(t('activityCheckinCopy'))}</p>
+              <div data-checkin></div>
+            </section>
+            <section class="activity-polls-section" aria-labelledby="activityPollsTitle">
+              <h3 id="activityPollsTitle">${e(t('activityPolls'))}</h3>
+              <p class="tool-panel-copy">${e(t('activityPollsCopy'))}</p>
+              ${pollsError ? `<p class="tool-notice" data-state="error" role="status">${e(t('pollLoadFailed'))}</p>` : ''}
+              ${pollsLoading ? `<p class="tool-card-hint" role="status">${e(t('activityPolls'))}…</p>` : renderPollArea(ctx, activity, activityCommunity)}
+            </section>
           </section>
         </div>
         ${renderDeveloperSection(ctx)}
         ${renderAdminApplications(ctx)}
         ${renderAdminToolApplications(ctx)}
       </div>`;
+      renderActivityCheckin();
     }
 
     function friendlyError(error) {
@@ -530,7 +817,14 @@
       const ctx = context();
       const requestedPlanId = String(planId || '');
       const isAllowed = visibleActivities().some((event) => event.id === requestedPlanId);
+      const previousActivityId = selectedActivityId;
       selectedActivityId = isAllowed ? requestedPlanId : '';
+      if (selectedActivityId !== previousActivityId) {
+        checkinLoadSequence += 1;
+        checkinStatus = null;
+        checkinLoading = false;
+        checkinError = false;
+      }
       polls = [];
       pollsError = false;
       onActivityChange?.(selectedActivityId);
@@ -557,6 +851,38 @@
       }
     }
 
+    async function loadActivityCheckin(planId = selectedActivityId) {
+      const sequence = ++checkinLoadSequence;
+      const requestedPlanId = String(planId || '');
+      const isAllowed = visibleActivities().some((event) => event.id === requestedPlanId);
+      checkinStatus = null;
+      checkinError = false;
+      if (!context().userId || !isAllowed) {
+        checkinLoading = false;
+        render();
+        return;
+      }
+      checkinLoading = true;
+      render();
+      try {
+        const result = await backend.getActivityCheckinStatus(requestedPlanId);
+        if (sequence !== checkinLoadSequence || selectedActivityId !== requestedPlanId) return;
+        if (!result || (result.plan_id && String(result.plan_id) !== requestedPlanId)) {
+          throw new Error('Check-in status did not match the requested activity.');
+        }
+        checkinStatus = result;
+      } catch (error) {
+        if (sequence !== checkinLoadSequence) return;
+        console.warn('Activity check-in status could not be loaded.', error);
+        checkinError = true;
+      } finally {
+        if (sequence === checkinLoadSequence) {
+          checkinLoading = false;
+          render();
+        }
+      }
+    }
+
     async function load({ force = false } = {}) {
       const ctx = context();
       if (!ctx.userId) {
@@ -564,10 +890,14 @@
         activeLoadKey = '';
         lastLoadedKey = '';
         pollLoadSequence += 1;
+        checkinLoadSequence += 1;
         selectedActivityId = '';
         polls = [];
         pollsLoading = false;
         pollsError = false;
+        checkinStatus = null;
+        checkinLoading = false;
+        checkinError = false;
         marketplaceLoading = false;
         workspace = { tools: [], developerProfile: null, developerApplications: [], installations: [], developerTools: [], toolApplications: [] };
         marketplaceError = false;
@@ -575,7 +905,18 @@
         return;
       }
       const communityIds = managerCommunities().map((community) => community.id);
-      const key = `${ctx.userId}:${communityIds.slice().sort().join(',')}`;
+      const activityIds = visibleActivities().map((activity) => activity.id).sort();
+      const key = `${ctx.userId}:${ctx.profile?.role || 'member'}:${communityIds.slice().sort().join(',')}:${activityIds.join(',')}`;
+      if (key !== lastLoadedKey) {
+        pollLoadSequence += 1;
+        checkinLoadSequence += 1;
+        polls = [];
+        pollsLoading = false;
+        pollsError = false;
+        checkinStatus = null;
+        checkinLoading = false;
+        checkinError = false;
+      }
       if ((marketplaceLoading && key === activeLoadKey) || (!force && key === lastLoadedKey)) {
         render();
         return;
@@ -605,7 +946,7 @@
       }
       if (sequence !== workspaceLoadSequence) return;
       const selected = context().selectedActivityId || selectedActivityId;
-      if (selected && visibleActivities().some((event) => event.id === selected)) await loadPolls(selected);
+      await Promise.all([loadPolls(selected), loadActivityCheckin(selected)]);
     }
 
     async function handleInstall(toolId) {
@@ -833,6 +1174,105 @@
       }
     }
 
+    function friendlyCheckinError(error) {
+      const message = `${error?.code || ''} ${error?.message || error || ''}`.toLowerCase();
+      if (/community membership required|join this community/.test(message)) return 'checkinMembershipRequired';
+      if (/participant must belong|must be a member of this community/.test(message)) return 'checkinParticipantRequired';
+      if (/organizers cannot check themselves in/.test(message)) return 'checkinOrganizerSelf';
+      if (/participant qr code not found|qr code not found/.test(message)) return 'checkinInvalidCode';
+      if (/activity check-in is closed/.test(message)) return 'checkinClosedMember';
+      return 'actionFailed';
+    }
+
+    function handleRefreshCheckin() {
+      const status = normalizeActivityCheckin(checkinStatus);
+      if (!status?.canManage || !selectedActivityId || checkinLoading) return;
+      void loadActivityCheckin(selectedActivityId);
+    }
+
+    async function handleCheckinToggle() {
+      const activityId = selectedActivityId;
+      const status = normalizeActivityCheckin(checkinStatus);
+      if (!activityId || !status?.canManage || busyAction === 'checkin') return;
+      const closing = status.isOpen;
+      if (closing && !window.confirm(t('confirmCloseCheckin'))) return;
+      stopCheckinCamera();
+      busyAction = 'checkin';
+      render();
+      try {
+        if (closing) await backend.closeActivityCheckin(activityId);
+        else await backend.openActivityCheckin(activityId);
+        if (selectedActivityId === activityId) {
+          setNotice(closing ? 'checkinCloseSuccess' : 'checkinOpenSuccess');
+          await loadActivityCheckin(activityId);
+        }
+      } catch (error) {
+        console.warn('Activity check-in session could not be changed.', error);
+        setNotice(friendlyCheckinError(error), 'error');
+      } finally {
+        busyAction = '';
+        render();
+      }
+    }
+
+    async function handleCheckinParticipant(value) {
+      const activityId = selectedActivityId;
+      const status = normalizeActivityCheckin(checkinStatus);
+      const participantCode = participantCodeFromText(value);
+      if (!context().userId) return onAccountRequired?.();
+      if (!activityId || !status?.canManage || !status.isOpen || busyAction === 'checkin') return;
+      if (!participantCode) {
+        const scanStatus = root?.querySelector('[data-checkin-scan-status]');
+        if (scanStatus) {
+          scanStatus.textContent = t('checkinInvalidCode');
+          scanStatus.dataset.state = 'error';
+        }
+        return;
+      }
+      stopCheckinCamera();
+      busyAction = 'checkin';
+      render();
+      try {
+        const result = await backend.checkInActivityAttendee(activityId, participantCode);
+        if (selectedActivityId === activityId) {
+          setNotice(result?.already_checked_in ? 'checkinAlreadyRecorded' : 'checkinRecordSuccess', 'success', {
+            name: result?.display_name || 'MeetUGo member',
+          });
+          await loadActivityCheckin(activityId);
+        }
+      } catch (error) {
+        console.warn('Participant attendance could not be recorded.', error);
+        setNotice(friendlyCheckinError(error), 'error');
+        if (selectedActivityId === activityId) await loadActivityCheckin(activityId);
+      } finally {
+        busyAction = '';
+        render();
+      }
+    }
+
+    async function handleRemoveCheckin(userId) {
+      const status = normalizeActivityCheckin(checkinStatus);
+      const attendee = status?.attendees.find((row) => row.userId === userId);
+      if (!status?.canManage || !attendee || busyAction === 'checkin') return;
+      if (!window.confirm(t('checkinRemoveConfirm', { name: attendee.displayName }))) return;
+      const activityId = selectedActivityId;
+      busyAction = 'checkin';
+      render();
+      try {
+        await backend.removeActivityCheckin(activityId, userId);
+        if (selectedActivityId === activityId) {
+          setNotice('checkinRemoved');
+          await loadActivityCheckin(activityId);
+        }
+      } catch (error) {
+        console.warn('Activity check-in could not be removed.', error);
+        setNotice(friendlyCheckinError(error), 'error');
+      } finally {
+        busyAction = '';
+        render();
+      }
+    }
+
     async function handleClosePoll(pollId) {
       const poll = polls.find((item) => item.id === pollId);
       if (!poll?.canManage || poll.status !== 'open' || !window.confirm(t('closeConfirm'))) return;
@@ -852,6 +1292,16 @@
     }
 
     root?.addEventListener('click', (event) => {
+      const checkinRefresh = event.target.closest('[data-checkin-refresh]');
+      if (checkinRefresh) return handleRefreshCheckin();
+      const checkinToggle = event.target.closest('[data-checkin-toggle]');
+      if (checkinToggle) return void handleCheckinToggle();
+      const checkinCamera = event.target.closest('[data-checkin-camera]');
+      if (checkinCamera) return void startCheckinCamera();
+      const checkinManual = event.target.closest('[data-checkin-manual]');
+      if (checkinManual) return void handleCheckinParticipant(root.querySelector('[data-checkin-code]')?.value || '');
+      const removeCheckinButton = event.target.closest('[data-checkin-remove]');
+      if (removeCheckinButton) return void handleRemoveCheckin(removeCheckinButton.dataset.checkinRemove);
       const installButton = event.target.closest('[data-install-tool]');
       if (installButton) return void handleInstall(installButton.dataset.installTool);
       const voteButton = event.target.closest('[data-submit-vote]');
@@ -867,14 +1317,27 @@
     });
 
     root?.addEventListener('change', (event) => {
+      if (event.target.matches('[data-checkin-image]')) {
+        void scanCheckinImage(event.target.files?.[0]);
+        event.target.value = '';
+      }
       if (event.target.id === 'toolInstallCommunity') {
         selectedCommunityId = event.target.value;
         render();
       }
-      if (event.target.id === 'toolActivitySelect') void loadPolls(event.target.value);
+      if (event.target.id === 'toolActivitySelect') {
+        void Promise.all([loadPolls(event.target.value), loadActivityCheckin(event.target.value)]);
+      }
       if (event.target.id === 'listingPricingModel') {
         const paidFields = root.querySelector('#marketplacePaidPriceFields');
         if (paidFields) paidFields.hidden = event.target.value !== 'paid';
+      }
+    });
+
+    root?.addEventListener('keydown', (event) => {
+      if (event.target.matches('[data-checkin-code]') && event.key === 'Enter') {
+        event.preventDefault();
+        void handleCheckinParticipant(event.target.value);
       }
     });
 
@@ -896,13 +1359,19 @@
     return Object.freeze({
       render,
       load,
+      stopScanner: stopCheckinCamera,
       setActivity(activityId) {
         selectedActivityId = String(activityId || '');
         onActivityChange?.(selectedActivityId);
-        if (selectedActivityId) void loadPolls(selectedActivityId);
-        else {
+        if (selectedActivityId) {
+          void Promise.all([loadPolls(selectedActivityId), loadActivityCheckin(selectedActivityId)]);
+        } else {
           polls = [];
           pollsError = false;
+          checkinLoadSequence += 1;
+          checkinStatus = null;
+          checkinLoading = false;
+          checkinError = false;
           render();
         }
       },
@@ -910,7 +1379,7 @@
     });
   }
 
-  const api = Object.freeze({ createController, normalizeOptions, normalizePoll, canInstall, percentage });
+  const api = Object.freeze({ createController, normalizeOptions, normalizePoll, normalizeActivityCheckin, canInstall, percentage });
   if (typeof window !== 'undefined') window.MeetUGoOrganizerTools = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })();

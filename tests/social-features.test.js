@@ -131,6 +131,136 @@ test('QR and guest flows protect private schedule data and guest email', () => {
   assert.match(connect, /backend\.getQrMeetupOptions\(friendCode\)/);
 });
 
+test('social check-in offers add-friend or a friend-pair check-in from the existing QR flow', () => {
+  const friendsHtml = read('app/friends.html');
+  const friendsPage = read('app/friends-page.js');
+  const connectHtml = read('app/connect.html');
+  const connect = read('app/connect.js');
+  const copy = read('app/social-copy.js');
+  const backend = read('app/backend.js');
+  const app = read('app/app.js');
+  const migration = read('supabase/migrations/20261223121500_activity_checkin_preinstalled.sql');
+
+  assert.match(friendsHtml, /id="socialCheckinEvent"/);
+  assert.match(friendsHtml, /<script src="\/qr-scanner\.js" defer><\/script>/);
+  assert.match(friendsPage, /backend\.getMyMeetupOptions\(\)/);
+  assert.match(friendsPage, /social_event_type/);
+  assert.match(friendsPage, /social_event_id/);
+  assert.match(app, /connectUrl\.searchParams\.set\('social_event_type'/);
+  assert.match(app, /connectUrl\.searchParams\.set\('social_event_id'/);
+  assert.match(backend, /redirectUrl\.searchParams\.set\('social_event_type'/);
+  assert.match(backend, /redirectUrl\.searchParams\.set\('social_event_id'/);
+  assert.match(friendsPage, /window\.MeetUGoQrScanner\.create/);
+  assert.match(connectHtml, /id="socialCheckinConsent"/);
+  assert.match(connectHtml, /id="socialCheckinUnavailable"/);
+  assert.match(connect, /window\.MeetUGoBackend\.getQrMeetupOptions\(friendCode\)/);
+  assert.match(connect, /window\.MeetUGoBackend\.getMyFriends\(\)/);
+  assert.match(connect, /connectFriendByCode\(friendCode\)/);
+  assert.match(connect, /recordSocialActivityCheckin\(/);
+  assert.match(connect, /socialFriendStatus === 'friend'/);
+  assert.match(connect, /socialCheckinConsent/);
+  assert.match(connect, /friendsResult\.status !== 'fulfilled' \? 'unknown'/);
+  assert.match(connect, /socialCheckinLoadFailed/);
+  assert.match(backend, /rpc\('record_social_activity_checkin'/);
+  assert.match(migration, /public\.are_friends\(auth\.uid\(\), target_user_id\)/);
+  assert.match(migration, /public\.get_qr_meetup_options\(p_code\)/);
+  for (const key of ['socialCheckinTitle', 'socialCheckinNoEvents', 'socialCheckinAddFriend', 'socialCheckinRequestSent', 'socialCheckinRequestIncoming', 'socialCheckinButton', 'socialCheckinDone', 'socialCheckinSaved', 'socialCheckinConsent', 'socialCheckinLoadFailed', 'working']) {
+    const matches = copy.match(new RegExp(`${key}:`, 'g')) || [];
+    assert.equal(matches.length, 3, `${key} should be localized in all three languages`);
+  }
+});
+
+test('the shared QR scanner filters scans, decodes image input, and releases camera tracks on stop', async () => {
+  const modulePath = require.resolve('../app/qr-scanner.js');
+  const previousWindow = global.window;
+  const track = { stopped: false, stop() { this.stopped = true; } };
+  const video = { hidden: true, readyState: 4, srcObject: null, play: async () => {} };
+  class FakeBarcodeDetector {
+    constructor() {}
+    async detect() { return [{ rawValue: 'not-a-friend-code' }, { rawValue: 'friend-uuid' }]; }
+  }
+  let scheduledFrame = null;
+  global.window = {
+    BarcodeDetector: FakeBarcodeDetector,
+    createImageBitmap: async () => ({ close() {} }),
+    requestAnimationFrame: (callback) => { scheduledFrame = callback; return 1; },
+    cancelAnimationFrame() {},
+    HTMLMediaElement: { HAVE_CURRENT_DATA: 2 },
+  };
+  delete require.cache[modulePath];
+  try {
+    const scannerApi = require(modulePath);
+    assert.equal(scannerApi.supported(), true);
+    const imageScanner = scannerApi.create({ accept: (value) => value === 'friend-uuid' });
+    assert.equal(await imageScanner.scanImage({}), 'friend-uuid');
+
+    const oldNavigator = global.navigator;
+    Object.defineProperty(global, 'navigator', {
+      configurable: true,
+      value: { mediaDevices: { getUserMedia: async () => ({ getTracks: () => [track] }) } },
+    });
+    try {
+      let scanned = '';
+      const cameraScanner = scannerApi.create({ video, accept: (value) => value === 'friend-uuid', onScan: (value) => { scanned = value; } });
+      await cameraScanner.start();
+      assert.equal(cameraScanner.isScanning, true);
+      assert.equal(typeof scheduledFrame, 'function');
+      await scheduledFrame();
+      assert.equal(cameraScanner.isScanning, false);
+      assert.equal(track.stopped, true);
+      assert.equal(video.hidden, true);
+      assert.equal(scanned, 'friend-uuid');
+    } finally {
+      if (oldNavigator === undefined) delete global.navigator;
+      else Object.defineProperty(global, 'navigator', { configurable: true, value: oldNavigator });
+    }
+  } finally {
+    delete require.cache[modulePath];
+    if (previousWindow === undefined) delete global.window;
+    else global.window = previousWindow;
+  }
+});
+
+test('stopping the shared QR scanner while camera startup is pending releases the late stream', async () => {
+  const modulePath = require.resolve('../app/qr-scanner.js');
+  const previousWindow = global.window;
+  const oldNavigator = global.navigator;
+  let resolveStream;
+  const track = { stopped: false, stop() { this.stopped = true; } };
+  const video = { hidden: true, readyState: 0, srcObject: null, play: async () => {} };
+  class FakeBarcodeDetector { constructor() {} async detect() { return []; } }
+  global.window = {
+    BarcodeDetector: FakeBarcodeDetector,
+    requestAnimationFrame: () => 1,
+    cancelAnimationFrame() {},
+    HTMLMediaElement: { HAVE_CURRENT_DATA: 2 },
+  };
+  Object.defineProperty(global, 'navigator', {
+    configurable: true,
+    value: { mediaDevices: { getUserMedia: () => new Promise((resolve) => { resolveStream = resolve; }) } },
+  });
+  delete require.cache[modulePath];
+  try {
+    const scanner = require(modulePath).create({ video });
+    const starting = scanner.start();
+    assert.equal(scanner.isStarting, true);
+    scanner.stop();
+    assert.equal(scanner.isStarting, false);
+    resolveStream({ getTracks: () => [track] });
+    await starting;
+    assert.equal(track.stopped, true);
+    assert.equal(scanner.isScanning, false);
+    assert.equal(video.srcObject, null);
+    assert.equal(video.hidden, true);
+  } finally {
+    delete require.cache[modulePath];
+    if (oldNavigator === undefined) delete global.navigator;
+    else Object.defineProperty(global, 'navigator', { configurable: true, value: oldNavigator });
+    if (previousWindow === undefined) delete global.window;
+    else global.window = previousWindow;
+  }
+});
+
 test('public share pages validate published public records and omit missing map coordinates', () => {
   const html = read('app/share.html');
   const page = read('app/share.js');
