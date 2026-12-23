@@ -139,7 +139,7 @@ test('social check-in offers add-friend or a friend-pair check-in from the exist
   const copy = read('app/social-copy.js');
   const backend = read('app/backend.js');
   const app = read('app/app.js');
-  const migration = read('supabase/migrations/20261223121500_activity_checkin_preinstalled.sql');
+  const migration = read('supabase/migrations/20261223150551_20261223121500_activity_checkin_preinstalled.sql');
 
   assert.match(friendsHtml, /id="socialCheckinEvent"/);
   assert.match(friendsHtml, /<script src="\/qr-scanner\.js" defer><\/script>/);

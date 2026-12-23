@@ -6,7 +6,7 @@ const organizerTools = require('../app/organizer-tools.js');
 
 const read = (file) => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
 const migration = read('supabase/migrations/20261223105528_organizer_tools_marketplace_voting.sql');
-const checkinMigration = read('supabase/migrations/20261223121500_activity_checkin_preinstalled.sql');
+const checkinMigration = read('supabase/migrations/20261223150551_20261223121500_activity_checkin_preinstalled.sql');
 
 test('poll choices are trimmed, bounded, case-insensitively unique, and limited to 20', () => {
   assert.deepEqual(organizerTools.normalizeOptions(' Maya  \nLan\n'), ['Maya', 'Lan']);

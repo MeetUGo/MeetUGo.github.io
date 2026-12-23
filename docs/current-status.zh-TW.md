@@ -1,12 +1,12 @@
 # MeetUGo 目前狀況、未來規劃與交接紀錄
 
-**狀態快照：2026-12-20** · **產品：Alpha 0.2** · **Supabase live 已套用 `20261223105528_organizer_tools_marketplace_voting.sql`；目前 branch 的簽到 migration `20261223121500` 尚未套用。既有 Vercel deployment `dpl_4qQgz9KTNU26jXL8RUWNEcMeWXHd` 為 READY／STAGED、尚未 PROMOTED，production alias 仍是舊版本 `567e428`。**
+**狀態快照：2026-12-20** · **產品：Alpha 0.2** · **Supabase live 專案 `pvunezchqplpxkibhhoc` 已套用 migration version `20261223150551`；RLS、browser-role grants、六個 scoped RPC、既有社群預裝及新社群 trigger 均已驗證。此 feature branch 的 Vercel Preview 為 READY／STAGED；production 仍提供 `main` commit `90be54d6`，待合併及升版。**
 
 > 這份紀錄是目前產品與工作脈絡的單一入口，供網站訪客、協作者及未來接手的 AI agent 參考。計畫中的功能不代表已實作或承諾交付；每次重要部署後應更新本頁與根目錄 `AGENTS.md`。
 
 ## 一句話
 
-MeetUGo Alpha 0.2 已有社群同行計畫、行程編輯、好友 QR 邀請審核與好友限定行程、主辦人／社群管理，以及行程時區功能；市集與原生投票工具已在 live 資料庫。本 branch 新增主辦人掃描參加者 QR 的社群活動出席簽到，以及獨立的好友雙人社交簽到流程。migration `20261223121500_activity_checkin_preinstalled.sql` 已撰寫，但尚未套用 Supabase 或部署。既有 Vercel deployment 尚未升至 production alias，瀏覽器 E2E 仍待驗證。付款、payout、第三方 runtime 未開放；首個開發者帳號尚未確認。AI agent / MCP 仍是未來探索。
+MeetUGo Alpha 0.2 已有社群同行計畫、行程編輯、好友 QR 邀請審核與好友限定行程、主辦人／社群管理，以及行程時區功能；市集與原生投票 UI 已在 production。Supabase live 已套用並驗證簽到 migration；本 branch 新增主辦人出席簽到及獨立的好友雙人社交簽到 UI。Vercel Preview 為 READY／STAGED，但 production 仍提供 `main` commit `90be54d6`，待本 branch 合併及升版。瀏覽器 E2E 尚待驗證。付款、payout、第三方 runtime 未開放；首個開發者帳號尚未確認。AI agent / MCP 仍是未來探索。
 
 ## 目前已完成
 
@@ -15,12 +15,12 @@ MeetUGo Alpha 0.2 已有社群同行計畫、行程編輯、好友 QR 邀請審�
 - **社群管理：**主辦人及管理員使用獨立管理工作區，可管理多個有權限的社群；各社群有獨立詳情網址與活動清單。個人行程及社群探索不與管理清單混在一起。
 - **帳號與審核：**Supabase Auth/Postgres/RLS；會員可申請主辦人權限，管理員可審核申請與新社群；新社群先待審核，核准前不公開、不開放加入，也不能發布社群活動。已核准社群的公開資料變更會重新送審。
 - **URL 權限：**`?view=manage&community=<id>` 的 ID 只是定位資料，不是權限。訪客／一般會員不能進入管理頁；主辦人只能管理自己建立或明確指派的社群；管理員可管理專案內社群。未授權 ID 會拒絕存取，不以是否存在來洩漏資料。資料庫 RLS 才是最終權限邊界。
-- **已套用的最新 migration：**Supabase 專案 `meetugo-alpha` 已套用 `20261223105528_organizer_tools_marketplace_voting.sql`，之前的 `20261222063502_plan_edit_community_assignment.sql` 仍維持原有欄位 grant 與管理者 RLS policy。Live 檢查確認六張新表均啟用 RLS、anon 無 SELECT、authenticated 有 SELECT；九個新 RPC 僅給 authenticated EXECUTE；免費原生投票工具已在 catalog 發布。
-- **主辦人工具市集與投票（程式完成、production UI 待升版）：**工具頁與個人行程／社群管理分開；開發者申請、管理員審核、免費／付費 catalog listing 已實作。只有免費原生投票工具可安裝；付費 checkout、payout 與第三方程式 runtime 不開放。投票支援人物／項目、單／多選、截止時間及匿名彙總；尚未投票者要等關閉才看到票數。開發者身份與一般角色分離；首個開發者帳號尚未設定。
-- **QR 簽到功能（目前 branch 正在設計與實作、尚未上線）：**待套用 migration 會為既有及新社群預裝 `activity-check-in`。針對 active 社群中 `plans` 的已發布活動，主辦人開啟／關閉簽到、掃描參加者現有的好友 QR，並查看或移除名單紀錄。登入的社群會員只看得到自己的出席狀態；簽到與 RSVP 分開。沒有主辦人分享的簽到 QR／連結，也不允許成員自行簽到。私人／好友限定行程與揪伴活動不在此主辦人工具範圍。另有獨立於主辦人工具的好友社交簽到：在好友頁選擇雙方符合資格的共同活動並掃描現有好友 QR；尚未成為好友時提供好友邀請，已是好友則可在掃描者確認雙方都在場後一起簽到。社交簽到不建立活動專用 QR。migration 尚未套用，UI 尚未部署，瀏覽器 E2E 尚未驗證。
+- **已套用的最新 migration：** Supabase 專案 `meetugo-alpha`（`pvunezchqplpxkibhhoc`）記錄簽到 migration version `20261223150551`。Live 檢查確認 `activity_checkin_sessions`、`activity_checkins`、`social_activity_checkins` 均啟用 RLS；`anon` 與 `authenticated` 沒有資料表直接 grants，authenticated 可執行六個 scoped RPC。`activity-check-in` 工具已發布並安裝到既有社群（1/1），新社群 trigger 也存在。
+- **主辦人工具市集與投票（已在 production）：**工具工作區、開發者申請／管理員審核、市集 listing 與免費原生人物／項目投票均已實作。只有免費原生投票工具可安裝；付費結帳、payout 與第三方 runtime 未開放。投票支援單／多選與截止時間，結果採匿名彙總、不公開投票者身份。最新 `main` production 版本包含此 UI；首個開發者帳號尚未指派。
+- **QR 簽到功能（live schema 已套用、UI 待升版）：** Migration 已為既有及新社群預裝 `activity-check-in`。針對 active 社群的已發布活動，主辦人可開啟／關閉簽到、掃描參加者現有好友 QR，並查看或移除名單；登入會員只看得到自己的出席狀態。簽到與 RSVP 分開，沒有主辦人分享的簽到 QR／連結，也不允許成員自行簽到。私人／好友限定行程與揪伴活動不在此主辦人工具範圍。好友頁另提供符合資格共同活動的雙人社交簽到：尚未成為好友時可送出好友邀請並於核准後重掃；已是好友則須經掃描者同意後一起簽到。社交簽到不屬於主辦人工具，也不建立活動 QR。Schema 與 grants 已 live；UI 在 READY／STAGED 的 branch Preview，production 升版及瀏覽器 E2E 待完成。
 - **行程編輯（既有 production）：**個人行程擁有者、同行活動建立者／管理者、社群管理者及本機建立行程可原地編輯，不會建立副本；表單會預填原資料並保留行程時區。所需 grant migration 已套用；瀏覽器 E2E 尚未執行。
-- **部署：**既有市集／投票 commit `1e614a6aaa627d170299ec94825f327ba55fe05c` 的 Vercel production-target deployment `dpl_4qQgz9KTNU26jXL8RUWNEcMeWXHd` 已 READY，但狀態是 STAGED、`aliasAssigned=false`，不是 PROMOTED；production alias 仍提供先前 commit `567e428` 的版本。目前 branch 的簽到變更沒有 deployment，也未上線；不要宣稱已部署。舊版 `.vercel.app` 網域仍受 SSO 保護；這不等於公開發布。
-- **目前 branch 已跑過的自動檢查：**`node --test tests/*.test.js` 為 78/78；已變更的 app/test JavaScript 通過 `node --check`，`git diff --check` 通過。以 Supabase stub tables/functions 執行的本機 PGlite smoke test 成功套用待用 migration，並驗證既有／新社群預裝、主辦人掃描、會員狀態隱私、重複簽到處理與好友雙人社交簽到。這些本機測試不等於 live Supabase grants/RLS 驗證，也不能取代瀏覽器 E2E。Migration 尚未套用；瀏覽器 E2E 尚未執行。
+- **部署：** 目前 production deployment `dpl_FJVpBqdswiFHFXqN2DbmCdGxC9K7` 由 `main` commit `90be54d6f397ffe045afe4ff7337ab6ea597f3af` 建置，狀態 READY／PROMOTED，包含市集／投票 UI。簽到 feature branch 已有 READY／STAGED 的 Vercel Preview，UI 尚未進入 production alias。`.vercel.app` 網域仍受 SSO 保護；這不是公開發行。
+- **目前 branch 已跑過的自動檢查：** `node --test tests/*.test.js` 為 78/78；已變更的 app/test JavaScript 通過 `node --check`，`git diff --check` 通過。本機 PGlite smoke test 使用 stub Supabase objects，不能代表 live security。另以 live query 驗證 migration version、三張啟用 RLS 且沒有 browser-role 直接 grants 的資料表、六個 scoped RPC、既有社群預裝與新社群 trigger。瀏覽器 E2E 及 production UI 升版仍待完成。
 
 ## 尚未完成／限制
 
@@ -32,7 +32,7 @@ MeetUGo Alpha 0.2 已有社群同行計畫、行程編輯、好友 QR 邀請審�
 
 ## 建議未來規劃（順序是建議，不是交付承諾）
 
-**立即 release gate：**既有市集／投票 deployment 為 READY／STAGED、尚未 PROMOTED；production alias 仍是先前版本。出席簽到與社交簽到 migration 尚未套用，UI 也沒有 deployment。本機 Node 測試、語法／diff 檢查及 stub-schema PGlite migration smoke test 均已通過；這些檢查不會驗證 live Supabase grants/RLS 或瀏覽器行為。若明確決定發布，再套用並驗證 migration、部署，並以測試帳號測試主辦人掃描、名單隱私、好友邀請／社交簽到狀態，以及市集／投票瀏覽器 E2E。使用者本人帳號身份未確認前，不要設定首位開發者。
+**上線狀態：** 使用者已授權發布。Supabase migration 已套用並驗證，feature branch Preview 為 READY／STAGED。將本 branch 合併至 `main`，確認 production deployment 後，再以測試帳號執行瀏覽器 E2E，涵蓋主辦人 QR 掃描、名單隱私／移除、好友邀請與雙人社交簽到、市集／投票。管理者身份確認前，不要設定首位開發者。
 
 1. **P0｜角色與 IDOR 權限驗證：**用不同帳號測試訪客、一般會員、社群成員、社群主辦人、非擁有主辦人及管理員。驗證 RLS 與 UI 一致，未核准社群／活動對公眾不可見；未授權的 `community` ID 不應回傳名稱、狀態、活動或私人欄位。
 2. **P0｜帳號與濫用防護：**測試註冊、確認信、重設密碼、登出及跨裝置；設定可靠 SMTP、伺服器端密碼政策、註冊防濫用及操作稽核。
