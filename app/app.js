@@ -17,7 +17,7 @@
       appTitle: 'MeetUGo Alpha — Community plans',
       metaDescription: 'MeetUGo Alpha — Find a plan in your community and make it easier to go together.',
       skipLink: 'Skip to main content', brandHome: 'MeetUGo home', mainNavigation: 'Main navigation',
-      navPlans: 'Plans', navCommunities: 'Communities', navManageCommunities: 'Manage', navProgress: 'Build log', languageLabel: 'Language',
+      navPlans: 'Plans', navCommunities: 'Communities', navFriends: 'Friends', navManageCommunities: 'Manage', navProgress: 'Build log', languageLabel: 'Language',
       createPlan: 'Create a plan', editPlan: 'Edit', editPlanLabel: 'Edit {title}', editPlanTitle: 'Edit plan',
       eventDialogEditCopy: 'Update the details below to change this existing plan.', savePlanChanges: 'Save changes',
       privatePlanUpdatedToast: 'Private plan updated.', companionPlanUpdatedToast: 'Companion activity updated.',
@@ -74,11 +74,23 @@
       eventDialogCopy: 'Choose a private plan, an activity to find companions, or a community activity.',
       planTypeLegend: 'Plan type', personalPlanOptionTitle: 'Private plan',
       personalPlanOptionCopy: 'Never publicly listed. If linked to an event, matching companions can see this entry unless you turn sharing off.',
+      friendPlanOptionTitle: 'Friends-only plan',
+      friendPlanOptionCopy: 'Only friends you select can view and RSVP. No public activity or share link.',
       companionPlanOptionTitle: 'Find companions',
       companionPlanOptionCopy: 'Create an activity for anyone interested in the same event. No organizer role is needed.',
       communityActivityOptionTitle: 'Community activity',
       communityActivityOptionCopy: 'Shared with the selected community. Organizer access is required.',
-      personalPlanSaveButton: 'Save private plan', companionPlanPublishButton: 'Find companions', communityActivityPublishButton: 'Publish activity',
+      personalPlanSaveButton: 'Save private plan', friendPlanSaveButton: 'Save friends-only plan', companionPlanPublishButton: 'Find companions', communityActivityPublishButton: 'Publish activity',
+      friendPlanTag: 'Friends-only plan', friendPlanJoin: 'I’m going', friendPlanDecline: 'Can’t make it',
+      friendPlanGoingStatus: 'You’re going to this friends-only plan.', friendPlanInvitedStatus: 'You were invited to this private plan.', friendPlanOwnerStatus: 'You created this friends-only plan.',
+      friendPlanInviteesSummary: 'Invitee responses', friendPlanInviteeGoing: 'Going', friendPlanInviteeNotGoing: 'Can’t make it', friendPlanInviteePending: 'No response yet',
+      friendPlanCreatedToast: 'Friends-only plan shared with your selected friends.', friendPlanUpdatedToast: 'Friends-only plan updated.',
+      friendPlanDeletedToast: 'Friends-only plan deleted.', friendPlanJoinedToast: 'Your RSVP was saved.', friendPlanDeclinedToast: 'Your response was saved.',
+      friendPlanNeedsFriends: 'Add friends first, then choose who can view this private plan.', friendPlanInviteRequired: 'Select at least one friend to create this plan.',
+      friendPlanMaxInvitees: 'You can invite up to 50 friends.',
+      friendPlanFootnote: 'Only the friends you select can view this plan. It is separate from public activities and has no public share page.',
+      friendInviteLabel: 'Choose friends who can view this plan', friendInviteHint: 'Only people you have added as friends can be selected. You can invite up to 50 friends.',
+      noFriendsForPlan: 'No friends yet. Add a friend first.',
       companionPlanTag: 'Member activity', companionPlanCreatedToast: 'Your activity is now open for people to find companions.',
       companionPlanDeletedToast: 'Your companion activity was removed.',
       privatePlanTag: 'Private plan', privatePlanVisibleToYou: 'Only you can see this plan in your plans list.',
@@ -92,7 +104,7 @@
       activityNeedsOrganizer: 'Publishing a community activity requires organizer access.',
       activityNeedsManagedCommunity: 'You need a community you manage before publishing an activity.',
       privatePlanCreatedToast: 'Private plan saved to your account.', privatePlanDeletedToast: 'Private plan deleted.',
-      eventFormPrivateFootnote: 'This plan is not publicly listed. With a link, matching participants see it only if sharing is on; otherwise its interest remains anonymous.',
+      eventFormPrivateFootnote: 'This plan is never publicly listed. If it has a matching event link, interested participants can see only this entry when sharing is on; otherwise your interest contributes anonymously.',
       eventFormCompanionFootnote: 'This member activity is public. People who also want to attend can see your profile only when you choose to share it.',
       eventFormActivityFootnote: 'This activity is shared with the selected community. Participant details are shown only to other interested people who chose to share.',
       eventLinkLabel: 'Event page or ticket link (optional)', eventLinkPlaceholder: 'Paste an event page URL', readEventLink: 'Read details',
@@ -110,8 +122,8 @@
       registrationReminderKicker: 'BEFORE YOU GO', registrationReminderTitle: 'Remember to register on the official event page',
       registrationReminderCopy: 'Your MeetUGo response records interest in going together; it is not an event registration or ticket purchase. Complete registration on the organizer’s official event page.',
       registrationReminderLink: 'Open the event page on {provider}', registrationReminderDismiss: 'Back to MeetUGo',
-      planName: 'Plan name', planNamePlaceholder: 'For example: Saturday bookshop visit', communityLabel: 'Community', dateTimeLabel: 'Start date and time (optional)', endDateTimeLabel: 'End date and time (optional)',
-      endTimeHint: 'Leave blank to end the plan 2 hours after its start.', eventEndBeforeStart: 'The end time must be later than the start time.',
+      planName: 'Plan name', planNamePlaceholder: 'For example: Saturday bookshop visit', communityLabel: 'Community', dateTimeLabel: 'Start date and time', endDateTimeLabel: 'End date and time (optional)',
+      endTimeHint: 'Leave blank to end the plan 2 hours after its start.', eventStartRequired: 'Please enter a start date and time.', eventEndBeforeStart: 'The end time must be later than the start time.',
       timeZoneLabel: 'Time zone', timeZoneHint: 'Times in this plan use the selected zone. The default is estimated from your network IP by ipapi.co, which receives your IP; VPN or mobile routing can affect it. If unavailable, this device’s zone is used. You can change it.',
       networkTimeZoneChecking: 'Estimating your time zone from your network…',
       networkTimeZoneApplied: 'Network estimate: {zone}. You can change it manually.',
@@ -121,6 +133,16 @@
       invalidTimeInZone: 'That local time does not exist in the selected time zone because of a clock change. Choose another time.',
       dateTbd: 'Date not listed', dateTbdShort: 'TBD',
       locationLabel: 'Location or meeting point', locationPlaceholder: 'For example: District 1; meeting point to be confirmed',
+      locationSearchLabel: 'Find a place or choose a map pin', locationSearchPlaceholder: 'Search a place or address', locationSearchButton: 'Search',
+      locationMapHint: 'Search a place, choose a result, or tap the map to drop a pin. Use arrow keys to pan, +/− to zoom, and Enter to pin the center.',
+      locationMapLabel: 'Map location picker', mapZoomIn: 'Zoom in', mapZoomOut: 'Zoom out',
+      locationMapPrivacy: 'Map tiles and place searches are provided by OpenStreetMap contributors. Avoid searching for sensitive private locations.',
+      mapSearchMinLength: 'Enter at least 3 characters to search.', mapSearching: 'Searching OpenStreetMap…',
+      mapNoResults: 'No places found. Try another search or place a pin on the map.', mapNoUsableResults: 'No usable places found.',
+      mapChooseResult: 'Choose a result to set the pin.', mapSearchUnavailable: 'Place search is unavailable. You can still pan the map and place a pin.',
+      mapPinSelected: 'Pin selected at {latitude}, {longitude}.',
+      sharePlan: 'Share public page', shareCopied: 'Public plan link copied.', shareCopyFailed: 'Could not copy the link. Open the share page and copy its address.',
+      openMapLocation: 'Open map location',
       descriptionLabel: 'More details', eventDescriptionPlaceholder: 'What would you like to do? Anything to bring?',
       cancel: 'Cancel', eventFormFootnote: 'Signed-in organizers publish shared plans; demo plans stay in this browser.',
       communityDialogKicker: 'START A CIRCLE', communityDialogTitle: 'Create a community',
@@ -164,7 +186,7 @@
       appTitle: 'MeetUGo Alpha — 社群同行計畫',
       metaDescription: 'MeetUGo Alpha — 在信任的社群裡找到計畫，約人一起出發。',
       skipLink: '跳到主要內容', brandHome: 'MeetUGo 首頁', mainNavigation: '主要導覽',
-      navPlans: '行程', navCommunities: '社群', navManageCommunities: '管理', navProgress: '開發進度', languageLabel: '語言',
+      navPlans: '行程', navCommunities: '社群', navFriends: '好友', navManageCommunities: '管理', navProgress: '開發進度', languageLabel: '語言',
       createPlan: '建立計畫', editPlan: '編輯', editPlanLabel: '編輯「{title}」', editPlanTitle: '編輯行程',
       eventDialogEditCopy: '修改下方內容，變更會直接更新這筆既有行程。', savePlanChanges: '儲存變更',
       privatePlanUpdatedToast: '私人行程已更新。', companionPlanUpdatedToast: '揪伴活動已更新。',
@@ -220,12 +242,24 @@
       eventDialogKicker: '建立同行計畫', eventDialogTitle: '建立計畫', closeDialog: '關閉',
       eventDialogCopy: '可建立私人行程、建立公開揪伴活動，或發布社群活動。',
       planTypeLegend: '計畫類型', personalPlanOptionTitle: '私人行程',
-      personalPlanOptionCopy: '不會公開刊登；若附上活動連結，同行者可看到此筆行程，除非你關閉分享。',
+      personalPlanOptionCopy: '不會公開刊登；若附上活動連結並開啟分享，對同一活動有興趣的人可查看此項目。',
+      friendPlanOptionTitle: '好友限定行程',
+      friendPlanOptionCopy: '只有你挑選的好友能查看與回覆，不會公開或提供分享連結。',
       companionPlanOptionTitle: '建立揪伴活動',
       companionPlanOptionCopy: '建立活動，讓對同一場活動有興趣的人找到同行者；不需主辦人權限。',
       communityActivityOptionTitle: '社群主辦活動',
       communityActivityOptionCopy: '發布至所選社群，需要主辦人權限。',
-      personalPlanSaveButton: '儲存私人行程', companionPlanPublishButton: '發布揪伴活動', communityActivityPublishButton: '發布社群活動',
+      personalPlanSaveButton: '儲存私人行程', friendPlanSaveButton: '儲存好友限定行程', companionPlanPublishButton: '發布揪伴活動', communityActivityPublishButton: '發布社群活動',
+      friendPlanTag: '好友限定', friendPlanJoin: '我要參加', friendPlanDecline: '無法參加',
+      friendPlanGoingStatus: '你將參加此好友限定行程。', friendPlanInvitedStatus: '你受邀查看此私人行程。', friendPlanOwnerStatus: '你建立了此好友限定行程。',
+      friendPlanInviteesSummary: '受邀好友回覆', friendPlanInviteeGoing: '會參加', friendPlanInviteeNotGoing: '無法參加', friendPlanInviteePending: '尚未回覆',
+      friendPlanCreatedToast: '好友限定行程已分享給你挑選的好友。', friendPlanUpdatedToast: '好友限定行程已更新。',
+      friendPlanDeletedToast: '好友限定行程已刪除。', friendPlanJoinedToast: '已儲存你的參加回覆。', friendPlanDeclinedToast: '已儲存你的回覆。',
+      friendPlanNeedsFriends: '請先加好友，再選擇可查看此私人行程的人。', friendPlanInviteRequired: '請至少選擇一位好友。',
+      friendPlanMaxInvitees: '最多可邀請 50 位好友。',
+      friendPlanFootnote: '只有你選擇的好友能查看此行程；它不會出現在公開活動或公開分享頁。',
+      friendInviteLabel: '選擇可查看此行程的好友', friendInviteHint: '只能選擇已加為好友的人，最多 50 位。',
+      noFriendsForPlan: '目前沒有好友，請先新增好友。',
       companionPlanTag: '會員揪伴活動', companionPlanCreatedToast: '揪伴活動已發布，其他有興趣的人可以找到同行者。',
       companionPlanDeletedToast: '揪伴活動已移除。',
       privatePlanTag: '私人行程', privatePlanVisibleToYou: '這筆行程只會出現在你的行程清單。',
@@ -239,7 +273,7 @@
       activityNeedsOrganizer: '發布社群活動需先取得主辦人權限。',
       activityNeedsManagedCommunity: '你需要先有可管理的社群，才能發布社群活動。',
       privatePlanCreatedToast: '私人行程已儲存至你的帳號。', privatePlanDeletedToast: '私人行程已刪除。',
-      eventFormPrivateFootnote: '這筆行程不會公開刊登。附上連結後，只有開啟分享的同行者能看到；否則只匿名計入人數。',
+      eventFormPrivateFootnote: '此行程不會公開刊登。若附上相符活動連結，開啟分享時對活動有興趣的人可看到此項目；若關閉分享，行程只會匿名計入統計。',
       eventFormCompanionFootnote: '這是公開的會員揪伴活動；只有你選擇分享時，同行者才會看到你的個人資料。',
       eventFormActivityFootnote: '此活動會分享給所選社群；只有也想參加且選擇分享的人，才會顯示參加資料。',
       eventLinkLabel: '活動頁或票務連結（選填）', eventLinkPlaceholder: '貼上活動頁網址', readEventLink: '讀取詳情',
@@ -257,8 +291,8 @@
       registrationReminderKicker: '參加前請留意', registrationReminderTitle: '請至活動官網完成報名',
       registrationReminderCopy: 'MeetUGo 只會記錄你的同行意願，不等於完成活動報名或購票。若要正式報名或購票，請前往主辦單位的活動官網完成。',
       registrationReminderLink: '前往 {provider} 活動頁／報名頁', registrationReminderDismiss: '返回 MeetUGo',
-      planName: '計畫名稱', planNamePlaceholder: '例如：週六一起去逛書店', communityLabel: '所屬社群', dateTimeLabel: '開始日期與時間（選填）', endDateTimeLabel: '結束日期與時間（選填）',
-      endTimeHint: '留空時，行程預設於開始後兩小時結束。', eventEndBeforeStart: '結束時間必須晚於開始時間。',
+      planName: '計畫名稱', planNamePlaceholder: '例如：週六一起去逛書店', communityLabel: '所屬社群', dateTimeLabel: '開始日期與時間', endDateTimeLabel: '結束日期與時間（選填）',
+      endTimeHint: '留空時，行程預設於開始後兩小時結束。', eventStartRequired: '請填寫行程開始日期與時間。', eventEndBeforeStart: '結束時間必須晚於開始時間。',
       timeZoneLabel: '時區', timeZoneHint: '行程時間依所選時區填寫與顯示。新行程預設由 ipapi.co 依網路 IP 推估；該服務會收到你的 IP，VPN 或行動網路路由可能影響結果。查詢失敗時使用裝置時區，也可手動更改。',
       networkTimeZoneChecking: '正在依網路 IP 推估時區…',
       networkTimeZoneApplied: '網路推估時區：{zone}。你可以手動更改。',
@@ -268,6 +302,16 @@
       invalidTimeInZone: '時鐘切換使所選時區中沒有這個本地時間，請改選其他時間。',
       dateTbd: '未提供日期', dateTbdShort: '待確認',
       locationLabel: '地點或集合點', locationPlaceholder: '例如：第一郡，集合點稍後確認',
+      locationSearchLabel: '搜尋地點或在地圖上選點', locationSearchPlaceholder: '搜尋地點或地址', locationSearchButton: '搜尋',
+      locationMapHint: '搜尋地點、選擇結果或點擊地圖放置標記。也可用方向鍵移動、+／− 縮放，並按 Enter 將標記放在中央。',
+      locationMapLabel: '地圖地點選擇器', mapZoomIn: '放大地圖', mapZoomOut: '縮小地圖',
+      locationMapPrivacy: '地圖圖磚與地點搜尋由 OpenStreetMap 社群提供。請勿搜尋敏感私人地點。',
+      mapSearchMinLength: '請輸入至少 3 個字元。', mapSearching: '正在搜尋 OpenStreetMap…',
+      mapNoResults: '找不到地點，請換個搜尋詞或直接在地圖上放置標記。', mapNoUsableResults: '找不到可用的地點。',
+      mapChooseResult: '請選擇搜尋結果以設定標記。', mapSearchUnavailable: '目前無法搜尋地點，仍可拖曳地圖並放置標記。',
+      mapPinSelected: '已在 {latitude}, {longitude} 放置標記。',
+      sharePlan: '分享公開頁', shareCopied: '已複製公開行程連結。', shareCopyFailed: '無法複製連結，請開啟分享頁後複製網址。',
+      openMapLocation: '在地圖上查看',
       descriptionLabel: '補充說明', eventDescriptionPlaceholder: '想做什麼、需要帶什麼？',
       cancel: '取消', eventFormFootnote: '登入後由主辦人建立的計畫會共享；示範計畫則只保存在此瀏覽器。',
       communityDialogKicker: '建立社群', communityDialogTitle: '建立社群',
@@ -310,7 +354,7 @@
       appTitle: 'MeetUGo Alpha — Kế hoạch cộng đồng',
       metaDescription: 'MeetUGo Alpha — Tìm kế hoạch trong cộng đồng và rủ mọi người cùng tham gia.',
       skipLink: 'Bỏ qua đến nội dung chính', brandHome: 'Trang chủ MeetUGo', mainNavigation: 'Điều hướng chính',
-      navPlans: 'Kế hoạch', navCommunities: 'Cộng đồng', navManageCommunities: 'Quản lý', navProgress: 'Nhật ký phát triển', languageLabel: 'Ngôn ngữ',
+      navPlans: 'Kế hoạch', navCommunities: 'Cộng đồng', navFriends: 'Bạn bè', navManageCommunities: 'Quản lý', navProgress: 'Nhật ký phát triển', languageLabel: 'Ngôn ngữ',
       createPlan: 'Tạo kế hoạch', editPlan: 'Sửa', editPlanLabel: 'Sửa {title}', editPlanTitle: 'Chỉnh sửa kế hoạch',
       eventDialogEditCopy: 'Cập nhật nội dung bên dưới để thay đổi kế hoạch hiện có này.', savePlanChanges: 'Lưu thay đổi',
       privatePlanUpdatedToast: 'Đã cập nhật kế hoạch riêng tư.', companionPlanUpdatedToast: 'Đã cập nhật hoạt động tìm bạn đồng hành.',
@@ -366,12 +410,24 @@
       eventDialogKicker: 'LÊN KẾ HOẠCH', eventDialogTitle: 'Tạo kế hoạch', closeDialog: 'Đóng hộp thoại',
       eventDialogCopy: 'Chọn kế hoạch riêng tư, tạo hoạt động tìm bạn đồng hành hoặc đăng hoạt động cộng đồng.',
       planTypeLegend: 'Loại kế hoạch', personalPlanOptionTitle: 'Kế hoạch riêng tư',
-      personalPlanOptionCopy: 'Không được đăng công khai. Nếu có liên kết sự kiện, người cùng tham gia có thể xem mục này trừ khi bạn tắt chia sẻ.',
+      personalPlanOptionCopy: 'Không được đăng công khai. Nếu liên kết với sự kiện và bật chia sẻ, người quan tâm cùng sự kiện có thể xem mục này.',
+      friendPlanOptionTitle: 'Kế hoạch chỉ dành cho bạn bè',
+      friendPlanOptionCopy: 'Chỉ những người bạn chọn mới xem và phản hồi được. Không công khai hay chia sẻ liên kết.',
       companionPlanOptionTitle: 'Tìm bạn đồng hành',
       companionPlanOptionCopy: 'Tạo hoạt động để những người quan tâm cùng sự kiện tìm nhau. Không cần quyền tổ chức.',
       communityActivityOptionTitle: 'Hoạt động cộng đồng',
       communityActivityOptionCopy: 'Chia sẻ với cộng đồng đã chọn. Cần có quyền tổ chức.',
-      personalPlanSaveButton: 'Lưu kế hoạch riêng tư', companionPlanPublishButton: 'Tìm bạn đồng hành', communityActivityPublishButton: 'Đăng hoạt động',
+      personalPlanSaveButton: 'Lưu kế hoạch riêng tư', friendPlanSaveButton: 'Lưu kế hoạch riêng tư cho bạn bè', companionPlanPublishButton: 'Tìm bạn đồng hành', communityActivityPublishButton: 'Đăng hoạt động',
+      friendPlanTag: 'Chỉ bạn bè', friendPlanJoin: 'Tôi sẽ tham gia', friendPlanDecline: 'Không thể tham gia',
+      friendPlanGoingStatus: 'Bạn sẽ tham gia kế hoạch riêng tư này.', friendPlanInvitedStatus: 'Bạn được mời xem kế hoạch riêng tư này.', friendPlanOwnerStatus: 'Bạn đã tạo kế hoạch riêng tư này.',
+      friendPlanInviteesSummary: 'Phản hồi của người được mời', friendPlanInviteeGoing: 'Sẽ tham gia', friendPlanInviteeNotGoing: 'Không thể tham gia', friendPlanInviteePending: 'Chưa phản hồi',
+      friendPlanCreatedToast: 'Kế hoạch riêng tư đã được chia sẻ với những người bạn đã chọn.', friendPlanUpdatedToast: 'Đã cập nhật kế hoạch riêng tư.',
+      friendPlanDeletedToast: 'Đã xóa kế hoạch riêng tư.', friendPlanJoinedToast: 'Đã lưu phản hồi tham gia của bạn.', friendPlanDeclinedToast: 'Đã lưu phản hồi của bạn.',
+      friendPlanNeedsFriends: 'Hãy kết bạn trước rồi chọn người được xem kế hoạch riêng tư này.', friendPlanInviteRequired: 'Chọn ít nhất một người bạn.',
+      friendPlanMaxInvitees: 'Bạn có thể mời tối đa 50 người bạn.',
+      friendPlanFootnote: 'Chỉ những người bạn chọn mới xem được kế hoạch này. Kế hoạch không nằm trong hoạt động công khai hay trang chia sẻ công khai.',
+      friendInviteLabel: 'Chọn bạn bè được xem kế hoạch này', friendInviteHint: 'Chỉ chọn được bạn bè đã kết nối; tối đa 50 người.',
+      noFriendsForPlan: 'Chưa có bạn bè. Hãy thêm bạn bè trước.',
       companionPlanTag: 'Hoạt động thành viên', companionPlanCreatedToast: 'Hoạt động đã được đăng để mọi người tìm bạn đồng hành.',
       companionPlanDeletedToast: 'Đã xóa hoạt động tìm bạn đồng hành.',
       privatePlanTag: 'Kế hoạch riêng tư', privatePlanVisibleToYou: 'Kế hoạch này chỉ hiển thị trong danh sách của bạn.',
@@ -385,7 +441,7 @@
       activityNeedsOrganizer: 'Cần quyền tổ chức để đăng hoạt động cộng đồng.',
       activityNeedsManagedCommunity: 'Bạn cần có cộng đồng do mình quản lý để đăng hoạt động.',
       privatePlanCreatedToast: 'Kế hoạch riêng tư đã được lưu vào tài khoản.', privatePlanDeletedToast: 'Đã xóa kế hoạch riêng tư.',
-      eventFormPrivateFootnote: 'Kế hoạch không được đăng công khai. Nếu có liên kết, chỉ người cùng tham gia khi bật chia sẻ mới xem được; nếu không, mong muốn chỉ được tính ẩn danh.',
+      eventFormPrivateFootnote: 'Kế hoạch này không được đăng công khai. Nếu có liên kết sự kiện trùng khớp, người quan tâm chỉ xem được mục này khi bạn bật chia sẻ; nếu tắt, sự quan tâm chỉ được tính ẩn danh.',
       eventFormCompanionFootnote: 'Đây là hoạt động công khai do thành viên tạo. Người cùng tham gia chỉ thấy hồ sơ của bạn khi bạn bật chia sẻ.',
       eventFormActivityFootnote: 'Hoạt động được chia sẻ với cộng đồng đã chọn; chỉ người cũng muốn tham gia và chọn chia sẻ mới thấy thông tin người tham gia.',
       eventLinkLabel: 'Liên kết sự kiện hoặc vé (không bắt buộc)', eventLinkPlaceholder: 'Dán liên kết trang sự kiện', readEventLink: 'Đọc chi tiết',
@@ -403,8 +459,8 @@
       registrationReminderKicker: 'TRƯỚC KHI THAM GIA', registrationReminderTitle: 'Hãy đăng ký trên trang sự kiện chính thức',
       registrationReminderCopy: 'Phản hồi trên MeetUGo chỉ ghi nhận mong muốn đi cùng, không phải đăng ký sự kiện hay mua vé. Hãy hoàn tất đăng ký trên trang chính thức của ban tổ chức.',
       registrationReminderLink: 'Mở trang sự kiện trên {provider}', registrationReminderDismiss: 'Quay lại MeetUGo',
-      planName: 'Tên kế hoạch', planNamePlaceholder: 'Ví dụ: Thứ Bảy cùng ghé hiệu sách', communityLabel: 'Cộng đồng', dateTimeLabel: 'Ngày và giờ bắt đầu (không bắt buộc)', endDateTimeLabel: 'Ngày và giờ kết thúc (không bắt buộc)',
-      endTimeHint: 'Để trống nếu muốn kế hoạch kết thúc sau giờ bắt đầu 2 tiếng.', eventEndBeforeStart: 'Giờ kết thúc phải sau giờ bắt đầu.',
+      planName: 'Tên kế hoạch', planNamePlaceholder: 'Ví dụ: Thứ Bảy cùng ghé hiệu sách', communityLabel: 'Cộng đồng', dateTimeLabel: 'Ngày và giờ bắt đầu', endDateTimeLabel: 'Ngày và giờ kết thúc (không bắt buộc)',
+      endTimeHint: 'Để trống nếu muốn kế hoạch kết thúc sau giờ bắt đầu 2 tiếng.', eventStartRequired: 'Vui lòng nhập ngày và giờ bắt đầu.', eventEndBeforeStart: 'Giờ kết thúc phải sau giờ bắt đầu.',
       timeZoneLabel: 'Múi giờ', timeZoneHint: 'Giờ của kế hoạch dùng múi giờ đã chọn. Mặc định mới được ipapi.co ước tính từ IP mạng (dịch vụ này nhận IP của bạn); VPN hoặc định tuyến di động có thể ảnh hưởng. Nếu không khả dụng, dùng múi giờ thiết bị; bạn có thể đổi thủ công.',
       networkTimeZoneChecking: 'Đang ước tính múi giờ từ IP mạng…',
       networkTimeZoneApplied: 'Múi giờ ước tính qua mạng: {zone}. Bạn có thể đổi thủ công.',
@@ -414,6 +470,16 @@
       invalidTimeInZone: 'Thời gian địa phương này không tồn tại trong múi giờ đã chọn do đổi giờ. Vui lòng chọn thời gian khác.',
       dateTbd: 'Chưa có ngày', dateTbdShort: 'Chưa rõ',
       locationLabel: 'Địa điểm hoặc điểm hẹn', locationPlaceholder: 'Ví dụ: Quận 1; sẽ xác nhận điểm hẹn sau',
+      locationSearchLabel: 'Tìm địa điểm hoặc ghim trên bản đồ', locationSearchPlaceholder: 'Tìm địa điểm hoặc địa chỉ', locationSearchButton: 'Tìm',
+      locationMapHint: 'Tìm địa điểm, chọn kết quả hoặc chạm bản đồ để ghim. Dùng phím mũi tên để di chuyển, +/− để phóng to và Enter để ghim ở giữa.',
+      locationMapLabel: 'Bộ chọn địa điểm trên bản đồ', mapZoomIn: 'Phóng to', mapZoomOut: 'Thu nhỏ',
+      locationMapPrivacy: 'Bản đồ và tìm kiếm địa điểm do cộng đồng OpenStreetMap cung cấp. Tránh tìm địa điểm riêng tư nhạy cảm.',
+      mapSearchMinLength: 'Nhập ít nhất 3 ký tự để tìm kiếm.', mapSearching: 'Đang tìm trên OpenStreetMap…',
+      mapNoResults: 'Không tìm thấy địa điểm. Hãy thử từ khóa khác hoặc ghim trực tiếp trên bản đồ.', mapNoUsableResults: 'Không tìm thấy địa điểm phù hợp.',
+      mapChooseResult: 'Chọn một kết quả để đặt ghim.', mapSearchUnavailable: 'Không thể tìm địa điểm lúc này. Bạn vẫn có thể kéo bản đồ và đặt ghim.',
+      mapPinSelected: 'Đã đặt ghim tại {latitude}, {longitude}.',
+      sharePlan: 'Chia sẻ trang công khai', shareCopied: 'Đã sao chép liên kết kế hoạch công khai.', shareCopyFailed: 'Không sao chép được. Hãy mở trang chia sẻ rồi sao chép địa chỉ.',
+      openMapLocation: 'Mở bản đồ địa điểm',
       descriptionLabel: 'Thông tin thêm', eventDescriptionPlaceholder: 'Bạn muốn làm gì? Cần mang theo gì không?',
       cancel: 'Hủy', eventFormFootnote: 'Người tổ chức đã đăng nhập có thể chia sẻ kế hoạch; kế hoạch minh họa chỉ lưu trong trình duyệt này.',
       communityDialogKicker: 'BẮT ĐẦU MỘT NHÓM', communityDialogTitle: 'Tạo cộng đồng',
@@ -489,6 +555,8 @@
   let passwordUpdateBusy = false;
   let confirmationResendBusy = false;
   let planType = 'personal';
+  let selectedFriendInviteeIds = [];
+  let mapPicker = null;
   let networkTimeZoneLookupStarted = false;
   let networkTimeZoneLookupComplete = false;
   let networkTimeZoneLookupPromise = null;
@@ -787,7 +855,12 @@
       delete autoPrefilled.eventStartInstant;
       delete autoPrefilled.eventStartLocal;
     }
+    const locationField = $('#eventLocation');
+    const previousLocation = locationField?.value || '';
     prefillEventField('eventLocation', details.location);
+    if (locationField && locationField.value !== previousLocation) {
+      mapPicker?.setValue('', '', locationField.value);
+    }
     prefillEventField('eventDescription', details.description);
     syncPlanEndTime();
   }
@@ -898,6 +971,8 @@
     const communityById = new Map(state.communities.map((community) => [community.id, community]));
     return state.events.filter((event) => {
       if (event.personal) return Boolean(event.localCreated || event.userId === account.user?.id);
+      if (event.friendPlan) return Boolean(isSignedIn() && (event.ownerId === account.user.id
+        || (event.friendPlanInviteeIds || []).includes(account.user.id)));
       const community = communityById.get(event.communityId);
       if (event.cloud && !event.companionActivity && community?.status !== 'active') return false;
       const isPublicCloudPlan = event.cloud && community?.visibility === 'public';
@@ -910,6 +985,7 @@
   function isMyScheduleEvent(event) {
     if (event.sample) return false;
     if (event.personal) return Boolean(event.localCreated || event.userId === account.user?.id);
+    if (event.friendPlan) return Boolean(isSignedIn() && (event.ownerId === account.user.id || event.intent === 'going'));
     if (event.localCreated) return true;
     if (!isSignedIn()) return false;
     return Boolean(event.intent || event.created_by === account.user.id
@@ -1104,45 +1180,75 @@
     $('#openEventDialogSmall').disabled = false;
   }
 
+  function renderFriendInviteeChoices() {
+    const list = $('#friendInviteeList');
+    if (!list) return;
+    const friends = Array.isArray(state?.friends) ? state.friends : [];
+    if (!friends.length) {
+      list.innerHTML = `<p class="social-empty">${escapeHTML(t('noFriendsForPlan'))} <a href="/friends.html">${escapeHTML(t('navFriends'))}</a></p>`;
+      return;
+    }
+    list.innerHTML = friends.map((friend) => {
+      const selected = selectedFriendInviteeIds.includes(friend.user_id);
+      return `<label class="friend-invitee-choice"><input type="checkbox" name="friendInvitees" value="${escapeHTML(friend.user_id)}" ${selected ? 'checked' : ''}><span>${escapeHTML(friend.display_name || t('roleMember'))}</span></label>`;
+    }).join('');
+    syncFriendInviteeLimit();
+  }
+
+  function syncFriendInviteeLimit() {
+    const inputs = $$('input[name="friendInvitees"]', $('#friendInviteeList'));
+    const atLimit = inputs.filter((input) => input.checked).length >= 50;
+    inputs.forEach((input) => { input.disabled = atLimit && !input.checked; });
+  }
+
   function syncPlanTypeUI() {
     const personalRadio = $('#planTypePersonal');
+    const friendsRadio = $('#planTypeFriends');
     const companionRadio = $('#planTypeCompanion');
     const activityRadio = $('#planTypeActivity');
-    if (!personalRadio || !companionRadio || !activityRadio) return;
+    if (!personalRadio || !friendsRadio || !companionRadio || !activityRadio) return;
     const editingEvent = editingEventId ? state.events.find((event) => event.id === editingEventId) : null;
     const isEditing = Boolean(editingEventId);
     const planCommunities = communitiesForCurrentPlanForm();
     const canCreateActivity = planCommunities.length > 0;
     const signedIn = isSignedIn();
     personalRadio.disabled = isEditing || !signedIn;
+    friendsRadio.disabled = isEditing || !signedIn;
     companionRadio.disabled = isEditing || !signedIn;
     activityRadio.disabled = isEditing || !canCreateActivity;
     $('#planTypePersonal').closest('.plan-type-card').classList.toggle('is-disabled', isEditing || !signedIn);
+    $('#friendPlanOption').classList.toggle('is-disabled', isEditing || !signedIn);
     $('#companionActivityOption').classList.toggle('is-disabled', isEditing || !signedIn);
     $('#communityActivityOption').classList.toggle('is-disabled', isEditing || !canCreateActivity);
     if (!isEditing && planType === 'activity' && !canCreateActivity) planType = signedIn ? 'companion' : 'personal';
-    if (!isEditing && planType === 'companion' && !signedIn) planType = 'personal';
+    if (!isEditing && ['companion', 'friends'].includes(planType) && !signedIn) planType = 'personal';
     personalRadio.checked = planType === 'personal';
+    friendsRadio.checked = planType === 'friends';
     companionRadio.checked = planType === 'companion';
     activityRadio.checked = planType === 'activity';
-    $('#eventLinkImport').hidden = false;
-    $('#eventLinkUrl').disabled = false;
-    $('#readEventLink').disabled = isReadingEventLink || !$('#eventLinkUrl').value.trim();
+    const isFriendsPlan = planType === 'friends';
+    $('#eventLinkImport').hidden = isFriendsPlan;
+    $('#eventLinkUrl').disabled = isFriendsPlan;
+    $('#readEventLink').disabled = isFriendsPlan || isReadingEventLink || !$('#eventLinkUrl').value.trim();
     $('#eventCommunityField').hidden = planType !== 'activity';
     $('#eventSchedulingFields').classList.toggle('is-single', planType !== 'activity');
     $('#eventCommunity').required = planType === 'activity';
     $('#eventCommunity').disabled = planType !== 'activity'
       || (!canCreateActivity && !(isEditing && editingEvent?.communityId));
     const canEditCompanionVisibility = !isEditing || !editingEvent?.cloud || Boolean(editingEvent?.intent);
-    $('#companionVisibilityField').hidden = !['personal', 'companion'].includes(planType)
+    $('#companionVisibilityField').hidden = planType !== 'companion'
       || (planType === 'companion' && !canEditCompanionVisibility);
+    $('#friendInviteField').hidden = !isFriendsPlan;
+    renderFriendInviteeChoices();
     $('#privateLinkPrivacyNote').hidden = planType !== 'personal';
     const submitKey = planType === 'personal'
       ? 'personalPlanSaveButton'
-      : planType === 'companion' ? 'companionPlanPublishButton' : 'communityActivityPublishButton';
+      : planType === 'friends' ? 'friendPlanSaveButton'
+        : planType === 'companion' ? 'companionPlanPublishButton' : 'communityActivityPublishButton';
     const footnoteKey = planType === 'personal'
       ? 'eventFormPrivateFootnote'
-      : planType === 'companion' ? 'eventFormCompanionFootnote' : 'eventFormActivityFootnote';
+      : planType === 'friends' ? 'friendPlanFootnote'
+        : planType === 'companion' ? 'eventFormCompanionFootnote' : 'eventFormActivityFootnote';
     $('#eventDialogTitle').textContent = t(isEditing ? 'editPlanTitle' : 'eventDialogTitle');
     $('#eventDialogCopy').textContent = t(isEditing ? 'eventDialogEditCopy' : 'eventDialogCopy');
     $('#eventSubmitLabel').textContent = t(isEditing ? 'savePlanChanges' : submitKey);
@@ -1154,7 +1260,9 @@
     let showCreateCommunity = false;
     if (!isEditing && account.user && !signedIn) {
       statusKey = 'accountServiceUnavailable';
-    } else if (!isEditing && signedIn && !canCreateActivity) {
+    } else if (!isEditing && signedIn && planType === 'friends' && !state.friends?.length) {
+      statusKey = 'friendPlanNeedsFriends';
+    } else if (!isEditing && signedIn && planType === 'activity' && !canCreateActivity) {
       if (account.profile.role === 'member') {
         const hasPendingRequest = account.organizerRequests.some((request) => request.status === 'pending');
         statusKey = hasPendingRequest ? 'requestOrganizerPending' : 'activityNeedsOrganizer';
@@ -1183,13 +1291,16 @@
     const intentGoing = t(intentPresentation.goingButtonKey);
     const intentTogether = t(intentPresentation.togetherButtonKey);
     const isPrivatePlan = Boolean(event.personal);
+    const isFriendsPlan = Boolean(event.friendPlan);
+    const isFriendPlanOwner = isFriendsPlan && isSignedIn() && event.ownerId === account.user.id;
     const tagText = event.sample ? t('sampleTag')
       : isPrivatePlan ? t('privatePlanTag')
-        : event.companionActivity ? t('companionPlanTag')
-          : event.cloud ? t('sharedTag') : t('createdTag');
-    const isSampleTag = isPrivatePlan || event.companionActivity ? ''
+        : isFriendsPlan ? t('friendPlanTag')
+          : event.companionActivity ? t('companionPlanTag')
+            : event.cloud ? t('sharedTag') : t('createdTag');
+    const isSampleTag = isPrivatePlan || isFriendsPlan || event.companionActivity ? ''
       : `<span class="event-tag ${event.cloud ? 'event-tag-shared' : event.sample ? '' : 'event-tag-created'}">${escapeHTML(tagText)}</span>`;
-    const topLabel = isPrivatePlan
+    const topLabel = isPrivatePlan || isFriendsPlan
       ? `<span class="event-community event-private-label"><span aria-hidden="true">🔒</span>${escapeHTML(tagText)}</span>`
       : event.companionActivity
         ? `<span class="event-community"><span class="community-dot"></span>${escapeHTML(t('companionPlanTag'))}</span>`
@@ -1205,6 +1316,26 @@
     const sourceLink = sourceUrl
       ? `<div class="event-source-row"><a class="event-source-link" href="${escapeHTML(sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHTML(sourceLabel)} <span aria-hidden="true">↗</span></a></div>`
       : '';
+    const shareUrl = event.publicShareable && event.cloud && !isPrivatePlan && !isFriendsPlan
+      ? (() => {
+        const url = new URL('/share.html', window.location.origin);
+        url.searchParams.set('type', event.companionActivity ? 'companion' : 'activity');
+        url.searchParams.set('id', event.id);
+        return url.toString();
+      })()
+      : '';
+    const shareLink = shareUrl
+      ? `<div class="event-source-row"><button class="share-event-button" type="button" data-share-plan="${escapeHTML(shareUrl)}">${escapeHTML(t('sharePlan'))}</button></div>`
+      : '';
+    const latitude = event.latitude === null || event.latitude === undefined || String(event.latitude).trim() === '' ? Number.NaN : Number(event.latitude);
+    const longitude = event.longitude === null || event.longitude === undefined || String(event.longitude).trim() === '' ? Number.NaN : Number(event.longitude);
+    const mapLocationUrl = Number.isFinite(latitude) && Number.isFinite(longitude)
+      && latitude >= -90 && latitude <= 90 && longitude >= -180 && longitude <= 180
+      ? `https://www.openstreetmap.org/?mlat=${encodeURIComponent(latitude)}&mlon=${encodeURIComponent(longitude)}#map=17/${encodeURIComponent(latitude)}/${encodeURIComponent(longitude)}`
+      : '';
+    const locationMarkup = mapLocationUrl
+      ? `<a href="${escapeHTML(mapLocationUrl)}" target="_blank" rel="noopener noreferrer">${escapeHTML(location)}</a>`
+      : escapeHTML(location);
     const interestCountMarkup = event.interestCounts
       ? `<span class="interest-count">${escapeHTML(t('interestCounts', { total: event.interestCounts.total, going: event.interestCounts.going, together: event.interestCounts.together }))}</span>`
       : '';
@@ -1222,20 +1353,32 @@
     const removeButton = event.localCreated || event.canManage || isPrivatePlan
       ? `<button class="delete-event" type="button" data-delete-event="${escapeHTML(event.id)}" aria-label="${escapeHTML(t('deleteEventLabel', { title }))}">${escapeHTML(t('deleteEvent'))}</button>`
       : '';
-    const eventActions = event.sample ? '' : isPrivatePlan
+    const friendPlanActions = event.canManage
       ? `<div class="event-private-actions">${editButton}${removeButton}</div>`
-      : `<div class="intent-actions"><button class="intent-button ${intent === 'going' ? 'is-on' : ''}" type="button" data-intent="going" data-event-id="${escapeHTML(event.id)}" aria-pressed="${intent === 'going'}">${escapeHTML(intentGoing)}</button><button class="intent-button is-together ${intent === 'together' ? 'is-on' : ''} ${intentPresentation.hasOtherPeopleLooking ? 'is-joining' : ''}" type="button" data-intent="together" data-event-id="${escapeHTML(event.id)}" aria-pressed="${intent === 'together'}">${escapeHTML(intentTogether)}</button>${editButton}${removeButton}</div>`;
+      : `<div class="intent-actions"><button class="intent-button ${intent === 'going' ? 'is-on' : ''}" type="button" data-friend-plan-response="going" data-event-id="${escapeHTML(event.id)}" aria-pressed="${intent === 'going'}">${escapeHTML(t('friendPlanJoin'))}</button><button class="intent-button ${intent === 'not_going' ? 'is-on' : ''}" type="button" data-friend-plan-response="not_going" data-event-id="${escapeHTML(event.id)}" aria-pressed="${intent === 'not_going'}">${escapeHTML(t('friendPlanDecline'))}</button></div>`;
+    const eventActions = event.sample ? '' : isFriendsPlan ? friendPlanActions
+      : isPrivatePlan ? `<div class="event-private-actions">${editButton}${removeButton}</div>`
+        : `<div class="intent-actions"><button class="intent-button ${intent === 'going' ? 'is-on' : ''}" type="button" data-intent="going" data-event-id="${escapeHTML(event.id)}" aria-pressed="${intent === 'going'}">${escapeHTML(intentGoing)}</button><button class="intent-button is-together ${intent === 'together' ? 'is-on' : ''} ${intentPresentation.hasOtherPeopleLooking ? 'is-joining' : ''}" type="button" data-intent="together" data-event-id="${escapeHTML(event.id)}" aria-pressed="${intent === 'together'}">${escapeHTML(intentTogether)}</button>${editButton}${removeButton}</div>`;
     const bottomNote = event.sample
       ? `<span class="intent-note sample-readonly-note">${escapeHTML(t('sampleReadOnly'))}</span>`
       : isPrivatePlan
         ? `<span class="intent-note event-private-note">${escapeHTML(t('privatePlanVisibleToYou'))}</span>`
-        : `<span class="intent-note ${intent ? 'has-intent' : ''}">${escapeHTML(intentText)}</span>`;
+        : isFriendsPlan
+          ? `<span class="intent-note event-private-note">${escapeHTML(isFriendPlanOwner ? t('friendPlanOwnerStatus') : intent === 'going' ? t('friendPlanGoingStatus') : intent === 'not_going' ? t('friendPlanDecline') : t('friendPlanInvitedStatus'))}</span>`
+          : `<span class="intent-note ${intent ? 'has-intent' : ''}">${escapeHTML(intentText)}</span>`;
     const canSetVisibility = isSignedIn() && !event.sample && (isPrivatePlan
       ? Boolean(sourceUrl && event.userId === account.user?.id)
-      : Boolean(event.intent));
+      : !isFriendsPlan && Boolean(event.intent));
     const companionVisible = event.companionVisible !== false;
     const visibilityControl = canSetVisibility
       ? `<div class="event-visibility-wrap"><label class="event-visibility-control"><input type="checkbox" data-event-visibility="${escapeHTML(event.id)}" ${companionVisible ? 'checked' : ''}><span>${escapeHTML(t('companionVisibilityLabel'))}</span></label>${companionVisible ? '' : `<p class="event-visibility-note">${escapeHTML(t('companionVisibilityHidden'))}</p>`}</div>`
+      : '';
+    const inviteeResponses = isFriendsPlan && event.canManage && Array.isArray(event.friendPlanResponses)
+      ? `<section class="friend-plan-responses"><h4>${escapeHTML(t('friendPlanInviteesSummary'))}</h4><ul>${event.friendPlanResponses.map((invitee) => {
+        const responseKey = invitee.response === 'going' ? 'friendPlanInviteeGoing'
+          : invitee.response === 'not_going' ? 'friendPlanInviteeNotGoing' : 'friendPlanInviteePending';
+        return `<li><span>${escapeHTML(invitee.name)}</span><span>${escapeHTML(t(responseKey))}</span></li>`;
+      }).join('')}</ul></section>`
       : '';
     const participants = Array.isArray(event.companions) ? event.companions : [];
     const companionMarkup = participants.length
@@ -1258,16 +1401,54 @@
       <div class="event-topline">${topLabel}${isSampleTag}</div>
       <div class="event-main">${dateMarkup}
         <div class="event-copy"><h3>${escapeHTML(title)}</h3>
-          <div class="event-meta">${dateMeta}<span class="event-location"><span aria-hidden="true">⌖</span>${escapeHTML(location)}</span></div>
+          <div class="event-meta">${dateMeta}<span class="event-location"><span aria-hidden="true">⌖</span>${locationMarkup}</span></div>
           ${description ? `<p class="event-description">${escapeHTML(description)}</p>` : ''}
         </div>
       </div>
       <hr class="event-divider">
-      ${sourceLink}
+      ${sourceLink}${shareLink}
       <div class="event-bottom">${bottomNote}${interestCountMarkup}${eventActions}</div>
       ${visibilityControl}
+      ${inviteeResponses}
       ${companionMarkup}
     </article>`;
+  }
+
+  async function copyPublicPlanLink(button) {
+    const url = button.dataset.sharePlan || '';
+    if (!url) return;
+    try {
+      await navigator.clipboard.writeText(url);
+      showToast(t('shareCopied'));
+    } catch (_) {
+      const input = document.createElement('textarea');
+      input.value = url;
+      input.style.position = 'fixed';
+      input.style.opacity = '0';
+      document.body.append(input);
+      input.select();
+      const copied = document.execCommand('copy');
+      input.remove();
+      showToast(t(copied ? 'shareCopied' : 'shareCopyFailed'));
+    }
+  }
+
+  async function respondToFriendPlan(eventId, response) {
+    if (!isSignedIn()) {
+      openAccountDialog('responseRequiresAccount');
+      return;
+    }
+    const event = state.events.find((item) => item.id === eventId && item.friendPlan);
+    if (!event || event.canManage) return;
+    try {
+      await backend.respondToFriendPlan(eventId, response);
+      await refreshAccountWorkspace(await backend.getSession());
+      if (response === 'going') showMySchedule();
+      render();
+      showToast(t(response === 'going' ? 'friendPlanJoinedToast' : 'friendPlanDeclinedToast'));
+    } catch (error) {
+      showToast(t(accountErrorKey(error)));
+    }
   }
 
   function clearRegistrationReminder() {
@@ -1337,6 +1518,8 @@
       return;
     }
     list.innerHTML = events.map(eventCard).join('');
+    $$('[data-share-plan]', list).forEach((button) => button.addEventListener('click', () => copyPublicPlanLink(button)));
+    $$('[data-friend-plan-response]', list).forEach((button) => button.addEventListener('click', () => respondToFriendPlan(button.dataset.eventId, button.dataset.friendPlanResponse)));
     $$('[data-intent]', list).forEach((button) => button.addEventListener('click', () => setIntent(button.dataset.eventId, button.dataset.intent)));
     $$('[data-event-visibility]', list).forEach((input) => input.addEventListener('change', () => setCompanionVisibility(input.dataset.eventVisibility, input.checked)));
     $$('[data-edit-event]', list).forEach((button) => button.addEventListener('click', () => openEventEditDialog(button.dataset.editEvent)));
@@ -1772,6 +1955,20 @@
     const communityMap = new Map(communities.map((community) => [community.id, community]));
     const responses = new Map((workspace.rsvps || []).map((rsvp) => [rsvp.plan_id, rsvp]));
     const companionResponses = new Map((workspace.companionRsvps || []).map((rsvp) => [rsvp.plan_id, rsvp]));
+    const friendResponses = new Map((workspace.friendPlanRsvps || [])
+      .filter((rsvp) => rsvp.user_id === account.user?.id)
+      .map((rsvp) => [rsvp.plan_id, rsvp.response]));
+    const friendInviteesByPlan = new Map();
+    (workspace.friendPlanInvitees || []).forEach((invitee) => {
+      if (!friendInviteesByPlan.has(invitee.plan_id)) friendInviteesByPlan.set(invitee.plan_id, []);
+      friendInviteesByPlan.get(invitee.plan_id).push(invitee.invitee_user_id);
+    });
+    const friendRsvpRowsByPlan = new Map();
+    (workspace.friendPlanRsvps || []).forEach((response) => {
+      if (!friendRsvpRowsByPlan.has(response.plan_id)) friendRsvpRowsByPlan.set(response.plan_id, []);
+      friendRsvpRowsByPlan.get(response.plan_id).push(response);
+    });
+    const friendProfilesById = new Map((workspace.friends || []).map((friend) => [friend.user_id, friend]));
     const myCompanionPlans = new Set(workspace.myCompanionPlanIds || []);
     const events = (workspace.plans || []).map((row) => {
       const response = responses.get(row.id);
@@ -1783,8 +1980,12 @@
         endsAt: planTimes.normalizeEndAt(row.starts_at || '', row.ends_at || ''),
         timeZone: row.time_zone || '',
         location: row.location || '',
+        latitude: row.latitude,
+        longitude: row.longitude,
         description: row.description || '',
         sourceUrl: row.source_url || '',
+        publicShareable: row.status === 'published' && communityMap.get(row.community_id)?.visibility === 'public'
+          && communityMap.get(row.community_id)?.status === 'active',
         intent: response?.intent || '',
         companionVisible: response?.companion_visible !== false,
         interestCounts: counts.get(`plan:${row.id}`) || null,
@@ -1803,8 +2004,11 @@
         endsAt: planTimes.normalizeEndAt(row.starts_at || '', row.ends_at || ''),
         timeZone: row.time_zone || '',
         location: row.location || '',
+        latitude: row.latitude,
+        longitude: row.longitude,
         description: row.description || '',
         sourceUrl: row.source_url || '',
+        publicShareable: row.status === 'published',
         intent: response?.intent || '',
         companionVisible: response?.companion_visible !== false,
         interestCounts: counts.get(`companion:${row.id}`) || null,
@@ -1829,6 +2033,8 @@
         endsAt: planTimes.normalizeEndAt(row.starts_at || '', row.ends_at || ''),
         timeZone: row.time_zone || '',
         location: row.location || '',
+        latitude: row.latitude,
+        longitude: row.longitude,
         description: row.description || '',
         sourceUrl,
         companionVisible: row.companion_visible !== false,
@@ -1837,10 +2043,39 @@
         cloud: true,
       };
     });
+    const friendPlanEvents = (workspace.friendPlans || []).map((row) => {
+      const inviteeIds = friendInviteesByPlan.get(row.id) || [];
+      return {
+        id: row.id,
+        title: row.title,
+        startsAt: row.starts_at || '',
+        endsAt: planTimes.normalizeEndAt(row.starts_at || '', row.ends_at || ''),
+        timeZone: row.time_zone || '',
+        location: row.location || '',
+        latitude: row.latitude,
+        longitude: row.longitude,
+        description: row.description || '',
+        friendPlan: true,
+        ownerId: row.owner_user_id,
+        friendPlanInviteeIds: inviteeIds,
+        friendPlanResponses: row.owner_user_id === account.user?.id
+          ? inviteeIds.map((inviteeId) => ({
+            name: friendProfilesById.get(inviteeId)?.display_name || t('roleMember'),
+            response: friendRsvpRowsByPlan.get(row.id)?.find((item) => item.user_id === inviteeId)?.response || '',
+          }))
+          : [],
+        intent: friendResponses.get(row.id) || '',
+        cloud: true,
+        canManage: row.owner_user_id === account.user?.id,
+        publicShareable: false,
+        created_at: row.created_at,
+      };
+    });
     state = {
       version: 1,
       communities: [...deviceState.communities, ...communities],
-      events: [...deviceState.events, ...events, ...companionEvents, ...personalPlans],
+      friends: workspace.friends || [],
+      events: [...deviceState.events, ...events, ...companionEvents, ...personalPlans, ...friendPlanEvents],
     };
   }
 
@@ -2129,6 +2364,10 @@
         $('#authPassword').value = '';
         if (result.session) {
           await refreshAccountWorkspace(result.session);
+          if (new URLSearchParams(window.location.search).has('friend_code')) {
+            restoreAppRouteFromLocation();
+            return;
+          }
           $('#accountDialog').close();
         } else {
           authView = 'signup-confirmation';
@@ -2140,6 +2379,10 @@
         const result = await backend.signIn({ email, password });
         $('#authPassword').value = '';
         await refreshAccountWorkspace(result.session);
+        if (new URLSearchParams(window.location.search).has('friend_code')) {
+          restoreAppRouteFromLocation();
+          return;
+        }
       }
     } catch (error) {
       if (authMode === 'signin' && isEmailNotConfirmed(error)) {
@@ -2401,6 +2644,23 @@
 
   function restoreAppRouteFromLocation() {
     const query = new URLSearchParams(window.location.search);
+    const requestedFriendCode = query.get('friend_code') || '';
+    if (/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(requestedFriendCode)) {
+      if (isSignedIn()) {
+        const connectUrl = new URL('/connect.html', window.location.origin);
+        connectUrl.searchParams.set('friend', requestedFriendCode);
+        window.location.replace(connectUrl.toString());
+      } else {
+        switchView('plans', { updateHistory: false });
+        openAccountDialog('friendConnectRequiresAccount');
+      }
+      return;
+    }
+    if (query.get('show_account') === '1' && !isSignedIn()) {
+      switchView('plans', { updateHistory: false });
+      openAccountDialog();
+      return;
+    }
     const requestedView = query.get('view');
     if (requestedView === 'manage') {
       const communityId = query.get('community') || '';
@@ -2558,7 +2818,11 @@
         return;
       }
       try {
-        if (event.companionActivity) {
+        if (event.friendPlan) {
+          await backend.deleteFriendPlan(event.id);
+          await refreshAccountWorkspace(await backend.getSession());
+          showToast(t('friendPlanDeletedToast'));
+        } else if (event.companionActivity) {
           await backend.deleteCompanionPlan(event.id);
           await refreshAccountWorkspace(await backend.getSession());
           showToast(t('companionPlanDeletedToast'));
@@ -2654,6 +2918,8 @@
     const dialog = $('#eventDialog');
     editingEventId = null;
     $('#eventForm').reset();
+    selectedFriendInviteeIds = [];
+    mapPicker?.clear();
     eventEndWasAutoFilled = false;
     syncPlanEndTime();
     Object.keys(autoPrefilled).forEach((key) => { delete autoPrefilled[key]; });
@@ -2678,7 +2944,9 @@
     }
     editingEventId = plan.id;
     planType = eventPlanType(plan);
+    selectedFriendInviteeIds = Array.isArray(plan.friendPlanInviteeIds) ? [...plan.friendPlanInviteeIds] : [];
     $('#eventForm').reset();
+    mapPicker?.clear();
     Object.keys(autoPrefilled).forEach((key) => { delete autoPrefilled[key]; });
     setLinkImportStatus();
     renderCommunityFilters();
@@ -2693,6 +2961,7 @@
       && (!plan.endsAt || planTimes.isDefaultDuration(plan.startsAt, plan.endsAt));
     $('#eventLocation').value = eventValue(plan, 'location');
     $('#eventDescription').value = eventValue(plan, 'description');
+    mapPicker?.setValue(plan.latitude, plan.longitude, eventValue(plan, 'location'));
     $('#eventCommunity').value = plan.communityId || '';
     selectTimeZone(timeZone);
     syncPlanEndTime();
@@ -2792,6 +3061,21 @@
       return null;
     });
     return networkTimeZoneLookupPromise;
+  }
+
+  function initializeMapPicker() {
+    if (!window.MeetUGoMapPicker?.create) return;
+    mapPicker = window.MeetUGoMapPicker.create({
+      map: $('#locationMap'),
+      locationInput: $('#eventLocation'),
+      latitudeInput: $('#eventLatitude'),
+      longitudeInput: $('#eventLongitude'),
+      searchInput: $('#locationSearch'),
+      searchButton: $('#locationSearchButton'),
+      results: $('#locationSearchResults'),
+      status: $('#locationSearchStatus'),
+      translate: (key, values) => t(key, values),
+    });
   }
 
   function initializeTimeZoneSelect() {
@@ -2924,6 +3208,7 @@
       syncPlanEndTime();
     });
     $('#eventForm').addEventListener('reset', () => {
+      mapPicker?.clear();
       timeZoneSelectionChanged = false;
       const status = $('#eventTimeZoneStatus');
       if (!status) return;
@@ -2943,6 +3228,25 @@
         planType = 'personal';
         syncPlanTypeUI();
       }
+    });
+    $('#planTypeFriends').addEventListener('change', (event) => {
+      if (event.currentTarget.checked && !event.currentTarget.disabled) {
+        planType = 'friends';
+        syncPlanTypeUI();
+      }
+    });
+    $('#friendInviteeList').addEventListener('change', (event) => {
+      const inputs = $$('input[name="friendInvitees"]', $('#friendInviteeList'));
+      let checked = inputs.filter((input) => input.checked);
+      if (checked.length > 50 && event.target instanceof HTMLInputElement) {
+        event.target.checked = false;
+        checked = inputs.filter((input) => input.checked);
+        $('#friendInviteStatus').textContent = t('friendPlanMaxInvitees');
+      } else {
+        $('#friendInviteStatus').textContent = '';
+      }
+      selectedFriendInviteeIds = checked.map((input) => input.value);
+      syncFriendInviteeLimit();
     });
     $('#planTypeCompanion').addEventListener('change', (event) => {
       if (event.currentTarget.checked && !event.currentTarget.disabled) {
@@ -3004,8 +3308,8 @@
       }
       const form = new FormData(submittedForm);
       const selectedType = isEditing ? eventPlanType(editingEvent) : String(form.get('planType') || planType);
-      if (!['personal', 'companion', 'activity'].includes(selectedType)) return;
-      const sourceUrlText = String(form.get('sourceUrl') || '').trim();
+      if (!['personal', 'friends', 'companion', 'activity'].includes(selectedType)) return;
+      const sourceUrlText = selectedType === 'friends' ? '' : String(form.get('sourceUrl') || '').trim();
       const sourceUrl = sourceUrlText ? safeEventUrl(sourceUrlText) : null;
       if (sourceUrlText && !sourceUrl) {
         setLinkImportStatus('eventLinkInvalid', {}, 'error');
@@ -3014,6 +3318,11 @@
       }
       const startsAtText = String(form.get('startsAt') || '').trim();
       const endsAtText = String(form.get('endsAt') || '').trim();
+      if (!startsAtText) {
+        showToast(t('eventStartRequired'));
+        $('#eventStart').focus();
+        return;
+      }
       const selectedTimeZone = timeZones.resolveTimeZone(String(form.get('timeZone') || ''));
       const originalTimeZone = editingEvent
         ? timeZones.resolveTimeZone(editingEvent.timeZone || timeZones.deviceTimeZone())
@@ -3063,9 +3372,19 @@
         endsAt,
         timeZone: selectedTimeZone,
         location: String(form.get('location') || '').trim(),
+        latitude: String(form.get('latitude') || '').trim(),
+        longitude: String(form.get('longitude') || '').trim(),
         description: String(form.get('description') || '').trim(),
-        sourceUrl: sourceUrl?.href || '',
+        sourceUrl: selectedType === 'friends' ? '' : sourceUrl?.href || '',
       };
+      const friendInviteeIds = selectedType === 'friends'
+        ? form.getAll('friendInvitees').map((id) => String(id).trim()).filter(Boolean)
+        : [];
+      if (selectedType === 'friends' && (friendInviteeIds.length < 1 || friendInviteeIds.length > 50)) {
+        showToast(t('friendPlanInviteRequired'));
+        $('#friendInviteField').scrollIntoView({ block: 'center' });
+        return;
+      }
       const visibilityField = $('#companionVisibilityField');
       const hasCompanionVisibility = !visibilityField.hidden;
       if (hasCompanionVisibility) plan.companionVisible = form.get('companionVisible') === 'on';
@@ -3088,6 +3407,9 @@
           } else if (selectedType === 'personal') {
             await backend.updatePersonalPlan(editingEvent.id, plan);
             await refreshAccountWorkspace(await backend.getSession());
+          } else if (selectedType === 'friends') {
+            await backend.updateFriendPlan(editingEvent.id, { ...plan, inviteeIds: friendInviteeIds });
+            await refreshAccountWorkspace(await backend.getSession());
           } else if (selectedType === 'companion') {
             await backend.updateCompanionPlan(editingEvent.id, plan);
             if (hasCompanionVisibility && plan.companionVisible !== (editingEvent.companionVisible !== false)) {
@@ -3102,6 +3424,9 @@
           }
         } else if (selectedType === 'personal') {
           await backend.createPersonalPlan(plan, account.user.id);
+          await refreshAccountWorkspace(await backend.getSession());
+        } else if (selectedType === 'friends') {
+          await backend.createFriendPlan({ ...plan, inviteeIds: friendInviteeIds });
           await refreshAccountWorkspace(await backend.getSession());
         } else if (selectedType === 'companion') {
           await backend.createCompanionPlan(plan, account.user.id);
@@ -3121,6 +3446,8 @@
         if (updatedEvent?.startsAt) activePeriod = activityEndTime(updatedEvent) < Date.now() ? 'past' : 'upcoming';
       }
       submittedForm.reset();
+      selectedFriendInviteeIds = [];
+      mapPicker?.clear();
       planType = 'personal';
       Object.keys(autoPrefilled).forEach((key) => { delete autoPrefilled[key]; });
       setLinkImportStatus();
@@ -3130,12 +3457,14 @@
       if (isEditing) {
         const updatedKey = isLocalEdit ? 'localPlanUpdatedToast'
           : selectedType === 'personal' ? 'privatePlanUpdatedToast'
-            : selectedType === 'companion' ? 'companionPlanUpdatedToast' : 'communityPlanUpdatedToast';
+            : selectedType === 'friends' ? 'friendPlanUpdatedToast'
+              : selectedType === 'companion' ? 'companionPlanUpdatedToast' : 'communityPlanUpdatedToast';
         showToast(t(updatedKey));
       } else {
         showToast(t(selectedType === 'personal'
           ? 'privatePlanCreatedToast'
-          : selectedType === 'companion' ? 'companionPlanCreatedToast' : 'cloudPlanCreated'));
+          : selectedType === 'friends' ? 'friendPlanCreatedToast'
+            : selectedType === 'companion' ? 'companionPlanCreatedToast' : 'cloudPlanCreated'));
       }
     });
 
@@ -3205,6 +3534,7 @@
   }
 
   initializeTimeZoneSelect();
+  initializeMapPicker();
   applyTranslations();
   bindEvents();
   refreshExpiredSamples();

@@ -10,6 +10,19 @@
     return client;
   }
 
+  function locationCoordinates(values) {
+    const rawLatitude = String(values?.latitude ?? '').trim();
+    const rawLongitude = String(values?.longitude ?? '').trim();
+    if (!rawLatitude || !rawLongitude) return { latitude: null, longitude: null };
+    const latitude = Number(rawLatitude);
+    const longitude = Number(rawLongitude);
+    if (!Number.isFinite(latitude) || !Number.isFinite(longitude)
+      || latitude < -90 || latitude > 90 || longitude < -180 || longitude > 180) {
+      return { latitude: null, longitude: null };
+    }
+    return { latitude, longitude };
+  }
+
   async function initialize() {
     if (initPromise) return initPromise;
     initPromise = (async () => {
@@ -43,6 +56,9 @@
 
   function authRedirectUrl(flow) {
     const redirectUrl = new URL(window.location.pathname, window.location.origin);
+    const currentQuery = new URLSearchParams(window.location.search);
+    const friendCode = currentQuery.get('friend_code');
+    if (friendCode && /^[0-9a-f-]{36}$/i.test(friendCode)) redirectUrl.searchParams.set('friend_code', friendCode);
     redirectUrl.searchParams.set('auth_flow', flow);
     return redirectUrl.toString();
   }
@@ -99,8 +115,8 @@
 
   async function loadWorkspace(userId = null) {
     const db = requireClient();
-    const planFields = 'id,community_id,title,starts_at,ends_at,time_zone,location,description,status,created_by,created_at';
-    const companionPlanFields = 'id,title,starts_at,ends_at,time_zone,location,description,status,created_at';
+    const planFields = 'id,community_id,title,starts_at,ends_at,time_zone,location,latitude,longitude,description,status,created_by,created_at';
+    const companionPlanFields = 'id,title,starts_at,ends_at,time_zone,location,latitude,longitude,description,status,created_at';
     // Source URLs are private to signed-in viewers; anonymous requests never fetch them.
     const planColumns = userId ? `${planFields},source_url` : planFields;
     const companionPlanColumns = userId ? `${companionPlanFields},source_url` : companionPlanFields;
@@ -127,9 +143,13 @@
     let companionRsvps = [];
     let organizerRequests = [];
     let personalPlans = [];
+    let friendPlans = [];
+    let friendPlanInvitees = [];
+    let friendPlanRsvps = [];
+    let friends = [];
     let myCompanionPlanIds = [];
     if (userId) {
-      const [profileResult, membershipsResult, rsvpsResult, companionRsvpsResult, requestsResult, personalPlansResult, companionPlanIdsResult] = await Promise.all([
+      const [profileResult, membershipsResult, rsvpsResult, companionRsvpsResult, requestsResult, personalPlansResult, companionPlanIdsResult, friendPlansResult, friendPlanInviteesResult, friendPlanRsvpsResult, friendsResult] = await Promise.all([
         db.from('profiles')
           .select('id,display_name,avatar_url,locale,role')
           .eq('id', userId)
@@ -148,10 +168,16 @@
           .order('created_at', { ascending: false })
           .limit(100),
         db.from('personal_plans')
-          .select('id,user_id,title,starts_at,ends_at,time_zone,location,description,source_url,companion_visible,created_at')
+          .select('id,user_id,title,starts_at,ends_at,time_zone,location,latitude,longitude,description,source_url,companion_visible,created_at')
           .eq('user_id', userId)
           .order('starts_at', { ascending: true, nullsFirst: false }),
         db.rpc('get_my_companion_plan_ids'),
+        db.from('friend_plans')
+          .select('id,owner_user_id,title,starts_at,ends_at,time_zone,location,latitude,longitude,description,created_at')
+          .order('starts_at', { ascending: true }),
+        db.from('friend_plan_invitees').select('plan_id,invitee_user_id'),
+        db.from('friend_plan_rsvps').select('plan_id,user_id,response'),
+        db.rpc('get_my_friends'),
       ]);
       if (profileResult.error) throw profileResult.error;
       if (membershipsResult.error) throw membershipsResult.error;
@@ -160,12 +186,20 @@
       if (requestsResult.error) throw requestsResult.error;
       if (personalPlansResult.error) throw personalPlansResult.error;
       if (companionPlanIdsResult.error) throw companionPlanIdsResult.error;
+      if (friendPlansResult.error) throw friendPlansResult.error;
+      if (friendPlanInviteesResult.error) throw friendPlanInviteesResult.error;
+      if (friendPlanRsvpsResult.error) throw friendPlanRsvpsResult.error;
+      if (friendsResult.error) throw friendsResult.error;
       profile = profileResult.data;
       memberships = membershipsResult.data || [];
       rsvps = rsvpsResult.data || [];
       companionRsvps = companionRsvpsResult.data || [];
       organizerRequests = requestsResult.data || [];
       personalPlans = personalPlansResult.data || [];
+      friendPlans = friendPlansResult.data || [];
+      friendPlanInvitees = friendPlanInviteesResult.data || [];
+      friendPlanRsvps = friendPlanRsvpsResult.data || [];
+      friends = friendsResult.data || [];
       myCompanionPlanIds = (companionPlanIdsResult.data || []).map((item) => item.plan_id);
       if (!profile) throw new Error('Your MeetUGo profile is not ready. Please try signing in again.');
     }
@@ -202,6 +236,10 @@
       companionRsvps,
       organizerRequests,
       personalPlans,
+      friendPlans,
+      friendPlanInvitees,
+      friendPlanRsvps,
+      friends,
       myCompanionPlanIds,
       interestCounts,
       companions,
@@ -241,10 +279,11 @@
       ends_at: values.endsAt || null,
       time_zone: values.timeZone || 'UTC',
       location: values.location,
+      ...locationCoordinates(values),
       description: values.description,
       source_url: values.sourceUrl || null,
       created_by: userId,
-    }).select('id,community_id,title,starts_at,ends_at,time_zone,location,description,source_url,status,created_by,created_at').single();
+    }).select('id,community_id,title,starts_at,ends_at,time_zone,location,latitude,longitude,description,source_url,status,created_by,created_at').single();
     if (error) throw error;
     return data;
   }
@@ -256,12 +295,13 @@
       ends_at: values.endsAt || null,
       time_zone: values.timeZone || 'UTC',
       location: values.location,
+      ...locationCoordinates(values),
       description: values.description,
       source_url: values.sourceUrl || null,
     };
     if (Object.prototype.hasOwnProperty.call(values, 'communityId')) updates.community_id = values.communityId;
     const { data, error } = await requireClient().from('plans').update(updates).eq('id', planId)
-      .select('id,community_id,title,starts_at,ends_at,time_zone,location,description,source_url,status,created_by,created_at').single();
+      .select('id,community_id,title,starts_at,ends_at,time_zone,location,latitude,longitude,description,source_url,status,created_by,created_at').single();
     if (error) throw error;
     return data;
   }
@@ -274,10 +314,11 @@
       ends_at: values.endsAt || null,
       time_zone: values.timeZone || 'UTC',
       location: values.location,
+      ...locationCoordinates(values),
       description: values.description,
       source_url: values.sourceUrl || null,
       companion_visible: values.companionVisible !== false,
-    }).select('id,user_id,title,starts_at,ends_at,time_zone,location,description,source_url,companion_visible,created_at').single();
+    }).select('id,user_id,title,starts_at,ends_at,time_zone,location,latitude,longitude,description,source_url,companion_visible,created_at').single();
     if (error) throw error;
     return data;
   }
@@ -289,11 +330,12 @@
       ends_at: values.endsAt || null,
       time_zone: values.timeZone || 'UTC',
       location: values.location,
+      ...locationCoordinates(values),
       description: values.description,
       source_url: values.sourceUrl || null,
       companion_visible: values.companionVisible !== false,
     }).eq('id', planId)
-      .select('id,user_id,title,starts_at,ends_at,time_zone,location,description,source_url,companion_visible,created_at').single();
+      .select('id,user_id,title,starts_at,ends_at,time_zone,location,latitude,longitude,description,source_url,companion_visible,created_at').single();
     if (error) throw error;
     return data;
   }
@@ -306,10 +348,11 @@
       ends_at: values.endsAt || null,
       time_zone: values.timeZone || 'UTC',
       location: values.location,
+      ...locationCoordinates(values),
       description: values.description,
       source_url: values.sourceUrl || null,
       creator_companion_visible: values.companionVisible !== false,
-    }).select('id,title,starts_at,ends_at,time_zone,location,description,source_url,status,created_at').single();
+    }).select('id,title,starts_at,ends_at,time_zone,location,latitude,longitude,description,source_url,status,created_at').single();
     if (error) throw error;
     return data;
   }
@@ -321,12 +364,163 @@
       ends_at: values.endsAt || null,
       time_zone: values.timeZone || 'UTC',
       location: values.location,
+      ...locationCoordinates(values),
       description: values.description,
       source_url: values.sourceUrl || null,
     }).eq('id', planId)
-      .select('id,title,starts_at,ends_at,time_zone,location,description,source_url,status,created_at').single();
+      .select('id,title,starts_at,ends_at,time_zone,location,latitude,longitude,description,source_url,status,created_at').single();
     if (error) throw error;
     return data;
+  }
+
+  async function createFriendPlan(values) {
+    const coordinates = locationCoordinates(values);
+    const { data, error } = await requireClient().rpc('create_friend_plan', {
+      p_title: values.title,
+      p_starts_at: values.startsAt,
+      p_ends_at: values.endsAt || null,
+      p_time_zone: values.timeZone || 'UTC',
+      p_location: values.location || '',
+      p_latitude: coordinates.latitude,
+      p_longitude: coordinates.longitude,
+      p_description: values.description || '',
+      p_invitee_ids: values.inviteeIds || [],
+    });
+    if (error) throw error;
+    return data;
+  }
+
+  async function updateFriendPlan(planId, values) {
+    const coordinates = locationCoordinates(values);
+    const { error } = await requireClient().rpc('update_friend_plan', {
+      p_plan_id: planId,
+      p_title: values.title,
+      p_starts_at: values.startsAt,
+      p_ends_at: values.endsAt || null,
+      p_time_zone: values.timeZone || 'UTC',
+      p_location: values.location || '',
+      p_latitude: coordinates.latitude,
+      p_longitude: coordinates.longitude,
+      p_description: values.description || '',
+      p_invitee_ids: values.inviteeIds || [],
+    });
+    if (error) throw error;
+  }
+
+  async function deleteFriendPlan(planId) {
+    const { error } = await requireClient().rpc('delete_friend_plan', { p_plan_id: planId });
+    if (error) throw error;
+  }
+
+  async function respondToFriendPlan(planId, response) {
+    const { error } = await requireClient().rpc('respond_to_friend_plan', {
+      p_plan_id: planId,
+      p_response: response,
+    });
+    if (error) throw error;
+  }
+
+  async function getMyFriends() {
+    const { data, error } = await requireClient().rpc('get_my_friends');
+    if (error) throw error;
+    return data || [];
+  }
+
+  async function getMyFriendQrCode() {
+    const { data, error } = await requireClient().rpc('get_my_friend_qr_code');
+    if (error) throw error;
+    return data;
+  }
+
+  async function lookupFriendQrCode(code) {
+    const { data, error } = await requireClient().rpc('lookup_friend_qr_code', { p_code: code });
+    if (error) throw error;
+    return (data || [])[0] || null;
+  }
+
+  async function getMyMeetupOptions() {
+    const { data, error } = await requireClient().rpc('get_my_meetup_options');
+    if (error) throw error;
+    return data || [];
+  }
+
+  async function getQrMeetupOptions(code) {
+    const { data, error } = await requireClient().rpc('get_qr_meetup_options', { p_code: code });
+    if (error) throw error;
+    return data || [];
+  }
+
+  async function connectFriendByCode(code, eventType = null, eventId = null) {
+    const { data, error } = await requireClient().rpc('connect_friend_by_code', {
+      p_code: code,
+      p_event_type: eventType,
+      p_event_id: eventId,
+    });
+    if (error) throw error;
+    return (data || [])[0] || null;
+  }
+
+  async function recordGuestFriendScan(code, displayName, email, consent) {
+    const { data, error } = await requireClient().rpc('record_guest_friend_scan', {
+      p_code: code,
+      p_display_name: displayName,
+      p_email: email,
+      p_consent: Boolean(consent),
+    });
+    if (error) throw error;
+    return (data || [])[0] || null;
+  }
+
+  async function requestGuestFriendInvite(email, displayName, friendCode, locale = 'en') {
+    const redirectUrl = new URL('/connect.html', window.location.origin);
+    redirectUrl.searchParams.set('friend', friendCode);
+    const { data, error } = await requireClient().auth.signInWithOtp({
+      email,
+      options: {
+        shouldCreateUser: true,
+        data: { display_name: displayName, locale },
+        emailRedirectTo: redirectUrl.toString(),
+      },
+    });
+    if (error) throw error;
+    return data;
+  }
+
+  async function claimGuestFriendContacts() {
+    const { data, error } = await requireClient().rpc('claim_guest_friend_contacts');
+    if (error) throw error;
+    return Number(data || 0);
+  }
+
+  async function loadFriendHub() {
+    const [qrResult, friendsResult, contactsResult, encountersResult] = await Promise.all([
+      requireClient().rpc('get_my_friend_qr_code'),
+      requireClient().rpc('get_my_friends'),
+      requireClient().rpc('get_my_guest_friend_contacts'),
+      requireClient().rpc('get_my_friend_encounters'),
+    ]);
+    for (const result of [qrResult, friendsResult, contactsResult, encountersResult]) {
+      if (result.error) throw result.error;
+    }
+    return {
+      qrCode: qrResult.data,
+      friends: friendsResult.data || [],
+      guestContacts: contactsResult.data || [],
+      encounters: encountersResult.data || [],
+    };
+  }
+
+  async function resolveFriendEncounter(encounterId, decision) {
+    const { error } = await requireClient().rpc('resolve_friend_encounter', {
+      p_encounter_id: encounterId,
+      p_decision: decision,
+    });
+    if (error) throw error;
+  }
+
+  async function deleteGuestFriendContact(contactId) {
+    const { error } = await requireClient().rpc('delete_my_guest_friend_contact', { p_contact_id: contactId });
+    if (error) throw error;
   }
 
   async function joinCommunity(communityId, userId) {
@@ -449,6 +643,22 @@
     updatePersonalPlan,
     createCompanionPlan,
     updateCompanionPlan,
+    createFriendPlan,
+    updateFriendPlan,
+    deleteFriendPlan,
+    respondToFriendPlan,
+    getMyFriends,
+    getMyFriendQrCode,
+    lookupFriendQrCode,
+    getMyMeetupOptions,
+    getQrMeetupOptions,
+    connectFriendByCode,
+    recordGuestFriendScan,
+    requestGuestFriendInvite,
+    claimGuestFriendContacts,
+    loadFriendHub,
+    resolveFriendEncounter,
+    deleteGuestFriendContact,
     joinCommunity,
     leaveCommunity,
     saveRsvp,

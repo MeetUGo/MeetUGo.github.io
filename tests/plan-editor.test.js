@@ -8,6 +8,7 @@ const signedInAs = (userId) => ({ signedIn: true, userId });
 
 test('plan type stays tied to its storage model while editing', () => {
   assert.equal(planEditor.planTypeFor({ personal: true }), 'personal');
+  assert.equal(planEditor.planTypeFor({ friendPlan: true }), 'friends');
   assert.equal(planEditor.planTypeFor({ companionActivity: true }), 'companion');
   assert.equal(planEditor.planTypeFor({ communityId: 'community-1' }), 'activity');
   assert.equal(planEditor.planTypeFor({ localCreated: true, communityId: 'local-community' }), 'activity');
@@ -20,6 +21,14 @@ test('only the personal-plan owner or a local creator can edit a personal plan',
   assert.equal(planEditor.canEdit(personalPlan, signedInAs('other-1')), false);
   assert.equal(planEditor.canEdit(personalPlan), false);
   assert.equal(planEditor.canEdit({ personal: true, localCreated: true }), true);
+});
+
+test('only the owner can edit a friends-only plan', () => {
+  const friendPlan = { friendPlan: true, ownerId: 'owner-1', cloud: true };
+  assert.equal(planEditor.planTypeFor(friendPlan), 'friends');
+  assert.equal(planEditor.canEdit(friendPlan, signedInAs('owner-1')), true);
+  assert.equal(planEditor.canEdit(friendPlan, signedInAs('invitee-1')), false);
+  assert.equal(planEditor.canEdit(friendPlan), false);
 });
 
 test('cloud community and companion plans require the existing manager permission', () => {

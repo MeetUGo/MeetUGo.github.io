@@ -62,3 +62,18 @@ test('public end times follow the existing column-level visibility grants', () =
   assert.doesNotMatch(migration, /grant select on public\.plans to/i);
   assert.doesNotMatch(migration, /create policy|drop policy|disable row level security/i);
 });
+
+test('start date and time is required in the form and every plan table', () => {
+  const html = fs.readFileSync(path.join(__dirname, '../app/index.html'), 'utf8');
+  const app = fs.readFileSync(path.join(__dirname, '../app/app.js'), 'utf8');
+  const migration = fs.readFileSync(path.join(__dirname, '../supabase/migrations/20261223013058_require_plan_start_times.sql'), 'utf8');
+  assert.match(html, /id="eventStart"[^>]*\brequired(?:\s|>)/i);
+  assert.match(html, /for="eventStart"><span data-i18n="dateTimeLabel">Start date and time<\/span> <span>\*<\/span><\/label>/i);
+  assert.match(app, /if \(!startsAtText\)[\s\S]+?eventStartRequired/);
+  assert.doesNotMatch(app, /(?:^|[\s,])dateTimeLabel: '[^']*optional/i);
+  for (const table of ['plans', 'companion_plans', 'personal_plans']) {
+    assert.match(migration, new RegExp(`alter table public\\.${table} alter column starts_at set not null`, 'i'));
+    assert.match(migration, new RegExp(`public\\.${table} where starts_at is null`, 'i'));
+  }
+  assert.match(migration, /resolve those rows before applying this migration/i);
+});
