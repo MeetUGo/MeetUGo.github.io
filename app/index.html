@@ -26,6 +26,7 @@
   <script src="/map-picker.js" defer></script>
   <script src="/intent-presentation.js" defer></script>
   <script src="/friend-plan-listing.js" defer></script>
+  <script src="/organizer-tools.js" defer></script>
   <script src="/app.js" defer></script>
 </head>
 <body class="app-shell">
@@ -41,6 +42,7 @@
       <button class="nav-button" type="button" data-view="communities" data-i18n="navCommunities">Communities</button>
       <a class="nav-button nav-link nav-friends-link" href="/friends.html"><span aria-hidden="true">♡</span><span data-i18n="navFriends">Friends</span></a>
       <button class="nav-button" id="communityManagerNav" type="button" data-view="management" data-i18n="navManageCommunities" hidden>Manage</button>
+      <button class="nav-button" id="toolStoreNav" type="button" data-view="tools" data-i18n="navToolStore" hidden>Tools</button>
       <a class="nav-button nav-link" href="/progress.html"><span data-i18n="navProgress">Build log</span> <span aria-hidden="true">↗</span></a>
       <button class="nav-button account-nav-button" id="openAccountDialog" type="button" aria-haspopup="dialog" data-i18n-aria-label="accountNav"><span aria-hidden="true">◉</span><span id="accountButtonLabel" data-i18n="signIn">Sign in</span></button>
     </nav>
@@ -160,6 +162,10 @@
           <div class="managed-community-activity-list" id="managedCommunityActivityList"></div>
         </section>
       </section>
+    </section>
+
+    <section class="view is-hidden organizer-tools-view" id="toolStoreView" aria-labelledby="toolStorePageTitle" hidden>
+      <div id="toolMarketplaceRoot"></div>
     </section>
 
     <footer class="app-footer">

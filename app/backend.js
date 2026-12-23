@@ -628,6 +628,142 @@
     if (error) throw error;
   }
 
+  async function loadToolMarketplace(userId, communityIds = []) {
+    if (!userId) throw new Error('Authentication required');
+    const db = requireClient();
+    const installationQuery = communityIds.length
+      ? db.from('community_tool_installations')
+        .select('community_id,tool_id,installed_by,installed_at')
+        .in('community_id', communityIds)
+      : Promise.resolve({ data: [], error: null });
+    const [toolsResult, developerResult, applicationsResult, installationsResult, developerToolsResult, toolApplicationsResult] = await Promise.all([
+      db.from('marketplace_tools')
+        .select('id,slug,name,summary,category,tool_kind,pricing_model,price_amount,currency,publisher_name,is_platform,status')
+        .eq('status', 'published')
+        .order('created_at', { ascending: false }),
+      db.from('developer_profiles')
+        .select('user_id,display_name,bio,website_url,status,applied_at,reviewed_at')
+        .eq('user_id', userId)
+        .maybeSingle(),
+      db.from('developer_profiles')
+        .select('user_id,display_name,bio,website_url,status,applied_at,reviewed_at')
+        .eq('status', 'pending')
+        .order('applied_at', { ascending: true })
+        .limit(100),
+      installationQuery,
+      db.from('marketplace_tools')
+        .select('id,slug,name,summary,category,tool_kind,pricing_model,price_amount,currency,publisher_name,status,created_at')
+        .eq('publisher_user_id', userId)
+        .order('created_at', { ascending: false }),
+      db.from('marketplace_tools')
+        .select('id,slug,name,summary,category,tool_kind,pricing_model,price_amount,currency,publisher_name,publisher_user_id,status,created_at')
+        .eq('status', 'pending_review')
+        .order('created_at', { ascending: true })
+        .limit(100),
+    ]);
+    for (const result of [toolsResult, developerResult, applicationsResult, installationsResult, developerToolsResult, toolApplicationsResult]) {
+      if (result.error) throw result.error;
+    }
+    return {
+      tools: toolsResult.data || [],
+      developerProfile: developerResult.data || null,
+      developerApplications: applicationsResult.data || [],
+      installations: installationsResult.data || [],
+      developerTools: developerToolsResult.data || [],
+      toolApplications: toolApplicationsResult.data || [],
+    };
+  }
+
+  async function applyForDeveloperAccount(values) {
+    const { data, error } = await requireClient().rpc('apply_for_developer_account', {
+      p_display_name: values.displayName,
+      p_bio: values.bio,
+      p_website_url: values.websiteUrl,
+    });
+    if (error) throw error;
+    return data;
+  }
+
+  async function reviewDeveloperApplication(userId, decision) {
+    const { error } = await requireClient().rpc('review_developer_application', {
+      p_user_id: userId,
+      p_decision: decision,
+    });
+    if (error) throw error;
+  }
+
+  async function submitMarketplaceTool(values) {
+    const { data, error } = await requireClient().rpc('submit_marketplace_tool', {
+      p_slug: values.slug,
+      p_name: values.name,
+      p_summary: values.summary,
+      p_category: values.category,
+      p_pricing_model: values.pricingModel,
+      p_price_amount: values.priceAmount,
+      p_currency: values.currency,
+    });
+    if (error) throw error;
+    return data;
+  }
+
+  async function reviewMarketplaceTool(toolId, decision) {
+    const { error } = await requireClient().rpc('review_marketplace_tool', {
+      p_tool_id: toolId,
+      p_decision: decision,
+    });
+    if (error) throw error;
+  }
+
+  async function installMarketplaceTool(toolId, communityId) {
+    const { error } = await requireClient().rpc('install_marketplace_tool', {
+      p_tool_id: toolId,
+      p_community_id: communityId,
+    });
+    if (error) throw error;
+  }
+
+  async function getActivityPolls(planId) {
+    const { data, error } = await requireClient().rpc('get_activity_polls', { p_plan_id: planId });
+    if (error) throw error;
+    if (Array.isArray(data)) return data;
+    if (typeof data === 'string') {
+      try {
+        const parsed = JSON.parse(data);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (_) {
+        throw new Error('Poll results could not be parsed.');
+      }
+    }
+    return [];
+  }
+
+  async function createActivityPoll(values) {
+    const { data, error } = await requireClient().rpc('create_activity_poll', {
+      p_plan_id: values.planId,
+      p_title: values.title,
+      p_description: values.description,
+      p_poll_type: values.pollType,
+      p_max_choices: values.maxChoices,
+      p_closes_at: values.closesAt,
+      p_options: values.options,
+    });
+    if (error) throw error;
+    return data;
+  }
+
+  async function submitActivityVote(pollId, optionIds) {
+    const { error } = await requireClient().rpc('submit_activity_vote', {
+      p_poll_id: pollId,
+      p_option_ids: optionIds,
+    });
+    if (error) throw error;
+  }
+
+  async function closeActivityPoll(pollId) {
+    const { error } = await requireClient().rpc('close_activity_poll', { p_poll_id: pollId });
+    if (error) throw error;
+  }
+
   async function saveLocale(userId, locale) {
     const { error } = await requireClient().from('profiles')
       .update({ locale })
@@ -685,6 +821,16 @@
     requestOrganizerAccess,
     reviewOrganizerRequest,
     reviewCommunity,
+    loadToolMarketplace,
+    applyForDeveloperAccount,
+    reviewDeveloperApplication,
+    submitMarketplaceTool,
+    reviewMarketplaceTool,
+    installMarketplaceTool,
+    getActivityPolls,
+    createActivityPoll,
+    submitActivityVote,
+    closeActivityPoll,
     saveLocale,
   });
 })();

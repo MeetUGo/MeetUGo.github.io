@@ -198,3 +198,108 @@
 @media (max-width: 380px) {
   .app-topbar .main-nav .nav-link.nav-friends-link { display: inline-flex; }
 }
+
+/* Organizer tool marketplace and native activity voting. */
+.organizer-tools-view { padding-bottom: 36px; }
+.tool-store-page { display: grid; gap: 18px; }
+.tool-store-hero { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 26px 4px 14px; }
+.tool-store-hero h1 { max-width: 760px; margin: 0; color: var(--ink); font: 800 clamp(34px, 5vw, 52px)/1.08 Manrope, sans-serif; letter-spacing: -.065em; }
+.tool-store-hero .hero-description { max-width: 700px; }
+.tool-store-mark { width: 74px; height: 74px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 24px; background: #e3eadf; color: #678166; font-size: 35px; }
+.tool-store-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 16px; align-items: start; }
+.tool-panel { min-width: 0; padding: 20px; border: 1px solid #e0e6de; border-radius: 17px; background: #fffefa; box-shadow: 0 8px 24px rgba(25,60,52,.035); }
+.tool-section-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 5px; }
+.tool-section-heading .eyebrow { margin-bottom: 4px; }
+.tool-section-heading h2 { margin: 0; color: #29483d; font: 800 20px/1.2 Manrope, sans-serif; letter-spacing: -.045em; }
+.tool-panel-copy { margin: 9px 0 14px; color: #77867d; font-size: 10px; line-height: 1.65; }
+.tool-marketplace-count { min-width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: #edf2e9; color: #5e765a; font-size: 10px; font-weight: 800; }
+.tool-community-picker,.tool-activity-picker { margin: 12px 0 15px; }
+.tool-community-picker .field-label,.tool-activity-picker .field-label { margin-top: 0; }
+.marketplace-tool-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.marketplace-tool-card { min-width: 0; padding: 15px; border: 1px solid #e3e8e1; border-radius: 13px; background: #fbfcf9; }
+.marketplace-tool-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.tool-category-mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 12px; background: #e7efe4; color: #648163; font-size: 16px; }
+.tool-price-badge,.poll-kind-badge,.poll-status-badge { border-radius: 30px; padding: 5px 8px; background: #eef1ea; color: #6e7e72; font-size: 8px; font-weight: 800; white-space: nowrap; }
+.tool-price-badge.is-free { background: #e6f0e2; color: #55744e; }
+.tool-price-badge.is-paid { background: #f8ebdf; color: #9d6a49; }
+.tool-card-publisher { margin: 12px 0 4px; color: #95a098; font-size: 8px; font-weight: 700; }
+.marketplace-tool-card h3,.activity-poll-card h3 { margin: 0; color: #29483d; font: 800 15px/1.35 Manrope, sans-serif; letter-spacing: -.025em; overflow-wrap: anywhere; }
+.tool-card-summary { min-height: 54px; margin: 7px 0 12px; color: #76857c; font-size: 9px; line-height: 1.65; }
+.tool-card-foot { display: flex; justify-content: space-between; gap: 8px; padding-top: 9px; border-top: 1px solid #e9ede7; color: #98a39b; font-size: 7px; font-weight: 700; }
+.tool-action { width: 100%; margin-top: 11px; }
+.tool-card-hint,.tool-empty-state { margin: 10px 0; color: #89958d; font-size: 9px; line-height: 1.6; }
+.tool-empty-state { padding: 17px 13px; border: 1px dashed #dce4d9; border-radius: 11px; text-align: center; }
+.tool-paid-note,.tool-scope-note { margin: 12px 0 0; color: #98a198; font-size: 8px; line-height: 1.6; }
+.tool-notice,.tool-developer-status { margin: 10px 0; padding: 10px 12px; border: 1px solid #dce7d8; border-radius: 10px; background: #f1f6ee; color: #597352; font-size: 9px; line-height: 1.55; }
+.tool-notice[data-state="error"],.tool-developer-status.is-declined { border-color: #ecd7cf; background: #fff6f2; color: #925544; }
+.tool-notice[data-state="info"] { border-color: #e7e2d7; background: #faf7f0; color: #7b725f; }
+.tool-developer-status.is-pending { border-color: #eadfc9; background: #fffaf0; color: #8c7349; }
+.tool-developer-status.is-approved { border-color: #dce7d8; background: #f1f6ee; color: #597352; }
+.tool-polls-content { display: grid; gap: 11px; }
+.activity-poll-card { padding: 15px; border: 1px solid #e2e8df; border-radius: 13px; background: #fbfcf9; }
+.activity-poll-card.is-closed { background: #f8f9f6; }
+.activity-poll-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.poll-kind-badge { background: #ece9f4; color: #77698d; }
+.poll-status-badge { background: #e7f0e2; color: #55744e; }
+.poll-status-badge.is-closed { background: #f0f1ed; color: #7d8980; }
+.activity-poll-card h3 { font-size: 14px; }
+.poll-deadline,.poll-choice-hint,.poll-voter-count { margin: 7px 0; color: #8a958e; font-size: 8px; }
+.poll-choice-hint { color: #617568; font-weight: 800; }
+.poll-options { display: grid; gap: 6px; margin: 10px 0; }
+.poll-option { display: grid; grid-template-columns: 17px minmax(0,1fr) auto; align-items: center; gap: 8px; padding: 9px 10px; border: 1px solid #e3e9e1; border-radius: 9px; background: #fff; cursor: pointer; }
+.poll-option.is-selected { border-color: #9bb294; background: #f3f7f0; }
+.poll-option input { width: 16px; height: 16px; margin: 0; accent-color: #587b56; }
+.poll-option-label { min-width: 0; color: #41594c; font-size: 10px; font-weight: 700; overflow-wrap: anywhere; }
+.poll-result-count { color: #829087; font-size: 8px; white-space: nowrap; }
+.poll-result-track { grid-column: 2 / -1; width: 100%; height: 4px; overflow: hidden; border-radius: 4px; background: #edf0eb; }
+.poll-result-track span { display: block; height: 100%; border-radius: inherit; background: #8ba681; }
+.poll-privacy-note { margin: 8px 0 0; color: #95a098; font-size: 8px; line-height: 1.5; }
+.poll-voter-count { margin-top: 4px; }
+.poll-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 11px; }
+.poll-actions .button { padding: 8px 12px; }
+.create-poll-details { padding: 12px 13px; border: 1px solid #e2e8df; border-radius: 11px; background: #f8faf6; }
+.create-poll-details summary { color: #4e6d51; font-size: 10px; font-weight: 800; cursor: pointer; }
+.create-poll-details[open] summary { margin-bottom: 8px; }
+.tool-create-poll-form,.tool-developer-form { display: grid; gap: 6px; }
+.tool-create-poll-form .field-label,.tool-developer-form .field-label { margin: 7px 0 0; }
+.tool-create-poll-form .field-control,.tool-developer-form .field-control { font-size: 10px; }
+.tool-create-poll-form .field-row { align-items: start; }
+.developer-application-panel,.developer-review-panel { margin-top: 0; }
+.developer-review-list { display: grid; gap: 9px; }
+.developer-review-card { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 12px; border: 1px solid #e4e9e2; border-radius: 10px; background: #fbfcf9; }
+.developer-review-card h3 { margin: 0; color: #3c584a; font-size: 11px; }
+.developer-review-card p,.developer-review-card a { display: block; margin: 4px 0 0; color: #7a8980; font-size: 9px; line-height: 1.55; overflow-wrap: anywhere; }
+.developer-review-actions { display: flex; flex: 0 0 auto; gap: 5px; }
+.developer-review-actions .button { padding: 7px 9px; font-size: 8px; }
+
+@media (max-width: 850px) {
+  .tool-store-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .tool-store-page { gap: 12px; }
+  .tool-store-hero { padding: 19px 2px 10px; }
+  .tool-store-hero h1 { font-size: 37px; }
+  .tool-store-mark { width: 52px; height: 52px; border-radius: 17px; font-size: 26px; }
+  .tool-panel { padding: 15px; }
+  .tool-section-heading h2 { font-size: 18px; }
+  .marketplace-tool-grid { grid-template-columns: 1fr; }
+  .tool-card-summary { min-height: 0; }
+  .developer-review-card { display: grid; }
+  .developer-review-actions { justify-content: start; }
+  .poll-option { grid-template-columns: 17px minmax(0,1fr); }
+  .poll-result-count { grid-column: 2; }
+  .poll-result-track { grid-column: 2; }
+}
+
+.developer-listing-section { margin-top: 16px; padding-top: 15px; border-top: 1px solid #e8ece5; }
+.developer-listing-section > h3 { margin: 0; color: #3b5948; font: 800 14px/1.3 Manrope, sans-serif; }
+.marketplace-listing-form { margin-top: 12px; }
+.marketplace-price-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(100px, .55fr); gap: 9px; margin-top: 1px; }
+.marketplace-price-fields[hidden] { display: none; }
+.marketplace-price-fields .field-label { margin-top: 0; }
+.developer-tool-list { display: grid; gap: 7px; margin: 10px 0; }
+.developer-tool-card { padding: 10px 11px; border: 1px solid #e3e9e1; border-radius: 9px; background: #fbfcf9; }
+.developer-tool-card h3 { margin: 0; color: #3c584a; font-size: 10px; }
+.developer-tool-card p { margin: 4px 0 0; color: #849087; font-size: 8px; line-height: 1.5; }
+.developer-tool-card .developer-tool-slug { color: #9ba49d; font-family: monospace; }
+.developer-tool-submissions > h4 { margin: 12px 0 6px; color: #6a7f6c; font-size: 9px; font-weight: 800; }

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f1e9">
+  <meta name="description" content="MeetUGo 2.0 project proposal document — 主辦人工具市集與活動投票工具規劃">
+  <title>主辦人工具市集與活動投票工具規劃 · MeetUGo 2.0</title>
+  <link rel="stylesheet" href="doc.css">
+</head>
+<body>
+  <header class="doc-header">
+    <a class="doc-brand" href="../index.html"><span class="doc-mark">M</span><span>MeetUGo 2.0</span></a>
+    <nav aria-label="Document navigation">
+      <a href="../index.html">項目介紹</a>
+      <a href="README.html">文件索引</a>
+
+    </nav>
+  </header>
+  <main class="doc-main">
+    <div class="doc-kicker">項目提案 · 繁體中文</div>
+    <article class="markdown-body"><h1 id="_1">主辦人工具市集與活動投票工具規劃</h1>
+<p><strong>更新：2026-12-20</strong> · <strong>狀態：第一版規格已定；原生投票工具與免費市集正在實作</strong></p>
+<blockquote>
+<p>目標不是把個人「我的行程」改造成管理後台，而是把主辦人的活動管理與可安裝工具獨立出來。所有權限仍以 Supabase RLS／RPC 為準。以下把本次第一版、尚未開放的能力和後續計畫分開記錄。</p>
+</blockquote>
+<h2 id="1">1. 產品目標</h2>
+<p>MeetUGo 的「主辦人工作區」負責管理社群與活動；「工具市集」讓主辦人把可用工具安裝到有權限管理的社群，再用於該社群的活動。開發者可申請帳號，核准後提交免費或付費工具目錄資料，由管理員審核；第一版只執行 MeetUGo 原生工具，不執行第三方程式碼，也不處理付費結帳。</p>
+<p>第一個實際工具是 <strong>人物／項目投票</strong>：主辦人可在某個社群活動上建立投票，讓符合資格的社群成員選人或選項目；投票可單選或多選、設定截止時間，並只展示彙總票數，不向其他投票者揭露個別選票。</p>
+<h2 id="2">2. 本次第一版範圍</h2>
+<ul>
+<li>新增與個人行程分開的「工具市集」工作區，保留既有社群／活動管理頁。</li>
+<li>市集提供可免費安裝的 MeetUGo 原生「人物／項目投票」工具；安裝範圍是主辦人有管理權且已核准的社群。</li>
+<li>在已加入或有管理權的社群活動卡片提供投票入口；投票資料永遠綁定該活動及社群，不是全站公開投票。</li>
+<li>登入者可提交／更新自己的一張選票；活動社群成員可查看匿名彙總結果；主辦人可建立、結束投票。</li>
+<li>登入者可用目前 MeetUGo 帳號申請開發者帳號；管理員可核准或拒絕。開發者狀態是獨立的 capability，不修改一般會員／主辦人／管理員 role，也不授予活動管理權。</li>
+<li>管理員可在工具工作區處理開發者申請及工具上架審核；核准開發者可提交免費／付費目錄資訊，拒絕的 listing 可修訂後重送。所有動作仍由資料庫 RPC 再驗證權限。</li>
+</ul>
+<h3 id="_2">投票規則</h3>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>第一版規則</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>投票對象</td>
+<td>人物或一般項目；由主辦人輸入選項，不自動列出會員名單或匯入個資</td>
+</tr>
+<tr>
+<td>選項</td>
+<td>每題 2–20 個，標籤 1–120 字；不接受重複標籤</td>
+</tr>
+<tr>
+<td>投票方式</td>
+<td>單選或每人最多選 2–5 項；每個登入帳號一張選票，可在截止前修改</td>
+</tr>
+<tr>
+<td>投票資格</td>
+<td>必須登入，且是該活動社群的有效成員或有管理該社群的權限</td>
+</tr>
+<tr>
+<td>結果</td>
+<td>顯示各選項票數及投票人數，不提供投票者姓名／帳號清單</td>
+</tr>
+<tr>
+<td>關閉</td>
+<td>主辦人可提早結束；到達設定截止時間後，資料庫拒絕新票並將投票呈現為已關閉</td>
+</tr>
+<tr>
+<td>安全</td>
+<td>不作為選舉、醫療、雇用或其他高風險決策工具；不要輸入敏感資料或未經同意的人物資料</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3">3. 開發者與商業模式</h2>
+<ul>
+<li><strong>開發者帳號申請：</strong>使用既有 MeetUGo 登入帳號提出公開名稱、簡介與作品／網站連結；管理員審核後才取得開發者狀態。被拒絕者可修改後重新申請。</li>
+<li><strong>上架審核：</strong>每個工具需提供用途、資料欄位、權限需求、價格、隱私政策、支援與刪除方式；平台可暫停或下架違規工具。</li>
+<li><strong>免費／付費：</strong>已核准開發者可提交免費或付費的目錄 listing，管理員核准後會在市集顯示價格；付費安裝目前會被拒絕，不會假裝完成收款。免費目錄 listing 也只有在具備受支援執行環境時才能安裝；第一版可執行的只有 MeetUGo 原生投票工具。</li>
+<li><strong>延後付款：</strong>在選定付款供應商前，先完成服務者／開發者收款、平台抽成、退款、稅務、發票、幣別、消費者保護、越南及其他營運地的法規與合約評估。此版不建立訂閱、收款或 payout。</li>
+<li><strong>延後第三方執行：</strong>第一版不允許上傳任意 JavaScript／HTML、iframe 或遠端執行程式碼。開發者申請與市集是治理／資料基礎，不等於可立即安全執行外部套件。</li>
+</ul>
+<h2 id="4">4. 權限與資料邊界</h2>
+<table>
+<thead>
+<tr>
+<th>資料</th>
+<th>可讀取者</th>
+<th>寫入方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>開發者申請資料</td>
+<td>本人及管理員</td>
+<td><code>apply_for_developer_account</code>、管理員審核 RPC</td>
+</tr>
+<tr>
+<td>工具目錄與上架申請</td>
+<td>已發布 listing 對登入者可讀；申請者／管理員可讀自己的／待審資料</td>
+<td>核准開發者用 <code>submit_marketplace_tool</code> 送交免費或付費目錄資料；只有管理員可透過 <code>review_marketplace_tool</code> 發布或拒絕</td>
+</tr>
+<tr>
+<td>社群工具安裝</td>
+<td>該社群主辦人／管理員</td>
+<td><code>install_marketplace_tool</code> 驗證社群管理權、社群核准狀態、工具發布狀態與免費方案</td>
+</tr>
+<tr>
+<td>投票與選項</td>
+<td>該活動社群成員／管理者</td>
+<td>建立與關閉投票的 RPC 只允許該社群主辦人／管理員</td>
+</tr>
+<tr>
+<td>個別選票</td>
+<td>投票者只能讀取自己的選項</td>
+<td><code>submit_activity_vote</code> 在資料庫內檢查資格、選項歸屬、單／多選上限與截止時間</td>
+</tr>
+<tr>
+<td>投票統計</td>
+<td>該活動社群成員／管理者</td>
+<td>固定搜尋路徑 RPC 回傳彙總票數與當前使用者自己的選項，不回傳其他投票者身份</td>
+</tr>
+</tbody>
+</table>
+<p>前端隱藏按鈕不是授權。每個 RPC 都重新檢查登入者、活動狀態、社群成員／管理者權限、工具安裝及投票狀態。新增資料表啟用 RLS；<code>anon</code> 沒有市集、投票或選票讀寫權限；瀏覽器沒有 service-role key。</p>
+<h2 id="5">5. 分階段路線圖</h2>
+<table>
+<thead>
+<tr>
+<th>階段</th>
+<th>內容</th>
+<th>驗收標準</th>
+<th>狀態</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0. 產品與安全規格</td>
+<td>確認主辦人工作區、市集、投票規則、開發者審核及付費邊界</td>
+<td>文件明確區分可用功能與未開放功能</td>
+<td>本文件</td>
+</tr>
+<tr>
+<td>1. 原生投票 MVP</td>
+<td>Supabase schema/RLS/RPC；免費投票工具；安裝、建題、投票、結果、結束</td>
+<td>多角色測試；越權、重複票、截止後投票、跨社群活動 ID 均拒絕</td>
+<td>本輪實作</td>
+</tr>
+<tr>
+<td>2. 開發者申請與市集治理</td>
+<td>開發者申請／管理員核准；免費／付費 listing 送審及安裝政策</td>
+<td>申請只能由本人送出；只有管理員可審核；未支援的 runtime 與付費工具不能繞過安裝／付款限制</td>
+<td>本輪目錄與審核基礎實作；第三方 runtime、checkout 延後</td>
+</tr>
+<tr>
+<td>3. 開發者工具 SDK</td>
+<td>簽章套件格式、細粒度 permission scope、版本與審查、沙箱／隔離、稽核及緊急下架</td>
+<td>威脅模型、供應鏈掃描、版本回退和隱私審查通過</td>
+<td>未開始</td>
+</tr>
+<tr>
+<td>4. 付費與分潤</td>
+<td>訂閱／單次費用、取消、退款、稅務、開發者 payout 和平台費</td>
+<td>金流與法律評估完成；交易與 webhook 可稽核、可重試</td>
+<td>未開始；不可收款</td>
+</tr>
+<tr>
+<td>5. 市集擴充</td>
+<td>評分、客服、安裝分析、版本更新通知與工具推薦</td>
+<td>有足夠活躍活動和開發者，再以使用資料決定排序</td>
+<td>未開始</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6">6. 第一個開發者帳號與參考專案</h2>
+<p>不把 email、GitHub 名稱或固定 UUID 寫死在程式／資料庫。請以你登入 MeetUGo 的既有帳號送出「申請開發者帳號」；管理員核准後，該帳號即取得開發者身分。這樣不會猜測或錯綁使用者帳號，也保留日後可審核、撤銷的權限邊界。</p>
+<p>你提供的 <a href="https://github.com/SweetVinegar/021up-community-voting-frontend"><code>021up-community-voting-frontend</code></a> 在本次執行環境回應 GitHub 403／無法讀取，因此沒有複製其程式碼或假設它的資料模型；本次依你描述的「人物或項目投票」需求建立原生第一版。若之後能提供可讀取的 repository 或主要畫面／功能規格，可再做逐項對照。</p>
+<h2 id="7">7. 上線前驗證清單</h2>
+<ul>
+<li>用訪客、一般會員、有效社群成員、主辦人、非該社群主辦人與管理員分別測試。</li>
+<li>驗證不同社群的投票不能以偽造 UUID 讀取、建立、投票或結束；未加入的會員不能投票。</li>
+<li>驗證每帳號一張可更新的選票、選項上限、重複選項、投票關閉與截止時間。</li>
+<li>驗證 RLS/RPC 不回傳其他投票者身份，並在生產資料庫核對 grants、policies、函式執行權限與 migration 版本。</li>
+<li>使用測試帳號與假資料；在完成刪除／保留政策與濫用處理前，不收集真實敏感投票資料。</li>
+<li>production deployment 只有在 deployment 明確為 <code>READY / PROMOTED</code> 後才算完成；部署狀態不代表已做瀏覽器 E2E。</li>
+</ul></article>
+    <div class="doc-endnote">MeetUGo 2.0 仍是提案；市場與商業主張除非另有核實，皆應視為假設。</div>
+  </main>
+</body>
+</html>
