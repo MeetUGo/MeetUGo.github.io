@@ -59,6 +59,7 @@
     const currentQuery = new URLSearchParams(window.location.search);
     const friendCode = currentQuery.get('friend_code');
     if (friendCode && /^[0-9a-f-]{36}$/i.test(friendCode)) redirectUrl.searchParams.set('friend_code', friendCode);
+    window.MeetUGoShareJoin?.copyTargetToUrl(currentQuery, redirectUrl);
     redirectUrl.searchParams.set('auth_flow', flow);
     return redirectUrl.toString();
   }

@@ -348,6 +348,6 @@ body.is-schedule-focused .app-topbar .top-create {
     grid-template-areas: "brand language" "nav nav";
   }
   body.is-schedule-focused .app-topbar .main-nav [data-view="communities"],
-  body.is-schedule-focused .app-topbar .main-nav .nav-link { display: none; }
+  body.is-schedule-focused .app-topbar .main-nav .nav-link:not(.nav-friends-link) { display: none; }
   body.is-schedule-focused .app-topbar .main-nav .account-nav-button { margin-left: auto; }
 }

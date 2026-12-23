@@ -114,3 +114,82 @@
   .location-search-row { grid-template-columns: 1fr; }
   .map-pin { transform: translate(-50%,-100%) scale(.9); }
 }
+
+/* Make the friend hub discoverable from the main planning flow. */
+.app-topbar .main-nav .nav-link.nav-friends-link {
+  border: 1px solid #d9e5d7;
+  background: #edf3e9;
+  color: #3f6549;
+  font-weight: 800;
+}
+.app-topbar .main-nav .nav-link.nav-friends-link:hover,
+.app-topbar .main-nav .nav-link.nav-friends-link:focus-visible {
+  border-color: #a9c0a2;
+  background: #e2eddf;
+  color: #294f38;
+}
+.friends-promo {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 15px;
+  margin: 0 0 28px;
+  padding: 16px 19px;
+  border: 1px solid #e5dfeb;
+  border-radius: 16px;
+  background: linear-gradient(110deg, #f0ecf5 0%, #f7f3ea 100%);
+}
+.friends-promo-mark {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: #e1dcec;
+  color: #6d6385;
+  font-size: 21px;
+}
+.friends-promo-copy { min-width: 0; }
+.friends-promo-copy .eyebrow { margin: 0 0 4px; color: #817991; }
+.friends-promo-copy h2 { margin: 0; color: #35483e; font: 800 16px/1.3 Manrope, sans-serif; letter-spacing: -.035em; }
+.friends-promo-copy p:last-child { margin: 4px 0 0; color: #77827b; font-size: 10px; line-height: 1.55; }
+.friends-promo > .button { white-space: nowrap; }
+.share-join-notice {
+  margin: 18px 0 10px;
+  padding: 13px 14px;
+  border: 1px solid #e7e3ec;
+  border-radius: 12px;
+  background: #f8f6fa;
+  color: #6e6a7c;
+  font-size: 11px;
+  line-height: 1.65;
+}
+.share-join-action { margin: 4px 0 12px; min-width: 160px; }
+.auth-return-copy {
+  padding: 9px 11px;
+  border-left: 3px solid #8ba580;
+  border-radius: 0 8px 8px 0;
+  background: #f2f6ef;
+  color: #587052;
+  font-size: 11px;
+  line-height: 1.55;
+}
+@media (max-width: 600px) {
+  .friends-promo {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: "mark copy" "action action";
+    gap: 11px;
+    padding: 14px;
+    margin-bottom: 23px;
+  }
+  .friends-promo-mark { grid-area: mark; width: 38px; height: 38px; }
+  .friends-promo-copy { grid-area: copy; }
+  .friends-promo-copy .eyebrow { font-size: 9px; }
+  .friends-promo-copy h2 { font-size: 15px; }
+  .friends-promo-copy p:last-child { font-size: 12px; }
+  .friends-promo > .button { grid-area: action; justify-self: start; min-height: 44px; }
+  .share-join-notice { font-size: 13px; }
+}
+@media (max-width: 380px) {
+  .app-topbar .main-nav .nav-link.nav-friends-link { display: inline-flex; }
+}

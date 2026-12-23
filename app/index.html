@@ -16,6 +16,7 @@
   <script src="/account-copy.js" defer></script>
   <script src="/supabase-config.js" defer></script>
   <script src="/event-links.js" defer></script>
+  <script src="/share-join.js" defer></script>
   <script src="/rsvp-writes.js" defer></script>
   <script src="/backend.js" defer></script>
   <script src="/community-access.js" defer></script>
@@ -37,7 +38,7 @@
     <nav class="main-nav" data-i18n-aria-label="mainNavigation">
       <button class="nav-button is-active" type="button" data-view="plans" aria-current="page" data-i18n="navPlans">Plans</button>
       <button class="nav-button" type="button" data-view="communities" data-i18n="navCommunities">Communities</button>
-      <a class="nav-button nav-link" href="/friends.html" data-i18n="navFriends">Friends</a>
+      <a class="nav-button nav-link nav-friends-link" href="/friends.html"><span aria-hidden="true">♡</span><span data-i18n="navFriends">Friends</span></a>
       <button class="nav-button" id="communityManagerNav" type="button" data-view="management" data-i18n="navManageCommunities" hidden>Manage</button>
       <a class="nav-button nav-link" href="/progress.html"><span data-i18n="navProgress">Build log</span> <span aria-hidden="true">↗</span></a>
       <button class="nav-button account-nav-button" id="openAccountDialog" type="button" aria-haspopup="dialog" data-i18n-aria-label="accountNav"><span aria-hidden="true">◉</span><span id="accountButtonLabel" data-i18n="signIn">Sign in</span></button>
@@ -74,6 +75,16 @@
           <a href="https://meetugo.github.io/" target="_blank" rel="noreferrer"><span data-i18n="projectAbout">About MeetUGo</span> <span aria-hidden="true">→</span></a>
         </div>
       </div>
+
+      <section class="friends-promo" aria-labelledby="friendsPromoTitle">
+        <span class="friends-promo-mark" aria-hidden="true">♡</span>
+        <div class="friends-promo-copy">
+          <p class="eyebrow" data-i18n="friendsPromoEyebrow">MAKE PLANS WITH PEOPLE YOU KNOW</p>
+          <h2 id="friendsPromoTitle" data-i18n="friendsPromoTitle">Bring your friends into the plan.</h2>
+          <p data-i18n="friendsPromoCopy">Connect by QR, create plans for selected friends, and coordinate in person.</p>
+        </div>
+        <a class="button button-secondary" href="/friends.html"><span data-i18n="friendsPromoAction">Explore friends</span><span aria-hidden="true">→</span></a>
+      </section>
 
       <div class="stats-grid" data-i18n-aria-label="summaryLabel">
         <article class="stat-card stat-sage"><span class="stat-label" data-i18n="upcomingPlans">Upcoming plans</span><strong class="stat-value" id="statUpcoming">0</strong><span class="stat-foot" data-i18n="upcomingSoon">Coming up</span><span class="stat-symbol" aria-hidden="true">◷</span></article>
@@ -195,6 +206,7 @@
           <div class="auth-confirmation-icon" aria-hidden="true">✉</div>
           <h3 id="signupConfirmationTitle" tabindex="-1" data-i18n="authCheckEmailTitle">Confirm your email</h3>
           <p data-i18n="authCheckEmailCopy">We sent a confirmation link. Open it on this device before your first sign-in, and check your spam folder too.</p>
+          <p class="auth-return-copy" id="authReturnCopy" hidden></p>
           <p class="auth-confirmation-email-label" data-i18n="authConfirmationEmailLabel">Confirmation email sent to:</p>
           <p class="auth-confirmation-email" id="signupConfirmationEmail"></p>
           <button class="button button-secondary auth-submit" id="resendConfirmationEmail" type="button" data-resend-confirmation data-i18n="authResendConfirmation">Resend confirmation email</button>

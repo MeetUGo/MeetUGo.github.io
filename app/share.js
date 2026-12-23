@@ -2,10 +2,13 @@
   const config = window.MeetUGoSupabaseConfig || {};
   const i18n = window.MeetUGoI18n;
   const copy = window.MeetUGoSocialCopy;
+  const shareJoin = window.MeetUGoShareJoin;
   const languageSelect = document.querySelector('#shareLanguage');
   let state = document.querySelector('#shareState');
   let language = i18n?.initial?.() || 'en';
   let client = null;
+  let loadedPlan = null;
+  let planUnavailable = false;
 
   function t(key) { return copy?.t(language, key) || key; }
 
@@ -15,9 +18,13 @@
     document.documentElement.lang = language === 'zh' ? 'zh-Hant' : language;
     if (languageSelect) languageSelect.value = language;
     copy?.apply(document, language);
+    if (loadedPlan) renderPlan(loadedPlan.row, loadedPlan.type);
+    else if (planUnavailable) renderUnavailable();
   }
 
   function renderUnavailable() {
+    loadedPlan = null;
+    planUnavailable = true;
     const section = document.createElement('div');
     section.className = 'share-state';
     const heading = document.createElement('h1');
@@ -63,6 +70,8 @@
   }
 
   function renderPlan(row, type) {
+    loadedPlan = { row, type };
+    planUnavailable = false;
     const card = document.createElement('article');
     card.className = 'share-card';
     const community = type === 'activity' ? row.community?.name : '';
@@ -99,15 +108,23 @@
       description.textContent = row.description;
       card.append(description);
     }
+
+    const joinNotice = document.createElement('p');
+    joinNotice.className = 'share-join-notice';
+    joinNotice.textContent = t(type === 'activity' ? 'shareCommunityJoinNotice' : 'shareJoinNotice');
+    card.append(joinNotice);
+    const joinUrl = shareJoin?.appJoinUrl(window.location.origin, type, row.id) || '';
+    if (joinUrl) {
+      const joinLink = document.createElement('a');
+      joinLink.className = 'button button-primary share-join-action';
+      joinLink.href = joinUrl;
+      joinLink.textContent = t('shareJoinCta');
+      card.append(joinLink);
+    }
     const note = document.createElement('p');
     note.className = 'share-disclaimer';
     note.textContent = t('shareNoLogin');
     card.append(note);
-    const createLink = document.createElement('a');
-    createLink.className = 'button button-primary';
-    createLink.href = '/';
-    createLink.textContent = 'MeetUGo';
-    card.append(createLink);
     state.replaceWith(card);
     state = card;
     document.title = `${row.title || t('shareHeading')} · MeetUGo`;

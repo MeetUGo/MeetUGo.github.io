@@ -4,6 +4,7 @@
   const i18n = window.MeetUGoI18n;
   const accountCopy = window.MeetUGoAccountCopy || {};
   const backend = window.MeetUGoBackend;
+  const shareJoin = window.MeetUGoShareJoin;
   const communityAccess = window.MeetUGoCommunityAccess;
   const planEditor = window.MeetUGoPlanEditor;
   const eventLinks = window.MeetUGoEventLinks || { normalizeEventUrl: () => null };
@@ -34,6 +35,8 @@
       dismissNotice: 'Dismiss notice', heroKicker: 'Good plans are better together',
       heroTitleFirst: 'Turn “I’m interested”', heroTitleSecond: 'into “let’s go together.”',
       heroDescription: 'Bring an event link from a ticketing site, organize who wants to go with your community, and keep ticket purchases on the original platform.',
+      friendsPromoEyebrow: 'MAKE PLANS WITH PEOPLE YOU KNOW', friendsPromoTitle: 'Bring your friends into the plan.',
+      friendsPromoCopy: 'Connect by QR, create plans for selected friends, and coordinate in person.', friendsPromoAction: 'Explore friends',
       productDirectionLabel: 'MeetUGo product direction', productOriginTitle: 'THE IDEA BEHIND MEETUGO',
       productOriginLine1: 'Not more events,', productOriginLine2: 'more people to go with.', projectAbout: 'About MeetUGo',
       summaryLabel: 'My summary', publicSummaryLabel: 'Activity overview', upcomingPlans: 'Upcoming plans', publicUpcomingPlans: 'Upcoming public plans',
@@ -203,6 +206,8 @@
       dismissNotice: '收起提醒', heroKicker: '社群裡的計畫，不必一個人去',
       heroTitleFirst: '把「有興趣」', heroTitleSecond: '變成「一起出發」。',
       heroDescription: '貼上既有活動或票務連結，在社群裡約同行、整理意願；購票仍回到原平台完成。',
+      friendsPromoEyebrow: '和認識的人一起出發', friendsPromoTitle: '把好友也邀進行程。',
+      friendsPromoCopy: '掃描 QR Code 加好友、建立只分享給指定好友的行程，並一起確認見面。', friendsPromoAction: '前往好友功能',
       productDirectionLabel: 'MeetUGo 產品方向', productOriginTitle: 'MEETUGO 的起點',
       productOriginLine1: '不是更多活動，', productOriginLine2: '而是有人陪你去。', projectAbout: '認識 MeetUGo',
       summaryLabel: '我的摘要', publicSummaryLabel: '活動總覽', upcomingPlans: '接下來的計畫', publicUpcomingPlans: '即將到來的公開行程',
@@ -371,6 +376,8 @@
       dismissNotice: 'Ẩn thông báo', heroKicker: 'Kế hoạch vui hơn khi có bạn đồng hành',
       heroTitleFirst: 'Biến “quan tâm”', heroTitleSecond: 'thành “cùng nhau lên đường.”',
       heroDescription: 'Dán liên kết sự kiện có sẵn, rủ cộng đồng đi cùng và ghi nhận mong muốn tham gia; vé vẫn được mua trên nền tảng gốc.',
+      friendsPromoEyebrow: 'Lên kế hoạch cùng những người bạn quen', friendsPromoTitle: 'Cùng bạn bè bắt đầu kế hoạch.',
+      friendsPromoCopy: 'Kết nối bằng QR, tạo kế hoạch chỉ chia sẻ với những người bạn chọn và hẹn gặp trực tiếp.', friendsPromoAction: 'Khám phá tính năng bạn bè',
       productDirectionLabel: 'Định hướng sản phẩm MeetUGo', productOriginTitle: 'Ý TƯỞNG CỦA MEETUGO',
       productOriginLine1: 'Không cần thêm sự kiện,', productOriginLine2: 'chỉ cần thêm bạn đồng hành.', projectAbout: 'Giới thiệu MeetUGo',
       summaryLabel: 'Tổng quan của tôi', publicSummaryLabel: 'Tổng quan hoạt động', upcomingPlans: 'Kế hoạch sắp tới', publicUpcomingPlans: 'Kế hoạch công khai sắp tới',
@@ -554,6 +561,8 @@
   let authBusy = false;
   let passwordUpdateBusy = false;
   let confirmationResendBusy = false;
+  let shareJoinPromise = null;
+  let shareJoinInProgressKey = '';
   let planType = 'personal';
   let selectedFriendInviteeIds = [];
   let mapPicker = null;
@@ -1059,6 +1068,15 @@
 
   function isSignedIn() {
     return Boolean(account.user && account.profile && cloudViewActive);
+  }
+
+  function sharedJoinTargetFromLocation() {
+    return shareJoin?.fromSearch(window.location.search) || null;
+  }
+
+  function hasPostAuthRoute() {
+    const query = new URLSearchParams(window.location.search);
+    return query.has('friend_code') || Boolean(sharedJoinTargetFromLocation());
   }
 
   function canAccessCommunityManager() {
@@ -1744,6 +1762,7 @@
 
   function renderAccount() {
     const loggedIn = Boolean(account.user);
+    const pendingShareJoin = sharedJoinTargetFromLocation();
     const role = account.profile?.role || 'member';
     const name = account.profile?.display_name || account.user?.email || '';
     const button = $('#openAccountDialog');
@@ -1768,6 +1787,12 @@
     $('#accountServiceStatus').hidden = loggedIn || !credentialsView;
     $('#accountDialogTitle').textContent = t(dialogTitleKey);
     $('#accountDialogCopy').hidden = !credentialsView || loggedIn;
+    $('#accountDialogCopy').textContent = t(pendingShareJoin ? 'shareJoinAccountCopy' : 'accountDialogCopy');
+    const authReturnCopy = $('#authReturnCopy');
+    if (authReturnCopy) {
+      authReturnCopy.hidden = !(signupConfirmationView && pendingShareJoin);
+      authReturnCopy.textContent = pendingShareJoin ? t('shareJoinConfirmation') : '';
+    }
     if (!loggedIn && credentialsView) {
       const serviceStatus = $('#accountServiceStatus');
       serviceStatus.textContent = accountServiceReady
@@ -1975,6 +2000,7 @@
       return {
         id: row.id,
         communityId: row.community_id,
+        status: row.status,
         title: row.title,
         startsAt: row.starts_at || '',
         endsAt: planTimes.normalizeEndAt(row.starts_at || '', row.ends_at || ''),
@@ -1999,6 +2025,7 @@
       const response = companionResponses.get(row.id);
       return {
         id: row.id,
+        status: row.status,
         title: row.title,
         startsAt: row.starts_at || '',
         endsAt: planTimes.normalizeEndAt(row.starts_at || '', row.ends_at || ''),
@@ -2364,7 +2391,7 @@
         $('#authPassword').value = '';
         if (result.session) {
           await refreshAccountWorkspace(result.session);
-          if (new URLSearchParams(window.location.search).has('friend_code')) {
+          if (hasPostAuthRoute()) {
             restoreAppRouteFromLocation();
             return;
           }
@@ -2379,7 +2406,7 @@
         const result = await backend.signIn({ email, password });
         $('#authPassword').value = '';
         await refreshAccountWorkspace(result.session);
-        if (new URLSearchParams(window.location.search).has('friend_code')) {
+        if (hasPostAuthRoute()) {
           restoreAppRouteFromLocation();
           return;
         }
@@ -2474,6 +2501,11 @@
       $('#authPassword').value = '';
       $('#newPassword').value = '';
       clearAuthCallbackUrl();
+      await refreshAccountWorkspace(await backend.getSession());
+      if (hasPostAuthRoute()) {
+        restoreAppRouteFromLocation();
+        return;
+      }
       setAccountMessage('authPasswordChanged', 'success');
       renderAccount();
     } catch (error) {
@@ -2642,6 +2674,80 @@
     switchView('management', { updateHistory, replaceHistory });
   }
 
+  function clearSharedJoinTargetFromUrl(target) {
+    const url = new URL(window.location.href);
+    const currentTarget = shareJoin?.fromSearch(url.search);
+    if (!currentTarget || currentTarget.type !== target.type || currentTarget.id !== target.id) return;
+    url.searchParams.delete('join_type');
+    url.searchParams.delete('join_id');
+    window.history.replaceState(window.history.state, '', `${url.pathname}${url.search}${url.hash}`);
+  }
+
+  function sharedJoinEvent(target) {
+    return state.events.find((event) => String(event.id || '').toLowerCase() === target.id
+      && (target.type === 'companion'
+        ? event.companionActivity === true
+        : event.companionActivity !== true && !event.personal && !event.friendPlan)) || null;
+  }
+
+  async function completeSharedPlanJoin(target) {
+    const key = `${target.type}:${target.id}`;
+    if (shareJoinInProgressKey) {
+      if (shareJoinInProgressKey === key) return shareJoinPromise;
+      return undefined;
+    }
+    shareJoinInProgressKey = key;
+    shareJoinPromise = (async () => {
+      const event = sharedJoinEvent(target);
+      const community = target.type === 'activity' && event ? getCommunity(event.communityId) : null;
+      if (!shareJoin?.canJoinPublicEvent(event, target, community)) {
+        clearSharedJoinTargetFromUrl(target);
+        if ($('#accountDialog').open) $('#accountDialog').close();
+        showToast(t('sharePlanUnavailable'));
+        return;
+      }
+      if (!isSignedIn() || authView === 'password-reset') return;
+
+      try {
+        await shareJoin.savePublicResponse({
+          event,
+          target,
+          community,
+          userId: account.user.id,
+          backend,
+        });
+      } catch (error) {
+        console.warn('Public plan response could not be saved.', error);
+        if (target.type === 'activity') {
+          try { await refreshAccountWorkspace(await backend.getSession()); } catch (_) { /* Keep the original error visible. */ }
+        }
+        showToast(t(accountErrorKey(error)));
+        return;
+      }
+
+      clearSharedJoinTargetFromUrl(target);
+      try {
+        await refreshAccountWorkspace(await backend.getSession());
+      } catch (error) {
+        console.warn('Public plan response was saved, but the workspace could not be refreshed.', error);
+      }
+      const savedEvent = sharedJoinEvent(target) || event;
+      if ($('#accountDialog').open) $('#accountDialog').close();
+      if (isSignedIn()) {
+        showMySchedule();
+        render();
+      }
+      const reminderShown = openRegistrationReminder(savedEvent);
+      if (!reminderShown) showToast(t(account.error ? 'accountServiceUnavailable' : 'shareJoinSaved'));
+    })();
+    try {
+      return await shareJoinPromise;
+    } finally {
+      shareJoinPromise = null;
+      shareJoinInProgressKey = '';
+    }
+  }
+
   function restoreAppRouteFromLocation() {
     const query = new URLSearchParams(window.location.search);
     const requestedFriendCode = query.get('friend_code') || '';
@@ -2653,6 +2759,21 @@
       } else {
         switchView('plans', { updateHistory: false });
         openAccountDialog('friendConnectRequiresAccount');
+      }
+      return;
+    }
+    const sharedJoinTarget = sharedJoinTargetFromLocation();
+    if (sharedJoinTarget) {
+      switchView('plans', { updateHistory: false });
+      if (isSignedIn() && authView !== 'password-reset') {
+        void completeSharedPlanJoin(sharedJoinTarget);
+      } else if (account.user) {
+        if (authView !== 'password-reset') showToast(t('accountServiceUnavailable'));
+      } else if (!$('#accountDialog').open) {
+        openAccountDialog();
+        authMode = 'signup';
+        renderAccount();
+        window.setTimeout(() => $('#authDisplayName').focus(), 0);
       }
       return;
     }
