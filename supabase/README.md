@@ -8,7 +8,7 @@
 - Authentication: open email/password signup with email confirmation; phone and social providers are not enabled.
 - Redirect allowlist: `https://meetugo.vercel.app/**`, the current branch preview alias, local testing on port `4175`, and this session's exact Arena preview origin. Remove the temporary Arena origin when it is no longer needed.
 - The project currently reports a six-character password minimum while the UI requires eight. The client-side check is not a server security boundary; raise Supabase Auth's password minimum to eight before the pilot.
-- The account/role, public-visibility, private-plan, cross-type companion-intention, signed-in event-link, organizer-intake/community-review, plan-time-zone/end-time, maps/friend, guest-email validation, and friend-request approval migrations are applied. The latest Supabase migration is `20261223095903` and is mirrored locally at [`migrations/20261223095903_friend_request_approval.sql`](migrations/20261223095903_friend_request_approval.sql). Anonymous visitors can load approved public activity-card fields, time zones, and aggregate counts; only authenticated users can select source/registration URLs. Existing plans with no recoverable source zone use an explicit `UTC` fallback; new plans save the selected IANA zone. QR friend requests remain pending until the recipient approves or declines; existing accepted friendships are unchanged.
+- The account/role, privacy, private-plan, companion, organizer-review, time-zone, maps/friend, guest-email, and friend-request migrations are applied. The latest Supabase migration is `20261223105528_organizer_tools_marketplace_voting.sql`; the new developer, marketplace-installation, poll, option, and vote tables are live. The six new tables have RLS enabled; live checks found no `anon` SELECT, authenticated SELECT, and authenticated-only EXECUTE on the nine new RPCs. The migration seeds a published free native voting tool. Paid checkout/payout and third-party code execution are not enabled. Anonymous visitors remain limited to approved public activity-card fields; QR friend requests require recipient approval; legacy plans without recoverable source zones use `UTC`.
 
 The frontend config in `app/supabase-config.js` includes the project URL and a **publishable** key. This key is intended to be visible in browser code. Access control depends on the database policies in the migration. A Supabase service-role/secret key must never be copied into the app, Git, or a client-side environment variable.
 
@@ -38,7 +38,7 @@ The privacy rules below are active in the live schema after migrations `20261221
 - 參加回應的 RLS 僅允許本人讀取。公開統計 RPC 只回傳聚合人數；同行者明細 RPC 僅向同一活動的已登入意願者提供選擇分享的個資／該筆行程。
 - 新介面新增資料時預設勾選分享並明確送出設定；資料庫預設會將舊資料及未傳入此欄位的舊版用戶端保持隱藏，直到擁有者主動開啟。
 
-The applied schema has RLS on profiles, communities, community membership, organizer activities/RSVPs, private personal plans, organizer requests, member companion activities, companion RSVPs, friendships, guest friend contacts, and friend requests. Friend-request table writes are revoked from browser roles; fixed-search-path `SECURITY DEFINER` RPCs create requests and let only the recipient accept or decline them. Migration `20261221131049` also makes direct RSVP reads owner-only and adds fixed-search-path `SECURITY DEFINER` count/detail RPCs. The browser only receives the publishable key; do not create or embed a service-role key for the static app.
+The applied schema has RLS on profiles, communities/memberships, organizer activities/RSVPs, private personal plans, organizer requests, companion activities/RSVPs, friendships/friend requests, developer profiles, marketplace listings/installations, and activity polls/options/votes. Browser roles cannot directly write these new tool/poll tables. Fixed-search-path `SECURITY DEFINER` RPCs enforce developer/admin review, manager-only installation/poll creation, community-member voting, and organizer-only poll closure. Poll results are aggregated and voter identities are not returned; results stay hidden from a viewer until they vote or the poll closes. Paid checkout/payout and third-party runtime are intentionally unavailable. The browser only receives the publishable key; never embed a service-role key.
 
 ### Community manager deep links / 社群管理網址權限
 
@@ -57,6 +57,12 @@ The applied schema has RLS on profiles, communities, community membership, organ
 - **主辦人：**只能管理自己建立或明確指派給自己的社群。自己的待審核／未通過狀態只顯示在管理工作區；社群活動需核准後才能管理。
 - **管理員：**可審核申請並管理所有社群；審核 RPC 仍須在伺服器端檢查管理員角色。
 - 無效或未授權的社群 ID 必須拒絕存取並使用相同的通用「無法使用」提示；不可洩漏其他使用者的社群 ID 是否存在。
+
+## Organizer marketplace and activity voting / 主辦人工具市集與活動投票
+
+Migration `20261223105528_organizer_tools_marketplace_voting.sql` is applied to the live project. Developer status is separate from account roles: an authenticated user applies for themselves, and only an admin can approve/decline. Approved developers can submit free or paid catalog listings for admin review, but listings are `catalog_only`; only the platform's free `native_poll` tool can currently be installed. The installer rejects paid listings and unsupported runtimes. The seeded `community-voting` item is published and free.
+
+`create_activity_poll` requires an active, published community activity, manager permission, and an installed voting tool. `submit_activity_vote` requires community access, an open poll, valid options, and the configured choice limit. `get_activity_polls` returns aggregates, not voter identities, and withholds result counts from viewers who have not voted until the poll closes. Live inspection confirmed RLS on all six added tables, no `anon` SELECT, authenticated SELECT, and authenticated-only execute grants on the nine RPCs. Browser E2E has not been run; local PGlite smoke tests are not a substitute for that. The first developer account has not been assigned: confirm the owner's signed-in MeetUGo identity before any approval, and never hard-code a guessed UUID.
 
 ## First administrator bootstrap / 設定第一位管理員
 
@@ -96,9 +102,9 @@ where id = 'REPLACE_WITH_THE_CONFIRMED_OWNER_USER_UUID'::uuid
 - Open signup is enabled and CAPTCHA/spam challenges are currently off. Keep the preview test-only and review abuse controls before wider access.
 - Do not use real attendee or sensitive personal data yet. The app does not currently provide self-serve account deletion/export, private invitations, chat, or full moderation/audit tools.
 - Verify guest/member/organizer/admin read and write boundaries with separate test accounts before widening access.
-- The production deployment is READY/PROMOTED, but Vercel SSO protection remains enabled for non-custom `.vercel.app` domains. Confirm authorized tester access before sharing; do not describe this test Alpha as a public launch.
+- The current production alias is still the earlier READY/PROMOTED release. The organizer-marketplace branch deployment is READY / STAGED and not promoted, so its UI is not on the production alias yet. Vercel SSO protection remains enabled for non-custom `.vercel.app` domains. Confirm authorized tester access before sharing; do not describe this test Alpha as a public launch.
 
 - 電子郵件確認保持啟用。Supabase 預設寄信可能只允許測試收件者且寄送量有限；公開試用前請設定專案專用 SMTP。目前開放註冊未啟用 CAPTCHA／防垃圾註冊挑戰，擴大存取前請先檢視濫用防護。
 - 目前請勿使用真實參加者或敏感個資。App 尚未提供自助刪除／匯出帳號、私人邀請、聊天或完整內容管理／稽核工具。
 - 擴大存取前，請用不同測試帳號驗證訪客、會員、主辦人與管理員的讀寫邊界。
-- 目前 Vercel 預覽可能需要專案成員權限；未獨立確認存取保護與部署目標前，不可稱為公開或正式上線。
+- 目前 production alias 仍是先前 READY／PROMOTED 版本；主辦人工具市集 branch 的 deployment 雖 READY，仍是 STAGED 且尚未 promotion，因此新 UI 尚未進入正式 alias。非自訂 `.vercel.app` 網域仍受 Vercel SSO 保護。未確認存取保護與部署目標前，不可稱為公開上線。

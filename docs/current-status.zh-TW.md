@@ -1,12 +1,12 @@
 # MeetUGo 目前狀況、未來規劃與交接紀錄
 
-**狀態快照：2026-12-20** · **產品：Alpha 0.2** · **行程時區已部署至 Vercel production（`38fdaf0`）；正式 alias 仍受 Vercel SSO 保護，並非公開上線**
+**狀態快照：2026-12-20** · **產品：Alpha 0.2** · **Supabase live 已套用 `20261223105528_organizer_tools_marketplace_voting.sql`；Vercel deployment `dpl_4qQgz9KTNU26jXL8RUWNEcMeWXHd` 為 READY／STAGED、尚未 PROMOTED，production alias 仍是舊版本 `567e428`。**
 
 > 這份紀錄是目前產品與工作脈絡的單一入口，供網站訪客、協作者及未來接手的 AI agent 參考。計畫中的功能不代表已實作或承諾交付；每次重要部署後應更新本頁與根目錄 `AGENTS.md`。
 
 ## 一句話
 
-MeetUGo Alpha 0.2 已有可執行的社群同行計畫流程、Supabase 帳號與資料庫權限、主辦人及社群審核、獨立社群管理工作區，以及已部署的行程時區選擇、儲存與依行程時區顯示。接下來先驗證真實角色、時區及深連結權限，再做小規模試用；好友關係及 AI agent / MCP 都是未來探索，不在目前產品中。
+MeetUGo Alpha 0.2 已有社群同行計畫、行程編輯、好友 QR 邀請審核與好友限定行程、主辦人／社群管理，以及行程時區功能；本輪另完成主辦人工具市集、開發者申請／審核與免費原生人物／項目投票，且 live Supabase migration 已套用。Vercel 新 deployment 尚未升至 production alias；下一步是完成 promotion 與瀏覽器 E2E。付款、payout、第三方 runtime 未開放；首個開發者帳號尚未確認。AI agent / MCP 仍是未來探索。
 
 ## 目前已完成
 
@@ -15,24 +15,27 @@ MeetUGo Alpha 0.2 已有可執行的社群同行計畫流程、Supabase 帳號�
 - **社群管理：**主辦人及管理員使用獨立管理工作區，可管理多個有權限的社群；各社群有獨立詳情網址與活動清單。個人行程及社群探索不與管理清單混在一起。
 - **帳號與審核：**Supabase Auth/Postgres/RLS；會員可申請主辦人權限，管理員可審核申請與新社群；新社群先待審核，核准前不公開、不開放加入，也不能發布社群活動。已核准社群的公開資料變更會重新送審。
 - **URL 權限：**`?view=manage&community=<id>` 的 ID 只是定位資料，不是權限。訪客／一般會員不能進入管理頁；主辦人只能管理自己建立或明確指派的社群；管理員可管理專案內社群。未授權 ID 會拒絕存取，不以是否存在來洩漏資料。資料庫 RLS 才是最終權限邊界。
-- **已套用的最新 migration：**Supabase 專案 `meetugo-alpha` 已在行程時區 migration `20261222033501_plan_time_zones.sql` 後套用 `20261222063502_plan_edit_community_assignment.sql`。新 migration 只授予 `authenticated` 更新 `plans.community_id` 欄位；live 檢查確認 authenticated 可更新、anon 不可更新，既有 `plans_update_by_community_manager` RLS policy 仍有效。
-- **行程編輯（已部署）：**個人行程擁有者、同行活動建立者／管理者、社群管理者及本機建立行程可原地編輯，不會建立副本；表單會預填原資料（來源連結、社群、日期時間與 IANA 時區），並保留行程時區顯示行為。所需 grant migration 已套用；瀏覽器 E2E 尚未執行。
-- **部署：**目前 Vercel production deployment 狀態為 READY／PROMOTED，已包含最初加入於 commit `f4167751a073ba84c2ea258d9a1fe93c9764b59d` 的行程編輯；`https://meetugo.vercel.app` production alias 已指向此 deployment。`.vercel.app` 網域仍有 SSO 保護；這不等於公開發布。
-- **已跑過的自動檢查：**所有 `app/*.js` 通過 `node --check`；22 項 Node 測試全數通過；migration SQL 解析成功；文件建置及 `git diff --check` 通過。live 欄位授權及既有 RLS policy 已驗證；瀏覽器 E2E 尚未驗證。
+- **已套用的最新 migration：**Supabase 專案 `meetugo-alpha` 已套用 `20261223105528_organizer_tools_marketplace_voting.sql`，之前的 `20261222063502_plan_edit_community_assignment.sql` 仍維持原有欄位 grant 與管理者 RLS policy。Live 檢查確認六張新表均啟用 RLS、anon 無 SELECT、authenticated 有 SELECT；九個新 RPC 僅給 authenticated EXECUTE；免費原生投票工具已在 catalog 發布。
+- **主辦人工具市集與投票（程式完成、production UI 待升版）：**工具頁與個人行程／社群管理分開；開發者申請、管理員審核、免費／付費 catalog listing 已實作。只有免費原生投票工具可安裝；付費 checkout、payout 與第三方程式 runtime 不開放。投票支援人物／項目、單／多選、截止時間及匿名彙總；尚未投票者要等關閉才看到票數。開發者身份與一般角色分離；首個開發者帳號尚未設定。
+- **行程編輯（既有 production）：**個人行程擁有者、同行活動建立者／管理者、社群管理者及本機建立行程可原地編輯，不會建立副本；表單會預填原資料並保留行程時區。所需 grant migration 已套用；瀏覽器 E2E 尚未執行。
+- **部署：**本輪 commit `1e614a6aaa627d170299ec94825f327ba55fe05c` 的 Vercel production-target deployment `dpl_4qQgz9KTNU26jXL8RUWNEcMeWXHd` 已 READY，但狀態是 STAGED、`aliasAssigned=false`，不是 PROMOTED；production alias 仍提供先前 commit `567e428` 的版本，因此不可宣稱本輪 UI 已部署。舊版 `.vercel.app` 網域仍受 SSO 保護；這不等於公開發布。
+- **已跑過的自動檢查：**`node --test tests/*.test.js` 為 69/69；本輪四個 JavaScript 檔語法檢查、`git diff --check`、HTML parsing、migration 59 個 statement 的 `pglast` 解析及本機 PGlite migration／behavior smoke test 通過。Live Supabase 已查驗新表 RLS/table grants、RPC grants 與種子工具。文件建置成功；瀏覽器 E2E 尚未驗證。
 
 ## 尚未完成／限制
 
 - 尚未以獨立的訪客、會員、主辦人、非擁有主辦人及管理員帳號完整跑過瀏覽器端到端權限測試；尤其要測試偽造／過期社群 ID、待審核／婉拒／重新送審及活動寫入。行程時區表單（包含 IP 推估與 fallback）、跨時區檢視及真實同行者 RPC 流程也尚未做瀏覽器 E2E 驗證。
 - 電子郵件確認及密碼重設流程仍待瀏覽器驗證；正式 SMTP、速率限制與防濫用措施也需檢查。開放註冊目前沒有 CAPTCHA。Supabase Auth 回報的密碼最低長度是 6 字元，介面要求 8 字元；需修正並驗證伺服器端設定。第一位管理員由專案擁有者手動指派。
-- 尚未實作好友圖譜／好友邀請、聊天、通知、私人社群、帳號刪除／資料匯出、完整檢舉與內容審核工具，亦沒有外部行事曆同步。
+- 好友 QR 邀請、收件者核准／拒絕與好友限定行程已實作；尚缺完整封鎖／檢舉／關係撤銷流程、聊天、通知、私人社群、帳號刪除／資料匯出、完整內容審核工具與外部行事曆同步。首個開發者帳號尚未設定；使用者帳號身份未確認前不可寫入 UUID 或預先核准。
 - 新增及讀取真實個人資料前，先完成隱私、資料保留、封鎖／檢舉、刪除與匯出規則；目前只用測試資料。
 - MeetUGo 不售票、不處理付款。市場規模、營收、轉換率與時程仍是提案假設，沒有被此 Alpha 驗證。
 
 ## 建議未來規劃（順序是建議，不是交付承諾）
 
+**立即 release gate：**本 branch Vercel deployment 為 READY／STAGED、尚未 PROMOTED，production alias 仍是先前版本；升版後再以測試帳號完成市集／投票瀏覽器 E2E。使用者本人帳號身份未確認前，不要設定首位開發者。
+
 1. **P0｜角色與 IDOR 權限驗證：**用不同帳號測試訪客、一般會員、社群成員、社群主辦人、非擁有主辦人及管理員。驗證 RLS 與 UI 一致，未核准社群／活動對公眾不可見；未授權的 `community` ID 不應回傳名稱、狀態、活動或私人欄位。
 2. **P0｜帳號與濫用防護：**測試註冊、確認信、重設密碼、登出及跨裝置；設定可靠 SMTP、伺服器端密碼政策、註冊防濫用及操作稽核。
-3. **P1｜安全與帳號生命週期：**定義好友／關係邀請的同意、取消、封鎖、檢舉與可見性；設計資料刪除／匯出及最小留存政策。先把權限與安全規則寫成測試，再做 UI。
+3. **P1｜安全與帳號生命週期：**補齊既有好友關係的撤銷、封鎖、檢舉與可見性；設計資料刪除／匯出及最小留存政策。市集付費、payout、第三方 runtime 仍須先完成風險評估。先把權限與安全規則寫成測試，再擴大功能。
 4. **P1｜小規模人工試用：**先選一個城市和少數社群，衡量會員是否建立計畫、是否多人承諾出席、實際出席與再次發起；不要先把提案中的舊數字當成 KPI。
 5. **P2｜行事曆互通及 AI agent 工具探索：**先穩定 API 與權限模型，再評估外部行事曆同步或 MCP。未完成威脅模型、同意流程及測試前，不要開放 agent 寫入使用者資料。
 
@@ -57,10 +60,11 @@ MCP（Model Context Protocol）可以作為日後讓使用者授權的 AI agent 
 ## 主要位置
 
 - `app/index.html`、`app/app.js`：Alpha 介面、行程／社群流程與路由。
+- `app/organizer-tools.js`：主辦人工具市集、開發者工作區與活動投票介面。
 - `app/time-zones.js`：IANA 時區偵測、牆上時間與時間點轉換、DST 處理及格式化。
 - `app/community-access.js`：前端管理路由的角色／社群存取判斷；後端 RLS 仍為最終防線。
 - `app/plan-editor.js`：行程類型與編輯資格判斷；前端權限檢查不能取代 RLS。
 - `app/backend.js`：Supabase workspace 讀寫，包含行程更新。
-- `supabase/migrations/`：版本化資料庫政策與 schema；最新已套用 migration 為 `20261222063502_plan_edit_community_assignment.sql`。
+- `supabase/migrations/`：版本化資料庫政策與 schema；最新已套用 migration 為 `20261223105528_organizer_tools_marketplace_voting.sql`。
 - `app/progress.html`、`app/progress.js`：Alpha build log 與驗證狀態。
 - `tests/`：Node 測試；執行 `node --test tests/*.test.js`。
