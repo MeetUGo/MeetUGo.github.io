@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f1e9">
+  <meta name="description" content="MeetUGo 2.0 project proposal document — MeetUGo 技術產品架構（候選方案）">
+  <title>MeetUGo 技術產品架構（候選方案） · MeetUGo 2.0</title>
+  <link rel="stylesheet" href="doc.css">
+</head>
+<body>
+  <header class="doc-header">
+    <a class="doc-brand" href="../index.html"><span class="doc-mark">M</span><span>MeetUGo 2.0</span></a>
+    <nav aria-label="Document navigation">
+      <a href="../index.html">項目介紹</a>
+      <a href="README.html">文件索引</a>
+      <a class="doc-language" href="technical-architecture.en.html">English</a>
+    </nav>
+  </header>
+  <main class="doc-main">
+    <div class="doc-kicker">項目提案 · 繁體中文</div>
+    <article class="markdown-body"><h1 id="meetugo">MeetUGo 技術產品架構（候選方案）</h1>
+<p><strong>版本：</strong> 2026-12-20｜<strong>狀態：</strong>概念架構，尚未開始建置。
+本文件的目的不是先選框架，而是把要驗證的產品行為、資料邊界與 MVP 範圍說清楚。</p>
+<h2 id="1">1. 架構原則</h2>
+<ol>
+<li><strong>Web/PWA 優先，原生 App 延後。</strong> 計畫要容易透過活動連結、LINE／WhatsApp／Telegram 或 QR code 分享；初期不應要求所有新成員先下載 App。</li>
+<li><strong>同一個「活動來源」可對應多個「社群同行計畫」。</strong> 活動網站維持票務／原始活動資訊；MeetUGo 儲存來源連結與少量必要欄位，另建立社群內的計畫和參加意願，不複製票務資料庫。</li>
+<li><strong>採模組化單體，不做微服務。</strong> MVP 的流量與人力不足以支持分散式架構；資料權限、可靠 RSVP 與營運工具更重要。</li>
+<li><strong>先使用明確規則，不先做 AI 配對。</strong> 以社群、日期、地區、名額與意願狀態建立最小排序；資料足夠且問題明確後再考慮個人化推薦。</li>
+<li><strong>隱私預設保守。</strong> 不要求完整個人行事曆、即時 GPS、地址簿或精確定位；先由使用者主動選擇分享範圍。</li>
+</ol>
+<h2 id="2">2. 產品／服務邊界</h2>
+<pre><code class="language-mermaid">flowchart LR
+  A[外部活動連結] --&gt; P[MeetUGo 同行計畫]
+  M[成員發起微計畫] --&gt; P
+  C[社群與會員角色] --&gt; P
+  I[同行意願] --&gt; P
+  P --&gt; K[社群行程表]
+  P --&gt; N[必要通知]
+  P --&gt; O[主理人／營運管理介面]
+  K --&gt; T[外部票務或原始活動網站]
+  K --&gt; A2[出席確認與活動後再約]
+  A2 --&gt; P
+</code></pre>
+<ul>
+<li><strong>活動來源 <code>SourceEvent</code></strong>：第三方活動或地點的最少資訊（標題、時間、區域、來源 URL、票務 URL）。第一版由使用者／主理人貼連結，不做爬蟲；不保證外部活動資訊永遠有效。</li>
+<li><strong>同行計畫 <code>Plan</code></strong>：MeetUGo 中的社交單位。可連到一個外部來源，也可完全由社群成員建立。包含發起人、社群、日期、集合方式、名額、費用提示、可見性和狀態。</li>
+<li><strong>意願／RSVP <code>PlanIntent</code></strong>：使用者對某一個計畫的狀態；一位使用者對同一計畫只能有一筆目前狀態。</li>
+<li><strong>出席 <code>Attendance</code></strong>：活動後的最低限度確認，可由本人或有權限的主理人記錄；不可用裝置 GPS 追蹤來替代。</li>
+</ul>
+<h2 id="3">3. 建議的使用者與資料模型</h2>
+<table>
+<thead>
+<tr>
+<th>實體</th>
+<th>最低欄位／關係</th>
+<th>隱私／一致性規則</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>User</code></td>
+<td>ID、顯示名稱、語言、時區、頭像（可選）、帳戶狀態、通知偏好</td>
+<td>頭像／真實身份不是公開必填；不預設同步通訊錄。</td>
+</tr>
+<tr>
+<td><code>Community</code></td>
+<td>名稱、描述、地區、活動類型、規則、可見性、狀態</td>
+<td>可為公開、申請加入或邀請制；有明確管理員。</td>
+</tr>
+<tr>
+<td><code>Membership</code></td>
+<td>community_id、user_id、role、狀態、加入時間</td>
+<td>對 <code>(community_id, user_id)</code> 建唯一約束；退出後即撤銷會員存取。</td>
+</tr>
+<tr>
+<td><code>SourceEvent</code></td>
+<td>外部 URL、來源平台、標題、開始時間、地區、last_checked_at</td>
+<td>只存功能所需資料；尊重來源條款；不要抓取私人頁面或複製不需要的文字／圖片。</td>
+</tr>
+<tr>
+<td><code>Plan</code></td>
+<td>發起人、community_id、source_event_id（可空）、時間、地區／集合點、容量、可見性、狀態</td>
+<td>一個來源活動可連到多個不同社群計畫；計畫與票券不是同一筆資料。</td>
+</tr>
+<tr>
+<td><code>PlanIntent</code></td>
+<td>plan_id、user_id、status、visibility、更新時間</td>
+<td>對 <code>(plan_id, user_id)</code> 建唯一約束；狀態例：saved / looking_for_company / going / cancelled / waitlisted。</td>
+</tr>
+<tr>
+<td><code>Attendance</code></td>
+<td>plan_id、user_id、confirmed_by、時間戳</td>
+<td>一個計畫／一人最多一筆有效出席確認；保留更改紀錄。</td>
+</tr>
+<tr>
+<td><code>SafetyReport</code>／<code>Block</code></td>
+<td>回報人、對象、計畫、類型、狀態、處理記錄</td>
+<td>僅授權營運者可看；設定保存期限和事故升級流程。</td>
+</tr>
+<tr>
+<td><code>NotificationOutbox</code></td>
+<td>recipient、事件類型、排程時間、送達狀態</td>
+<td>可靠重試；同一事件不重複狂發；可取消／退訂。</td>
+</tr>
+<tr>
+<td><code>Subscription</code>／<code>Payment</code></td>
+<td>付費社群、服務、金額、幣別、付款狀態</td>
+<td><strong>延後建置</strong>；先確認市場、金流供應商、退費／稅務和契約。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_1">關鍵的狀態邏輯</h3>
+<ul>
+<li><code>saved</code> 是私人收藏；不得自動對社群公開。</li>
+<li><code>looking_for_company</code> 表示願意被特定社群看見，不能等同正式 RSVP。</li>
+<li><code>going</code> 是明確承諾；可設定滿額、候補、取消期限與通知。</li>
+<li><code>external_ticket_required</code> 和 <code>ticket_confirmed_by_user</code>（可選自述）不代表 MeetUGo 自己售票或驗票。</li>
+<li>出席清單只能給計畫／社群有權限者看；個人選擇可撤回，事件變更需留最少稽核記錄。</li>
+</ul>
+<h2 id="4-mvp">4. MVP 技術形狀</h2>
+<h3 id="_2">介面</h3>
+<ul>
+<li>手機優先的響應式 Web/PWA：本週、社群、發起計畫、行事曆、個人設定。</li>
+<li>Share sheet／複製連結／QR code 可為主要獲客入口；外部活動頁提供清楚的「回到原網站購票」連結。</li>
+<li>第一期不做即時聊天室。每個計畫先有結構化資訊、必要留言／問答與外部群組邀請；若要新增聊天，先指定管理權與檢舉機制。</li>
+</ul>
+<h3 id="_3">後端與資料</h3>
+<ul>
+<li>TypeScript Web 應用 + PostgreSQL，先用單一服務邊界；API 與管理介面共用同一套授權規則。</li>
+<li>可評估 Supabase（Postgres/Auth/Storage/RLS）+ Vercel 作為候選託管方案，而非既定決策；需驗證區域資料處理、費用、備份、權限測試、監控、遷移能力和服務條款。</li>
+<li>使用資料庫唯一約束、交易與狀態機處理 RSVP／名額，避免舊版 <code>Calendar</code> 與 <code>RSVP</code> 雙重來源造成的計數不一致。[R13]</li>
+<li>通知採工作佇列／Outbox 思路，確保 RSVP 成功不因 email/push 故障而失敗；管理介面能看到重試與失敗。</li>
+<li>先用伺服器端允許清單／手動欄位建立外部活動連結預覽，不做任意 URL 抓取；若日後做 Open Graph metadata，要防 SSRF、重導與惡意資源。</li>
+</ul>
+<h3 id="_4">事件分析（最小化個資）</h3>
+<p>建議事件名稱：<code>plan_created</code>、<code>intent_saved</code>、<code>intent_looking_for_company</code>、<code>intent_going</code>、<code>plan_filled</code>、<code>attendance_confirmed</code>、<code>plan_repeated</code>、<code>safety_report_opened</code>。分析只記計數、來源和流程狀態；避免把姓名、私人行程、精確位置或完整聊天內容丟進分析平台。</p>
+<h2 id="5">5. 權限與安全設計</h2>
+<ul>
+<li>在 API 和資料庫層同時驗證使用者是否為社群成員／計畫參加者；只靠前端隱藏按鈕不算權限控制。</li>
+<li>對公開資料、社群會員資料、私人收藏、同行意願、管理者事故紀錄分層；預設只曝露完成使用者任務所需的最低欄位。</li>
+<li>登入、發起計畫、邀請與 RSVP 加上速率限制、垃圾訊息偵測與可追蹤操作紀錄。</li>
+<li>設定使用者封鎖、內容下架、活動取消、檢舉 SLA、申訴／恢復、資料匯出／刪除流程。</li>
+<li>先以社群內可辨識的主理人和公共地點提供安全感，不把「已驗證身份」當萬靈丹；身份驗證會新增敏感資料與營運成本。</li>
+<li>如果目標市場在越南，法規檢查需包含 2026 年生效的 Law 91/2025/QH15 與跨境資料流程。若雲端、支援或分析服務位於境外，先確認是否構成跨境傳輸及相應義務，再決定供應商。[R10]</li>
+</ul>
+<h2 id="6-app">6. 逐步交付，而非一次建完整 App</h2>
+<table>
+<thead>
+<tr>
+<th>階段</th>
+<th>實作</th>
+<th>成功條件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0. 靜態研究原型（現在）</td>
+<td>雙語策略頁、可點擊 UI 示意、無資料庫／無登入</td>
+<td>創辦團隊對產品假設和驗證問題有共識</td>
+</tr>
+<tr>
+<td>1. Concierge（4–6 週）</td>
+<td>表單／簡單頁、人工整理、現有聊天工具、出席表</td>
+<td>證明成團、出席、30 天重複與至少一項付費訊號</td>
+</tr>
+<tr>
+<td>2. Web/PWA MVP（約 6–8 週估算）</td>
+<td>帳戶、社群會員、來源連結、同行計畫、狀態、行事曆、通知、管理／檢舉</td>
+<td>主要手動流程重複且耗時，權限與安全規則寫清楚</td>
+</tr>
+<tr>
+<td>3. 收費／合作（再評估）</td>
+<td>先選一種：社群訂閱、票務／預訂或合作活動；整合當地金流</td>
+<td>有可複製的付費行為、可接受毛利與本地合規評估</td>
+</tr>
+<tr>
+<td>4. 原生 App／推薦（之後）</td>
+<td>Push、深度整合、出席品質、推薦</td>
+<td>Web/PWA 已有穩定留存與足夠且合規的資料</td>
+</tr>
+</tbody>
+</table>
+<p>時間是規劃假設，不是承諾；若產品／營運團隊規模不同，應重新估算。</p>
+<h2 id="7">7. 舊程式碼的處置</h2>
+<ul>
+<li>把 <code>SweetVinegar/MeetUGo</code> 當成歷史產品與需求來源，不直接部署舊 KeystoneJS 4 beta、MongoDB schema 或靜態資產。</li>
+<li>不匯入舊會員、聯絡人、行程、RSVP 或照片，除非先確認使用者同意、用途、保存期限、來源權利與資料品質。</li>
+<li>若需要歷史資料，只在完成權限與隱私審查後抽取最少、去識別、可驗證的統計；舊 beta 流量不當成新產品的指標基線。</li>
+<li>本 repo 的互動原型只是前端靜態示意，沒有後端、真實帳戶、資料庫、付款、推播或 API。</li>
+</ul></article>
+    <div class="doc-endnote">MeetUGo 2.0 仍是提案；市場與商業主張除非另有核實，皆應視為假設。</div>
+  </main>
+</body>
+</html>

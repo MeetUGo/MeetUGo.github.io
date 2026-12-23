@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f3ed">
+  <meta name="description" content="View a public MeetUGo plan." id="shareMetaDescription">
+  <title>Public plan · MeetUGo</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/readability-responsive.css">
+  <link rel="stylesheet" href="/account.css">
+  <link rel="stylesheet" href="/brand-accent.css">
+  <link rel="stylesheet" href="/social-features.css">
+  <script src="/i18n.js" defer></script>
+  <script src="/social-copy.js" defer></script>
+  <script src="/share-join.js" defer></script>
+  <script src="/supabase-config.js" defer></script>
+  <script src="/share.js" defer></script>
+</head>
+<body>
+  <header class="social-topbar">
+    <a class="social-brand" href="/" aria-label="MeetUGo home"><span class="brand-mark" aria-hidden="true">M</span><span>meetugo</span></a>
+    <div class="social-top-actions">
+      <label class="sr-only" for="shareLanguage" data-social-copy="languageLabel">Language</label>
+      <select class="language-select" id="shareLanguage" aria-label="Language"><option value="en">EN</option><option value="zh">繁中</option><option value="vi">VI</option></select>
+      <a class="button button-secondary" href="/" data-social-copy="backToPlans">Back to plans</a>
+    </div>
+  </header>
+  <main class="share-page">
+    <section class="social-hero">
+      <p class="eyebrow" data-social-copy="shareHeading">A public MeetUGo plan</p>
+      <h1 class="sr-only" data-social-copy="shareHeading">A public MeetUGo plan</h1>
+      <p data-social-copy="shareIntro">This standalone plan page is viewable without signing in. Personal and friends-only plans are never shared here.</p>
+    </section>
+    <div class="share-card" id="shareState" role="status" aria-live="polite">
+      <div class="share-state"><h1 data-social-copy="shareLoading">Loading plan…</h1></div>
+    </div>
+    <footer class="app-footer">
+      <span>MeetUGo Alpha</span>
+      <span data-social-copy="shareNoLogin">No account is needed to view this public plan.</span>
+      <a href="/">MeetUGo ↗</a>
+    </footer>
+  </main>
+</body>
+</html>

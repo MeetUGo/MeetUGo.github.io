@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f3ed">
+  <meta name="description" content="Manage MeetUGo friends, QR codes, and mutually confirmed event meetups.">
+  <title>Friends · MeetUGo</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/readability-responsive.css">
+  <link rel="stylesheet" href="/account.css">
+  <link rel="stylesheet" href="/brand-accent.css">
+  <link rel="stylesheet" href="/social-features.css">
+  <script src="/i18n.js" defer></script>
+  <script src="/social-copy.js" defer></script>
+  <script src="/supabase-config.js" defer></script>
+  <script src="/backend.js" defer></script>
+  <script src="/vendor/qrcode-generator.js" defer></script>
+  <script src="/friends-page.js" defer></script>
+</head>
+<body>
+  <header class="social-topbar">
+    <a class="social-brand" href="/" aria-label="MeetUGo home"><span class="brand-mark" aria-hidden="true">M</span><span>meetugo</span></a>
+    <div class="social-top-actions">
+      <label class="sr-only" for="friendLanguage" data-social-copy="languageLabel">Language</label>
+      <select class="language-select" id="friendLanguage" aria-label="Language"><option value="en">EN</option><option value="zh">繁中</option><option value="vi">VI</option></select>
+      <a class="button button-secondary" href="/" data-social-copy="backToPlans">Back to plans</a>
+    </div>
+  </header>
+  <main class="friends-page">
+    <section class="social-hero">
+      <p class="eyebrow">MeetUGo · Social</p>
+      <h1 data-social-copy="friendsTitle">Friends & meetups</h1>
+      <p data-social-copy="friendsIntro">Connect in person with QR friend requests. Review incoming requests before anyone is added, choose who can see your private plans, and confirm event meetups together.</p>
+    </section>
+    <p class="social-alert" id="friendPageStatus" role="status" aria-live="polite" hidden></p>
+
+    <section class="social-card" id="friendAuthRequired" hidden>
+      <h2 data-social-copy="friendAuthTitle">Sign in to manage friends</h2>
+      <p data-social-copy="friendAuthCopy">Your friend list and QR code are private to your account.</p>
+      <a class="button button-primary" href="/?show_account=1" data-social-copy="signInToFriends">Sign in or create an account</a>
+    </section>
+
+    <div class="social-grid" id="friendHub" hidden>
+      <section class="social-card">
+        <h2 data-social-copy="qrTitle">Your add-friend QR</h2>
+        <div class="friend-qr-wrap">
+          <div class="friend-qr-canvas" id="friendQrCanvas" aria-label="Your friend QR code"></div>
+          <div class="friend-qr-copy">
+            <p data-social-copy="qrCopy">Show this code to people you want to connect with. They can request to add you, and you approve the request before you become friends.</p>
+            <p class="friend-link-text" id="friendQrLinkText"></p>
+            <button class="button button-secondary" id="copyFriendLink" type="button" data-social-copy="copyFriendLink">Copy QR link</button>
+          </div>
+        </div>
+      </section>
+      <section class="social-card">
+        <h2 data-social-copy="scanTitle">Scan a friend’s QR</h2>
+        <p data-social-copy="scanCopy">Scanning sends a friend request. You can approve or decline requests sent to you. If the other person has no account, they can leave a private sign-up request first.</p>
+        <div class="friend-scan-tools">
+          <button class="button button-primary" id="startCamera" type="button" data-social-copy="startCamera">Start camera</button>
+          <video class="friend-scan-video" id="scanVideo" playsinline muted hidden></video>
+          <label class="field-label" for="qrImageInput" data-social-copy="scanFile">Scan a QR image</label>
+          <input class="field-control" id="qrImageInput" type="file" accept="image/*" capture="environment">
+          <label class="field-label" for="friendLinkInput" data-social-copy="pasteLink">Paste a QR link or code</label>
+          <div class="friend-manual-row">
+            <input class="field-control" id="friendLinkInput" type="text" maxlength="500" autocomplete="off">
+            <button class="button button-secondary" id="openFriendLink" type="button" data-social-copy="openConnect">Continue</button>
+          </div>
+          <p class="field-status" id="scanStatus" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+      <section class="social-card" id="friendRequestsCard">
+        <h2 data-social-copy="friendRequestsTitle">Friend requests</h2>
+        <div class="friend-request-group">
+          <h3 data-social-copy="incomingFriendRequestsTitle">Received</h3>
+          <p class="social-empty" id="incomingRequestsEmpty" data-social-copy="noIncomingFriendRequests">No one is waiting for your approval.</p>
+          <ul class="social-list" id="incomingFriendRequests"></ul>
+        </div>
+        <div class="friend-request-group">
+          <h3 data-social-copy="outgoingFriendRequestsTitle">Sent</h3>
+          <p class="social-empty" id="outgoingRequestsEmpty" data-social-copy="noOutgoingFriendRequests">You have no pending requests.</p>
+          <ul class="social-list" id="outgoingFriendRequests"></ul>
+        </div>
+      </section>
+      <section class="social-card">
+        <h2 data-social-copy="friendsListTitle">Your friends</h2>
+        <ul class="social-list" id="friendList"></ul>
+      </section>
+      <section class="social-card">
+        <h2 data-social-copy="contactsTitle">Guest sign-up requests</h2>
+        <p class="social-empty" id="contactEmpty" data-social-copy="noContacts">Guest requests you receive will appear here. Email addresses are never shown in this list.</p>
+        <ul class="social-list" id="guestContactList"></ul>
+      </section>
+      <section class="social-card" style="grid-column:1/-1">
+        <h2 data-social-copy="encountersTitle">Event meetups</h2>
+        <p class="social-empty" id="encounterEmpty" data-social-copy="noEncounters">Confirmed and pending meetups will appear here after someone scans your QR at an event.</p>
+        <ul class="social-list" id="encounterList"></ul>
+      </section>
+    </div>
+    <footer class="app-footer"><span>MeetUGo Alpha</span><span>Friend connections require a scan or a completed guest sign-up.</span><a href="/">MeetUGo ↗</a></footer>
+  </main>
+</body>
+</html>

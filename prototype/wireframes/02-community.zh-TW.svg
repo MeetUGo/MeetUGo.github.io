@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 844" font-family="'PingFang TC','Noto Sans TC',sans-serif">
+  <rect width="390" height="844" fill="#F8FAFC"/>
+
+  <!-- status bar -->
+  <text x="24" y="32" font-size="14" font-weight="600" fill="#0F172A">9:41</text>
+  <rect x="330" y="20" width="22" height="12" rx="3" fill="none" stroke="#0F172A" stroke-width="1.5"/>
+  <rect x="353" y="23" width="3" height="6" fill="#0F172A"/>
+
+  <!-- header -->
+  <text x="24" y="76" font-size="26" font-weight="800" fill="#0F172A">社區</text>
+  <text x="24" y="100" font-size="14" fill="#64748B">透過社區找到活動，也知道誰想去</text>
+
+  <!-- search -->
+  <rect x="16" y="116" width="358" height="40" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="34" y="141" font-size="14" fill="#94A3B8">🔍 搜尋社區、城市、關鍵字</text>
+
+  <!-- chips -->
+  <g font-size="12" font-weight="600">
+    <rect x="16" y="170" width="64" height="30" rx="15" fill="#4F46E5"/>
+    <text x="48" y="190" text-anchor="middle" fill="#FFFFFF">已加入</text>
+    <rect x="88" y="170" width="64" height="30" rx="15" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <text x="120" y="190" text-anchor="middle" fill="#64748B">台北</text>
+    <rect x="160" y="170" width="64" height="30" rx="15" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <text x="192" y="190" text-anchor="middle" fill="#64748B">設計</text>
+    <rect x="232" y="170" width="64" height="30" rx="15" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <text x="264" y="190" text-anchor="middle" fill="#64748B">戶外</text>
+    <rect x="304" y="170" width="70" height="30" rx="15" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <text x="339" y="190" text-anchor="middle" fill="#64748B">更多 +</text>
+  </g>
+
+  <!-- community card 1 -->
+  <rect x="16" y="216" width="358" height="164" rx="16" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <rect x="32" y="232" width="56" height="56" rx="14" fill="#EEF2FF"/>
+  <text x="60" y="268" text-anchor="middle" font-size="24">🎨</text>
+  <text x="102" y="254" font-size="17" font-weight="800" fill="#0F172A">設計師社群 Taipei</text>
+  <text x="102" y="276" font-size="12.5" fill="#64748B">1,240 位成員 · 設計 / 科技</text>
+  <rect x="292" y="234" width="66" height="28" rx="14" fill="#ECFDF5"/>
+  <text x="325" y="253" text-anchor="middle" font-size="12" font-weight="700" fill="#065F46">已加入</text>
+  <line x1="32" y1="304" x2="358" y2="304" stroke="#F1F5F9"/>
+  <text x="32" y="326" font-size="13" fill="#0F172A">本週 3 個活動 · 最熱：</text>
+  <text x="32" y="348" font-size="13.5" font-weight="700" fill="#4F46E5">UI 設計週末工作坊（六）→</text>
+  <g>
+    <circle cx="40" cy="368" r="11" fill="#C7D2FE" stroke="#FFFFFF" stroke-width="2"/><text x="40" y="372" text-anchor="middle" font-size="10" fill="#3730A3">A</text>
+    <circle cx="58" cy="368" r="11" fill="#FDE68A" stroke="#FFFFFF" stroke-width="2"/><text x="58" y="372" text-anchor="middle" font-size="10" fill="#92400E">K</text>
+    <circle cx="76" cy="368" r="11" fill="#BBF7D0" stroke="#FFFFFF" stroke-width="2"/><text x="76" y="372" text-anchor="middle" font-size="10" fill="#166534">M</text>
+    <circle cx="94" cy="368" r="11" fill="#FBCFE8" stroke="#FFFFFF" stroke-width="2"/><text x="94" y="372" text-anchor="middle" font-size="10" fill="#9D174D">J</text>
+    <text x="114" y="372" font-size="11.5" fill="#64748B">12 人本週想去 · 4 位是你朋友</text>
+  </g>
+
+  <!-- community card 2 -->
+  <rect x="16" y="396" width="358" height="150" rx="16" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <rect x="32" y="412" width="56" height="56" rx="14" fill="#FFF7ED"/>
+  <text x="60" y="448" text-anchor="middle" font-size="24">⛰️</text>
+  <text x="102" y="434" font-size="17" font-weight="800" fill="#0F172A">週末爬山團</text>
+  <text x="102" y="456" font-size="12.5" fill="#64748B">320 位成員 · 戶外</text>
+  <rect x="304" y="414" width="54" height="28" rx="14" fill="#4F46E5"/>
+  <text x="331" y="433" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">加入</text>
+  <line x1="32" y1="484" x2="358" y2="484" stroke="#F1F5F9"/>
+  <text x="32" y="506" font-size="13" fill="#0F172A">本週 1 個活動 · 最熱：</text>
+  <text x="32" y="528" font-size="13.5" font-weight="700" fill="#4F46E5">七星山看日出（日）→</text>
+
+  <!-- community card 3 -->
+  <rect x="16" y="562" width="358" height="150" rx="16" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <rect x="32" y="578" width="56" height="56" rx="14" fill="#FDF2F8"/>
+  <text x="60" y="614" text-anchor="middle" font-size="24">🎵</text>
+  <text x="102" y="600" font-size="17" font-weight="800" fill="#0F172A">獨立音樂之夜</text>
+  <text x="102" y="622" font-size="12.5" fill="#64748B">890 位成員 · 音樂</text>
+  <rect x="304" y="580" width="54" height="28" rx="14" fill="#4F46E5"/>
+  <text x="331" y="599" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">加入</text>
+  <line x1="32" y1="650" x2="358" y2="650" stroke="#F1F5F9"/>
+  <text x="32" y="672" font-size="13" fill="#0F172A">本週 2 個活動 · 最熱：</text>
+  <text x="32" y="694" font-size="13.5" font-weight="700" fill="#4F46E5">小酒館拼盤演出（五）→</text>
+
+  <!-- create banner -->
+  <rect x="16" y="728" width="358" height="20" rx="10" fill="none"/>
+  <text x="195" y="742" text-anchor="middle" font-size="13" font-weight="700" fill="#4F46E5">＋ 建立自己的社區（組織者）</text>
+
+  <!-- tab bar -->
+  <rect x="0" y="760" width="390" height="84" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <g text-anchor="middle" font-size="11">
+    <text x="49" y="790" font-size="18">📅</text><text x="49" y="812" fill="#94A3B8">行程</text>
+    <text x="146" y="790" font-size="18">👥</text><text x="146" y="812" fill="#4F46E5" font-weight="700">社區</text>
+    <text x="244" y="790" font-size="18">🧭</text><text x="244" y="812" fill="#94A3B8">發現</text>
+    <text x="341" y="790" font-size="18">🙂</text><text x="341" y="812" fill="#94A3B8">我的</text>
+  </g>
+  <rect x="131" y="826" width="30" height="4" rx="2" fill="#4F46E5"/>
+</svg>

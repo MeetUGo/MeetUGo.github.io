@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f1e9">
+  <meta name="description" content="MeetUGo 2.0 project proposal document — MeetUGo operations &amp; economics">
+  <title>MeetUGo operations &amp; economics · MeetUGo 2.0</title>
+  <link rel="stylesheet" href="doc.css">
+</head>
+<body>
+  <header class="doc-header">
+    <a class="doc-brand" href="../index.html"><span class="doc-mark">M</span><span>MeetUGo 2.0</span></a>
+    <nav aria-label="Document navigation">
+      <a href="../index.html">Project overview</a>
+      <a href="README.html">Documents</a>
+      <a class="doc-language" href="operations-economics.zh-TW.html">繁體中文</a>
+    </nav>
+  </header>
+  <main class="doc-main">
+    <div class="doc-kicker">PROJECT PROPOSAL · ENGLISH</div>
+    <article class="markdown-body"><h1 id="meetugo-operations-economics">MeetUGo operations &amp; economics</h1>
+<p><strong>Version:</strong> 20 Dec 2026 | <strong>Use:</strong> experiment design and business-model hypotheses, not a financial forecast.
+Answer two questions first: can this product consistently help people attend together in one place, and who will pay for which outcome?</p>
+<h2 id="1-operating-principles">1. Operating principles</h2>
+<ul>
+<li><strong>Start with one dense community, not a broad market.</strong> Location, interest, timing, and a host all matter; a cold start is an operating problem, not something solved simply by adding a recommendation algorithm.</li>
+<li><strong>Supply must not depend only on the platform being the organizer.</strong> Let ordinary members start micro-plans; track the share of plans not started by staff/professional organizers.</li>
+<li><strong>Run the service before automating it.</strong> Use forms, share links, and existing group chats for the concierge test. Automate only manual work that repeats.</li>
+<li><strong>Safety and trust are operating costs, not features to bolt on later.</strong> Event locations, hosts, guest lists, and users’ schedules need explicit visibility rules.</li>
+</ul>
+<h2 id="2-selecting-the-first-pilot">2. Selecting the first pilot</h2>
+<p>Score each candidate “city × community” from 1–5:</p>
+<ol>
+<li>Can the team reach at least three trusted seed hosts?</li>
+<li>Does the community already have recurring, low-friction activities rather than only large one-off events?</li>
+<li>Which tools are used for recruiting, timing, reminders, and payments? Is their pain real?</li>
+<li>Can a first-timer attend safely, conveniently, and affordably? Are transport and meeting details clear?</li>
+<li>Is there a venue/community/employer partner willing to support a pilot?</li>
+<li>Can an operator spend time each week on review, host relationships, and incidents?</li>
+</ol>
+<p>Choose the highest-scoring place with real people—not the city with the largest population or most listings. Shanghai is a historical clue in the old deck, not current proof. If Vietnam/Ho Chi Minh City is considered, still conduct local user research and a privacy-law review; do not infer product-market fit from the team’s location.</p>
+<h2 id="3-a-46-week-manual-operating-playbook">3. A 4–6 week manual operating playbook</h2>
+<h3 id="minimum-team">Minimum team</h3>
+<ul>
+<li><strong>One product/operations lead:</strong> owns weekly supply and metrics; handles escalations.</li>
+<li><strong>Two or three community hosts:</strong> each owns one small community, its norms, and newcomer welcome.</li>
+<li><strong>Event host/partner:</strong> every plan has a named contact, meeting point, cancellation path, and basic contingency plan.</li>
+<li><strong>Optional venue partner:</strong> offers a regular time, group booking/discount, or promotion. Do not exchange member lists without permission.</li>
+</ul>
+<h3 id="weekly-cadence">Weekly cadence</h3>
+<ol>
+<li><strong>Early week:</strong> collect “what/when would you like to do?” signals and external event links; publish 2–3 repeatable plans, with at least one started by an ordinary member.</li>
+<li><strong>Before publishing:</strong> check content, venue, timezone, price, eligibility, capacity, cancellation terms, and host; manually review where needed.</li>
+<li><strong>48–24 hours before:</strong> remind confirmed members; update the waitlist and weather/venue changes; message only the allowed community/plan members.</li>
+<li><strong>Event day:</strong> hosts record attendance and cancellations. Never assume GPS is on or expose a private schedule on a public page.</li>
+<li><strong>Within 24 hours after:</strong> ask whether members want to meet again, whether they consent to connect with others, and record experience, safety concerns, and the next plan.</li>
+<li><strong>Weekly review:</strong> inspect the “formed → attended → returned” funnel and human hours per plan; do not substitute page views for outcomes.</li>
+</ol>
+<h3 id="suggested-minimum-supply">Suggested minimum supply</h3>
+<p>Example pilot: 2–3 communities, 4–6 small plans in total each week, roughly 4–12 people per plan, using public/partner venues. These are convenient starting assumptions for observation, not proven optimal capacities. Offer low-cost, daytime/non-alcoholic, and different-effort options.</p>
+<h2 id="4-trust-and-safety-operations">4. Trust and safety operations</h2>
+<ul>
+<li>Keep personal calendars private by default. Each plan explicitly selects who can see it: self, invitees, community members, or a public page.</li>
+<li>Separate “looking for company” from “going.” Show attendee lists only with consent or after joining an access-controlled community. A private save must not become a public attendance record.</li>
+<li>Reduce risk with public, verifiable meeting points; a named host; clear cancellation/refund rules; and no exact home address or live location for first meetings.</li>
+<li>Establish report, block, event-cancel, waitlist, harassment escalation, and emergency-contact procedures. Name the on-call owner, response target, and minimum incident records to retain.</li>
+<li>Set a clear adult/age policy and code of conduct. If serving minors, add guardian consent and child-safeguarding design; the first version should not include minors.</li>
+<li>Do not sell attendance lists or social graphs. Clearly label sponsors; do not target ads using precise schedules or sensitive interests.</li>
+<li>If operating in Vietnam, the government legal portal records Personal Data Protection Law No. 91/2025/QH15 as effective 1 Jan 2026. Before launch, obtain local professional review of personal-data processing, cross-border cloud use, consent, rights requests, and incident duties. [R10] This document is not legal advice.</li>
+</ul>
+<h2 id="5-metrics-from-a-click-to-actually-going-together">5. Metrics: from a click to actually going together</h2>
+<h3 id="north-star-metric">North-star metric</h3>
+<p><strong>Completed shared plans per active community per week.</strong> “Completed” means at least two distinct members explicitly committed and attendance was lightly confirmed. A save, page view, or RSVP click alone is not success.</p>
+<h3 id="funnel-and-guardrails">Funnel and guardrails</h3>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Definition</th>
+<th>Question it answers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Member-started plan share</td>
+<td>Weekly plans started by ordinary members ÷ all plans</td>
+<td>Is supply still dominated by professional organizers?</td>
+</tr>
+<tr>
+<td>Shared-intent rate</td>
+<td>Unique viewers selecting “looking for company/going”</td>
+<td>Is social intent explicit?</td>
+</tr>
+<tr>
+<td>Formation rate</td>
+<td>Plans with ≥2 confirmed members in 48 hours ÷ published plans</td>
+<td>Is local density sufficient?</td>
+</tr>
+<tr>
+<td>Attendance rate</td>
+<td>Confirmed members who attend ÷ confirmed members</td>
+<td>Can RSVPs be trusted?</td>
+</tr>
+<tr>
+<td>30-day repeat rate</td>
+<td>First-time attendees returning within 30 days</td>
+<td>Does one outing become a community?</td>
+</tr>
+<tr>
+<td>Host concentration</td>
+<td>Attendance attributable to top 1–2 hosts</td>
+<td>Does the group stop when one host rests?</td>
+</tr>
+<tr>
+<td>Manual cost per plan</td>
+<td>Host/support hours and cash cost per completed plan</td>
+<td>Is there a path to scale?</td>
+</tr>
+<tr>
+<td>Safety guardrails</td>
+<td>Reports, harassment, refunds, cancellations, unresolved cases, privacy opt-outs</td>
+<td>Is growth trading away trust?</td>
+</tr>
+<tr>
+<td>Payment signal</td>
+<td>Paid pilot, written commitment, conversion, and renewal</td>
+<td>Who pays for what outcome?</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Note:</strong> “reduced loneliness” is not an MVP north star or a health claim. Measure observable attendance, repeat behavior, and community participation first.</p>
+<h2 id="6-business-model-comparison">6. Business-model comparison</h2>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Payer &amp; revenue formula</th>
+<th>Advantage</th>
+<th>Main risk / what must be proven</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Community-tool subscription</td>
+<td>Active paid communities × monthly fee</td>
+<td>Predictable revenue with a clear payer; Meetup and Heylo demonstrate paid community/host tooling. [R8][R9]</td>
+<td>Can recreate organizer-side bias. Prove the tool improves member repeat attendance or reduces operating time.</td>
+<td>Test after demand validation</td>
+</tr>
+<tr>
+<td>Venue/brand partnership</td>
+<td>Delivered partner activations × contract/event fee</td>
+<td>Can subsidize free participation and local operations; can be tested in one city.</td>
+<td>Must prove attendance/audience value; too much sponsorship erodes trust. Label it; do not sell personal data.</td>
+<td>Test during concierge</td>
+</tr>
+<tr>
+<td>Ticketing take rate</td>
+<td>Completed paid seats × net ticket price × take rate</td>
+<td>Directly linked to value if the platform truly enables the transaction.</td>
+<td>Payments, refunds, fraud, support, tax, and integrations; fixed fees bite on low ticket prices. Eventbrite’s published prices apply only to certain countries/currencies. [R7]</td>
+<td>Later, only if processing payment</td>
+</tr>
+<tr>
+<td>Affiliate/referral</td>
+<td>Attributed completed bookings × partner commission</td>
+<td>No need to rebuild ticketing or hold money first.</td>
+<td>Requires official tracking/contract; conversion and attribution may be low; inventory/refunds remain outside control.</td>
+<td>Validate partner feasibility first</td>
+</tr>
+<tr>
+<td>Curated/hosted experiences</td>
+<td>Seats sold × per-seat margin − venue/host/refund/support costs</td>
+<td>Fast way to test whether attendees will really pay and observe service quality.</td>
+<td>High labor, quality, and safety responsibility; manual operations may erase margin.</td>
+<td>Small paid pilots are useful</td>
+</tr>
+<tr>
+<td>Consumer subscription</td>
+<td>Paid members × monthly fee</td>
+<td>Recurring revenue.</td>
+<td>Users may not pay for free-event discovery, public schedules, or basic RSVP; do not paywall core shared-intent utility first.</td>
+<td>Low priority</td>
+</tr>
+<tr>
+<td>Ads/data resale</td>
+<td>Impression/data revenue</td>
+<td>Looks simple in the short term.</td>
+<td>Trust damage, volume requirement, and privacy risk; not recommended.</td>
+<td>Do not do</td>
+</tr>
+<tr>
+<td>Tokens/points economy</td>
+<td>Token, points, or discounts</td>
+<td>Referral discounts can be designed.</td>
+<td>Obscures real revenue and adds compliance/accounting/fraud costs. The old deck’s token was a proposal, not validated demand.</td>
+<td>Do not do in v1</td>
+</tr>
+</tbody>
+</table>
+<h3 id="recommended-revenue-sequence">Recommended revenue sequence</h3>
+<ol>
+<li><strong>Pilot:</strong> keep attendee access free; use one or two genuinely paid curated experiences or venue partnerships to test willingness to pay. Label revenue that depends on a friend’s favor rather than a repeatable transaction.</li>
+<li><strong>After repeat usage:</strong> test whether community hosts pay for recurring calendars, member reminders, attendance metrics, portable member data, and co-host controls; keep basic participation and finding companions free.</li>
+<li><strong>After transaction control:</strong> test a ticket/booking service fee or affiliate model. Include payment, refund, support, and local-law costs; do not assume the old 20% take rate.</li>
+<li><strong>After community density:</strong> sell clearly labeled venue/brand partnerships. Sponsored placement must not crowd out non-paying small groups or use private personal schedules for targeting.</li>
+</ol>
+<p>This sequence makes community subscriptions and venue partnerships testable options, not presumed answers. Measure whether free attendees return and whether host tools measurably reduce operating cost.</p>
+<h2 id="7-unit-economics-worksheet">7. Unit-economics worksheet</h2>
+<p>Do not start with a market-size figure or take rate as the answer. Fill in actual figures monthly or per completed plan:</p>
+<pre><code class="language-text">Paid-ticket GMV               = paid seats × average ticket price
+Net ticket revenue             = GMV × platform take rate + fixed fee
+                               − processing − refunds/chargebacks − ticket support
+Community MRR                  = paid communities × monthly price per community
+Partner contribution          = partner revenue − activation/venue subsidy/labor costs
+Contribution per shared plan  = net ticket + allocated community revenue + allocated partner revenue
+                               − variable hosting, support, processing, refund, and safety costs
+Break-even completed plans    = monthly fixed cost ÷ contribution per completed plan
+</code></pre>
+<p>Also track: acquisition cost per person who actually attends; host hours per community per week; 30/90-day community retention; churn of paid groups; cancellation/refund rate; revenue share by stream. If the platform does not process the transaction, do not count the external ticket price as MeetUGo revenue. If unpaid volunteer hours are omitted, do not claim positive gross margin.</p>
+<h2 id="8-minimum-operating-decision-gates">8. Minimum operating decision gates</h2>
+<p>At the end of the manual test, answer:</p>
+<ul>
+<li>Can a community start plans without the team individually messaging people to fill seats?</li>
+<li>How many people move from interest to attendance? Do they return within 30 days?</li>
+<li>Which activity format produces observable shared-intent value without expensive hosting?</li>
+<li>If attendees are free, do hosts, venues, or brands still have a concrete reason to pay?</li>
+<li>If there are ten communities, how do safety, support, and moderation costs grow?</li>
+</ul>
+<p>If the last two questions have no credible answer, do not expand cities, buy ads, or build payments yet. For suggested go/no-go gates, see <a href="strategy.en.html#5-how-to-learn-whether-this-deserves-development">Product strategy</a>.</p></article>
+    <div class="doc-endnote">MeetUGo 2.0 is a proposal. Market and business claims are hypotheses unless independently verified.</div>
+  </main>
+</body>
+</html>

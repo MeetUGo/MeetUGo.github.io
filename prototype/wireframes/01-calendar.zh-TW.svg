@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 844" font-family="'PingFang TC','Noto Sans TC',sans-serif">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6366F1"/><stop offset="1" stop-color="#A855F7"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="390" height="844" fill="#F8FAFC"/>
+
+  <!-- status bar -->
+  <text x="24" y="32" font-size="14" font-weight="600" fill="#0F172A">9:41</text>
+  <rect x="330" y="20" width="22" height="12" rx="3" fill="none" stroke="#0F172A" stroke-width="1.5"/>
+  <rect x="353" y="23" width="3" height="6" fill="#0F172A"/>
+
+  <!-- header -->
+  <text x="24" y="76" font-size="26" font-weight="800" fill="#0F172A">本週行程</text>
+  <text x="24" y="100" font-size="14" fill="#64748B">12 月 21 – 27 日 · 台北</text>
+  <circle cx="352" cy="78" r="18" fill="#EEF2FF"/>
+  <text x="352" y="83" text-anchor="middle" font-size="15">🔔</text>
+
+  <!-- week strip -->
+  <g font-size="12" text-anchor="middle">
+    <text x="34" y="134" fill="#94A3B8">一</text><text x="34" y="154" fill="#0F172A" font-weight="700">21</text>
+    <text x="87" y="134" fill="#94A3B8">二</text><text x="87" y="154" fill="#0F172A">22</text>
+    <text x="140" y="134" fill="#94A3B8">三</text><text x="140" y="154" fill="#0F172A">23</text>
+    <text x="193" y="134" fill="#94A3B8">四</text><text x="193" y="154" fill="#0F172A">24</text>
+    <text x="246" y="134" fill="#94A3B8">五</text><text x="246" y="154" fill="#0F172A">25</text>
+    <rect x="274" y="118" width="44" height="48" rx="12" fill="#4F46E5"/>
+    <text x="296" y="134" fill="#C7D2FE">六</text><text x="296" y="154" fill="#FFFFFF" font-weight="800">26</text>
+    <text x="349" y="134" fill="#94A3B8">日</text><text x="349" y="154" fill="#0F172A">27</text>
+  </g>
+  <circle cx="296" cy="174" r="3" fill="#4F46E5"/>
+  <circle cx="87" cy="174" r="3" fill="#F59E0B"/>
+  <circle cx="246" cy="174" r="3" fill="#F59E0B"/>
+
+  <!-- card 1: community event -->
+  <rect x="16" y="196" width="358" height="150" rx="16" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <rect x="16" y="196" width="6" height="150" rx="3" fill="#4F46E5"/>
+  <rect x="34" y="214" width="118" height="22" rx="11" fill="#EEF2FF"/>
+  <text x="93" y="229" text-anchor="middle" font-size="11" font-weight="700" fill="#4338CA">社區 · 設計師社群</text>
+  <text x="34" y="262" font-size="17" font-weight="800" fill="#0F172A">UI 設計週末工作坊</text>
+  <text x="34" y="284" font-size="13" fill="#64748B">六 14:00–17:00 · Cafe8 大安</text>
+  <g>
+    <circle cx="46" cy="318" r="13" fill="#C7D2FE" stroke="#FFFFFF" stroke-width="2"/><text x="46" y="323" text-anchor="middle" font-size="12" fill="#3730A3">A</text>
+    <circle cx="66" cy="318" r="13" fill="#FDE68A" stroke="#FFFFFF" stroke-width="2"/><text x="66" y="323" text-anchor="middle" font-size="12" fill="#92400E">K</text>
+    <circle cx="86" cy="318" r="13" fill="#BBF7D0" stroke="#FFFFFF" stroke-width="2"/><text x="86" y="323" text-anchor="middle" font-size="12" fill="#166534">M</text>
+    <circle cx="106" cy="318" r="13" fill="#FBCFE8" stroke="#FFFFFF" stroke-width="2"/><text x="106" y="323" text-anchor="middle" font-size="12" fill="#9D174D">J</text>
+    <text x="128" y="323" font-size="12" fill="#475569">5 人想去 · 含 2 位朋友</text>
+  </g>
+  <rect x="286" y="304" width="72" height="30" rx="15" fill="#4F46E5"/>
+  <text x="322" y="324" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">一起去</text>
+
+  <!-- card 2: friend plan -->
+  <rect x="16" y="362" width="358" height="118" rx="16" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <rect x="16" y="362" width="6" height="118" rx="3" fill="#F59E0B"/>
+  <rect x="34" y="380" width="86" height="22" rx="11" fill="#FFF7ED"/>
+  <text x="77" y="395" text-anchor="middle" font-size="11" font-weight="700" fill="#B45309">朋友的計畫</text>
+  <text x="34" y="428" font-size="17" font-weight="800" fill="#0F172A">阿凱生日飯</text>
+  <text x="34" y="450" font-size="13" fill="#64748B">五 19:30 · 東區居酒屋</text>
+  <g>
+    <circle cx="46" cy="466" r="11" fill="#FDE68A" stroke="#FFFFFF" stroke-width="2"/><text x="46" y="470" text-anchor="middle" font-size="10" fill="#92400E">K</text>
+    <circle cx="64" cy="466" r="11" fill="#C7D2FE" stroke="#FFFFFF" stroke-width="2"/><text x="64" y="470" text-anchor="middle" font-size="10" fill="#3730A3">A</text>
+    <circle cx="82" cy="466" r="11" fill="#BBF7D0" stroke="#FFFFFF" stroke-width="2"/><text x="82" y="470" text-anchor="middle" font-size="10" fill="#166534">Y</text>
+    <text x="102" y="470" font-size="12" fill="#475569">3 位朋友已確認</text>
+  </g>
+  <rect x="286" y="434" width="72" height="30" rx="15" fill="#FFF7ED" stroke="#F59E0B"/>
+  <text x="322" y="454" text-anchor="middle" font-size="13" font-weight="700" fill="#B45309">想去</text>
+
+  <!-- card 3: my rsvp -->
+  <rect x="16" y="496" width="358" height="118" rx="16" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <rect x="16" y="496" width="6" height="118" rx="3" fill="#059669"/>
+  <rect x="34" y="514" width="86" height="22" rx="11" fill="#ECFDF5"/>
+  <text x="77" y="529" text-anchor="middle" font-size="11" font-weight="700" fill="#065F46">已報名 · 我</text>
+  <text x="34" y="562" font-size="17" font-weight="800" fill="#0F172A">設計師社群月聚</text>
+  <text x="34" y="584" font-size="13" fill="#64748B">日 10:00 · 共創空間內湖 · 限額 40</text>
+  <rect x="270" y="554" width="88" height="30" rx="15" fill="#ECFDF5" stroke="#059669"/>
+  <text x="314" y="574" text-anchor="middle" font-size="13" font-weight="700" fill="#065F46">已出席 ✓</text>
+
+  <!-- insight banner -->
+  <rect x="16" y="630" width="358" height="76" rx="16" fill="url(#g1)"/>
+  <text x="34" y="660" font-size="14" font-weight="800" fill="#FFFFFF">這週你的社區有 7 個活動</text>
+  <text x="34" y="682" font-size="12.5" fill="#E0E7FF">週六工作坊跟你空檔最合 · 已有 2 個一起去的小群</text>
+  <text x="344" y="674" font-size="18" fill="#FFFFFF">→</text>
+
+  <!-- tab bar -->
+  <rect x="0" y="760" width="390" height="84" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <g text-anchor="middle" font-size="11">
+    <text x="49" y="790" font-size="18">📅</text><text x="49" y="812" fill="#4F46E5" font-weight="700">行程</text>
+    <text x="146" y="790" font-size="18">👥</text><text x="146" y="812" fill="#94A3B8">社區</text>
+    <text x="244" y="790" font-size="18">🧭</text><text x="244" y="812" fill="#94A3B8">發現</text>
+    <text x="341" y="790" font-size="18">🙂</text><text x="341" y="812" fill="#94A3B8">我的</text>
+  </g>
+  <rect x="34" y="826" width="30" height="4" rx="2" fill="#4F46E5"/>
+</svg>

@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f1e9">
+  <meta name="description" content="MeetUGo 2.0 project proposal document — 03 — Proposed product architecture: MeetUGo 2.0">
+  <title>03 — Proposed product architecture: MeetUGo 2.0 · MeetUGo 2.0</title>
+  <link rel="stylesheet" href="../doc.css">
+</head>
+<body>
+  <header class="doc-header">
+    <a class="doc-brand" href="../../index.html"><span class="doc-mark">M</span><span>MeetUGo 2.0</span></a>
+    <nav aria-label="Document navigation">
+      <a href="../../index.html">Project overview</a>
+      <a href="README.html">Documents</a>
+      <a class="doc-language" href="03-product-architecture.zh-TW.html">繁體中文</a>
+    </nav>
+  </header>
+  <main class="doc-main">
+    <div class="doc-kicker">PROJECT PROPOSAL · ENGLISH</div>
+    <article class="markdown-body"><h1 id="03-proposed-product-architecture-meetugo-20">03 — Proposed product architecture: MeetUGo 2.0</h1>
+<blockquote>
+<p><strong>Editorial note:</strong> Translation of the uploaded proposal. Every role, workflow, feature, metric, vendor and phase below is a proposal to evaluate—not a committed specification. The Next.js/Vercel/Supabase stack is an option, not a deployed system. Any data-access design, especially unauthenticated RSVP pages and roster visibility, requires a security and privacy review before implementation.</p>
+</blockquote>
+<h2 id="1-positioning">1. Positioning</h2>
+<blockquote>
+<p><strong>A community-first social calendar</strong>
+The communities you join shape your schedule; beside an event, you can see who in those communities may want to go with you—only under privacy and consent rules that still need to be designed and tested.</p>
+</blockquote>
+<h3 id="what-the-proposal-says-meetugo-is-not">What the proposal says MeetUGo is not</h3>
+<table>
+<thead>
+<tr>
+<th>Not this</th>
+<th>Rationale in the source draft</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A generic event-listing site</td>
+<td>Listings are a mature category; the archive cites a claim that discovery accounts for only a quarter of Eventbrite ticket sales. This figure needs verification.</td>
+</tr>
+<tr>
+<td>Another Luma</td>
+<td>Event pages and RSVP are established patterns; competing feature-for-feature would be difficult.</td>
+</tr>
+<tr>
+<td>A friend-scheduling app alone (e.g. Howbout)</td>
+<td>Friend calendars can prove scheduling needs, but the proposal sees less community discovery. Recheck current product scope.</td>
+</tr>
+<tr>
+<td>A full-featured chat app</td>
+<td>Existing group chats may already serve conversation; the proposal would make chat secondary to plans.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="what-the-proposal-aims-to-be">What the proposal aims to be</h3>
+<ol>
+<li><strong>Community as the discovery unit:</strong> membership determines which plans a person sees, instead of a universal event catalogue.</li>
+<li><strong>Opt-in intent as a social signal:</strong> members can express interest or a commitment and, if they choose, form a small group to go together.</li>
+<li><strong>A calendar as the container:</strong> combine the member’s own RSVP, permissioned plans from friends and community events to create a repeat-use reason.</li>
+</ol>
+<p>These are product hypotheses; the proposed visibility model should be user-tested before treating intent as public by default.</p>
+<h2 id="2-users-and-core-journeys">2. Users and core journeys</h2>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Journey sketched in the archive</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Attendee “Jen”</strong></td>
+<td>Joins three communities → opens a weekly view and sees five community events → taps “interested” → sees aggregate intent and, where consent permits, familiar people → joins a small “going together” group → may be more likely to attend. The attendance effect is a hypothesis.</td>
+</tr>
+<tr>
+<td><strong>Organizer “Max”</strong></td>
+<td>Adds a Luma/Eventbrite link or creates an event → shares it with the community → sees opt-in intent → sends a reminder → reviews attendance. Each step needs permission, data-source and organizer-role rules.</td>
+</tr>
+<tr>
+<td><strong>Venue / brand</strong> (later phase)</td>
+<td>Buys a clearly disclosed placement for a particular city/community. Relevance, labeling and member consent must be tested.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Wedge hypothesis for Phase 0:</strong> one city × one interest area. Candidates in the source draft include Taipei design/tech communities, Hanoi or Ho Chi Minh City expat communities, and hiking groups. No market is selected yet.</p>
+<h2 id="3-proposed-four-tab-information-architecture">3. Proposed four-tab information architecture</h2>
+<pre><code class="language-text">┌───────────────────────────────────────────────────────┐
+│ 1. Calendar              2. Communities                │
+│    Week/month view           Joined + suggested circles│
+│    Community events          Members / plans / updates  │
+│    + shared plans                                         │
+│                                                         │
+│ 3. Discover              4. Profile                    │
+│    Only relevant circles     Schedule / invite / alerts │
+│    + local plans              Organizer tools (later)   │
+└───────────────────────────────────────────────────────┘
+</code></pre>
+<p>The archive says each event card should surface three signals: <strong>community name · number interested (with avatars) · number of the viewer’s friends</strong>. This needs a consent/visibility policy and an aggregate-only fallback before implementation.</p>
+<h2 id="4-feature-priorities-in-the-source-proposal">4. Feature priorities in the source proposal</h2>
+<h3 id="mvp-phase-1-roughly-68-weeks-in-the-draft">MVP / Phase 1 (roughly 6–8 weeks in the draft)</h3>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Proposed behavior</th>
+<th>Reason given in the archive</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1 — Sign-in</td>
+<td>Email or phone OTP; possibly Supabase Auth.</td>
+<td>Reduce login friction.</td>
+</tr>
+<tr>
+<td>F2 — Communities</td>
+<td>Create/join by invite link or code; member list and organizer/member roles.</td>
+<td>Turn the legacy <code>user.type=community</code> idea into a first-class object.</td>
+</tr>
+<tr>
+<td>F3 — Events</td>
+<td>Create an event or paste a Luma/Eventbrite/Google link; attempt to prefill title/time/place from public structured data, with manual fallback.</td>
+<td>Link out for ticketing rather than competing on checkout. Check source terms and privacy before parsing.</td>
+</tr>
+<tr>
+<td>F4 — RSVP intent</td>
+<td><code>interested / going / attended / declined</code>, capacity limits and a share page.</td>
+<td>Revisit legacy <code>maxRSVPs</code>; the draft proposes a no-account RSVP page. Roster visibility needs careful design.</td>
+</tr>
+<tr>
+<td>F5 — “Who’s interested?”</td>
+<td>Show opt-in community intent; friend markers only where both parties’ settings permit.</td>
+<td>Proposed differentiator.</td>
+</tr>
+<tr>
+<td>F6 — Social calendar</td>
+<td>Weekly view of the user’s RSVP, permissioned friends’ plans and community events; optional <code>.ics</code> export/subscription.</td>
+<td>Reuse the old Calendar concept.</td>
+</tr>
+<tr>
+<td>F7 — Sharing</td>
+<td>Share community/event links through LINE or WhatsApp; allow a lightweight landing page.</td>
+<td>Reduce friction. Do not expose a member list to an unauthenticated visitor by default.</td>
+</tr>
+<tr>
+<td>F8 — Notifications</td>
+<td>Web Push reminders and “someone joined” updates, subject to explicit notification settings.</td>
+<td>Support attendance and repeat use.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="phase-2-months-24-in-the-draft">Phase 2 (months 2–4 in the draft)</h3>
+<ul>
+<li><strong>Small “go together” groups (Squads):</strong> form a small group from interested members; simple in-app messages or a deep link back to an existing chat.</li>
+<li>Optional free/busy overlays for friends, off by default and without exposing calendar event details.</li>
+<li>Organizer tools for intent export, reminders and attendance summaries; export permissions need review.</li>
+<li>Community updates or post-event recaps.</li>
+<li>Begin testing organizer freemium and clearly labeled promoted placements only after a payer and value are identified.</li>
+</ul>
+<h3 id="phase-3-month-46-in-the-draft">Phase 3 (month 4–6+, in the draft)</h3>
+<ul>
+<li>Consider a native app (e.g. Expo) only if the PWA meets agreed retention/accessibility gates.</li>
+<li>Evaluate ticketing only after meaningful volume, payment/refund/support costs and local regulatory requirements are known.</li>
+<li>Test venue/brand partnerships or affiliate referrals with transparent disclosure.</li>
+<li>Consider AI suggestions only after reliable, consented preference data exists; do not infer sensitive traits.</li>
+</ul>
+<h3 id="explicitly-out-of-scope-for-v1">Explicitly out of scope for V1</h3>
+<p>A universal event search engine; crawling the whole web; building ticket checkout; voice/video chat; NFTs or tokens.</p>
+<h2 id="5-proposed-system-architecture-not-a-deployment-commitment">5. Proposed system architecture (not a deployment commitment)</h2>
+<p>Diagram: <a href="../../prototype/wireframes/architecture.en.svg">system architecture SVG</a>.</p>
+<pre><code class="language-text">Client
+  ├─ PWA (proposed: Next.js on Vercel)
+  ├─ Shared event page (e.g. /event/:id; access policy TBD)
+  └─ Native app only in a later phase, if justified
+
+Application layer (proposal: Vercel)
+  ├─ Next.js App Router
+  ├─ Server/Edge functions: event-link import, reminders, calendar feed
+  └─ Web Push (VAPID)
+
+Data layer (proposal: Supabase)
+  ├─ Auth: OTP / OAuth
+  ├─ PostgreSQL + Row Level Security (RLS)
+  ├─ Realtime: update aggregate intent counts
+  ├─ Storage: avatars / event covers
+  └─ Scheduled jobs
+
+External services to evaluate
+  ├─ Public event-link parsing (only where permitted)
+  ├─ LINE / WhatsApp share links
+  ├─ Google Calendar export/subscription (later)
+  └─ Payment provider (only after geography and payer are known)
+</code></pre>
+<p><strong>Why the archive proposes this stack:</strong> managed hosting, relational queries and database RLS may suit a small team. This does not confirm that current free tiers are adequate, that either service has been configured, or that the combination meets local compliance and availability needs. Compare alternatives and current vendor terms before adoption.</p>
+<p><strong>Alternatives named in the source draft:</strong> native Expo first (considered slower before validation); Firebase (the proposal prefers relational queries); self-hosted Rails/Django (more operations); continuing KeystoneJS (not recommended). These are opinions to evaluate, not benchmark results.</p>
+<h2 id="6-illustrative-postgresql-data-model">6. Illustrative PostgreSQL data model</h2>
+<p>The source draft sketches the following tables; schema, constraints and retention rules are not production-ready:</p>
+<pre><code class="language-sql">profiles(id, display_name, avatar_url, bio, is_organizer, created_at)
+
+communities(id, slug, name, description, city, vertical,
+            join_policy[open|code|approval], created_by)
+community_members(community_id, user_id, role[organizer|member], joined_at)
+  -- PK: (community_id, user_id)
+
+events(id, community_id, title, description, starts_at, ends_at, location,
+       cover_url, capacity, source[native|imported], source_url,
+       status[draft|published|cancelled], created_by)
+  -- Imported events keep the original ticket link; MeetUGo does not process payment in V1.
+
+event_intents(event_id, user_id,
+              status[interested|going|attended|declined],
+              visibility[community|friends|private], updated_at)
+  -- PK: (event_id, user_id); counts should be derived from authorized rows.
+
+squads(id, event_id, name, created_by, created_at)
+squad_members(squad_id, user_id, joined_at)
+squad_messages(id, squad_id, user_id, body, created_at) -- later phase
+
+calendar_entries(id, user_id, kind[plan|event|busy], event_id nullable,
+                 title, starts_at, ends_at, visibility[public|friends|private])
+  -- “busy” sync should store only the minimum necessary availability data.
+
+notifications(id, user_id, type, payload, read_at)
+</code></pre>
+<h3 id="rls-and-sharing-cautions">RLS and sharing cautions</h3>
+<ul>
+<li>Community membership may determine access to community-only events, but policies must account for removed members, blocked users, organizers and public plans.</li>
+<li>A member should normally write only their own <code>event_intents</code> row. Decide separately whether others can see identity, aggregate count, friend relationship or nothing.</li>
+<li>Friends-only calendar rows require a defined, mutual friendship model and revocation behavior; the archive sketch does not include a <code>friendships</code> table.</li>
+<li>The source draft mentions a server-side, read-only view for unauthenticated share pages. <strong>Never put a Supabase service-role key in browser code.</strong> Any privileged server function/view must expose only the minimum fields, enforce capacity and rate limits, resist enumeration and be independently security-reviewed. Consider a tokenized, revocable RSVP link instead.</li>
+<li>Define deletion, retention, consent withdrawal and incident-handling processes before collecting real attendance/social-graph data.</li>
+</ul>
+<h3 id="mapping-from-legacy-model-to-proposal">Mapping from legacy model to proposal</h3>
+<table>
+<thead>
+<tr>
+<th>Legacy concept</th>
+<th>Proposed concept</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Calendar.class=Event/Private…</code></td>
+<td><code>calendar_entries.kind</code> + <code>visibility</code></td>
+</tr>
+<tr>
+<td>RSVP plus <code>Calendar.attending</code></td>
+<td>One <code>event_intents</code> source of truth</td>
+</tr>
+<tr>
+<td><code>Event.follower</code></td>
+<td>Community membership may cover an initial use case; event follows can wait</td>
+</tr>
+<tr>
+<td><code>User.friends</code></td>
+<td>Explicit, mutual <code>friendships</code> relation if the product validates the need</td>
+</tr>
+<tr>
+<td>Editorial <code>Discover</code></td>
+<td>A community-scoped discovery feed, if validated</td>
+</tr>
+<tr>
+<td><code>ticketLink</code></td>
+<td><code>events.source_url</code>; import a reference, not checkout</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-proposed-success-metrics-not-industry-benchmarks">7. Proposed success metrics (not industry benchmarks)</h2>
+<p>The archive suggests these 90-day targets. They are <strong>hypotheses</strong>, not validated norms or commitments:</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Draft target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wedge communities</td>
+<td>At least 5 active communities, each with at least one new event per week</td>
+</tr>
+<tr>
+<td>Activation</td>
+<td>40% of new users join at least one community and express intent within 7 days</td>
+</tr>
+<tr>
+<td>Intent → attendance</td>
+<td>At least 50% attendance for events with 3+ interested members</td>
+</tr>
+<tr>
+<td>Return use</td>
+<td>30% weekly retention, defined as opening the calendar</td>
+</tr>
+<tr>
+<td>Organizer retention</td>
+<td>At least 60% of organizers still post weekly after 4 weeks</td>
+</tr>
+</tbody>
+</table>
+<p>If a pilot misses targets, interview participants and change or stop the test rather than adding features by default. Agree on event definitions and sample sizes before interpreting the numbers.</p></article>
+    <div class="doc-endnote">MeetUGo 2.0 is a proposal. Market and business claims are hypotheses unless independently verified.</div>
+  </main>
+</body>
+</html>

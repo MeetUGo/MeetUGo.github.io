@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f3ed">
+  <meta name="description" content="MeetUGo product development milestones, current limitations, and next validation steps." data-i18n-content="progressDescription">
+  <title data-i18n="progressTitle">Build log — MeetUGo Alpha</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/readability-responsive.css">
+  <link rel="stylesheet" href="/brand-accent.css">
+  <script src="/i18n.js" defer></script>
+  <script src="/progress.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skipLink">Skip to main content</a>
+  <header class="topbar progress-topbar">
+    <a class="brand" href="/" data-i18n-aria-label="brandHome">
+      <span class="brand-mark" aria-hidden="true">M</span>
+      <span class="brand-word">meetugo</span>
+      <span class="alpha-chip">BUILD LOG</span>
+    </a>
+    <nav class="main-nav" data-i18n-aria-label="mainNavigation">
+      <a class="nav-button nav-link" href="/"><span data-i18n="backToAlpha">Back to Alpha</span> <span aria-hidden="true">↗</span></a>
+      <a class="nav-button nav-link" href="https://meetugo.github.io/" target="_blank" rel="noreferrer"><span data-i18n="projectAbout">About MeetUGo</span> <span aria-hidden="true">↗</span></a>
+    </nav>
+    <label class="language-wrap">
+      <span class="sr-only" data-i18n="languageLabel">Language</span>
+      <select class="language-select" id="languageSelect" data-i18n-aria-label="languageLabel" title="English · 繁體中文 · Tiếng Việt">
+        <option value="en">EN</option>
+        <option value="zh">繁中</option>
+        <option value="vi">VI</option>
+      </select>
+    </label>
+    <span class="progress-status" id="deployStatus" data-i18n="checkingDeployment">Checking deployment…</span>
+  </header>
+
+  <main class="progress-shell" id="main">
+    <div class="progress-heading">
+      <div><p class="eyebrow"><span class="eyebrow-pulse"></span><span data-i18n="progressKicker">PRODUCT DEVELOPMENT LOG</span></p><h1 data-i18n="progressHeroTitle">Every step makes<br>going together easier.</h1><p data-i18n="progressIntro">The organizer tools marketplace and free native community-voting UI are implemented, and migration 20261223105528 is applied to the live Supabase project. Vercel deployment for commit 1e614a6 is READY / STAGED, not PROMOTED; the production alias still serves the earlier release. Automated checks pass, but browser E2E has not run. Paid checkout, payouts, and third-party runtimes are disabled; the first developer account is not configured.</p></div>
+      <span class="progress-status" id="deployBadge">Alpha 0.2 · production · SSO</span>
+    </div>
+
+    <section class="progress-summary" aria-labelledby="currentStage">
+      <div><h2 id="currentStage" data-i18n="currentStageTitle">Current status: marketplace + voting implemented · production promotion pending</h2><p data-i18n="currentStageCopy">The new branch adds a separate organizer tools workspace, developer applications/listing review, and free native people/items polls. Live migration 20261223105528 is applied; live checks confirm RLS on all six new tables, no anon SELECT, authenticated SELECT, RPC execution limited to authenticated users, and the published native voting catalog item. Node tests pass 69/69; SQL parsing and a local PGlite smoke test pass. Vercel deployment dpl_4qQgz9KTNU26jXL8RUWNEcMeWXHd is READY / STAGED, not PROMOTED, so the production alias remains on the prior release. Browser E2E is pending; paid checkout, payouts, third-party runtimes, and the first developer-account assignment remain unavailable/unconfigured.</p></div>
+      <span class="summary-pill" data-i18n="nextSummary">NEXT · ROLE E2E & ACCOUNT SAFETY</span>
+    </section>
+
+    <div class="progress-columns">
+      <section class="progress-panel" aria-labelledby="timelineHeading">
+        <h2 id="timelineHeading" data-i18n="timelineHeading">Development milestones</h2>
+        <ol class="timeline">
+          <li><span class="timeline-date" data-i18n="timelineDateSetup">2026-12-20 · COMPLETE</span><p class="timeline-title" data-i18n="timelineSetupTitle">Created a dedicated product folder</p><p class="timeline-description" data-i18n="timelineSetupCopy">Added <code>app/</code> to keep the product build separate from the existing overview site, diagrams, and proposal documents.</p><span class="status-badge">DONE</span></li>
+          <li><span class="timeline-date" data-i18n="timelineDateAlpha">2026-12-20 · ALPHA 0.1</span><p class="timeline-title" data-i18n="timelineAlphaTitle">Completed the community → plan → intent loop</p><p class="timeline-description" data-i18n="timelineAlphaCopy">Added community browsing, community and plan creation, upcoming plans, and responses for unconfirmed interest or finding/joining companions. Sample content is labeled and is not presented as a real event.</p><span class="status-badge">DONE</span></li>
+          <li><span class="timeline-date" data-i18n="timelineDateLocal">2026-12-20 · ALPHA 0.1</span><p class="timeline-title" data-i18n="timelineLocalTitle">Improved type size and responsive layouts</p><p class="timeline-description" data-i18n="timelineLocalCopy">Larger readable text, flexible navigation and cards, keyboard focus, and touch-sized controls across phone and desktop widths.</p><span class="status-badge">DONE</span></li>
+          <li><span class="timeline-date" data-i18n="timelineDateLink">2026-12-20 · LINK-FIRST</span><p class="timeline-title" data-i18n="timelineLinkTitle">Added an event-link import and source handoff</p><p class="timeline-description" data-i18n="timelineLinkCopy">Paste an existing event or ticket link to prefill details visible in its URL and try public page metadata where the provider allows browser access. Ticketing stays on the original platform.</p><span class="status-badge" data-i18n="timelineLinkBadge">DONE</span></li>
+          <li><span class="timeline-date" data-i18n="timelineDateDeploy">2026-12-20 · VERCEL</span><p class="timeline-title" data-i18n="timelineDeployTitle">Deployed Alpha 0.2 (SSO-protected)</p><p class="timeline-description" id="deploymentRecord" data-i18n="checkingDeploymentRecord">Checking the current deployment location…</p><span class="status-badge" id="deploymentBadge">CHECKING</span></li>
+          <li><span class="timeline-date" data-i18n="timelineDateAccounts">2026-12-20 · ALPHA 0.2</span><p class="timeline-title" data-i18n="timelineAccountsTitle">Added organizer intake, community review, and manager access</p><p class="timeline-description" data-i18n="timelineAccountsCopy">Implemented email/password flows, Supabase Auth/schema/RLS, public communities/plans, organizer applications, community approval, community-specific manager routes, and private RSVPs. Review migration 20261221175351 is applied. End-to-end permission flows and email delivery still need testing; Vercel SSO restricts access.</p><span class="status-badge" data-i18n="timelineAccountsBadge">IMPLEMENTED · E2E PENDING</span></li>
+          <li><span class="timeline-date" data-i18n="timelineDateTimeZone">2026-12-20 · TIME ZONES</span><p class="timeline-title" data-i18n="timelineTimeZoneTitle">Deployed IANA time zones for plans</p><p class="timeline-description" data-i18n="timelineTimeZoneCopy">Plans store the selected IANA zone and show dates in that zone. For new plans, the default is estimated on demand from network IP via ipapi.co, which receives the request IP; the app reads only the time-zone result and does not store the IP. VPN/mobile routing can affect it; lookup failure falls back to the device zone, and users can change it. DST-gap times are rejected and ambiguous times use the earlier occurrence. Migration 20261222033501 is applied. The production build includes feature commit 38fdaf0 (READY / PROMOTED); browser E2E is pending, and legacy rows use UTC.</p><span class="status-badge" data-i18n="timelineTimeZoneBadge">DEPLOYED · E2E PENDING</span></li>
+          <li><span class="timeline-date" data-i18n="timelineDatePlanEditing">2026-12-20 · PRODUCTION</span><p class="timeline-title" data-i18n="timelinePlanEditingTitle">Deployed in-place editing for existing plans</p><p class="timeline-description" data-i18n="timelinePlanEditingCopy">Personal, companion, community, and local-created plans can be updated in place by their owner or manager. The editor pre-fills saved data and preserves the plan time zone. Migration 20261222063502 is applied with the existing RLS policy unchanged. The production release includes the plan editor introduced in commit f416775 and is READY / PROMOTED; browser E2E is pending.</p><span class="status-badge" data-i18n="timelinePlanEditingBadge">DEPLOYED · E2E PENDING</span></li>
+          <li><span class="timeline-date" data-i18n="timelineDateTools">2026-12-20 · IMPLEMENTED</span><p class="timeline-title" data-i18n="timelineToolsTitle">Built the organizer tools marketplace and community voting</p><p class="timeline-description" data-i18n="timelineToolsCopy">Added a separate tools workspace, developer applications and admin review, catalog listings, and the free native people/items voting tool. Live migration 20261223105528 is applied and its table grants/RLS and RPC grants were checked. Commit 1e614a6 has a Vercel production-target deployment in READY / STAGED state, not promoted; the production alias is unchanged. Node tests pass 69/69 and local SQL/PGlite checks pass; browser E2E is pending. Paid checkout, payouts, third-party runtimes, and first developer assignment are not enabled.</p><span class="status-badge" data-i18n="timelineToolsBadge">CODE + LIVE DB · PROMOTION PENDING</span></li>
+          <li class="is-next"><span class="timeline-date" data-i18n="timelineDateNext">NEXT · RELEASE &amp; VALIDATION</span><p class="timeline-title" data-i18n="timelineNextTitle">Promote the release and verify organizer permissions</p><p class="timeline-description" data-i18n="timelineNextCopy">Promote the READY / STAGED deployment to the production alias through Vercel, then check the live tool UI and run browser E2E with test member, organizer, and admin accounts. Confirm the founder’s MeetUGo account before granting the first developer status; do not hard-code a UUID. Keep paid checkout, payouts, and third-party execution disabled until their safety and operations are ready.</p><span class="status-badge is-next">NEXT</span></li>
+        </ol>
+      </section>
+
+      <aside>
+        <section class="progress-panel" aria-labelledby="nextHeading"><h2 id="nextHeading" data-i18n="nextHeading">Next validation checklist</h2><ol class="next-list"><li data-i18n="nextItem1">Promote the current Vercel deployment and confirm the production alias points to the intended commit.</li><li data-i18n="nextItem2">Run browser E2E for developer application/review, free tool installation, poll creation/voting, result visibility, and organizer/admin boundaries.</li><li data-i18n="nextItem3">Confirm the first developer account from the owner’s own signed-in MeetUGo account; do not guess or hard-code an identity.</li><li data-i18n="nextItem4">Keep paid checkout, developer payouts, and third-party tool execution disabled until payment, privacy, and sandbox controls are designed and tested.</li></ol></section>
+        <div class="alpha-limit"><strong data-i18n="limitsTitle">Current Alpha limits — please read</strong><p data-i18n="limitsCopy">The marketplace/voting code is implemented and its migration is applied to live Supabase, but the Vercel deployment is only READY / STAGED and has not been promoted; the production alias still serves the previous release. Browser E2E has not been run. Paid checkout, payouts, and third-party code execution are disabled, and no first developer account is configured. Email delivery may be rate-limited; open signup has no CAPTCHA/spam challenge, the first administrator is assigned manually, and the reported Supabase password minimum is six characters while the UI requires eight. Account deletion/export, private invitations/groups, chat, and full moderation are not implemented. Use test data only. MeetUGo does not sell tickets or process payments.</p></div>
+      </aside>
+    </div>
+    <a class="progress-back" href="/">← <span data-i18n="backToAlpha">Back to MeetUGo Alpha</span></a>
+  </main>
+</body>
+</html>

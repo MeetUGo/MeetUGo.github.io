@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f3ed">
+  <meta name="description" content="MeetUGo Alpha — Find a plan in your community and make it easier to go together." data-i18n-content="metaDescription">
+  <title data-i18n="appTitle">MeetUGo Alpha — Community plans</title>
+  <link rel="icon" href="/api/serve?file=icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/api/serve?file=styles.css">
+  <link rel="stylesheet" href="/api/serve?file=readability-responsive.css">
+  <link rel="stylesheet" href="/api/serve?file=account.css">
+  <link rel="stylesheet" href="/api/serve?file=brand-accent.css">
+  <script src="/api/serve?file=i18n.js" defer></script>
+  <script src="/api/serve?file=account-copy.js" defer></script>
+  <script src="/api/serve?file=supabase-config.js" defer></script>
+  <script src="/api/serve?file=event-links.js" defer></script>
+  <script src="/api/serve?file=backend.js" defer></script>
+  <script src="/api/serve?file=app.js" defer></script>
+</head>
+<body class="app-shell">
+  <a class="skip-link" href="#main" data-i18n="skipLink">Skip to main content</a>
+  <header class="topbar app-topbar">
+    <a class="brand" href="/" data-i18n-aria-label="brandHome">
+      <span class="brand-mark" aria-hidden="true">M</span>
+      <span class="brand-word">meetugo</span>
+      <span class="alpha-chip">ALPHA 0.2</span>
+    </a>
+    <nav class="main-nav" data-i18n-aria-label="mainNavigation">
+      <button class="nav-button is-active" type="button" data-view="plans" aria-current="page" data-i18n="navPlans">Plans</button>
+      <button class="nav-button" type="button" data-view="communities" data-i18n="navCommunities">Communities</button>
+      <a class="nav-button nav-link" href="/progress.html"><span data-i18n="navProgress">Build log</span> <span aria-hidden="true">↗</span></a>
+      <button class="nav-button account-nav-button" id="openAccountDialog" type="button" aria-haspopup="dialog" data-i18n-aria-label="accountNav"><span aria-hidden="true">◉</span><span id="accountButtonLabel" data-i18n="signIn">Sign in</span></button>
+    </nav>
+    <label class="language-wrap">
+      <span class="sr-only" data-i18n="languageLabel">Language</span>
+      <select class="language-select" id="languageSelect" data-i18n-aria-label="languageLabel" title="English · 繁體中文 · Tiếng Việt">
+        <option value="en">EN</option>
+        <option value="zh">繁中</option>
+        <option value="vi">VI</option>
+      </select>
+    </label>
+    <button class="button button-primary top-create" id="openEventDialog" type="button" data-i18n-aria-label="createPlan"><span aria-hidden="true">＋</span><span data-i18n="createPlan">Create a plan</span></button>
+  </header>
+
+  <main id="main" class="shell">
+    <div class="local-notice" role="status">
+      <span class="notice-icon" aria-hidden="true">i</span>
+      <p><strong data-i18n="alphaNoticeLead">Alpha preview:</strong> <span id="alphaNoticeCopy" data-i18n="alphaNotice">MeetUGo is an early Alpha. Use test data and avoid entering sensitive personal information; ticket purchases stay on the original platform.</span></p>
+      <button id="dismissNotice" class="notice-close" type="button" data-i18n-aria-label="dismissNotice">×</button>
+    </div>
+
+    <section class="view" id="plansView" aria-labelledby="pageTitle">
+      <div class="hero-row">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-pulse"></span><span data-i18n="heroKicker">Good plans are better together</span></p>
+          <h1 id="pageTitle"><span data-i18n="heroTitleFirst">Turn “I want to go”</span><br><span data-i18n="heroTitleSecond">into “let’s go together.”</span></h1>
+          <p class="hero-description" data-i18n="heroDescription">Follow communities you care about, organize plans in one place, and make it easier for others to show they want to join.</p>
+        </div>
+        <div class="hero-note" data-i18n-aria-label="productDirectionLabel">
+          <span class="hero-note-icon" aria-hidden="true">↗</span>
+          <p class="hero-note-label" data-i18n="productOriginTitle">THE IDEA BEHIND MEETUGO</p>
+          <p class="hero-note-copy"><span data-i18n="productOriginLine1">Not more events,</span><br><span data-i18n="productOriginLine2">more people to go with.</span></p>
+          <a href="https://meetugo.github.io/" target="_blank" rel="noreferrer"><span data-i18n="projectAbout">About MeetUGo</span> <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+
+      <div class="stats-grid" data-i18n-aria-label="summaryLabel">
+        <article class="stat-card stat-sage"><span class="stat-label" data-i18n="upcomingPlans">Upcoming plans</span><strong class="stat-value" id="statUpcoming">0</strong><span class="stat-foot" data-i18n="upcomingSoon">Coming up</span><span class="stat-symbol" aria-hidden="true">◷</span></article>
+        <article class="stat-card stat-lilac"><span class="stat-label" data-i18n="myCommunities">My communities</span><strong class="stat-value" id="statCommunities">0</strong><span class="stat-foot" data-i18n="joinedCount">Joined</span><span class="stat-symbol" aria-hidden="true">◉</span></article>
+        <article class="stat-card stat-peach"><span class="stat-label" data-i18n="myIntentions">My responses</span><strong class="stat-value" id="statIntents">0</strong><span class="stat-foot" data-i18n="localResponses">On this device</span><span class="stat-symbol" aria-hidden="true">↗</span></article>
+      </div>
+
+      <section class="content-section" aria-labelledby="plansHeading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow eyebrow-muted" id="plansEyebrow">YOUR SCHEDULE</p>
+            <h2 id="plansHeading">My schedule</h2>
+          </div>
+          <div class="plan-actions">
+            <button class="button button-secondary" id="planModeToggle" type="button" hidden>Discover activities</button>
+            <button class="button button-primary" id="openEventDialogSmall" type="button"><span aria-hidden="true">＋</span><span data-i18n="addPlan">Add a plan</span></button>
+          </div>
+        </div>
+        <div class="filter-row">
+          <div class="period-filters" role="group" data-i18n-aria-label="filterByPeriod">
+            <button class="filter-button is-selected" type="button" data-period="upcoming" aria-pressed="true" data-i18n="upcomingFilterLabel">Upcoming</button>
+            <button class="filter-button" type="button" data-period="past" aria-pressed="false" data-i18n="pastFilterLabel">Past</button>
+          </div>
+          <label class="select-wrap" id="communityFilterWrap"><span class="sr-only" data-i18n="filterByCommunity">Filter by community</span><select id="communityFilter"><option value="all" data-i18n="allCommunities">All communities</option></select></label>
+          <span class="result-count" id="eventCount" aria-live="polite"></span>
+        </div>
+        <div class="event-grid" id="eventList" aria-live="polite"></div>
+      </section>
+
+      <section class="bottom-callout">
+        <div class="callout-mark" aria-hidden="true">✳</div>
+        <div><p class="eyebrow eyebrow-muted" data-i18n="calloutKicker">GOOD PLANS START IN A CIRCLE</p><h2 data-i18n="calloutTitle">A good plan starts with a community.</h2><p data-i18n="calloutCopy">Find people who share your interests, then decide what to do together.</p></div>
+        <button class="button button-dark" type="button" data-switch-view="communities"><span data-i18n="exploreCommunities">Explore communities</span> <span aria-hidden="true">→</span></button>
+      </section>
+    </section>
+
+    <section class="view is-hidden" id="communitiesView" aria-labelledby="communitiesHeading" hidden>
+      <div class="community-hero">
+        <div><p class="eyebrow"><span class="eyebrow-pulse"></span>FIND YOUR CIRCLE</p><h1 id="communitiesHeading"><span data-i18n="communitiesTitleFirst">Find your people,</span><br><span data-i18n="communitiesTitleSecond">then make a plan.</span></h1><p class="hero-description" data-i18n="communitiesDescription">Communities are the starting point for discovering plans on MeetUGo. In this Alpha, use the sample communities to try joining or creating one.</p></div>
+        <button class="button button-primary" id="openCommunityDialog" type="button"><span aria-hidden="true">＋</span><span data-i18n="createCommunity">Create a community</span></button>
+      </div>
+      <div class="section-heading community-section-heading"><div><p class="eyebrow eyebrow-muted">YOUR COMMUNITIES</p><h2 data-i18n="myCommunities">My communities</h2></div><span class="result-count" id="communityCount"></span></div>
+      <div class="community-grid" id="communityList"></div>
+      <div class="community-footnote"><span aria-hidden="true">ⓘ</span><span id="communityFootnote" data-i18n="communityFootnote">Public memberships sync to your signed-in account. Individual responses stay private; organizer invitations are not available yet.</span></div>
+    </section>
+
+    <footer class="app-footer">
+      <a href="https://meetugo.github.io/" target="_blank" rel="noreferrer" data-i18n="footerProjectIntro">MeetUGo project overview ↗</a>
+      <span data-i18n="footerDisclaimer">Alpha 0.2 · Account and shared-plan flows are integrated but not end-to-end verified</span>
+      <a href="/progress.html"><span data-i18n="footerProgress">View the build log</span> →</a>
+    </footer>
+  </main>
+
+  <dialog class="modal account-dialog" id="accountDialog" aria-labelledby="accountDialogTitle">
+    <div class="modal-card account-modal-card">
+      <div class="modal-heading">
+        <div><p class="eyebrow eyebrow-muted" data-i18n="accountDialogKicker">YOUR MEETUGO ACCOUNT</p><h2 id="accountDialogTitle" data-i18n="accountDialogTitle">Sign in or create an account</h2></div>
+        <button class="icon-button" type="button" data-close-dialog="accountDialog" data-i18n-aria-label="closeAccountDialog">×</button>
+      </div>
+      <p class="modal-copy" id="accountDialogCopy" data-i18n="accountDialogCopy">Signed-in members can join public communities and respond to plans across devices. Ticket purchases stay on the original platform.</p>
+      <p class="account-message" id="accountMessage" role="status" aria-live="polite" hidden></p>
+
+      <section id="accountLoggedOut">
+        <p class="account-service-status" id="accountServiceStatus" role="status" hidden></p>
+        <p class="auth-flow-hint" id="authFlowHint" role="status" aria-live="polite" hidden></p>
+        <div class="auth-tabs" id="authTabs" role="tablist" data-i18n-aria-label="accountNav">
+          <button class="auth-tab is-active" id="signInTab" type="button" role="tab" aria-selected="true" data-auth-mode="signin" data-i18n="authSignInTab">Sign in</button>
+          <button class="auth-tab" id="signUpTab" type="button" role="tab" aria-selected="false" data-auth-mode="signup" data-i18n="authSignUpTab">Create account</button>
+        </div>
+        <form id="authForm" novalidate>
+          <div class="field-group" id="displayNameField" hidden>
+            <label class="field-label" for="authDisplayName" data-i18n="authDisplayNameLabel">Display name</label>
+            <input class="field-control" id="authDisplayName" name="displayName" maxlength="80" autocomplete="name" data-i18n-placeholder="authDisplayNamePlaceholder" placeholder="How should people see you?">
+          </div>
+          <div class="field-group" id="authEmailField">
+            <label class="field-label" for="authEmail" data-i18n="authEmailLabel">Email address</label>
+            <input class="field-control" id="authEmail" name="email" type="email" autocomplete="email" maxlength="254" required data-i18n-placeholder="authEmailPlaceholder" placeholder="you@example.com">
+          </div>
+          <div class="field-group" id="authPasswordField">
+            <label class="field-label" for="authPassword" data-i18n="authPasswordLabel">Password</label>
+            <input class="field-control" id="authPassword" name="password" type="password" autocomplete="current-password" required data-i18n-placeholder="authPasswordPlaceholder" placeholder="At least 8 characters">
+            <p class="auth-password-hint" id="authPasswordHint" data-i18n="authPasswordHint">Use at least 8 characters. Keep your password private.</p>
+          </div>
+          <button class="button button-primary auth-submit" id="authSubmit" type="submit"><span id="authSubmitLabel" data-i18n="authSignIn">Sign in</span><span aria-hidden="true">→</span></button>
+          <button class="button button-plain auth-forgot" id="forgotPassword" type="button" data-i18n="authForgotPassword">Forgot password?</button>
+          <button class="button button-plain auth-forgot" id="resendConfirmation" type="button" data-resend-confirmation hidden data-i18n="authResendConfirmation">Resend confirmation email</button>
+        </form>
+        <section class="auth-confirmation-panel" id="signupConfirmation" role="status" aria-live="polite" aria-labelledby="signupConfirmationTitle" hidden>
+          <div class="auth-confirmation-icon" aria-hidden="true">✉</div>
+          <h3 id="signupConfirmationTitle" tabindex="-1" data-i18n="authCheckEmailTitle">Confirm your email</h3>
+          <p data-i18n="authCheckEmailCopy">We sent a confirmation link. Open it on this device before your first sign-in, and check your spam folder too.</p>
+          <p class="auth-confirmation-email-label" data-i18n="authConfirmationEmailLabel">Confirmation email sent to:</p>
+          <p class="auth-confirmation-email" id="signupConfirmationEmail"></p>
+          <button class="button button-secondary auth-submit" id="resendConfirmationEmail" type="button" data-resend-confirmation data-i18n="authResendConfirmation">Resend confirmation email</button>
+          <button class="button button-plain auth-forgot" id="confirmationBackToSignIn" type="button" data-i18n="authBackToSignIn">Back to sign in</button>
+        </section>
+        <section class="auth-confirmation-panel" id="resetSentPanel" role="status" aria-live="polite" aria-labelledby="resetSentTitle" hidden>
+          <div class="auth-confirmation-icon" aria-hidden="true">✉</div>
+          <h3 id="resetSentTitle" tabindex="-1" data-i18n="authResetEmailTitle">Check your inbox</h3>
+          <p data-i18n="authResetEmailCopy">If an account exists for that email, we sent a password reset link.</p>
+          <p class="auth-confirmation-email-label" data-i18n="authResetSentEmailLabel">Reset link sent to:</p>
+          <p class="auth-confirmation-email" id="resetSentEmail"></p>
+          <p data-i18n="authResetEmailStep">Open the link on this device to choose a new password. Check spam or junk mail too.</p>
+          <button class="button button-secondary auth-submit" id="resendResetLink" type="button" data-i18n="authResendResetLink">Send another reset link</button>
+          <button class="button button-plain auth-forgot" id="resetSentBackToSignIn" type="button" data-i18n="authBackToSignIn">Back to sign in</button>
+        </section>
+        <form id="passwordResetForm" hidden novalidate>
+          <label class="field-label" for="newPassword" data-i18n="authNewPasswordLabel">New password</label>
+          <input class="field-control" id="newPassword" name="newPassword" type="password" autocomplete="new-password" minlength="8" required data-i18n-placeholder="authPasswordPlaceholder" placeholder="At least 8 characters">
+          <p class="auth-password-hint" data-i18n="authNewPasswordHint">Choose a new password with at least 8 characters.</p>
+          <button class="button button-primary auth-submit" id="saveNewPassword" type="submit"><span id="saveNewPasswordLabel" data-i18n="authSavePassword">Save new password</span><span aria-hidden="true">→</span></button>
+        </form>
+        <button class="button button-plain auth-forgot" id="backToSignIn" type="button" data-i18n="authBackToSignIn" hidden>Back to sign in</button>
+      </section>
+
+      <section id="accountLoggedIn" hidden>
+        <div class="account-summary">
+          <p id="accountSignedInAs"></p>
+          <span class="account-role-chip" id="accountRoleChip"></span>
+        </div>
+        <dl class="account-details">
+          <div><dt data-i18n="accountEmailLabel">Email</dt><dd id="accountEmail"></dd></div>
+          <div><dt data-i18n="accountRoleLabel">Account role</dt><dd id="accountRoleText"></dd></div>
+        </dl>
+        <p class="account-role-description" id="accountRoleDescription"></p>
+        <p class="account-privacy-note" id="accountPrivacyNote" data-i18n="accountPrivacyNote">Your individual response is visible to you and the relevant community organizers. Public views show aggregate counts, not attendee names.</p>
+
+        <section class="organizer-access" id="organizerAccessSection" hidden>
+          <h3 data-i18n="requestOrganizerTitle">Become an organizer</h3>
+          <p class="modal-copy" data-i18n="requestOrganizerCopy">Request organizer access. An administrator reviews requests; choosing a role during sign-up never grants extra permissions.</p>
+          <p class="account-request-status" id="organizerRequestStatus" role="status" hidden></p>
+          <form id="organizerRequestForm">
+            <label class="field-label" for="organizerRequestMessage" data-i18n="requestOrganizerMessageLabel">Why would you like to organize?</label>
+            <textarea class="field-control field-textarea" id="organizerRequestMessage" maxlength="1000" rows="3" data-i18n-placeholder="requestOrganizerMessagePlaceholder" placeholder="Tell us briefly about the community or plans you want to host."></textarea>
+            <button class="button button-secondary auth-submit" type="submit" data-i18n="requestOrganizerButton">Request organizer access</button>
+          </form>
+        </section>
+
+        <section class="admin-requests" id="adminRequestsSection" hidden>
+          <h3 data-i18n="adminRequestsTitle">Organizer access requests</h3>
+          <div id="adminRequestsList" class="admin-requests-list"></div>
+        </section>
+        <button class="button button-plain sign-out-button" id="signOutButton" type="button" data-i18n="signOut">Sign out</button>
+      </section>
+    </div>
+  </dialog>
+
+  <dialog class="modal" id="eventDialog" aria-labelledby="eventDialogTitle">
+    <form class="modal-card" id="eventForm" method="dialog">
+      <div class="modal-heading"><div><p class="eyebrow eyebrow-muted" data-i18n="eventDialogKicker">MAKE A PLAN</p><h2 id="eventDialogTitle" data-i18n="eventDialogTitle">Create a plan</h2></div><button class="icon-button" type="button" data-close-dialog="eventDialog" data-i18n-aria-label="closeDialog">×</button></div>
+      <p class="modal-copy" data-i18n="eventDialogCopy">Choose a private plan, an activity to find companions, or a community activity.</p>
+      <fieldset class="plan-type-picker">
+        <legend class="field-label" data-i18n="planTypeLegend">Plan type</legend>
+        <label class="plan-type-card" for="planTypePersonal">
+          <input id="planTypePersonal" name="planType" type="radio" value="personal" checked>
+          <span class="plan-type-card-copy"><strong data-i18n="personalPlanOptionTitle">Private plan</strong><small data-i18n="personalPlanOptionCopy">Never publicly listed. Matching companions may see this entry only when sharing is on.</small></span>
+        </label>
+        <label class="plan-type-card" for="planTypeCompanion" id="companionActivityOption">
+          <input id="planTypeCompanion" name="planType" type="radio" value="companion">
+          <span class="plan-type-card-copy"><strong data-i18n="companionPlanOptionTitle">Find companions</strong><small data-i18n="companionPlanOptionCopy">Create an activity for anyone interested in the same event.</small></span>
+        </label>
+        <label class="plan-type-card" for="planTypeActivity" id="communityActivityOption">
+          <input id="planTypeActivity" name="planType" type="radio" value="activity">
+          <span class="plan-type-card-copy"><strong data-i18n="communityActivityOptionTitle">Community activity</strong><small data-i18n="communityActivityOptionCopy">Shared with a community. Organizer access is required.</small></span>
+        </label>
+      </fieldset>
+      <div class="companion-visibility-field" id="companionVisibilityField">
+        <label class="companion-visibility-choice" for="planCompanionVisibility">
+          <input id="planCompanionVisibility" name="companionVisible" type="checkbox" checked>
+          <span data-i18n="companionVisibilityLabel">Let companions see my profile and this entry</span>
+        </label>
+        <p id="companionVisibilityHint" data-i18n="companionVisibilityHint">When on, people who also want to attend can see your display name and this specific plan.</p>
+      </div>
+      <p class="plan-type-status" id="planTypeStatus" role="status" aria-live="polite" hidden></p>
+      <div class="plan-type-actions">
+        <button class="button button-plain" id="requestOrganizerFromPlan" type="button" hidden data-i18n="requestOrganizerButton">Request organizer access</button>
+        <button class="button button-plain" id="createCommunityFromPlan" type="button" hidden data-i18n="createCommunity">Create a community</button>
+      </div>
+      <div class="event-link-import" id="eventLinkImport">
+        <label class="field-label" for="eventLinkUrl" data-i18n="eventLinkLabel">Event page or ticket link (optional)</label>
+        <div class="event-link-row">
+          <input class="field-control" id="eventLinkUrl" name="sourceUrl" type="url" inputmode="url" autocomplete="url" maxlength="2000" aria-describedby="eventLinkHint linkImportStatus" data-i18n-placeholder="eventLinkPlaceholder" placeholder="Paste an event page URL">
+          <button class="button button-secondary" id="readEventLink" type="button" disabled><span data-i18n="readEventLink">Read link</span></button>
+        </div>
+        <p class="event-link-hint" id="eventLinkHint" data-i18n="eventLinkHint">We’ll try to read public event details. If the source blocks browser access, we’ll keep the link and fill what can be inferred. Tickets remain on the original site.</p>
+        <p class="event-link-hint private-link-privacy-note" id="privateLinkPrivacyNote" data-i18n="privateLinkPrivacyNote" hidden>A private plan never publishes an event by itself. Its link contributes anonymously only when a public activity uses the same event link.</p>
+        <p class="link-import-status" id="linkImportStatus" role="status" aria-live="polite"></p>
+      </div>
+      <label class="field-label" for="eventTitle"><span data-i18n="planName">Plan name</span> <span>*</span></label>
+      <input class="field-control" id="eventTitle" name="title" maxlength="90" data-i18n-placeholder="planNamePlaceholder" placeholder="For example: Saturday bookshop visit" required>
+      <div class="field-row" id="eventSchedulingFields">
+        <div class="field-group" id="eventCommunityField"><label class="field-label" for="eventCommunity"><span data-i18n="communityLabel">Community</span> <span>*</span></label><select class="field-control" id="eventCommunity" name="communityId"></select></div>
+        <div class="field-group"><label class="field-label" for="eventStart" data-i18n="dateTimeLabel">Date and time (optional)</label><input class="field-control" id="eventStart" name="startsAt" type="datetime-local"></div>
+      </div>
+      <label class="field-label" for="eventLocation" data-i18n="locationLabel">Location or meeting point</label>
+      <input class="field-control" id="eventLocation" name="location" maxlength="120" data-i18n-placeholder="locationPlaceholder" placeholder="For example: District 1; meeting point to be confirmed">
+      <label class="field-label" for="eventDescription" data-i18n="descriptionLabel">More details</label>
+      <textarea class="field-control field-textarea" id="eventDescription" name="description" maxlength="500" rows="3" data-i18n-placeholder="eventDescriptionPlaceholder" placeholder="What would you like to do? Anything to bring?"></textarea>
+      <div class="modal-actions"><button class="button button-plain" type="button" data-close-dialog="eventDialog" data-i18n="cancel">Cancel</button><button class="button button-primary" type="submit"><span id="eventSubmitLabel" data-i18n="personalPlanSaveButton">Save private plan</span> <span aria-hidden="true">→</span></button></div>
+      <p class="form-footnote" id="eventFormFootnote" data-i18n="eventFormPrivateFootnote">This plan is not publicly listed. With a link, matching participants see it only if sharing is on; otherwise its interest remains anonymous.</p>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="communityDialog" aria-labelledby="communityDialogTitle">
+    <form class="modal-card" id="communityForm" method="dialog">
+      <div class="modal-heading"><div><p class="eyebrow eyebrow-muted" data-i18n="communityDialogKicker">START A CIRCLE</p><h2 id="communityDialogTitle" data-i18n="communityDialogTitle">Create a community</h2></div><button class="icon-button" type="button" data-close-dialog="communityDialog" data-i18n-aria-label="closeDialog">×</button></div>
+      <p class="modal-copy" data-i18n="communityDialogCopy">Create a small circle to explore who you might like to make plans with.</p>
+      <label class="field-label" for="communityName"><span data-i18n="communityNameLabel">Community name</span> <span>*</span></label>
+      <input class="field-control" id="communityName" name="name" maxlength="60" data-i18n-placeholder="communityNamePlaceholder" placeholder="For example: Saigon weekend walkers" required>
+      <div class="field-row">
+        <div class="field-group"><label class="field-label" for="communityCity" data-i18n="cityLabel">City</label><input class="field-control" id="communityCity" name="city" maxlength="40" value="Ho Chi Minh City" data-default-city="true"></div>
+        <div class="field-group"><label class="field-label" for="communityTopic" data-i18n="topicLabel">Topic</label><input class="field-control" id="communityTopic" name="topic" maxlength="40" data-i18n-placeholder="topicPlaceholder" placeholder="For example: outdoors, design"></div>
+      </div>
+      <label class="field-label" for="communityDescription" data-i18n="communityDescriptionLabel">About this community</label>
+      <textarea class="field-control field-textarea" id="communityDescription" name="description" maxlength="240" rows="3" data-i18n-placeholder="communityDescriptionPlaceholder" placeholder="Briefly describe what members might do together."></textarea>
+      <div class="modal-actions"><button class="button button-plain" type="button" data-close-dialog="communityDialog" data-i18n="cancel">Cancel</button><button class="button button-primary" type="submit"><span data-i18n="createCommunity">Create a community</span> <span aria-hidden="true">→</span></button></div>
+      <p class="form-footnote" id="communityFormFootnote" data-i18n="communityFormFootnote">Public communities are shared when created by an organizer; this form is local in demo mode.</p>
+    </form>
+  </dialog>
+
+  <dialog class="modal registration-reminder-dialog" id="registrationReminderDialog" aria-labelledby="registrationReminderTitle" aria-describedby="registrationReminderCopy">
+    <div class="modal-card registration-reminder-card">
+      <div class="modal-heading">
+        <div><p class="eyebrow eyebrow-muted" data-i18n="registrationReminderKicker">BEFORE YOU GO</p><h2 id="registrationReminderTitle" data-i18n="registrationReminderTitle">Remember to register on the official event page</h2></div>
+        <button class="icon-button" type="button" data-close-dialog="registrationReminderDialog" data-i18n-aria-label="closeDialog">×</button>
+      </div>
+      <p class="modal-copy" id="registrationReminderCopy" data-i18n="registrationReminderCopy">Your MeetUGo response records interest in going together; it is not an event registration or ticket purchase. Complete registration on the organizer’s official event page.</p>
+      <p class="registration-reminder-event" id="registrationReminderEvent" hidden></p>
+      <a class="button button-primary registration-reminder-link" id="registrationReminderLink" target="_blank" rel="noopener noreferrer" hidden><span id="registrationReminderLinkLabel"></span><span aria-hidden="true">↗</span></a>
+      <div class="modal-actions"><button class="button button-secondary" type="button" data-close-dialog="registrationReminderDialog" data-i18n="registrationReminderDismiss">Back to MeetUGo</button></div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

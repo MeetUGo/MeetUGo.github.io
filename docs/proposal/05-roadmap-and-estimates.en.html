@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f1e9">
+  <meta name="description" content="MeetUGo 2.0 project proposal document — 05 — Proposed roadmap and rough cost ranges">
+  <title>05 — Proposed roadmap and rough cost ranges · MeetUGo 2.0</title>
+  <link rel="stylesheet" href="../doc.css">
+</head>
+<body>
+  <header class="doc-header">
+    <a class="doc-brand" href="../../index.html"><span class="doc-mark">M</span><span>MeetUGo 2.0</span></a>
+    <nav aria-label="Document navigation">
+      <a href="../../index.html">Project overview</a>
+      <a href="README.html">Documents</a>
+      <a class="doc-language" href="05-roadmap-and-estimates.zh-TW.html">繁體中文</a>
+    </nav>
+  </header>
+  <main class="doc-main">
+    <div class="doc-kicker">PROJECT PROPOSAL · ENGLISH</div>
+    <article class="markdown-body"><h1 id="05-proposed-roadmap-and-rough-cost-ranges">05 — Proposed roadmap and rough cost ranges</h1>
+<blockquote>
+<p><strong>Editorial note:</strong> Translation of a planning estimate from the uploaded archive. This is not a delivery commitment, budget approval or vendor quote. Team capacity, current service prices, geography, payment access, legal review and user evidence may materially change the schedule and cost. See the <a href="03-product-architecture.en.html">product architecture</a> and <a href="04-business-and-ops.en.html">business/operations proposal</a>.</p>
+</blockquote>
+<p><strong>Planning premise in the source draft:</strong> one developer using AI-assisted tools; Next.js on Vercel + Supabase; a PWA first. These are options, not a selected or configured stack.</p>
+<hr>
+<h2 id="phase-0-validate-the-problem-2-weeks-no-product-code">Phase 0 — Validate the problem (2 weeks; no product code)</h2>
+<table>
+<thead>
+<tr>
+<th>Activity</th>
+<th>Output proposed by the archive</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Interview 5 organizers (community hosts / event starters)</td>
+<td>Check whether member intent, roster management or reminders are a real pain.</td>
+</tr>
+<tr>
+<td>Interview 5 attendees</td>
+<td>Ask whether knowing who is interested changes a real decision to attend. Use recent behavior, not hypothetical app reactions.</td>
+</tr>
+<tr>
+<td>Choose one wedge: one city × one vertical</td>
+<td>A focused statement, e.g. “for ___ community in ___, help members ___.”</td>
+</tr>
+<tr>
+<td>Publish a one-page landing page and an opt-in interest form</td>
+<td>The archive suggests 30 email sign-ups as a continue signal; this is a rough threshold, not a market benchmark. Handle personal data with consent and a deletion path.</td>
+</tr>
+<tr>
+<td>Try Luma, Howbout and Partiful hands-on for three days each</td>
+<td>Compare live workflows and update the feature list. Verify current features and terms.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Go / no-go gate proposed by the source:</strong> proceed if at least 3 organizers say they would use a solution because they need an intent/attendee list; otherwise revise the wedge, with at most two iterations. Verbal enthusiasm alone is weak evidence—seek a pilot commitment or observed behavior as well.</p>
+<h2 id="phase-1-mvp-roughly-68-weeks-in-the-draft">Phase 1 — MVP (roughly 6–8 weeks in the draft)</h2>
+<table>
+<thead>
+<tr>
+<th>Week</th>
+<th>Work proposed in the archive</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>W1</td>
+<td>Create backend project, schema and access policies; OTP auth; application skeleton and deployment pipeline. Run a threat-model review before any real data.</td>
+</tr>
+<tr>
+<td>W2</td>
+<td>Communities: create/join, members, roles and shareable community links.</td>
+</tr>
+<tr>
+<td>W3</td>
+<td>Create/edit/publish events; test permitted public-link parsing with manual fallback.</td>
+</tr>
+<tr>
+<td>W4</td>
+<td>RSVP intent, capacity handling and a privacy-reviewed share page.</td>
+</tr>
+<tr>
+<td>W5</td>
+<td>“Who’s interested?” view with consent controls; weekly social calendar.</td>
+</tr>
+<tr>
+<td>W6</td>
+<td>Web Push and <code>.ics</code>/calendar subscription only if privacy, unsubscribe and platform behavior are understood.</td>
+</tr>
+<tr>
+<td>W7</td>
+<td>Minimal organizer tools (event management, export permissions), polish and bug bash.</td>
+</tr>
+<tr>
+<td>W8</td>
+<td>Pilot with about five wedge communities; the archive proposes manually seeding 100 events, but actual supply should follow observed demand and team capacity.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="90-day-mvp-gates-in-the-source-draft">90-day MVP gates in the source draft</h3>
+<p>The archive points to the proposed targets in <a href="03-product-architecture.en.html">document 03</a>: 5 active communities, 40% activation, 50% attendance among events with 3+ interested members, 30% weekly calendar-open retention and 60% week-4 organizer retention. These targets need explicit definitions and a viable sample size before use.</p>
+<p><strong>Stop/change rule suggested by the archive:</strong> if two or more metrics miss after 90 days, stop adding features and return to interviews; if three or more miss, consider pausing or changing direction. Do not use a small, underpowered sample to declare a market failure.</p>
+<h2 id="phase-2-social-loop-and-first-revenue-tests-months-24-in-the-draft">Phase 2 — Social loop and first revenue tests (months 2–4 in the draft)</h2>
+<table>
+<thead>
+<tr>
+<th>Timing</th>
+<th>Product experiment</th>
+<th>Possible payer test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Month 2</td>
+<td>Small “go together” group and simple messages; optional friend availability with sharing off by default.</td>
+<td>Interview 10 organizers to test the proposed NT$299 Pro price; a stated preference is not a purchase.</td>
+</tr>
+<tr>
+<td>Month 3</td>
+<td>Organizer tools: reminders, attendance summaries and member/CRM workflows.</td>
+<td>Run a paid pilot only if the payer, outcome and support cost are understood.</td>
+</tr>
+<tr>
+<td>Month 4</td>
+<td>Community-based discovery ranking; one clearly labeled promoted placement test with a venue.</td>
+<td>Test one subscription and one placement; disclose sponsorship and compare repeat attendance/trust.</td>
+</tr>
+</tbody>
+</table>
+<p>No monetization feature should expose a roster or weaken privacy to make a metric look better.</p>
+<h2 id="phase-3-expand-only-after-the-first-wedge-works-month-46-in-the-draft">Phase 3 — Expand only after the first wedge works (month 4–6+ in the draft)</h2>
+<ul>
+<li>Add a second city or vertical only after the first wedge meets its agreed retention, attendance, safety and operating-cost gates.</li>
+<li>Consider a native app if PWA users show sustained weekly use (the archive gives &gt;40% as a possible threshold) and the web platform creates a specific limitation.</li>
+<li>Evaluate affiliate or first-party ticketing only after a meaningful volume threshold (the archive suggests 500 intent actions/month), with verified partner terms and full payment/refund/tax/support costs.</li>
+<li>Test AI assistance only when users understand and control what data informs recommendations.</li>
+<li>Explore venue partnerships and sponsored community plans with clear labeling and opt-out controls.</li>
+</ul>
+<h2 id="rough-cost-model-in-the-source-archive">Rough cost model in the source archive</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th style="text-align: right;">Phase 0–1</th>
+<th style="text-align: right;">Phase 2</th>
+<th style="text-align: right;">Phase 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Infrastructure</td>
+<td style="text-align: right;">The archive assumes US$0 on free service tiers plus about US$15/year for a domain.</td>
+<td style="text-align: right;">About US$0–50/month, depending on paid tiers and usage.</td>
+<td style="text-align: right;">About US$100–200/month, depending on scale and services.</td>
+</tr>
+<tr>
+<td>Labor</td>
+<td style="text-align: right;">One person for eight weeks, with AI assistance.</td>
+<td style="text-align: right;">One person continuing plus part-time operations.</td>
+<td style="text-align: right;">Add part-time capacity if revenue and workload justify it.</td>
+</tr>
+<tr>
+<td>Marketing</td>
+<td style="text-align: right;">US$0 in the draft, relying on organizer distribution.</td>
+<td style="text-align: right;">Event/venue partnerships.</td>
+<td style="text-align: right;">Small promotion budget; the archive estimates NT$5K–10K/month.</td>
+</tr>
+<tr>
+<td>Total cash</td>
+<td style="text-align: right;">Draft says <strong>under NT$1,000</strong>.</td>
+<td style="text-align: right;">Draft says <strong>under NT$3,000/month</strong>.</td>
+<td style="text-align: right;">Intended to be supported by revenue.</td>
+</tr>
+</tbody>
+</table>
+<p>These figures omit or may underestimate labor opportunity cost, payment and tax fees, legal/security review, moderation, accessibility, backups, analytics, support, refunds and vendor usage overages. Obtain current quotes and build a realistic budget before relying on them.</p>
+<h2 id="milestones-sketched-in-the-archive">Milestones sketched in the archive</h2>
+<pre><code class="language-text">M0             M1                 M2                 M3              M4              M6+
+Phase 0        MVP pilot          Squads /           Subscription    Promoted        Second wedge /
+interviews     ~5 communities     availability       test            placement       native app /
+Go / no-go     initial supply     experiment         first payer     test            ticketing review
+</code></pre>
+<p>The dates are sequencing suggestions; move or cancel phases based on evidence.</p>
+<h2 id="immediate-next-actions-proposed-by-the-archive">Immediate next actions proposed by the archive</h2>
+<ol>
+<li>Read documents 01–04 and decide whether to run Phase 0.</li>
+<li>List five organizers to interview.</li>
+<li>Choose a candidate city × vertical wedge to test—not to assume as the final market.</li>
+<li>If the test passes, evaluate a backend project only after data protection, access policies and vendor costs are reviewed.</li>
+</ol></article>
+    <div class="doc-endnote">MeetUGo 2.0 is a proposal. Market and business claims are hypotheses unless independently verified.</div>
+  </main>
+</body>
+</html>
