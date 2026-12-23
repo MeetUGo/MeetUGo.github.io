@@ -29,7 +29,7 @@ The current release is deployed to the Vercel production target, and Supabase mi
 - Start date/time is required in the form and in the database for community activities, companion activities, and personal plans. Existing production rows were checked before the constraint was applied; none had a missing start time.
 - OpenStreetMap/Nominatim place search and an accessible keyboard/pointer map picker save validated coordinates. Search is rate-limited in the browser; queries are sent to Nominatim, so avoid searching sensitive addresses.
 - No-login share pages are available for published public community and companion activities only. Personal and friends-only plans are never exposed through the share page.
-- Friends-only plans are visible only to the owner and selected people who remain connected as friends. Owners can invite up to 50 friends; invitees can RSVP.
+- Friends-only plans are visible only to the owner and selected people who remain connected as friends. Owners can invite up to 50 friends; invitees can RSVP. An invite appears in My Schedule until the invitee declines; declined plans remain available in Discover.
 - QR codes send pending friend requests; recipients can approve or decline them from the Friends hub. Existing accepted friendships are preserved. Guest sign-up requests require explicit consent; email stays private and is removed when a verified account claims the request, which then waits for recipient approval. Optional meetup confirmations still require both sides.
 - Supabase Auth's production redirect allowlist covers `https://meetugo.vercel.app/**`, including `/connect.html`. Custom SMTP is not configured (`smtp_host` is null), so email delivery and provider limits have not been verified. Test email sending before relying on invitations. Browser end-to-end tests have not been run; use test accounts and data.
 
@@ -38,7 +38,7 @@ The current release is deployed to the Vercel production target, and Supabase mi
 - 社群活動、揪伴活動及私人行程的表單與資料庫皆要求開始日期／時間。套用限制前已檢查正式資料，沒有缺少開始時間的舊資料。
 - OpenStreetMap／Nominatim 地點搜尋及支援鍵盤／滑鼠／觸控的地圖選點會儲存驗證過的座標。搜尋在瀏覽器端節流，搜尋字串會傳送給 Nominatim，請避免搜尋敏感地址。
 - 免登入分享頁僅適用於已發布的公開社群活動與揪伴活動；私人及好友限定行程不會透過分享頁公開。
-- 好友限定行程只供擁有者與仍保持好友關係的指定受邀者查看。擁有者最多可邀請 50 位好友，受邀者可以 RSVP。
+- 好友限定行程只供擁有者與仍保持好友關係的指定受邀者查看。擁有者最多可邀請 50 位好友，受邀者可以 RSVP。受邀行程在回覆不參加前會列於「我的行程」；拒絕後仍可在「發現」查看。
 - QR Code 會送出待審核的好友邀請，收件者可在好友頁面通過或拒絕；既有已確認好友關係會保留。訪客註冊邀請需要明確同意；訪客 email 保持私密，經驗證帳號領取後即移除，之後仍須收件者審核。選用的見面確認需要雙方確認。
 - Supabase Auth 正式站 redirect allowlist 已涵蓋 `https://meetugo.vercel.app/**` 與 `/connect.html`。目前未設定自訂 SMTP（`smtp_host` 為 null），郵件寄送及服務限制尚未驗證；依賴邀請前請先測試寄信。尚未執行瀏覽器端對端測試，請使用測試帳號與資料。
 

@@ -7,6 +7,7 @@
   const shareJoin = window.MeetUGoShareJoin;
   const communityAccess = window.MeetUGoCommunityAccess;
   const planEditor = window.MeetUGoPlanEditor;
+  const friendPlanListing = window.MeetUGoFriendPlanListing;
   const eventLinks = window.MeetUGoEventLinks || { normalizeEventUrl: () => null };
   const timeZones = window.MeetUGoTimeZones;
   const planTimes = window.MeetUGoPlanTimes;
@@ -85,7 +86,7 @@
       communityActivityOptionCopy: 'Shared with the selected community. Organizer access is required.',
       personalPlanSaveButton: 'Save private plan', friendPlanSaveButton: 'Save friends-only plan', companionPlanPublishButton: 'Find companions', communityActivityPublishButton: 'Publish activity',
       friendPlanTag: 'Friends-only plan', friendPlanJoin: 'I’m going', friendPlanDecline: 'Can’t make it',
-      friendPlanGoingStatus: 'You’re going to this friends-only plan.', friendPlanInvitedStatus: 'You were invited to this private plan.', friendPlanOwnerStatus: 'You created this friends-only plan.',
+      friendPlanGoingStatus: 'You’re going to this friends-only plan.', friendPlanInvitedStatus: 'You’re invited; your RSVP is pending.', friendPlanOwnerStatus: 'You created this friends-only plan.',
       friendPlanInviteesSummary: 'Invitee responses', friendPlanInviteeGoing: 'Going', friendPlanInviteeNotGoing: 'Can’t make it', friendPlanInviteePending: 'No response yet',
       friendPlanCreatedToast: 'Friends-only plan shared with your selected friends.', friendPlanUpdatedToast: 'Friends-only plan updated.',
       friendPlanDeletedToast: 'Friends-only plan deleted.', friendPlanJoinedToast: 'Your RSVP was saved.', friendPlanDeclinedToast: 'Your response was saved.',
@@ -256,7 +257,7 @@
       communityActivityOptionCopy: '發布至所選社群，需要主辦人權限。',
       personalPlanSaveButton: '儲存私人行程', friendPlanSaveButton: '儲存好友限定行程', companionPlanPublishButton: '發布揪伴活動', communityActivityPublishButton: '發布社群活動',
       friendPlanTag: '好友限定', friendPlanJoin: '我要參加', friendPlanDecline: '無法參加',
-      friendPlanGoingStatus: '你將參加此好友限定行程。', friendPlanInvitedStatus: '你受邀查看此私人行程。', friendPlanOwnerStatus: '你建立了此好友限定行程。',
+      friendPlanGoingStatus: '你將參加此好友限定行程。', friendPlanInvitedStatus: '你已受邀，尚未回覆是否參加。', friendPlanOwnerStatus: '你建立了此好友限定行程。',
       friendPlanInviteesSummary: '受邀好友回覆', friendPlanInviteeGoing: '會參加', friendPlanInviteeNotGoing: '無法參加', friendPlanInviteePending: '尚未回覆',
       friendPlanCreatedToast: '好友限定行程已分享給你挑選的好友。', friendPlanUpdatedToast: '好友限定行程已更新。',
       friendPlanDeletedToast: '好友限定行程已刪除。', friendPlanJoinedToast: '已儲存你的參加回覆。', friendPlanDeclinedToast: '已儲存你的回覆。',
@@ -426,7 +427,7 @@
       communityActivityOptionCopy: 'Chia sẻ với cộng đồng đã chọn. Cần có quyền tổ chức.',
       personalPlanSaveButton: 'Lưu kế hoạch riêng tư', friendPlanSaveButton: 'Lưu kế hoạch riêng tư cho bạn bè', companionPlanPublishButton: 'Tìm bạn đồng hành', communityActivityPublishButton: 'Đăng hoạt động',
       friendPlanTag: 'Chỉ bạn bè', friendPlanJoin: 'Tôi sẽ tham gia', friendPlanDecline: 'Không thể tham gia',
-      friendPlanGoingStatus: 'Bạn sẽ tham gia kế hoạch riêng tư này.', friendPlanInvitedStatus: 'Bạn được mời xem kế hoạch riêng tư này.', friendPlanOwnerStatus: 'Bạn đã tạo kế hoạch riêng tư này.',
+      friendPlanGoingStatus: 'Bạn sẽ tham gia kế hoạch riêng tư này.', friendPlanInvitedStatus: 'Bạn được mời nhưng chưa phản hồi tham gia.', friendPlanOwnerStatus: 'Bạn đã tạo kế hoạch riêng tư này.',
       friendPlanInviteesSummary: 'Phản hồi của người được mời', friendPlanInviteeGoing: 'Sẽ tham gia', friendPlanInviteeNotGoing: 'Không thể tham gia', friendPlanInviteePending: 'Chưa phản hồi',
       friendPlanCreatedToast: 'Kế hoạch riêng tư đã được chia sẻ với những người bạn đã chọn.', friendPlanUpdatedToast: 'Đã cập nhật kế hoạch riêng tư.',
       friendPlanDeletedToast: 'Đã xóa kế hoạch riêng tư.', friendPlanJoinedToast: 'Đã lưu phản hồi tham gia của bạn.', friendPlanDeclinedToast: 'Đã lưu phản hồi của bạn.',
@@ -994,7 +995,7 @@
   function isMyScheduleEvent(event) {
     if (event.sample) return false;
     if (event.personal) return Boolean(event.localCreated || event.userId === account.user?.id);
-    if (event.friendPlan) return Boolean(isSignedIn() && (event.ownerId === account.user.id || event.intent === 'going'));
+    if (event.friendPlan) return friendPlanListing.isInMySchedule(event, account.user?.id, isSignedIn());
     if (event.localCreated) return true;
     if (!isSignedIn()) return false;
     return Boolean(event.intent || event.created_by === account.user.id
