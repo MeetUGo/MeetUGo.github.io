@@ -20,7 +20,7 @@ MeetUGo Alpha 0.2 已有社群同行計畫、行程編輯、好友 QR 邀請審�
 - **QR 簽到功能（已在 production）：** Migration 已為既有及新社群預裝 `activity-check-in`。針對 active 社群的已發布活動，主辦人可開啟／關閉簽到、掃描參加者現有好友 QR，並查看或移除名單；登入會員只看得到自己的出席狀態。簽到與 RSVP 分開，沒有主辦人分享的簽到 QR／連結，也不允許成員自行簽到。私人／好友限定行程與揪伴活動不在此主辦人工具範圍。好友頁另提供符合資格共同活動的雙人社交簽到：尚未成為好友時可送出好友邀請並於核准後重掃；已是好友則須經掃描者同意後一起簽到。社交簽到不屬於主辦人工具，也不建立活動 QR。Schema 與 UI 都已 live；瀏覽器 E2E 待完成。
 - **行程編輯（既有 production）：**個人行程擁有者、同行活動建立者／管理者、社群管理者及本機建立行程可原地編輯，不會建立副本；表單會預填原資料並保留行程時區。所需 grant migration 已套用；瀏覽器 E2E 尚未執行。
 - **部署：** 主辦人出席簽到與好友社交簽到 release 已於 main merge commit `abf3b98` 後升至 Vercel production，狀態 READY／PROMOTED。`.vercel.app` 網域仍受 SSO 保護；這不是公開發行。
-- **本次 release 已跑過的檢查：** `node --test tests/*.test.js` 為 78/78；已變更的 app/test JavaScript 通過 `node --check`，`git diff --check` 通過。本機 PGlite smoke test 使用 stub Supabase objects，不能代表 live security。另以 live query 驗證 migration version、三張啟用 RLS 且沒有 browser-role 直接 grants 的資料表、六個 scoped RPC、既有社群預裝與新社群 trigger。瀏覽器 E2E 尚待完成。
+- **本次 release 已跑過的檢查：** `node --test tests/*.test.js` 為 79/79；已變更的 app/test JavaScript 通過 `node --check`，`git diff --check` 通過。本機 PGlite smoke test 使用 stub Supabase objects，不能代表 live security。另以 live query 驗證 migration version、三張啟用 RLS 且沒有 browser-role 直接 grants 的資料表、六個 scoped RPC、既有社群預裝與新社群 trigger。瀏覽器 E2E 尚待完成。
 
 ## 尚未完成／限制
 
