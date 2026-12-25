@@ -40,7 +40,7 @@ Migration `20261223150551_20261223121500_activity_checkin_preinstalled.sql` is a
 
 ## Previously released in production / 先前已發布至正式環境
 
-The current production alias `https://meetugo.vercel.app` serves scoped-delegation deployment `dpl_B3nVNtAarS7UxUUPttsbknhXHGUD` (READY / PROMOTED), sourced from commit `60318cd5cd5f0380e5a88e85fa63d59f18e4692c` and including the delegation, marketplace/voting, and both check-in UI flows. Supabase has migration version `20261225165913` applied; the check-in schema, table grants/RLS, scoped RPCs, preinstallation, and future-community trigger remain verified, and live check-in migration `20261223150551` is unchanged. The `.vercel.app` alias is SSO-protected, not a public launch. The previously released SQL changes enforce required start times, add validated coordinates, keep friend-only records separate from public and personal plans, and add recipient-approved QR friend requests.
+The current production alias `https://meetugo.vercel.app` serves a READY / PROMOTED release containing the scoped-delegation UI, marketplace/voting, and both check-in flows. The delegation feature was first released in production deployment `dpl_B3nVNtAarS7UxUUPttsbknhXHGUD` from feature commit `60318cd5cd5f0380e5a88e85fa63d59f18e4692c`; a subsequent production status-page refresh is also READY / PROMOTED. Supabase has migration version `20261225165913` applied; the check-in schema, table grants/RLS, scoped RPCs, preinstallation, and future-community trigger remain verified, and live check-in migration `20261223150551` is unchanged. The `.vercel.app` alias is SSO-protected, not a public launch. The previously released SQL changes enforce required start times, add validated coordinates, keep friend-only records separate from public and personal plans, and add recipient-approved QR friend requests.
 
 - Start date/time is required in the form and in the database for community activities, companion activities, and personal plans. Existing production rows were checked before the constraint was applied; none had a missing start time.
 - OpenStreetMap/Nominatim place search and an accessible keyboard/pointer map picker save validated coordinates. Search is rate-limited in the browser; queries are sent to Nominatim, so avoid searching sensitive addresses.
@@ -109,7 +109,7 @@ Role checks are enforced by Postgres Row Level Security (RLS), not just by hidin
 - 已啟用電子郵件確認，但尚未設定自訂 SMTP（`smtp_host` 為 null），邀請與確認郵件是否可正常寄送尚未驗證。依賴訪客邀請或擴大存取前，請先測試寄送並設定穩定的 SMTP。開放註冊目前沒有 CAPTCHA／防垃圾註冊挑戰；請維持 Alpha 存取受控，並在公開開放前檢視濫用防護。
 - 目前 Supabase Auth 回報的密碼最低長度為 6 字元，而介面要求 8 字元。前端檢查不能取代伺服器政策；試用前須在 Supabase Auth 設定伺服器端至少 8 字元並驗證。
 - 第一位管理員需手動設定。目前尚未提供帳號刪除／匯出、私人社群邀請、聊天、通知與完整內容管理流程。請勿輸入敏感或真實參加者資料。
-- 目前 Vercel production alias `https://meetugo.vercel.app` 指向限定權限委派 deployment `dpl_B3nVNtAarS7UxUUPttsbknhXHGUD`（READY／PROMOTED，來源 commit `60318cd5cd5f0380e5a88e85fa63d59f18e4692c`），包含委派、市集／投票及兩種簽到 UI。非自訂 `.vercel.app` 網域仍受 Vercel SSO 保護，可能需要授權存取。這是測試 Alpha，並非公開發布。
+- 目前 Vercel production alias `https://meetugo.vercel.app` 提供 READY／PROMOTED 的正式版本，包含限定權限委派、市集／投票及兩種簽到 UI。限定權限委派最初於 production deployment `dpl_B3nVNtAarS7UxUUPttsbknhXHGUD` 上線，來源 feature commit `60318cd5cd5f0380e5a88e85fa63d59f18e4692c`；後續也已發布 production build log 狀態更新。非自訂 `.vercel.app` 網域仍受 Vercel SSO 保護，可能需要授權存取。這是測試 Alpha，並非公開發布。
 - 活動頁 metadata 由瀏覽器直接請求，來源平台可能封鎖跨網域讀取。請再次核對帶入資訊，並只在來源平台購票。
 
 ## Backend and role migration / 後端與權限 migration
