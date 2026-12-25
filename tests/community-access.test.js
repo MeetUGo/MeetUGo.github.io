@@ -70,6 +70,34 @@ test('organizers can resolve only their own or explicitly assigned cloud communi
   }), null);
 });
 
+test('delegated members can enter only a workspace returned with scoped manager access', () => {
+  const delegatedCommunity = {
+    id: 'delegated-community',
+    cloud: true,
+    status: 'active',
+    created_by: 'organizer-other',
+    managerAccess: true,
+    managerPermissions: ['manage_members'],
+  };
+  assert.equal(communityAccess.canAccessManager({
+    signedIn: true,
+    role: 'member',
+    hasManagedCommunities: true,
+  }), true);
+  assert.equal(communityAccess.resolveManagedCommunity({
+    ...accessContext('member'),
+    communityId: delegatedCommunity.id,
+    communities: [delegatedCommunity],
+    hasManagedCommunities: true,
+  }), delegatedCommunity);
+  assert.equal(communityAccess.resolveManagedCommunity({
+    ...accessContext('member'),
+    communityId: 'another-community',
+    communities: [delegatedCommunity],
+    hasManagedCommunities: true,
+  }), null);
+});
+
 test('admins can manage cloud communities but not local-only records', () => {
   assert.equal(communityAccess.canManageCommunity({
     ...accessContext('admin', 'admin-user'),

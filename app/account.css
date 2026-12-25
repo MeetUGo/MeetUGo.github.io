@@ -332,6 +332,43 @@
 .community-manager-review-note { margin: 14px 0 0; padding: 12px 14px; border: 1px solid #eadcb4; border-radius: 11px; background: #fff8e8; color: #735f30; font-size: 13px; line-height: 1.55; }
 .community-manager-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 18px; }
 .community-manager-actions .button { min-height: 44px; }
+.manager-delegation-section[hidden], .manager-member-section[hidden], .manager-invitation-result[hidden] { display: none; }
+.manager-delegation-section { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-top: 16px; padding: 16px 18px; border: 1px solid #dfe7dc; border-radius: 14px; background: #f8faf5; }
+.manager-delegation-section h2 { margin: 0 0 5px; color: #29483d; font: 800 16px/1.35 Manrope, sans-serif; }
+.manager-delegation-section p { margin: 0; color: #65766c; font-size: 13px; line-height: 1.55; }
+.manager-delegation-section .button { flex: 0 0 auto; min-height: 42px; }
+.manager-invitation-dialog .modal-card { width: min(680px, calc(100vw - 28px)); max-height: min(90vh, 900px); overflow-y: auto; }
+.manager-invitation-permissions { min-width: 0; margin: 18px 0 12px; padding: 0; border: 0; }
+.manager-invitation-permissions legend { margin-bottom: 9px; }
+.manager-invitation-permission-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.manager-invitation-permission { display: flex; align-items: flex-start; gap: 9px; padding: 11px 12px; border: 1px solid #e2e8df; border-radius: 11px; background: #fbfcf8; color: #435d50; font-size: 13px; line-height: 1.45; }
+.manager-invitation-permission input { flex: 0 0 auto; width: 17px; height: 17px; margin: 1px 0 0; accent-color: #3d765b; }
+.manager-invitation-dialog .field-hint { color: #6f7f75; font-size: 12px; line-height: 1.55; }
+.manager-invitation-result { margin: 14px 0; padding: 13px; border: 1px solid #dce8dc; border-radius: 12px; background: #f4f8f1; }
+.manager-invitation-link-row { display: flex; align-items: center; gap: 8px; }
+.manager-invitation-link-row a { min-width: 0; flex: 1 1 auto; overflow-wrap: anywhere; color: #2d6a4e; font-size: 12px; }
+.manager-invitation-link-row .button { min-height: 40px; flex: 0 0 auto; padding-inline: 12px; }
+.manager-invitation-list-section { margin-top: 22px; }
+.manager-invitation-list-section h3 { margin: 0 0 10px; color: #304c40; font: 800 15px/1.4 Manrope, sans-serif; }
+.manager-member-section { margin-top: 18px; padding: 18px; border: 1px solid #e1e8df; border-radius: 15px; background: #fffefa; }
+.manager-member-heading { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+.manager-member-heading h2 { margin: 0 0 5px; color: #29483d; font: 800 16px/1.35 Manrope, sans-serif; }
+.manager-member-heading p { margin: 0; color: #65766c; font-size: 13px; line-height: 1.55; }
+.manager-member-heading .button { flex: 0 0 auto; min-height: 42px; }
+.manager-member-list { display: grid; gap: 8px; margin-top: 14px; }
+.manager-member-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 12px; border: 1px solid #e6ebe3; border-radius: 11px; background: #fbfcf8; }
+.manager-member-row-copy { min-width: 0; }
+.manager-member-row-copy strong { display: block; color: #304c40; font-size: 13px; overflow-wrap: anywhere; }
+.manager-member-row-copy span { display: block; margin-top: 4px; color: #78867e; font-size: 12px; }
+.manager-member-row .button { min-height: 36px; flex: 0 0 auto; padding: 6px 10px; font-size: 11px; }
+.manager-member-empty { margin: 0; color: #78867e; font-size: 13px; line-height: 1.5; }
+.manager-invitation-list { display: grid; gap: 8px; }
+.manager-invitation-item { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 11px 12px; border: 1px solid #e4e9e2; border-radius: 11px; background: #fffefa; }
+.manager-invitation-item-copy { min-width: 0; }
+.manager-invitation-item-copy strong { display: block; color: #304c40; font-size: 13px; overflow-wrap: anywhere; }
+.manager-invitation-item-copy p { margin: 4px 0 0; color: #78867e; font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
+.manager-invitation-status { display: inline-flex; margin-top: 5px; color: #6d7b72; font-size: 11px; font-weight: 800; }
+.manager-invitation-item .button { min-height: 36px; flex: 0 0 auto; padding: 6px 10px; font-size: 11px; }
 .managed-community-activities { padding: 28px 0 0; }
 .managed-community-activity-list { display: grid; gap: 10px; }
 .managed-community-activity-card { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 16px 18px; border: 1px solid #e0e7de; border-radius: 13px; background: #fffefa; }
@@ -357,6 +394,18 @@
   .community-manager-detail-heading h1 { font-size: 32px; }
   .community-manager-actions { display: grid; grid-template-columns: minmax(0, 1fr); }
   .community-manager-actions .button { width: 100%; }
+  .manager-delegation-section { align-items: stretch; flex-direction: column; padding: 14px; }
+  .manager-delegation-section .button { width: 100%; }
+  .manager-invitation-permission-list { grid-template-columns: minmax(0, 1fr); }
+  .manager-invitation-link-row { align-items: stretch; flex-direction: column; }
+  .manager-invitation-link-row .button { width: 100%; }
+  .manager-invitation-item { flex-direction: column; }
+  .manager-invitation-item .button { align-self: flex-start; }
+  .manager-member-section { padding: 14px; }
+  .manager-member-heading { align-items: stretch; flex-direction: column; }
+  .manager-member-heading .button { width: 100%; }
+  .manager-member-row { align-items: flex-start; flex-direction: column; }
+  .manager-member-row .button { align-self: flex-start; }
   .managed-community-activity-card { align-items: flex-start; gap: 8px; padding: 14px; }
   .managed-community-activity-actions { flex-direction: column; align-items: stretch; }
   .managed-community-activity-card .delete-event,

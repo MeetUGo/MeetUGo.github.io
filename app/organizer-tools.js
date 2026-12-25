@@ -14,6 +14,10 @@
       votingSummary: 'Create a single- or multi-choice poll for people or items on a community activity. Voters see aggregate results, never other people’s ballots.',
       platformTool: 'MeetUGo tool', supportedTool: 'Available now', futureRuntime: 'This tool runtime is not available yet.',
       activityPolls: 'Activity voting', activityPollsCopy: 'Choose an activity you belong to or manage to see its polls and results.',
+      activityRsvps: 'RSVP roster', activityRsvpsCopy: 'Responses are visible only to community or activity managers with RSVP-view permission.',
+      rsvpsLoading: 'Loading responses…', rsvpsLoadFailed: 'RSVPs could not be loaded. Check your permission and try again.',
+      rsvpsEmpty: 'No one has responded to this activity yet.', rsvpGoing: 'Interested, not confirmed', rsvpTogether: 'Looking for company',
+      pollAccessRequired: 'You do not have permission to view this activity’s polls.',
       activityTools: "Community tools", activityToolsCopy: "Voting and attendance for published activities in approved communities.",
       checkinToolName: "Activity check-in", checkinToolSummary: "A built-in attendance register. Organizers scan participant QR codes; no installation is required.",
       includedByDefault: "Included by default", includedNoInstall: "Available in every community · no installation needed",
@@ -97,6 +101,10 @@
       votingSummary: '在社群活動建立人物或項目投票，可單選或多選。投票者只會看到彙總結果，不會看到其他人的選票。',
       platformTool: 'MeetUGo 平台工具', supportedTool: '目前可使用', futureRuntime: '此工具執行環境尚未開放。',
       activityPolls: '活動投票', activityPollsCopy: '選擇你已加入或有權管理的活動，查看投票與結果。',
+      activityRsvps: '活動回覆名單', activityRsvpsCopy: '只有具備 RSVP 檢視權限的社群或活動管理者能查看回覆。',
+      rsvpsLoading: '正在載入回覆…', rsvpsLoadFailed: '無法載入 RSVP，請確認權限後再試一次。',
+      rsvpsEmpty: '目前還沒有人回覆此活動。', rsvpGoing: '有興趣，尚未確認', rsvpTogether: '尋找同行者',
+      pollAccessRequired: '你沒有檢視此活動投票的權限。',
       activityTools: "社群活動工具", activityToolsCopy: "在已核准社群的已發布活動中使用投票與簽到。",
       checkinToolName: "活動簽到", checkinToolSummary: "內建出席登記工具，由主辦人掃描參加者 QR code；不需要安裝。",
       includedByDefault: "預設內建", includedNoInstall: "每個社群都能使用 · 不需要安裝",
@@ -180,6 +188,10 @@
       votingSummary: 'Tạo bình chọn một hoặc nhiều lựa chọn cho người hoặc hạng mục trong hoạt động cộng đồng. Người bình chọn chỉ thấy kết quả tổng hợp, không thấy phiếu của người khác.',
       platformTool: 'Công cụ MeetUGo', supportedTool: 'Có thể dùng ngay', futureRuntime: 'Môi trường chạy công cụ này chưa khả dụng.',
       activityPolls: 'Bình chọn hoạt động', activityPollsCopy: 'Chọn hoạt động bạn tham gia hoặc quản lý để xem bình chọn và kết quả.',
+      activityRsvps: 'Danh sách phản hồi', activityRsvpsCopy: 'Chỉ người quản lý cộng đồng hoặc hoạt động có quyền xem RSVP mới thấy các phản hồi.',
+      rsvpsLoading: 'Đang tải phản hồi…', rsvpsLoadFailed: 'Không thể tải RSVP. Hãy kiểm tra quyền rồi thử lại.',
+      rsvpsEmpty: 'Chưa có ai phản hồi hoạt động này.', rsvpGoing: 'Quan tâm, chưa xác nhận', rsvpTogether: 'Đang tìm bạn đồng hành',
+      pollAccessRequired: 'Bạn không có quyền xem bình chọn của hoạt động này.',
       activityTools: "Công cụ hoạt động cộng đồng", activityToolsCopy: "Bình chọn và điểm danh cho các hoạt động đã đăng trong cộng đồng được duyệt.",
       checkinToolName: "Điểm danh hoạt động", checkinToolSummary: "Công cụ điểm danh tích hợp, người tổ chức quét mã QR của người tham gia; không cần cài đặt.",
       includedByDefault: "Được tích hợp sẵn", includedNoInstall: "Có sẵn trong mọi cộng đồng · không cần cài đặt",
@@ -322,7 +334,7 @@
   }
 
   function canInstall(tool, community, alreadyInstalled) {
-    if (!tool || !community || community.status !== 'active' || !community.canManage) return false;
+    if (!tool || !community || community.status !== 'active' || community.canManageTools !== true) return false;
     if (alreadyInstalled || tool.status !== 'published' || tool.pricing_model !== 'free') return false;
     return tool.tool_kind === 'native_poll';
   }
@@ -342,6 +354,10 @@
     let checkinLoading = false;
     let checkinError = false;
     let checkinScanner = null;
+    let activityRsvps = [];
+    let rsvpsLoading = false;
+    let rsvpsError = false;
+    let rsvpLoadSequence = 0;
     let marketplaceLoading = false;
     let marketplaceError = false;
     let pollsError = false;
@@ -362,7 +378,8 @@
     const setNotice = (key, state = 'success', values = {}) => { notice = { key, state, values }; };
 
     function managerCommunities() {
-      return (context().managedCommunities || []).filter((community) => community?.cloud && community.status === 'active');
+      return (context().managedCommunities || []).filter((community) => community?.cloud
+        && community.status === 'active' && community.canManageTools === true);
     }
 
     function visibleActivities() {
@@ -371,7 +388,7 @@
       return (ctx.events || []).filter((event) => {
         if (!event?.cloud || event.sample || event.personal || event.friendPlan || event.companionActivity) return false;
         const community = communityById.get(event.communityId);
-        return community?.status === 'active' && (community.joined || community.canManage);
+        return community?.status === 'active' && (community.joined || event.managerAccess === true);
       });
     }
 
@@ -394,7 +411,7 @@
     function renderMarketplaceCard(tool, community) {
       const ctx = context();
       const installed = Boolean(community && installedFor(community.id, tool.id));
-      const hasManagerAccess = Boolean(community && community.canManage && community.status === 'active');
+      const hasManagerAccess = Boolean(community && community.canManageTools === true && community.status === 'active');
       const free = tool.pricing_model === 'free';
       const builtInCheckin = tool.slug === 'activity-check-in' && tool.tool_kind === 'native_checkin';
       const availableRuntime = ['native_poll', 'native_checkin'].includes(tool.tool_kind);
@@ -526,7 +543,7 @@
     }
 
     function renderCreatePoll(ctx, activity, communityInstalled) {
-      if (!activity || !activity.canManage || !communityInstalled) return '';
+      if (!activity || activity.canManagePolls !== true || !communityInstalled) return '';
       const localDateTime = new Date(Date.now() + 24 * 60 * 60 * 1000);
       localDateTime.setMinutes(localDateTime.getMinutes() - localDateTime.getTimezoneOffset());
       const defaultClose = localDateTime.toISOString().slice(0, 16);
@@ -552,12 +569,24 @@
 
     function renderPollArea(ctx, activity, community) {
       if (!activity) return `<div class="tool-empty-state"><p>${e(t('noActivities'))}</p></div>`;
+      if (activity.canViewPolls !== true) return `<p class="tool-empty-state">${e(t('pollAccessRequired'))}</p>`;
       const installed = Boolean(workspace.tools.find((tool) => tool.slug === 'community-voting' && installedFor(community?.id, tool.id)));
       if (pollsLoading) return `<p class="tool-card-hint" role="status">${e(t('activityPolls'))}…</p>`;
       if (pollsError) return `<p class="tool-notice" data-state="error" role="status">${e(t('pollLoadFailed'))}</p>`;
-      const emptyCopy = activity.canManage && !installed ? t('noVotingTool') : t('pollEmpty');
+      const canManagePolls = activity.canManagePolls === true;
+      const emptyCopy = canManagePolls && !installed ? t('noVotingTool') : t('pollEmpty');
       const pollCards = polls.length ? polls.map(renderPoll).join('') : `<p class="tool-empty-state">${e(emptyCopy)}</p>`;
-      return `<div class="tool-polls-content">${activity.canManage && !installed ? `<p class="tool-notice" data-state="info">${e(t('installFirst'))}</p>` : ''}${pollCards}${renderCreatePoll(ctx, activity, installed)}</div>`;
+      return `<div class="tool-polls-content">${canManagePolls && !installed ? `<p class="tool-notice" data-state="info">${e(t('installFirst'))}</p>` : ''}${pollCards}${renderCreatePoll(ctx, activity, installed)}</div>`;
+    }
+
+    function renderActivityRsvpPanel(activity) {
+      if (!activity || activity.canViewRsvps !== true) return '';
+      let content = '';
+      if (rsvpsLoading) content = `<p class="tool-card-hint" role="status">${e(t('rsvpsLoading'))}</p>`;
+      else if (rsvpsError) content = `<p class="tool-notice" data-state="error" role="status">${e(t('rsvpsLoadFailed'))}</p>`;
+      else if (!activityRsvps.length) content = `<p class="tool-empty-state">${e(t('rsvpsEmpty'))}</p>`;
+      else content = `<ul class="activity-rsvp-list">${activityRsvps.map((row) => `<li><strong>${e(row.displayName)}</strong><span>${e(t(row.intent === 'together' ? 'rsvpTogether' : 'rsvpGoing'))}</span></li>`).join('')}</ul>`;
+      return `<section class="activity-rsvp-section" aria-labelledby="activityRsvpsTitle"><h3 id="activityRsvpsTitle">${e(t('activityRsvps'))}</h3><p class="tool-panel-copy">${e(t('activityRsvpsCopy'))}</p>${content}</section>`;
     }
 
     function formatCheckinDate(value) {
@@ -757,7 +786,7 @@
         : `<p class="tool-empty-state">${e(t('noTools'))}</p>`;
       const communityOptions = communities.length
         ? `<select class="field-control" id="toolInstallCommunity" aria-label="${e(t('chooseCommunity'))}"><option value="">${e(t('chooseCommunityPlaceholder'))}</option>${communities.map((item) => `<option value="${e(item.id)}" ${item.id === selectedCommunityId ? 'selected' : ''}>${e(item.name || '')}</option>`).join('')}</select>`
-        : `<select class="field-control" id="toolInstallCommunity" aria-label="${e(t('chooseCommunity'))}" disabled><option>${e(t('chooseCommunityPlaceholder'))}</option></select><p class="tool-card-hint">${e(t('noApprovedCommunity'))}</p><button class="button button-secondary" type="button" data-open-management>${e(t('openManagement'))}</button>`;
+        : `<select class="field-control" id="toolInstallCommunity" aria-label="${e(t('chooseCommunity'))}" disabled><option>${e(t('chooseCommunityPlaceholder'))}</option></select><p class="tool-card-hint">${e(t('noApprovedCommunity'))}</p>${ctx.canAccessCommunityManager === true ? `<button class="button button-secondary" type="button" data-open-management>${e(t('openManagement'))}</button>` : ''}`;
       const eventOptions = events.length
         ? `<select class="field-control" id="toolActivitySelect" aria-label="${e(t('chooseActivity'))}"><option value="">${e(t('chooseActivityPlaceholder'))}</option>${events.map((event) => {
           const eventCommunity = (ctx.communities || []).find((item) => item.id === event.communityId);
@@ -783,17 +812,17 @@
             <div class="tool-section-heading"><div><p class="eyebrow eyebrow-muted">${e(t('activityTools'))}</p><h2 id="activityToolsTitle">${e(t('activityTools'))}</h2></div></div>
             <p class="tool-panel-copy">${e(t('activityToolsCopy'))}</p>
             <div class="tool-activity-picker"><label class="field-label" for="toolActivitySelect">${e(t('chooseActivity'))}</label>${eventOptions}</div>
-            <section class="activity-checkin-section" aria-labelledby="activityCheckinTitle">
+            ${activity?.canViewCheckin === true ? `<section class="activity-checkin-section" aria-labelledby="activityCheckinTitle">
               <h3 id="activityCheckinTitle">${e(t('activityCheckin'))}</h3>
               <p class="tool-panel-copy">${e(t('activityCheckinCopy'))}</p>
               <div data-checkin></div>
-            </section>
-            <section class="activity-polls-section" aria-labelledby="activityPollsTitle">
+            </section>` : ''}
+            ${activity?.canViewPolls === true ? `<section class="activity-polls-section" aria-labelledby="activityPollsTitle">
               <h3 id="activityPollsTitle">${e(t('activityPolls'))}</h3>
               <p class="tool-panel-copy">${e(t('activityPollsCopy'))}</p>
-              ${pollsError ? `<p class="tool-notice" data-state="error" role="status">${e(t('pollLoadFailed'))}</p>` : ''}
               ${pollsLoading ? `<p class="tool-card-hint" role="status">${e(t('activityPolls'))}…</p>` : renderPollArea(ctx, activity, activityCommunity)}
-            </section>
+            </section>` : ''}
+            ${renderActivityRsvpPanel(activity)}
           </section>
         </div>
         ${renderDeveloperSection(ctx)}
@@ -816,19 +845,24 @@
       const sequence = ++pollLoadSequence;
       const ctx = context();
       const requestedPlanId = String(planId || '');
-      const isAllowed = visibleActivities().some((event) => event.id === requestedPlanId);
+      const requestedActivity = visibleActivities().find((event) => event.id === requestedPlanId) || null;
+      const isAllowed = Boolean(requestedActivity);
       const previousActivityId = selectedActivityId;
       selectedActivityId = isAllowed ? requestedPlanId : '';
       if (selectedActivityId !== previousActivityId) {
         checkinLoadSequence += 1;
+        rsvpLoadSequence += 1;
         checkinStatus = null;
         checkinLoading = false;
         checkinError = false;
+        activityRsvps = [];
+        rsvpsLoading = false;
+        rsvpsError = false;
       }
       polls = [];
       pollsError = false;
       onActivityChange?.(selectedActivityId);
-      if (!ctx.userId || !selectedActivityId) {
+      if (!ctx.userId || !selectedActivityId || requestedActivity?.canViewPolls !== true) {
         pollsLoading = false;
         render();
         return;
@@ -854,7 +888,8 @@
     async function loadActivityCheckin(planId = selectedActivityId) {
       const sequence = ++checkinLoadSequence;
       const requestedPlanId = String(planId || '');
-      const isAllowed = visibleActivities().some((event) => event.id === requestedPlanId);
+      const requestedActivity = visibleActivities().find((event) => event.id === requestedPlanId) || null;
+      const isAllowed = requestedActivity?.canViewCheckin === true;
       checkinStatus = null;
       checkinError = false;
       if (!context().userId || !isAllowed) {
@@ -883,6 +918,38 @@
       }
     }
 
+    async function loadActivityRsvps(planId = selectedActivityId) {
+      const sequence = ++rsvpLoadSequence;
+      const requestedPlanId = String(planId || '');
+      const requestedActivity = visibleActivities().find((event) => event.id === requestedPlanId) || null;
+      activityRsvps = [];
+      rsvpsError = false;
+      if (!context().userId || requestedActivity?.canViewRsvps !== true) {
+        rsvpsLoading = false;
+        render();
+        return;
+      }
+      rsvpsLoading = true;
+      render();
+      try {
+        const rows = await backend.getActivityRsvps(requestedPlanId);
+        if (sequence !== rsvpLoadSequence || selectedActivityId !== requestedPlanId) return;
+        activityRsvps = (Array.isArray(rows) ? rows : []).map((row) => ({
+          displayName: String(row?.display_name || t('roleMember')),
+          intent: row?.intent === 'together' ? 'together' : row?.intent === 'going' ? 'going' : '',
+        })).filter((row) => row.intent);
+      } catch (error) {
+        if (sequence !== rsvpLoadSequence) return;
+        console.warn('Activity RSVPs could not be loaded.', error);
+        rsvpsError = true;
+      } finally {
+        if (sequence === rsvpLoadSequence) {
+          rsvpsLoading = false;
+          render();
+        }
+      }
+    }
+
     async function load({ force = false } = {}) {
       const ctx = context();
       if (!ctx.userId) {
@@ -891,6 +958,7 @@
         lastLoadedKey = '';
         pollLoadSequence += 1;
         checkinLoadSequence += 1;
+        rsvpLoadSequence += 1;
         selectedActivityId = '';
         polls = [];
         pollsLoading = false;
@@ -898,24 +966,39 @@
         checkinStatus = null;
         checkinLoading = false;
         checkinError = false;
+        activityRsvps = [];
+        rsvpsLoading = false;
+        rsvpsError = false;
         marketplaceLoading = false;
         workspace = { tools: [], developerProfile: null, developerApplications: [], installations: [], developerTools: [], toolApplications: [] };
         marketplaceError = false;
         render();
         return;
       }
-      const communityIds = managerCommunities().map((community) => community.id);
-      const activityIds = visibleActivities().map((activity) => activity.id).sort();
-      const key = `${ctx.userId}:${ctx.profile?.role || 'member'}:${communityIds.slice().sort().join(',')}:${activityIds.join(',')}`;
+      const communityIds = (ctx.communities || []).filter((community) => community?.cloud && community.status === 'active'
+        && (community.canManageTools === true || community.canManagePolls === true
+          || (community.activityManagerPermissions || []).includes('manage_polls')))
+        .map((community) => community.id).sort();
+      const activityIds = visibleActivities().map((activity) => [
+        activity.id,
+        activity.canViewPolls === true ? 'p' : '',
+        activity.canViewCheckin === true ? 'c' : '',
+        activity.canViewRsvps === true ? 'r' : '',
+      ].join(':')).sort();
+      const key = `${ctx.userId}:${ctx.profile?.role || 'member'}:${communityIds.join(',')}:${activityIds.join(',')}`;
       if (key !== lastLoadedKey) {
         pollLoadSequence += 1;
         checkinLoadSequence += 1;
+        rsvpLoadSequence += 1;
         polls = [];
         pollsLoading = false;
         pollsError = false;
         checkinStatus = null;
         checkinLoading = false;
         checkinError = false;
+        activityRsvps = [];
+        rsvpsLoading = false;
+        rsvpsError = false;
       }
       if ((marketplaceLoading && key === activeLoadKey) || (!force && key === lastLoadedKey)) {
         render();
@@ -946,7 +1029,7 @@
       }
       if (sequence !== workspaceLoadSequence) return;
       const selected = context().selectedActivityId || selectedActivityId;
-      await Promise.all([loadPolls(selected), loadActivityCheckin(selected)]);
+      await Promise.all([loadPolls(selected), loadActivityCheckin(selected), loadActivityRsvps(selected)]);
     }
 
     async function handleInstall(toolId) {
@@ -1005,7 +1088,7 @@
     async function handleCreatePoll(form) {
       if (!context().userId) return onAccountRequired?.();
       const activity = selectedActivity();
-      if (!activity?.canManage) return;
+      if (activity?.canManagePolls !== true) return;
       const formData = new FormData(form);
       const options = normalizeOptions(formData.get('options'));
       const maxChoices = Number(formData.get('maxChoices') || 1);
@@ -1326,7 +1409,7 @@
         render();
       }
       if (event.target.id === 'toolActivitySelect') {
-        void Promise.all([loadPolls(event.target.value), loadActivityCheckin(event.target.value)]);
+        void Promise.all([loadPolls(event.target.value), loadActivityCheckin(event.target.value), loadActivityRsvps(event.target.value)]);
       }
       if (event.target.id === 'listingPricingModel') {
         const paidFields = root.querySelector('#marketplacePaidPriceFields');
@@ -1364,14 +1447,18 @@
         selectedActivityId = String(activityId || '');
         onActivityChange?.(selectedActivityId);
         if (selectedActivityId) {
-          void Promise.all([loadPolls(selectedActivityId), loadActivityCheckin(selectedActivityId)]);
+          void Promise.all([loadPolls(selectedActivityId), loadActivityCheckin(selectedActivityId), loadActivityRsvps(selectedActivityId)]);
         } else {
           polls = [];
           pollsError = false;
           checkinLoadSequence += 1;
+          rsvpLoadSequence += 1;
           checkinStatus = null;
           checkinLoading = false;
           checkinError = false;
+          activityRsvps = [];
+          rsvpsLoading = false;
+          rsvpsError = false;
           render();
         }
       },

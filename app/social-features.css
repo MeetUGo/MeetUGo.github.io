@@ -236,8 +236,12 @@
 .tool-developer-status.is-pending { border-color: #eadfc9; background: #fffaf0; color: #8c7349; }
 .tool-developer-status.is-approved { border-color: #dce7d8; background: #f1f6ee; color: #597352; }
 .tool-polls-content { display: grid; gap: 11px; }
-.activity-checkin-section,.activity-polls-section { margin-top: 16px; padding-top: 14px; border-top: 1px solid #e9ede7; }
-.activity-checkin-section > h3,.activity-polls-section > h3 { margin: 0; color: #3b5948; font: 800 14px/1.3 Manrope, sans-serif; }
+.activity-checkin-section,.activity-polls-section,.activity-rsvp-section { margin-top: 16px; padding-top: 14px; border-top: 1px solid #e9ede7; }
+.activity-checkin-section > h3,.activity-polls-section > h3,.activity-rsvp-section > h3 { margin: 0; color: #3b5948; font: 800 14px/1.3 Manrope, sans-serif; }
+.activity-rsvp-list { display: grid; gap: 7px; margin: 10px 0 0; padding: 0; list-style: none; }
+.activity-rsvp-list li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; border: 1px solid #e5ebe2; border-radius: 10px; background: #fffefa; color: #576c5e; font-size: 13px; line-height: 1.45; }
+.activity-rsvp-list strong { color: #304c40; font-weight: 800; }
+.activity-rsvp-list span { text-align: right; }
 .checkin-admin-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
 .checkin-admin-controls .button,.checkin-member-panel .button { min-height: 40px; }
 .checkin-session-state { display: inline-flex; align-items: center; min-height: 26px; padding: 5px 9px; border-radius: 20px; background: #edf2e9; color: #5f755b; font-size: 9px; font-weight: 800; }

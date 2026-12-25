@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f3ed">
+  <meta name="description" content="Connect with a MeetUGo friend by QR code.">
+  <title>Add a friend · MeetUGo</title>
+  <link rel="icon" href="/api/serve?file=icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/api/serve?file=styles.css">
+  <link rel="stylesheet" href="/api/serve?file=readability-responsive.css">
+  <link rel="stylesheet" href="/api/serve?file=account.css">
+  <link rel="stylesheet" href="/api/serve?file=brand-accent.css">
+  <link rel="stylesheet" href="/api/serve?file=social-features.css">
+  <script src="/api/serve?file=i18n.js" defer></script>
+  <script src="/api/serve?file=social-copy.js" defer></script>
+  <script src="/api/serve?file=supabase-config.js" defer></script>
+  <script src="/api/serve?file=backend.js" defer></script>
+  <script src="/api/serve?file=connect.js" defer></script>
+</head>
+<body>
+  <header class="social-topbar">
+    <a class="social-brand" href="/" aria-label="MeetUGo home"><span class="brand-mark" aria-hidden="true">M</span><span>meetugo</span></a>
+    <div class="social-top-actions">
+      <label class="sr-only" for="connectLanguage" data-social-copy="languageLabel">Language</label>
+      <select class="language-select" id="connectLanguage" aria-label="Language"><option value="en">EN</option><option value="zh">繁中</option><option value="vi">VI</option></select>
+      <a class="button button-secondary" href="/friends.html" data-social-copy="navFriends">Friends</a>
+    </div>
+  </header>
+  <main class="friends-page">
+    <section class="social-hero">
+      <p class="eyebrow">MeetUGo · Friends</p>
+      <h1 data-social-copy="connectFriend">Send friend request</h1>
+      <p data-social-copy="accountRequired">Sign in to send this person a friend request. They must approve it before you become friends. You can also leave a private sign-up request below.</p>
+    </section>
+    <p class="social-alert" id="connectStatus" role="status" aria-live="polite" hidden></p>
+    <section class="social-card" id="friendPreview" hidden>
+      <h2 id="friendDisplayName"></h2>
+      <p id="friendProfileHint"></p>
+    </section>
+    <section class="social-card" id="socialCheckinUnavailable" hidden>
+      <h2 data-social-copy="socialCheckinTitle">Social check-in</h2>
+      <p id="socialCheckinUnavailableCopy"></p>
+    </section>
+    <section class="social-card" id="socialCheckin" hidden>
+      <h2 data-social-copy="socialCheckinTitle">Social check-in</h2>
+      <p id="socialCheckinEventTitle" class="social-checkin-event-title"></p>
+      <p id="socialCheckinFriendHint"></p>
+      <label class="social-checkbox" id="socialCheckinConsentWrap" hidden>
+        <input id="socialCheckinConsent" type="checkbox">
+        <span data-social-copy="socialCheckinConsent">I confirm we are both at this event and want to check in together.</span>
+      </label>
+      <button class="button button-primary" id="socialCheckinButton" type="button" data-social-copy="socialCheckinButton">Check in together</button>
+    </section>
+    <section class="social-card" id="signedInConnect" hidden>
+      <h2 data-social-copy="connectFriend">Send friend request</h2>
+      <div id="meetupSelection">
+        <p data-social-copy="meetupPrompt">If you are meeting at an event you marked as attending, choose it and confirm below. MeetUGo does not use GPS.</p>
+        <label class="field-label" for="meetupEvent" data-social-copy="chooseEvent">Choose an event</label>
+        <select class="social-select" id="meetupEvent"><option value="" data-social-copy="chooseEvent">Choose an event</option></select>
+        <p class="map-helper" id="meetupAvailability" data-social-copy="noKnownEvent" hidden>No event in your schedule is within its one-hour meetup window. You can still add this friend.</p>
+        <label class="social-checkbox" id="meetupConfirmWrap" hidden>
+          <input id="meetupConfirm" type="checkbox">
+          <span data-social-copy="confirmMeetupConsent">I confirm that we plan to meet at this event. The other person must confirm too before it is recorded.</span>
+        </label>
+      </div>
+      <button class="button button-primary" id="connectFriendButton" type="button" data-social-copy="connectFriend">Send friend request</button>
+    </section>
+    <section class="social-card" id="guestConnect" hidden>
+      <h2 id="guestConnectTitle" data-social-copy="guestTitle">No account yet?</h2>
+      <p id="guestConnectCopy"></p>
+      <a class="button button-secondary" id="signInForConnect" href="/" data-social-copy="signInToFriends">Sign in or create an account</a>
+      <form class="social-form" id="guestConnectForm">
+        <label class="field-label" for="guestDisplayName" data-social-copy="guestName">Your name</label>
+        <input class="field-control" id="guestDisplayName" name="displayName" maxlength="80" autocomplete="name" required>
+        <label class="field-label" for="guestEmail" data-social-copy="email">Email address</label>
+        <input class="field-control" id="guestEmail" name="email" type="email" maxlength="254" autocomplete="email" required>
+        <label class="social-checkbox">
+          <input id="guestConsent" type="checkbox" required>
+          <span data-social-copy="guestConsent">I agree that MeetUGo may store my name and email for this friend request and send me an account sign-up link.</span>
+        </label>
+        <button class="button button-primary" type="submit" data-social-copy="sendInvite">Save request & send sign-up link</button>
+      </form>
+    </section>
+    <p class="share-disclaimer">MeetUGo does not use GPS for meetup confirmations. A meetup is stored only after the scanner chooses an event and the QR owner confirms it.</p>
+    <footer class="app-footer"><span>MeetUGo Alpha</span><a href="/">MeetUGo ↗</a><a href="/friends.html" data-social-copy="navFriends">Friends</a></footer>
+  </main>
+</body>
+</html>

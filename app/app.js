@@ -6,6 +6,7 @@
   const backend = window.MeetUGoBackend;
   const shareJoin = window.MeetUGoShareJoin;
   const communityAccess = window.MeetUGoCommunityAccess;
+  const delegationAccess = window.MeetUGoDelegations;
   const planEditor = window.MeetUGoPlanEditor;
   const friendPlanListing = window.MeetUGoFriendPlanListing;
   const organizerTools = window.MeetUGoOrganizerTools;
@@ -21,7 +22,7 @@
       metaDescription: 'MeetUGo Alpha — Find a plan in your community and make it easier to go together.',
       skipLink: 'Skip to main content', brandHome: 'MeetUGo home', mainNavigation: 'Main navigation',
       navPlans: 'Plans', navCommunities: 'Communities', navFriends: 'Friends', navManageCommunities: 'Manage', navToolStore: 'Tools', navProgress: 'Build log', languageLabel: 'Language',
-      eventVotingAction: 'Vote', eventCheckinAction: 'Check in',
+      eventVotingAction: 'Vote', eventCheckinAction: 'Check in', eventRsvpsAction: 'RSVPs',
       createPlan: 'Create a plan', editPlan: 'Edit', editPlanLabel: 'Edit {title}', editPlanTitle: 'Edit plan',
       eventDialogEditCopy: 'Update the details below to change this existing plan.', savePlanChanges: 'Save changes',
       privatePlanUpdatedToast: 'Private plan updated.', companionPlanUpdatedToast: 'Companion activity updated.',
@@ -53,7 +54,7 @@
       calloutCopy: 'Find people who share your interests, then decide what to do together.', exploreCommunities: 'Explore communities',
       communitiesTitleFirst: 'Find your people,', communitiesTitleSecond: 'then make a plan.',
       communitiesDescription: 'Explore approved public communities. Organizers can manage each community in the separate Manage workspace.',
-      createCommunity: 'Create a community', communityFootnote: 'Public memberships sync to your signed-in account. Individual responses stay private; organizer invitations are not available yet.',
+      createCommunity: 'Create a community', communityFootnote: 'Public memberships sync to your signed-in account. Individual responses stay private; community managers can share scoped invitations by link.',
       organizerToolsEyebrow: 'ORGANIZER TOOLS', communityManagementTitle: 'Manage your communities',
       communityDirectoryTitle: 'Explore communities',
       communityManagerDescription: 'This workspace is separate from your personal schedule and community discovery. Open a community to manage its details and activities.',
@@ -67,6 +68,45 @@
       communityManagerActivitiesTitle: 'Community activities',
       communityManagerActivityEmpty: 'No activities have been published to this community yet.',
       communityManagerActivityCount: '{count} activities', communityManagerNotFound: 'That community is not available in your manager workspace.',
+      communityDelegationTitle: 'Manager access',
+      communityDelegationCopy: 'Invite a person and choose exactly what they can manage. MeetUGo does not email invitations; copy and share the link privately.',
+      delegationInviteCommunity: 'Invite a community manager', delegationInviteActivity: 'Invite an activity co-manager',
+      delegationCommunityDialogTitle: 'Invite a community manager', delegationActivityDialogTitle: 'Invite an activity co-manager',
+      delegationCommunityDialogCopy: 'Grant only the selected permissions across this community. The invite does not change the person’s account role.',
+      delegationActivityDialogCopy: 'Grant only the selected permissions for this activity. A manager of an invited community must accept the link.',
+      delegationTargetType: 'Invite a person or another community', delegationTargetPerson: 'Person by email', delegationTargetCommunity: 'Another community',
+      delegationInviteeEmail: 'Invitee email', delegationInviteeEmailHint: 'They must accept while signed in with this verified email.',
+      delegationCommunityLabel: 'Community to invite', delegationPermissionsHeading: 'Choose permissions',
+      delegationEditCommunity: 'Edit community details', delegationManageMembers: 'View the roster and remove regular members',
+      delegationManageActivities: 'Create, edit, and delete community activities', delegationViewRsvps: 'View RSVP records',
+      delegationManageTools: 'Install free community tools', delegationManagePolls: 'Create and close activity polls',
+      delegationManageCheckin: 'Open check-in and manage the attendance roster', delegationEditActivity: 'Edit or delete this activity',
+      delegationDeliveryNote: 'MeetUGo does not send manager-invitation emails. Copy this one-time link and share it privately; it expires in 30 days.',
+      delegationTargetCommunityNote: 'A manager of the selected community must open this link while signed in to accept.',
+      delegationNoPermissionSelected: 'Choose at least one permission.', delegationCreateInvite: 'Create invitation link',
+      delegationInviteLinkLabel: 'One-time invitation link', delegationCopyInvite: 'Copy link',
+      delegationInviteLinkReady: 'Invitation created. Copy the link and send it privately; the invited account must use the matching verified email.',
+      delegationCopySuccess: 'Invitation link copied.', delegationCopyFailed: 'Could not copy the link. Select and copy it manually.',
+      delegationChooseCommunity: 'Choose a community', delegationInviteEmailInvalid: 'Enter a valid invitee email address.',
+      delegationCreatingInvite: 'Creating the invitation…', delegationInviteCreated: 'Invitation link created. Copy it and share it privately.',
+      delegationInviteExpires: 'expires {date}',
+      delegationInvitationsTitle: 'Invitations for this community or activity', delegationNoInvitations: 'No invitations yet.',
+      delegationInviteStatusPending: 'Waiting for acceptance', delegationInviteStatusActive: 'Accepted',
+      delegationInviteStatusExpired: 'Expired', delegationInviteStatusRevoked: 'Revoked',
+      delegationRevoke: 'Revoke access', delegationInviteRevoked: 'Manager access revoked.',
+      delegationInviteAccepted: 'Invitation accepted. Your access is limited to the selected permissions.',
+      delegationInviteInvalid: 'This manager invitation is invalid, expired, or was revoked.',
+      delegationInviteSignIn: 'Sign in or create an account to accept this invitation.',
+      delegationInviteWrongAccount: 'Use the invited verified email, or ask a manager of the target community to accept the link.',
+      delegationInviteDuplicate: 'An invitation for this recipient and scope is already pending or active.',
+      delegationInviteCreateFailed: 'The invitation could not be created. Check your permissions and try again.',
+      delegationRevokeConfirm: 'Revoke this invitation and its access now?',
+      delegationRosterTitle: 'Community members', delegationRosterCopy: 'Only regular members can be removed. Organizer accounts keep their existing role.',
+      delegationLoadRoster: 'Load member roster', delegationRosterLoading: 'Loading members…', delegationRosterEmpty: 'This community has no members yet.',
+      delegationRosterFailed: 'The member roster could not be loaded. Check your permission and try again.',
+      delegationRemoveMember: 'Remove member', delegationRemoveMemberConfirm: 'Remove {name} from this community?',
+      delegationMemberRemoved: 'Member removed from the community.',
+      delegationMemberJoined: 'Joined {date}',
       communityStatusPending: 'Pending review', communityStatusActive: 'Approved', communityStatusDeclined: 'Not approved', communityStatusArchived: 'Archived',
       editCommunity: 'Edit details', editCommunityTitle: 'Edit community',
       communityEditReviewNotice: 'Changes to an approved community will be reviewed before they appear publicly.',
@@ -193,7 +233,7 @@
       metaDescription: 'MeetUGo Alpha — 在信任的社群裡找到計畫，約人一起出發。',
       skipLink: '跳到主要內容', brandHome: 'MeetUGo 首頁', mainNavigation: '主要導覽',
       navPlans: '行程', navCommunities: '社群', navFriends: '好友', navManageCommunities: '管理', navToolStore: '工具市集', navProgress: '開發進度', languageLabel: '語言',
-      eventVotingAction: '投票', eventCheckinAction: '簽到',
+      eventVotingAction: '投票', eventCheckinAction: '簽到', eventRsvpsAction: 'RSVP 名單',
       createPlan: '建立計畫', editPlan: '編輯', editPlanLabel: '編輯「{title}」', editPlanTitle: '編輯行程',
       eventDialogEditCopy: '修改下方內容，變更會直接更新這筆既有行程。', savePlanChanges: '儲存變更',
       privatePlanUpdatedToast: '私人行程已更新。', companionPlanUpdatedToast: '揪伴活動已更新。',
@@ -225,7 +265,7 @@
       calloutCopy: '加入興趣相投的人，再一起決定下一個行程。', exploreCommunities: '探索社群',
       communitiesTitleFirst: '先找到同好，', communitiesTitleSecond: '再一起安排生活。',
       communitiesDescription: '瀏覽已核准的公開社群。主辦人可在獨立的「管理」工作區建立社群並追蹤審核狀態。',
-      createCommunity: '建立社群', communityFootnote: '登入後，公開社群的加入狀態會同步至帳號。個別回應不公開；目前尚未提供主辦人邀請功能。',
+      createCommunity: '建立社群', communityFootnote: '登入後，公開社群的加入狀態會同步至帳號。個別回應不公開；社群管理者可透過連結分享限定權限的邀請。',
       organizerToolsEyebrow: '主辦人工具', communityManagementTitle: '管理你的社群',
       communityDirectoryTitle: '探索社群',
       communityManagerDescription: '這個工作區與你的個人行程及社群探索分開。開啟個別社群即可管理資料與活動。',
@@ -239,6 +279,44 @@
       communityManagerActivitiesTitle: '社群活動',
       communityManagerActivityEmpty: '這個社群還沒有發布活動。',
       communityManagerActivityCount: '{count} 個活動', communityManagerNotFound: '此社群不在你的管理工作區中。',
+      communityDelegationTitle: '管理權限',
+      communityDelegationCopy: '邀請個人並逐項選擇可授予的權限。MeetUGo 不會寄送邀請郵件；請複製連結並私下分享。',
+      delegationInviteCommunity: '邀請社群管理者', delegationInviteActivity: '邀請活動共同管理者',
+      delegationCommunityDialogTitle: '邀請社群管理者', delegationActivityDialogTitle: '邀請活動共同管理者',
+      delegationCommunityDialogCopy: '僅授予所選的社群權限；邀請不會變更對方的帳號角色。',
+      delegationActivityDialogCopy: '所選權限僅適用於這項活動。若邀請另一個社群，該社群管理者必須開啟連結並接受。',
+      delegationTargetType: '邀請個人或另一個社群', delegationTargetPerson: '以電子郵件邀請個人', delegationTargetCommunity: '另一個社群',
+      delegationInviteeEmail: '受邀者電子郵件', delegationInviteeEmailHint: '對方必須使用此已驗證的電子郵件登入並接受。',
+      delegationCommunityLabel: '要邀請的社群', delegationPermissionsHeading: '選擇權限',
+      delegationEditCommunity: '編輯社群資料', delegationManageMembers: '查看成員並移除一般成員',
+      delegationManageActivities: '建立、編輯及刪除社群活動', delegationViewRsvps: '查看 RSVP 紀錄',
+      delegationManageTools: '安裝免費社群工具', delegationManagePolls: '建立及結束活動投票',
+      delegationManageCheckin: '開啟簽到並管理出席名單', delegationEditActivity: '編輯或刪除此活動',
+      delegationDeliveryNote: 'MeetUGo 不會寄送管理者邀請郵件。請複製一次性連結並私下分享；連結將於 30 天後失效。',
+      delegationTargetCommunityNote: '受邀社群的管理者必須登入並開啟此連結，才能接受邀請。',
+      delegationNoPermissionSelected: '請至少選擇一項權限。', delegationCreateInvite: '建立邀請連結',
+      delegationInviteLinkLabel: '一次性邀請連結', delegationCopyInvite: '複製連結',
+      delegationInviteLinkReady: '邀請已建立。請複製連結並私下傳送；個人受邀者必須使用相符且已驗證的電子郵件。',
+      delegationCopySuccess: '已複製邀請連結。', delegationCopyFailed: '無法複製連結，請手動選取並複製。',
+      delegationChooseCommunity: '選擇社群', delegationInviteEmailInvalid: '請輸入有效的受邀者電子郵件。',
+      delegationCreatingInvite: '正在建立邀請…', delegationInviteCreated: '邀請連結已建立。請複製並私下分享。',
+      delegationInviteExpires: '將於 {date} 到期',
+      delegationInvitationsTitle: '此社群或活動的邀請', delegationNoInvitations: '目前沒有邀請。',
+      delegationInviteStatusPending: '等待接受', delegationInviteStatusActive: '已接受',
+      delegationInviteStatusExpired: '已過期', delegationInviteStatusRevoked: '已撤銷',
+      delegationRevoke: '撤銷權限', delegationInviteRevoked: '管理權限已撤銷。',
+      delegationInviteAccepted: '邀請已接受。你只能使用所選的權限。',
+      delegationInviteInvalid: '此管理者邀請無效、已過期或已撤銷。',
+      delegationInviteSignIn: '登入或建立帳號以接受此邀請。',
+      delegationInviteWrongAccount: '請使用受邀的已驗證電子郵件登入，或請受邀社群的管理者接受連結。',
+      delegationInviteDuplicate: '此受邀者與權限範圍已有尚未接受或仍有效的邀請。',
+      delegationInviteCreateFailed: '無法建立邀請。請確認權限後再試一次。',
+      delegationRevokeConfirm: '要立即撤銷此邀請及其權限嗎？',
+      delegationRosterTitle: '社群成員', delegationRosterCopy: '只能移除一般成員；組織者帳號保留原有角色。',
+      delegationLoadRoster: '載入成員名單', delegationRosterLoading: '正在載入成員…', delegationRosterEmpty: '此社群目前沒有成員。',
+      delegationRosterFailed: '無法載入成員名單，請確認權限後再試一次。',
+      delegationRemoveMember: '移除成員', delegationRemoveMemberConfirm: '要將 {name} 從此社群移除嗎？',
+      delegationMemberRemoved: '已將成員從社群移除。', delegationMemberJoined: '加入日期：{date}',
       communityStatusPending: '審核中', communityStatusActive: '已核准', communityStatusDeclined: '未通過', communityStatusArchived: '已封存',
       editCommunity: '編輯資料', editCommunityTitle: '編輯社群',
       communityEditReviewNotice: '已核准社群的內容變更會重新送審，通過後才會再次公開。',
@@ -364,7 +442,7 @@
       metaDescription: 'MeetUGo Alpha — Tìm kế hoạch trong cộng đồng và rủ mọi người cùng tham gia.',
       skipLink: 'Bỏ qua đến nội dung chính', brandHome: 'Trang chủ MeetUGo', mainNavigation: 'Điều hướng chính',
       navPlans: 'Kế hoạch', navCommunities: 'Cộng đồng', navFriends: 'Bạn bè', navManageCommunities: 'Quản lý', navToolStore: 'Công cụ', navProgress: 'Nhật ký phát triển', languageLabel: 'Ngôn ngữ',
-      eventVotingAction: 'Bình chọn', eventCheckinAction: 'Điểm danh',
+      eventVotingAction: 'Bình chọn', eventCheckinAction: 'Điểm danh', eventRsvpsAction: 'Danh sách RSVP',
       createPlan: 'Tạo kế hoạch', editPlan: 'Sửa', editPlanLabel: 'Sửa {title}', editPlanTitle: 'Chỉnh sửa kế hoạch',
       eventDialogEditCopy: 'Cập nhật nội dung bên dưới để thay đổi kế hoạch hiện có này.', savePlanChanges: 'Lưu thay đổi',
       privatePlanUpdatedToast: 'Đã cập nhật kế hoạch riêng tư.', companionPlanUpdatedToast: 'Đã cập nhật hoạt động tìm bạn đồng hành.',
@@ -396,7 +474,7 @@
       calloutCopy: 'Tìm những người cùng sở thích rồi cùng quyết định sẽ làm gì.', exploreCommunities: 'Khám phá cộng đồng',
       communitiesTitleFirst: 'Tìm người cùng sở thích,', communitiesTitleSecond: 'rồi cùng lên kế hoạch.',
       communitiesDescription: 'Khám phá các cộng đồng công khai đã được duyệt. Người tổ chức có thể quản lý từng cộng đồng trong không gian Quản lý riêng.',
-      createCommunity: 'Tạo cộng đồng', communityFootnote: 'Khi đăng nhập, tư cách thành viên cộng đồng công khai được đồng bộ với tài khoản. Phản hồi cá nhân được giữ riêng; hiện chưa có lời mời riêng tư.',
+      createCommunity: 'Tạo cộng đồng', communityFootnote: 'Khi đăng nhập, tư cách thành viên cộng đồng công khai được đồng bộ với tài khoản. Phản hồi cá nhân được giữ riêng; quản lý cộng đồng có thể chia sẻ lời mời giới hạn quyền qua liên kết.',
       organizerToolsEyebrow: 'CÔNG CỤ TỔ CHỨC', communityManagementTitle: 'Quản lý cộng đồng của bạn',
       communityDirectoryTitle: 'Khám phá cộng đồng',
       communityManagerDescription: 'Không gian này tách biệt với lịch cá nhân và mục khám phá cộng đồng. Mở từng cộng đồng để quản lý thông tin và hoạt động.',
@@ -410,6 +488,44 @@
       communityManagerActivitiesTitle: 'Hoạt động cộng đồng',
       communityManagerActivityEmpty: 'Cộng đồng này chưa có hoạt động nào được đăng.',
       communityManagerActivityCount: '{count} hoạt động', communityManagerNotFound: 'Cộng đồng này không có trong không gian quản lý của bạn.',
+      communityDelegationTitle: 'Quyền quản lý',
+      communityDelegationCopy: 'Mời một người và chọn chính xác những quyền họ có thể sử dụng. MeetUGo không gửi email mời; hãy sao chép và gửi liên kết riêng tư.',
+      delegationInviteCommunity: 'Mời người quản lý cộng đồng', delegationInviteActivity: 'Mời đồng quản lý hoạt động',
+      delegationCommunityDialogTitle: 'Mời người quản lý cộng đồng', delegationActivityDialogTitle: 'Mời đồng quản lý hoạt động',
+      delegationCommunityDialogCopy: 'Chỉ cấp các quyền đã chọn trong cộng đồng này. Lời mời không thay đổi vai trò tài khoản của người được mời.',
+      delegationActivityDialogCopy: 'Các quyền đã chọn chỉ áp dụng cho hoạt động này. Quản lý của cộng đồng được mời phải mở liên kết và chấp nhận.',
+      delegationTargetType: 'Mời một cá nhân hoặc cộng đồng khác', delegationTargetPerson: 'Cá nhân qua email', delegationTargetCommunity: 'Cộng đồng khác',
+      delegationInviteeEmail: 'Email người được mời', delegationInviteeEmailHint: 'Họ phải đăng nhập bằng email đã xác minh này để chấp nhận.',
+      delegationCommunityLabel: 'Cộng đồng được mời', delegationPermissionsHeading: 'Chọn quyền',
+      delegationEditCommunity: 'Chỉnh sửa thông tin cộng đồng', delegationManageMembers: 'Xem danh sách và xóa thành viên thường',
+      delegationManageActivities: 'Tạo, sửa và xóa hoạt động cộng đồng', delegationViewRsvps: 'Xem RSVP',
+      delegationManageTools: 'Cài đặt công cụ cộng đồng miễn phí', delegationManagePolls: 'Tạo và đóng bình chọn hoạt động',
+      delegationManageCheckin: 'Mở điểm danh và quản lý danh sách tham dự', delegationEditActivity: 'Sửa hoặc xóa hoạt động này',
+      delegationDeliveryNote: 'MeetUGo không gửi email mời người quản lý. Hãy sao chép liên kết dùng một lần và chia sẻ riêng tư; liên kết hết hạn sau 30 ngày.',
+      delegationTargetCommunityNote: 'Một người quản lý của cộng đồng được chọn phải đăng nhập và mở liên kết này để chấp nhận.',
+      delegationNoPermissionSelected: 'Hãy chọn ít nhất một quyền.', delegationCreateInvite: 'Tạo liên kết mời',
+      delegationInviteLinkLabel: 'Liên kết mời dùng một lần', delegationCopyInvite: 'Sao chép liên kết',
+      delegationInviteLinkReady: 'Đã tạo lời mời. Hãy sao chép và gửi riêng tư; người được mời phải dùng email đã xác minh trùng khớp.',
+      delegationCopySuccess: 'Đã sao chép liên kết mời.', delegationCopyFailed: 'Không thể sao chép liên kết. Hãy chọn và sao chép thủ công.',
+      delegationChooseCommunity: 'Chọn cộng đồng', delegationInviteEmailInvalid: 'Hãy nhập email hợp lệ của người được mời.',
+      delegationCreatingInvite: 'Đang tạo lời mời…', delegationInviteCreated: 'Đã tạo liên kết mời. Hãy sao chép và chia sẻ riêng tư.',
+      delegationInviteExpires: 'hết hạn vào {date}',
+      delegationInvitationsTitle: 'Lời mời cho cộng đồng hoặc hoạt động này', delegationNoInvitations: 'Chưa có lời mời.',
+      delegationInviteStatusPending: 'Đang chờ chấp nhận', delegationInviteStatusActive: 'Đã chấp nhận',
+      delegationInviteStatusExpired: 'Đã hết hạn', delegationInviteStatusRevoked: 'Đã thu hồi',
+      delegationRevoke: 'Thu hồi quyền', delegationInviteRevoked: 'Đã thu hồi quyền quản lý.',
+      delegationInviteAccepted: 'Đã chấp nhận lời mời. Quyền của bạn chỉ giới hạn trong các mục đã chọn.',
+      delegationInviteInvalid: 'Lời mời quản lý này không hợp lệ, đã hết hạn hoặc đã bị thu hồi.',
+      delegationInviteSignIn: 'Đăng nhập hoặc tạo tài khoản để chấp nhận lời mời này.',
+      delegationInviteWrongAccount: 'Hãy dùng email đã xác minh được mời, hoặc nhờ người quản lý cộng đồng đích chấp nhận liên kết.',
+      delegationInviteDuplicate: 'Đã có lời mời đang chờ hoặc còn hiệu lực cho người nhận và phạm vi này.',
+      delegationInviteCreateFailed: 'Không thể tạo lời mời. Hãy kiểm tra quyền rồi thử lại.',
+      delegationRevokeConfirm: 'Thu hồi lời mời và quyền truy cập này ngay bây giờ?',
+      delegationRosterTitle: 'Thành viên cộng đồng', delegationRosterCopy: 'Chỉ có thể xóa thành viên thường; tài khoản tổ chức giữ nguyên vai trò.',
+      delegationLoadRoster: 'Tải danh sách thành viên', delegationRosterLoading: 'Đang tải thành viên…', delegationRosterEmpty: 'Cộng đồng này chưa có thành viên.',
+      delegationRosterFailed: 'Không thể tải danh sách thành viên. Hãy kiểm tra quyền rồi thử lại.',
+      delegationRemoveMember: 'Xóa thành viên', delegationRemoveMemberConfirm: 'Xóa {name} khỏi cộng đồng này?',
+      delegationMemberRemoved: 'Đã xóa thành viên khỏi cộng đồng.', delegationMemberJoined: 'Tham gia {date}',
       communityStatusPending: 'Đang chờ duyệt', communityStatusActive: 'Đã duyệt', communityStatusDeclined: 'Chưa được duyệt', communityStatusArchived: 'Đã lưu trữ',
       editCommunity: 'Sửa thông tin', editCommunityTitle: 'Chỉnh sửa cộng đồng',
       communityEditReviewNotice: 'Thay đổi đối với cộng đồng đã duyệt sẽ được xét duyệt trước khi hiển thị công khai.',
@@ -572,6 +688,9 @@
   let shareJoinInProgressKey = '';
   let planType = 'personal';
   let selectedFriendInviteeIds = [];
+  let managerInvitationProcessing = null;
+  let managerInvitationDialogContext = null;
+  let communityRosterState = { communityId: '', loading: false, loaded: false, members: [], error: false };
   let mapPicker = null;
   let networkTimeZoneLookupStarted = false;
   let networkTimeZoneLookupComplete = false;
@@ -584,7 +703,7 @@
   let resetResendBusy = false;
   let showResendConfirmation = false;
   let organizerRequestFormOpen = false;
-  let account = { user: null, profile: null, organizerRequests: [], adminRequests: [], error: null };
+  let account = { user: null, profile: null, organizerRequests: [], adminRequests: [], managerInvitations: [], error: null };
 
   const t = (key, values = {}) => {
     let message = copy[language][key] ?? accountCopy[language]?.[key] ?? copy.en[key] ?? accountCopy.en?.[key] ?? key;
@@ -993,7 +1112,7 @@
       if (event.cloud && !event.companionActivity && community?.status !== 'active') return false;
       const isPublicCloudPlan = event.cloud && community?.visibility === 'public';
       const isPublicCompanionPlan = event.cloud && event.companionActivity;
-      return Boolean(event.sample || event.localCreated || joined.has(event.communityId) || event.canManage
+      return Boolean(event.sample || event.localCreated || joined.has(event.communityId) || event.managerAccess || event.canManage
         || isPublicCloudPlan || isPublicCompanionPlan);
     });
   }
@@ -1081,15 +1200,64 @@
     return shareJoin?.fromSearch(window.location.search) || null;
   }
 
+  function managerInvitationFromLocation() {
+    const query = new URLSearchParams(window.location.search);
+    const id = query.get('manager_invite') || '';
+    const token = query.get('manager_token') || '';
+    const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+    if (!id && !token) return null;
+    return { id, token, valid: uuidPattern.test(id) && uuidPattern.test(token) };
+  }
+
   function hasPostAuthRoute() {
     const query = new URLSearchParams(window.location.search);
-    return query.has('friend_code') || query.get('view') === 'tools' || Boolean(sharedJoinTargetFromLocation());
+    return query.has('friend_code') || ['manage', 'tools'].includes(query.get('view'))
+      || query.has('manager_invite') || Boolean(sharedJoinTargetFromLocation());
+  }
+
+  function activeManagerInvitations(workspace = {}) {
+    return (workspace.managerInvitations || []).filter((invitation) => invitation?.status === 'active'
+      && invitation.applies_to_me === true);
+  }
+
+  function communityManagerPermissions(invites, communityId) {
+    const permissions = (invites || [])
+      .filter((invitation) => invitation.scope_type === 'community' && invitation.community_id === communityId)
+      .flatMap((invitation) => Array.isArray(invitation.permissions) ? invitation.permissions : []);
+    return delegationAccess?.normalizePermissions(permissions, 'community') || [];
+  }
+
+  function activityManagerPermissions(invites, planId) {
+    const permissions = (invites || [])
+      .filter((invitation) => invitation.scope_type === 'activity' && invitation.plan_id === planId)
+      .flatMap((invitation) => Array.isArray(invitation.permissions) ? invitation.permissions : []);
+    return delegationAccess?.normalizePermissions(permissions, 'activity') || [];
+  }
+
+  function hasCommunityPermission(community, permission) {
+    if (community?.canManageAll === true) return true;
+    const permissions = delegationAccess?.communityPermissionsForStatus(
+      community?.managerPermissions || [], community?.status,
+    ) || [];
+    return Boolean(delegationAccess?.allowsCommunity({ permissions }, permission));
+  }
+
+  function hasActivityPermission(event, permission) {
+    if (!event?.communityId) return false;
+    const community = getCommunity(event.communityId);
+    return Boolean(delegationAccess?.allowsActivity({
+      fullCommunityManager: community?.canManageAll === true,
+      communityPermissions: community?.managerPermissions || [],
+      activityPermissions: event?.delegatedActivityPermissions || [],
+    }, permission));
   }
 
   function canAccessCommunityManager() {
+    const hasManagedCommunities = (state?.communities || []).some((community) => community.cloud && community.managerAccess);
     return Boolean(communityAccess?.canAccessManager({
       signedIn: isSignedIn(),
       role: account.profile?.role,
+      hasManagedCommunities,
     }));
   }
 
@@ -1123,18 +1291,20 @@
       userId: account.user?.id,
       communityId,
       communities: state.communities,
+      hasManagedCommunities: (state?.communities || []).some((community) => community.cloud && community.managerAccess),
     }) || null;
   }
 
   function canCreateCommunity() {
-    if (cloudViewActive && account.user) return canAccessCommunityManager();
-    return !account.user;
+    if (account.user) return isSignedIn() && ['organizer', 'admin'].includes(account.profile?.role);
+    return true;
   }
 
   function communitiesForPlanCreation() {
     if (account.user) {
       if (!isSignedIn()) return [];
-      return state.communities.filter((community) => community.cloud && community.status === 'active' && canManageCommunityRecord(community));
+      return state.communities.filter((community) => community.cloud && community.status === 'active'
+        && hasCommunityPermission(community, 'manage_activities'));
     }
     return state.communities.filter((community) => community.joined);
   }
@@ -1143,6 +1313,9 @@
     const communities = communitiesForPlanCreation();
     const editingEvent = editingEventId ? state.events.find((event) => event.id === editingEventId) : null;
     const currentCommunity = editingEvent?.communityId ? getCommunity(editingEvent.communityId) : null;
+    if (currentCommunity && !hasCommunityPermission(currentCommunity, 'manage_activities')) {
+      return [currentCommunity];
+    }
     if (currentCommunity && !communities.some((community) => community.id === currentCommunity.id)) {
       communities.push(currentCommunity);
     }
@@ -1258,8 +1431,11 @@
     $('#eventCommunityField').hidden = planType !== 'activity';
     $('#eventSchedulingFields').classList.toggle('is-single', planType !== 'activity');
     $('#eventCommunity').required = planType === 'activity';
+    const canChangeActivityCommunity = !isEditing || !editingEvent?.communityId
+      || hasCommunityPermission(getCommunity(editingEvent.communityId), 'manage_activities');
     $('#eventCommunity').disabled = planType !== 'activity'
-      || (!canCreateActivity && !(isEditing && editingEvent?.communityId));
+      || (!canCreateActivity && !(isEditing && editingEvent?.communityId))
+      || (isEditing && !canChangeActivityCommunity);
     const canEditCompanionVisibility = !isEditing || !editingEvent?.cloud || Boolean(editingEvent?.intent);
     $('#companionVisibilityField').hidden = planType !== 'companion'
       || (planType === 'companion' && !canEditCompanionVisibility);
@@ -1352,10 +1528,15 @@
     const shareLink = shareUrl
       ? `<div class="event-source-row"><button class="share-event-button" type="button" data-share-plan="${escapeHTML(shareUrl)}">${escapeHTML(t('sharePlan'))}</button></div>`
       : '';
-    const canOpenVoting = isSignedIn() && event.cloud && !isPrivatePlan && !isFriendsPlan && !event.companionActivity
-      && Boolean(community?.joined || community?.canManage);
-    const votingLink = canOpenVoting
-      ? `<div class="event-source-row"><button class="share-event-button" type="button" data-open-polls="${escapeHTML(event.id)}">${escapeHTML(t('eventVotingAction'))}</button>${community?.canManage ? `<button class="share-event-button" type="button" data-open-checkin="${escapeHTML(event.id)}">${escapeHTML(t('eventCheckinAction'))}</button>` : ''}</div>`
+    const canOpenActivityTools = isSignedIn() && event.cloud && !isPrivatePlan && !isFriendsPlan && !event.companionActivity
+      && Boolean(community?.joined || event.managerAccess);
+    const activityToolActions = [
+      event.canViewPolls ? `<button class="share-event-button" type="button" data-open-polls="${escapeHTML(event.id)}">${escapeHTML(t('eventVotingAction'))}</button>` : '',
+      event.canViewCheckin ? `<button class="share-event-button" type="button" data-open-checkin="${escapeHTML(event.id)}">${escapeHTML(t('eventCheckinAction'))}</button>` : '',
+      event.canViewRsvps ? `<button class="share-event-button" type="button" data-open-rsvps="${escapeHTML(event.id)}">${escapeHTML(t('eventRsvpsAction'))}</button>` : '',
+    ].filter(Boolean).join('');
+    const votingLink = canOpenActivityTools && activityToolActions
+      ? `<div class="event-source-row">${activityToolActions}</div>`
       : '';
     const latitude = event.latitude === null || event.latitude === undefined || String(event.latitude).trim() === '' ? Number.NaN : Number(event.latitude);
     const longitude = event.longitude === null || event.longitude === undefined || String(event.longitude).trim() === '' ? Number.NaN : Number(event.longitude);
@@ -1551,6 +1732,7 @@
     $$('[data-share-plan]', list).forEach((button) => button.addEventListener('click', () => copyPublicPlanLink(button)));
     $$('[data-open-polls]', list).forEach((button) => button.addEventListener('click', () => openToolStore(button.dataset.openPolls)));
     $$('[data-open-checkin]', list).forEach((button) => button.addEventListener('click', () => openToolStore(button.dataset.openCheckin)));
+    $$('[data-open-rsvps]', list).forEach((button) => button.addEventListener('click', () => openToolStore(button.dataset.openRsvps)));
     $$('[data-friend-plan-response]', list).forEach((button) => button.addEventListener('click', () => respondToFriendPlan(button.dataset.eventId, button.dataset.friendPlanResponse)));
     $$('[data-intent]', list).forEach((button) => button.addEventListener('click', () => setIntent(button.dataset.eventId, button.dataset.intent)));
     $$('[data-event-visibility]', list).forEach((input) => input.addEventListener('change', () => setCompanionVisibility(input.dataset.eventVisibility, input.checked)));
@@ -1561,9 +1743,9 @@
   function renderCommunities() {
     const directory = state.communities.filter((community) => {
       if (community.cloud && community.status !== 'active') return false;
-      // Organizers manage their own communities in a separate workspace; keep this
-      // directory focused on discovery and membership instead of mixing both jobs.
-      if (account.profile?.role === 'organizer' && canManageCommunityRecord(community)) return false;
+      // Manager access belongs in the separate workspace; keep this directory
+      // focused on discovery and membership instead of mixing both jobs.
+      if (canManageCommunityRecord(community)) return false;
       return true;
     });
     const joined = directory.filter((community) => community.joined);
@@ -1600,6 +1782,7 @@
 
   function renderCommunityManager() {
     const managed = managedCommunities();
+    $('#createManagedCommunity').hidden = !canCreateCommunity();
     const formatter = new Intl.NumberFormat(i18n.locales[language]);
     const pendingCount = managed.filter((community) => community.status === 'pending').length;
     const activeCount = managed.filter((community) => community.status === 'active').length;
@@ -1651,8 +1834,16 @@
     $('#managedCommunityReviewNote').hidden = !waitingForReview;
     $('#managedCommunityReviewNote').textContent = community.status === 'declined'
       ? t('communityManagerDeclinedNotice') : t('communityManagerPendingNotice');
-    $('#editManagedCommunity').hidden = community.status === 'archived';
-    $('#createManagedActivity').hidden = community.status !== 'active';
+    $('#editManagedCommunity').hidden = community.status === 'archived'
+      || !hasCommunityPermission(community, 'edit_community');
+    $('#createManagedActivity').hidden = community.status !== 'active'
+      || !hasCommunityPermission(community, 'manage_activities');
+    $('#communityDelegationSection').hidden = community.canManageAll !== true || community.status !== 'active';
+    $('#communityMemberManagementSection').hidden = !hasCommunityPermission(community, 'manage_members');
+    if (communityRosterState.communityId !== community.id) {
+      communityRosterState = { communityId: community.id, loading: false, loaded: false, members: [], error: false };
+    }
+    renderManagedCommunityRoster(community);
 
     const activities = community.status === 'active'
       ? state.events.filter((event) => event.cloud && !event.personal && !event.companionActivity && event.communityId === community.id)
@@ -1675,16 +1866,333 @@
         const editButton = canEditEvent(activity)
           ? `<button class="edit-event" type="button" data-edit-event="${escapeHTML(activity.id)}" aria-label="${escapeHTML(t('editPlanLabel', { title: activityTitle }))}">${escapeHTML(t('editPlan'))}</button>`
           : '';
-        const activityToolButtons = `<button class="share-event-button" type="button" data-open-polls="${escapeHTML(activity.id)}">${escapeHTML(t('eventVotingAction'))}</button><button class="share-event-button" type="button" data-open-checkin="${escapeHTML(activity.id)}">${escapeHTML(t('eventCheckinAction'))}</button>`;
+        const activityToolButtons = [
+          activity.canViewPolls ? `<button class="share-event-button" type="button" data-open-polls="${escapeHTML(activity.id)}">${escapeHTML(t('eventVotingAction'))}</button>` : '',
+          activity.canViewCheckin ? `<button class="share-event-button" type="button" data-open-checkin="${escapeHTML(activity.id)}">${escapeHTML(t('eventCheckinAction'))}</button>` : '',
+          activity.canViewRsvps ? `<button class="share-event-button" type="button" data-open-rsvps="${escapeHTML(activity.id)}">${escapeHTML(t('eventRsvpsAction'))}</button>` : '',
+          community.canManageAll === true && activity.managerAccess
+            ? `<button class="share-event-button" type="button" data-invite-activity="${escapeHTML(activity.id)}">${escapeHTML(t('delegationInviteActivity'))}</button>` : '',
+        ].filter(Boolean).join('');
+        const deleteButton = canEditEvent(activity)
+          ? `<button class="delete-event" type="button" data-delete-managed-event="${escapeHTML(activity.id)}" aria-label="${escapeHTML(t('deleteEventLabel', { title: activityTitle }))}">${escapeHTML(t('deleteEvent'))}</button>`
+          : '';
         return `<article class="managed-community-activity-card">
           <div class="managed-community-activity-copy"><h3>${escapeHTML(activityTitle)}</h3><p class="managed-community-activity-meta">${escapeHTML(when)} · ${escapeHTML(location)}</p>${activity.description ? `<p class="managed-community-activity-description">${escapeHTML(eventValue(activity, 'description'))}</p>` : ''}</div>
-          <div class="managed-community-activity-actions">${activityToolButtons}${editButton}<button class="delete-event" type="button" data-delete-managed-event="${escapeHTML(activity.id)}" aria-label="${escapeHTML(t('deleteEventLabel', { title: activityTitle }))}">${escapeHTML(t('deleteEvent'))}</button></div>
+          <div class="managed-community-activity-actions">${activityToolButtons}${editButton}${deleteButton}</div>
         </article>`;
       }).join('');
       $$('[data-open-polls]', activityList).forEach((button) => button.addEventListener('click', () => openToolStore(button.dataset.openPolls)));
       $$('[data-open-checkin]', activityList).forEach((button) => button.addEventListener('click', () => openToolStore(button.dataset.openCheckin)));
+      $$('[data-open-rsvps]', activityList).forEach((button) => button.addEventListener('click', () => openToolStore(button.dataset.openRsvps)));
+      $$('[data-invite-activity]', activityList).forEach((button) => button.addEventListener('click', () => openManagerInvitationDialog('activity', button.dataset.inviteActivity)));
       $$('[data-edit-event]', activityList).forEach((button) => button.addEventListener('click', () => openEventEditDialog(button.dataset.editEvent)));
       $$('[data-delete-managed-event]', activityList).forEach((button) => button.addEventListener('click', () => deleteEvent(button.dataset.deleteManagedEvent)));
+    }
+  }
+
+  function renderManagedCommunityRoster(community) {
+    const list = $('#managedCommunityRosterList');
+    const loadButton = $('#loadCommunityRoster');
+    if (!list || !loadButton) return;
+    const roster = communityRosterState;
+    loadButton.disabled = roster.loading;
+    loadButton.textContent = t(roster.loading ? 'delegationRosterLoading' : 'delegationLoadRoster');
+    if (roster.communityId !== community?.id || !roster.loaded) {
+      list.innerHTML = roster.error ? `<p class="manager-member-empty" role="status">${escapeHTML(t('delegationRosterFailed'))}</p>` : '';
+      return;
+    }
+    if (!roster.members.length) {
+      list.innerHTML = `<p class="manager-member-empty">${escapeHTML(t('delegationRosterEmpty'))}</p>`;
+      return;
+    }
+    list.innerHTML = roster.members.map((member) => {
+      const joinedAt = member.joined_at ? new Date(member.joined_at) : null;
+      const joinedLabel = joinedAt && Number.isFinite(joinedAt.getTime())
+        ? t('delegationMemberJoined', { date: joinedAt.toLocaleDateString(i18n.locales[language]) }) : roleLabel(member.role);
+      const removeButton = member.can_remove === true
+        ? `<button class="button button-plain" type="button" data-remove-community-member="${escapeHTML(member.user_id)}" data-member-name="${escapeHTML(member.display_name || t('roleMember'))}">${escapeHTML(t('delegationRemoveMember'))}</button>`
+        : '';
+      return `<article class="manager-member-row"><div class="manager-member-row-copy"><strong>${escapeHTML(member.display_name || t('roleMember'))}</strong><span>${escapeHTML(joinedLabel)} · ${escapeHTML(roleLabel(member.role))}</span></div>${removeButton}</article>`;
+    }).join('');
+    $$('[data-remove-community-member]', list).forEach((button) => button.addEventListener('click', () => {
+      void removeManagedCommunityMember(community.id, button.dataset.removeCommunityMember, button.dataset.memberName);
+    }));
+  }
+
+  async function loadManagedCommunityRoster() {
+    const community = managedCommunityById(selectedManagedCommunityId);
+    if (!community || !hasCommunityPermission(community, 'manage_members') || !backend?.getCommunityManagerRoster) {
+      showToast(t('authPermissionError'));
+      return;
+    }
+    communityRosterState = { communityId: community.id, loading: true, loaded: false, members: [], error: false };
+    renderManagedCommunityRoster(community);
+    try {
+      const members = await backend.getCommunityManagerRoster(community.id);
+      if (selectedManagedCommunityId !== community.id) return;
+      communityRosterState = { communityId: community.id, loading: false, loaded: true, members, error: false };
+    } catch (error) {
+      console.warn('Community member roster could not be loaded.', error);
+      if (selectedManagedCommunityId !== community.id) return;
+      communityRosterState = { communityId: community.id, loading: false, loaded: false, members: [], error: true };
+    }
+    renderManagedCommunityRoster(community);
+  }
+
+  async function removeManagedCommunityMember(communityId, userId, name) {
+    const community = managedCommunityById(communityId);
+    if (!community || !hasCommunityPermission(community, 'manage_members') || !userId) return;
+    if (!window.confirm(t('delegationRemoveMemberConfirm', { name: name || t('roleMember') }))) return;
+    try {
+      await backend.removeCommunityMember(communityId, userId);
+      communityRosterState = { communityId, loading: false, loaded: false, members: [], error: false };
+      await loadManagedCommunityRoster();
+      showToast(t('delegationMemberRemoved'));
+    } catch (error) {
+      showToast(t(accountErrorKey(error)));
+    }
+  }
+
+  function managerInvitationRows(context = managerInvitationDialogContext) {
+    if (!context) return [];
+    return (account.managerInvitations || []).filter((invitation) => invitation.scope_type === context.scopeType
+      && (context.scopeType === 'community'
+        ? invitation.community_id === context.scopeId
+        : invitation.plan_id === context.scopeId));
+  }
+
+  function renderManagerInvitationList() {
+    const list = $('#managerInvitationsList');
+    if (!list || !managerInvitationDialogContext) return;
+    const invitations = managerInvitationRows();
+    if (!invitations.length) {
+      list.innerHTML = `<p class="manager-member-empty">${escapeHTML(t('delegationNoInvitations'))}</p>`;
+      return;
+    }
+    const permissionLabels = delegationAccess?.PERMISSION_LABEL_KEYS || {};
+    list.innerHTML = invitations.map((invitation) => {
+      const statusKey = invitation.status === 'active' ? 'delegationInviteStatusActive'
+        : invitation.status === 'expired' ? 'delegationInviteStatusExpired'
+          : invitation.status === 'revoked' ? 'delegationInviteStatusRevoked' : 'delegationInviteStatusPending';
+      const recipient = invitation.delegate_community_name || invitation.invitee_email || t('roleMember');
+      const permissions = (invitation.permissions || []).map((permission) => t(permissionLabels[permission] || permission)).join(', ');
+      const expiry = invitation.expires_at ? new Date(invitation.expires_at) : null;
+      const expiryCopy = expiry && Number.isFinite(expiry.getTime())
+        ? t('delegationInviteExpires', { date: expiry.toLocaleDateString(i18n.locales[language]) }) : '';
+      const canRevoke = invitation.can_revoke === true && ['pending', 'active', 'expired'].includes(invitation.status);
+      return `<article class="manager-invitation-item"><div class="manager-invitation-item-copy"><strong>${escapeHTML(recipient)}</strong><span class="manager-invitation-status">${escapeHTML(t(statusKey))}</span><p>${escapeHTML(permissions)}${expiryCopy ? ` · ${escapeHTML(expiryCopy)}` : ''}</p></div>${canRevoke ? `<button class="button button-plain" type="button" data-revoke-manager-invitation="${escapeHTML(invitation.id)}">${escapeHTML(t('delegationRevoke'))}</button>` : ''}</article>`;
+    }).join('');
+    $$('[data-revoke-manager-invitation]', list).forEach((button) => button.addEventListener('click', () => {
+      void revokeManagerInvitationFromDialog(button.dataset.revokeManagerInvitation);
+    }));
+  }
+
+  function updateManagerInvitationTargetFields() {
+    const context = managerInvitationDialogContext;
+    if (!context) return;
+    const select = $('#managerInvitationTargetType');
+    const isActivity = context.scopeType === 'activity';
+    const isCommunityTarget = isActivity && select.value === 'community';
+    const emailField = $('#managerInvitationEmail');
+    const communityField = $('#managerInvitationTargetCommunity');
+    $('#managerInvitationTargetTypeField').hidden = !isActivity;
+    $('#managerInvitationEmailField').hidden = isCommunityTarget;
+    $('#managerInvitationTargetCommunityField').hidden = !isCommunityTarget;
+    $('#managerInvitationTargetCommunityNote').hidden = !isCommunityTarget;
+    emailField.required = !isCommunityTarget;
+    emailField.disabled = isCommunityTarget;
+    communityField.required = isCommunityTarget;
+    communityField.disabled = !isCommunityTarget || communityField.options.length <= 1;
+  }
+
+  function renderManagerInvitationDialog() {
+    const context = managerInvitationDialogContext;
+    if (!context) return;
+    const dialog = $('#managerInvitationDialog');
+    const scope = context.scopeType;
+    $('#managerInvitationScopeType').value = scope;
+    $('#managerInvitationScopeId').value = context.scopeId;
+    $('#managerInvitationDialogTitle').textContent = t(scope === 'community' ? 'delegationCommunityDialogTitle' : 'delegationActivityDialogTitle');
+    $('#managerInvitationDialogCopy').textContent = t(scope === 'community' ? 'delegationCommunityDialogCopy' : 'delegationActivityDialogCopy');
+    $('#managerInvitationTargetType').value = 'person';
+    const targetCommunities = (state?.communities || []).filter((community) => community.id !== context.communityId
+      && community.cloud && community.status === 'active');
+    const targetSelect = $('#managerInvitationTargetCommunity');
+    targetSelect.innerHTML = `<option value="">${escapeHTML(t('delegationChooseCommunity'))}</option>${targetCommunities.map((community) => `<option value="${escapeHTML(community.id)}">${escapeHTML(community.name || t('sampleCommunityFallback'))}</option>`).join('')}`;
+    const communityTargetOption = $('#managerInvitationTargetType').querySelector('option[value="community"]');
+    communityTargetOption.disabled = targetCommunities.length === 0;
+    const permissionList = $('#managerInvitationPermissionChoices');
+    permissionList.innerHTML = context.allowedPermissions.map((permission) => {
+      const labelKey = delegationAccess?.PERMISSION_LABEL_KEYS?.[permission] || permission;
+      return `<label class="manager-invitation-permission"><input type="checkbox" name="managerPermissions" value="${escapeHTML(permission)}"><span>${escapeHTML(t(labelKey))}</span></label>`;
+    }).join('');
+    $('#managerInvitationDeliveryNote').textContent = t('delegationDeliveryNote');
+    const status = $('#managerInvitationStatus');
+    status.textContent = '';
+    status.hidden = true;
+    delete status.dataset.state;
+    $('#managerInvitationResult').hidden = true;
+    $('#managerInvitationLink').removeAttribute('href');
+    $('#managerInvitationLink').textContent = '';
+    $('#createManagerInvitation').disabled = false;
+    updateManagerInvitationTargetFields();
+    renderManagerInvitationList();
+    if (!dialog.open) dialog.showModal();
+  }
+
+  function openManagerInvitationDialog(scopeType, scopeId) {
+    if (!isSignedIn()) {
+      openAccountDialog('delegationInviteSignIn');
+      return;
+    }
+    let context = null;
+    if (scopeType === 'community') {
+      const community = getCommunity(scopeId);
+      if (!community || community.cloud !== true || community.canManageAll !== true || community.status !== 'active') {
+        showToast(t('authPermissionError'));
+        return;
+      }
+      context = {
+        scopeType,
+        scopeId: community.id,
+        communityId: community.id,
+        planId: '',
+        allowedPermissions: [...(delegationAccess?.COMMUNITY_PERMISSIONS || [])],
+      };
+    } else if (scopeType === 'activity') {
+      const activity = state.events.find((event) => event.id === scopeId && event.cloud && !event.companionActivity);
+      const community = activity ? getCommunity(activity.communityId) : null;
+      const allowedPermissions = (delegationAccess?.ACTIVITY_PERMISSIONS || [])
+        .filter((permission) => hasActivityPermission(activity, permission));
+      if (!activity || !community || community.status !== 'active' || community.canManageAll !== true
+        || !allowedPermissions.length) {
+        showToast(t('authPermissionError'));
+        return;
+      }
+      context = {
+        scopeType,
+        scopeId: activity.id,
+        communityId: community.id,
+        planId: activity.id,
+        allowedPermissions,
+      };
+    } else {
+      return;
+    }
+    managerInvitationDialogContext = context;
+    renderManagerInvitationDialog();
+  }
+
+  function createManagerInvitationToken() {
+    if (typeof window.crypto?.randomUUID === 'function') return window.crypto.randomUUID();
+    if (typeof window.crypto?.getRandomValues !== 'function') throw new Error('Secure random token generation is unavailable.');
+    const bytes = window.crypto.getRandomValues(new Uint8Array(16));
+    bytes[6] = (bytes[6] & 0x0f) | 0x40;
+    bytes[8] = (bytes[8] & 0x3f) | 0x80;
+    const hex = [...bytes].map((value) => value.toString(16).padStart(2, '0')).join('');
+    return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+  }
+
+  function setManagerInvitationStatus(message, stateName = 'info') {
+    const status = $('#managerInvitationStatus');
+    status.textContent = message;
+    status.hidden = !message;
+    status.dataset.state = stateName;
+  }
+
+  async function submitManagerInvitationForm(event) {
+    event.preventDefault();
+    const context = managerInvitationDialogContext;
+    if (!context || !isSignedIn()) return;
+    const form = new FormData($('#managerInvitationForm'));
+    const permissions = form.getAll('managerPermissions').map((value) => String(value));
+    if (!permissions.length) {
+      setManagerInvitationStatus(t('delegationNoPermissionSelected'), 'error');
+      return;
+    }
+    const targetType = context.scopeType === 'activity' ? String(form.get('targetType') || 'person') : 'person';
+    const inviteeEmail = targetType === 'person' ? String(form.get('inviteeEmail') || '').trim().toLowerCase() : '';
+    const delegateCommunityId = targetType === 'community' ? String(form.get('delegateCommunityId') || '') : '';
+    if (targetType === 'person' && !$('#managerInvitationEmail').checkValidity()) {
+      setManagerInvitationStatus(t('delegationInviteEmailInvalid'), 'error');
+      $('#managerInvitationEmail').focus();
+      return;
+    }
+    if (targetType === 'community' && !delegateCommunityId) {
+      setManagerInvitationStatus(t('delegationChooseCommunity'), 'error');
+      $('#managerInvitationTargetCommunity').focus();
+      return;
+    }
+    const button = $('#createManagerInvitation');
+    button.disabled = true;
+    setManagerInvitationStatus(t('delegationCreatingInvite'), 'info');
+    try {
+      const token = createManagerInvitationToken();
+      const invitationId = await backend.createManagerInvitation({
+        scopeType: context.scopeType,
+        communityId: context.communityId,
+        planId: context.planId,
+        inviteeEmail,
+        delegateCommunityId,
+        permissions,
+        token,
+      });
+      const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+      if (!uuidPattern.test(String(invitationId || ''))) throw new Error('The invitation response was invalid.');
+      const invitationUrl = new URL(window.location.pathname, window.location.origin);
+      invitationUrl.searchParams.set('manager_invite', invitationId);
+      invitationUrl.searchParams.set('manager_token', token);
+      const link = $('#managerInvitationLink');
+      link.href = invitationUrl.toString();
+      link.textContent = invitationUrl.toString();
+      $('#managerInvitationResult').hidden = false;
+      setManagerInvitationStatus(t('delegationInviteLinkReady'), 'success');
+      await refreshAccountWorkspace(await backend.getSession());
+      if (managerInvitationDialogContext === context) renderManagerInvitationList();
+      showToast(t('delegationInviteCreated'));
+    } catch (error) {
+      console.warn('Manager invitation could not be created.', error);
+      const message = authErrorText(error);
+      const statusKey = /already pending or active|already exists|duplicate key/.test(message)
+        ? 'delegationInviteDuplicate'
+        : /permission|not allowed|organizer|required/.test(message) ? 'authPermissionError' : 'delegationInviteCreateFailed';
+      setManagerInvitationStatus(t(statusKey), 'error');
+    } finally {
+      button.disabled = false;
+    }
+  }
+
+  async function copyManagerInvitationLink() {
+    const link = $('#managerInvitationLink')?.href || '';
+    if (!link) return;
+    try {
+      await navigator.clipboard.writeText(link);
+      showToast(t('delegationCopySuccess'));
+    } catch (_) {
+      const input = document.createElement('textarea');
+      input.value = link;
+      input.style.position = 'fixed';
+      input.style.opacity = '0';
+      document.body.append(input);
+      input.select();
+      const copied = document.execCommand('copy');
+      input.remove();
+      showToast(t(copied ? 'delegationCopySuccess' : 'delegationCopyFailed'));
+    }
+  }
+
+  async function revokeManagerInvitationFromDialog(invitationId) {
+    const invitation = managerInvitationRows().find((row) => row.id === invitationId && row.can_revoke === true
+      && ['pending', 'active', 'expired'].includes(row.status));
+    if (!invitation) return;
+    if (!window.confirm(t('delegationRevokeConfirm'))) return;
+    try {
+      await backend.revokeManagerInvitation(invitationId);
+      await refreshAccountWorkspace(await backend.getSession());
+      renderManagerInvitationList();
+      showToast(t('delegationInviteRevoked'));
+    } catch (error) {
+      showToast(t(accountErrorKey(error)));
     }
   }
 
@@ -1892,9 +2400,9 @@
       $('#organizerRequestStatus').textContent = t(statusKey);
     }
 
-    const canUseCommunityTools = canAccessCommunityManager();
+    const canUseCommunityTools = isSignedIn() && ['organizer', 'admin'].includes(account.profile?.role);
     $('#organizerToolsSection').hidden = !canUseCommunityTools;
-    if (!accountLoading && !canUseCommunityTools && currentView === 'management') {
+    if (!accountLoading && !canAccessCommunityManager() && currentView === 'management') {
       selectedManagedCommunityId = null;
       switchView('plans', { replaceHistory: true });
     }
@@ -1920,6 +2428,7 @@
       events: state?.events || [],
       communities: state?.communities || [],
       managedCommunities: managedCommunities(),
+      canAccessCommunityManager: canAccessCommunityManager(),
       selectedActivityId: selectedToolActivityId,
     };
   }
@@ -1992,10 +2501,23 @@
       companionRows.get(key).push(item);
     });
     const role = account.profile?.role || 'member';
+    const activeInvitations = activeManagerInvitations(workspace);
     const communities = (workspace.communities || []).map((row) => {
       const membership = memberships.get(row.id);
-      const canManage = Boolean(account.user && (role === 'admin'
+      const canManageAll = Boolean(account.user && (role === 'admin'
         || (role === 'organizer' && (row.created_by === account.user.id || membership?.role === 'organizer'))));
+      const managerPermissions = delegationAccess?.communityPermissionsForStatus(
+        communityManagerPermissions(activeInvitations, row.id), row.status,
+      ) || [];
+      const activityPermissions = row.status === 'active'
+        ? delegationAccess?.normalizePermissions(activeInvitations
+          .filter((invitation) => invitation.scope_type === 'activity' && invitation.community_id === row.id)
+          .flatMap((invitation) => Array.isArray(invitation.permissions) ? invitation.permissions : []), 'activity') || []
+        : [];
+      const managerAccess = Boolean(account.user && delegationAccess?.hasCommunityManagerAccess({
+        fullManager: canManageAll,
+        permissions: managerPermissions,
+      }));
       return {
         id: row.id,
         name: row.name,
@@ -2008,7 +2530,18 @@
         created_at: row.created_at,
         joined: Boolean(membership),
         memberRole: membership?.role || '',
-        canManage,
+        canManageAll,
+        managerPermissions,
+        activityManagerPermissions: activityPermissions,
+        managerAccess,
+        canManage: managerAccess,
+        canManageTools: Boolean(delegationAccess?.allowsCommunity({ fullManager: canManageAll, permissions: managerPermissions }, 'manage_tools')),
+        canManagePolls: Boolean(delegationAccess?.allowsCommunity({ fullManager: canManageAll, permissions: managerPermissions }, 'manage_polls')),
+        canManageCheckin: Boolean(delegationAccess?.allowsCommunity({ fullManager: canManageAll, permissions: managerPermissions }, 'manage_checkin')),
+        canManageMembers: Boolean(delegationAccess?.allowsCommunity({ fullManager: canManageAll, permissions: managerPermissions }, 'manage_members')),
+        canViewRsvps: Boolean(delegationAccess?.allowsCommunity({ fullManager: canManageAll, permissions: managerPermissions }, 'view_rsvps')),
+        canEditCommunity: Boolean(delegationAccess?.allowsCommunity({ fullManager: canManageAll, permissions: managerPermissions }, 'edit_community')),
+        canManageActivities: Boolean(delegationAccess?.allowsCommunity({ fullManager: canManageAll, permissions: managerPermissions }, 'manage_activities')),
         cloud: true,
       };
     });
@@ -2032,6 +2565,15 @@
     const myCompanionPlans = new Set(workspace.myCompanionPlanIds || []);
     const events = (workspace.plans || []).map((row) => {
       const response = responses.get(row.id);
+      const community = communityMap.get(row.community_id);
+      const delegatedActivityPermissions = community?.status === 'active'
+        ? activityManagerPermissions(activeInvitations, row.id) : [];
+      const activityAccess = delegationAccess?.activityAccess({
+        fullCommunityManager: community?.canManageAll === true,
+        communityPermissions: community?.managerPermissions || [],
+        activityPermissions: delegatedActivityPermissions,
+        joined: community?.joined === true,
+      }) || {};
       return {
         id: row.id,
         communityId: row.community_id,
@@ -2052,7 +2594,15 @@
         interestCounts: counts.get(`plan:${row.id}`) || null,
         companions: companionRows.get(`plan:${row.id}`) || [],
         cloud: true,
-        canManage: Boolean(communityMap.get(row.community_id)?.canManage),
+        canManage: activityAccess.canEdit === true,
+        canEditActivity: activityAccess.canEdit === true,
+        canViewRsvps: activityAccess.canViewRsvps === true,
+        canManagePolls: activityAccess.canManagePolls === true,
+        canManageCheckin: activityAccess.canManageCheckin === true,
+        canViewPolls: activityAccess.canViewPolls === true,
+        canViewCheckin: activityAccess.canViewCheckin === true,
+        managerAccess: activityAccess.managerAccess === true,
+        delegatedActivityPermissions,
         created_by: row.created_by,
       };
     });
@@ -2141,6 +2691,60 @@
     };
   }
 
+  function clearManagerInvitationFromUrl(acceptedInvitation = null) {
+    const url = new URL(window.location.href);
+    url.searchParams.delete('manager_invite');
+    url.searchParams.delete('manager_token');
+    if (acceptedInvitation?.scope_type === 'community' && acceptedInvitation.community_id) {
+      url.searchParams.set('view', 'manage');
+      url.searchParams.set('community', acceptedInvitation.community_id);
+      url.searchParams.delete('activity');
+    } else if (acceptedInvitation?.scope_type === 'activity' && acceptedInvitation.plan_id) {
+      url.searchParams.set('view', 'tools');
+      url.searchParams.set('activity', acceptedInvitation.plan_id);
+      url.searchParams.delete('community');
+    }
+    window.history.replaceState(window.history.state || null, '', `${url.pathname}${url.search}${url.hash}`);
+  }
+
+  async function acceptManagerInvitationFromLocation() {
+    const invitation = managerInvitationFromLocation();
+    if (!invitation || !account.user) return null;
+    if (!invitation.valid) {
+      clearManagerInvitationFromUrl();
+      showToast(t('delegationInviteInvalid'));
+      return null;
+    }
+    if (managerInvitationProcessing?.id === invitation.id) return managerInvitationProcessing.promise;
+    if (managerInvitationProcessing) return null;
+
+    const entry = { id: invitation.id, promise: null };
+    entry.promise = (async () => {
+      try {
+        const accepted = await backend.acceptManagerInvitation(invitation.id, invitation.token);
+        if (!accepted || !['community', 'activity'].includes(accepted.scope_type)) {
+          throw new Error('The invitation response was invalid.');
+        }
+        clearManagerInvitationFromUrl(accepted);
+        showToast(t('delegationInviteAccepted'));
+        return accepted;
+      } catch (error) {
+        console.warn('Manager invitation could not be accepted.', error);
+        const message = authErrorText(error);
+        const needsCorrectAccount = /verified email|another account|belongs to|must accept|manager of the invited/i.test(message);
+        if (!needsCorrectAccount) clearManagerInvitationFromUrl();
+        showToast(t(needsCorrectAccount ? 'delegationInviteWrongAccount' : 'delegationInviteInvalid'));
+        return null;
+      }
+    })();
+    managerInvitationProcessing = entry;
+    try {
+      return await entry.promise;
+    } finally {
+      if (managerInvitationProcessing === entry) managerInvitationProcessing = null;
+    }
+  }
+
   async function refreshAccountWorkspace(session) {
     const sequence = ++accountLoadSequence;
     const nextUserId = session?.user?.id || null;
@@ -2157,6 +2761,7 @@
     }
     account.profile = null;
     account.organizerRequests = [];
+    account.managerInvitations = [];
     account.error = null;
     accountLoading = true;
     cloudViewActive = false;
@@ -2164,6 +2769,8 @@
     render();
 
     try {
+      if (account.user) await acceptManagerInvitationFromLocation();
+      if (sequence !== accountLoadSequence) return;
       const workspace = await backend.loadWorkspace(account.user?.id || null);
       if (sequence !== accountLoadSequence) return;
       account.profile = workspace.profile;
@@ -2174,6 +2781,7 @@
         applyTranslations();
       }
       account.organizerRequests = workspace.organizerRequests || [];
+      account.managerInvitations = workspace.managerInvitations || [];
       account.adminRequests = account.profile?.role === 'admin'
         ? account.organizerRequests.filter((request) => request.status === 'pending')
         : [];
@@ -2620,7 +3228,7 @@
     const form = event.currentTarget;
     const communityId = editingCommunityId || $('#communityEditId').value;
     const community = getCommunity(communityId);
-    if (!community || !canManageCommunityRecord(community)) {
+    if (!community || !hasCommunityPermission(community, 'edit_community')) {
       showToast(t('authPermissionError'));
       return;
     }
@@ -2730,7 +3338,7 @@
       const event = state.events.find((item) => String(item.id) === requestedActivityId);
       const community = event ? getCommunity(event.communityId) : null;
       if (!event?.cloud || event.personal || event.friendPlan || event.companionActivity
-        || !(community?.joined || community?.canManage)) {
+        || !(community?.joined || event.managerAccess)) {
         if (options.updateHistory === false) switchView('plans', { replaceHistory: true });
         showToast(t('communityManagerNotFound'));
         return;
@@ -2817,6 +3425,27 @@
 
   function restoreAppRouteFromLocation() {
     const query = new URLSearchParams(window.location.search);
+    const managerInvitation = managerInvitationFromLocation();
+    if (managerInvitation) {
+      if (!managerInvitation.valid) {
+        clearManagerInvitationFromUrl();
+        showToast(t('delegationInviteInvalid'));
+        return;
+      }
+      if (!isSignedIn()) {
+        switchView('plans', { updateHistory: false });
+        if (!account.user) openAccountDialog('delegationInviteSignIn');
+        else if (!accountLoading) showToast(t('accountServiceUnavailable'));
+        return;
+      }
+      if (!managerInvitationProcessing) {
+        void backend.getSession().then(refreshAccountWorkspace).catch((error) => {
+          console.warn('Manager invitation route could not be refreshed.', error);
+          showToast(t('accountServiceUnavailable'));
+        });
+      }
+      return;
+    }
     const requestedFriendCode = query.get('friend_code') || '';
     if (/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(requestedFriendCode)) {
       if (isSignedIn()) {
@@ -2859,6 +3488,12 @@
     const requestedView = query.get('view');
     if (requestedView === 'manage') {
       const communityId = query.get('community') || '';
+      if (!isSignedIn()) {
+        selectedManagedCommunityId = null;
+        switchView('plans', { updateHistory: false });
+        openAccountDialog('responseRequiresAccount');
+        return;
+      }
       if (!canAccessCommunityManager()) {
         selectedManagedCommunityId = null;
         switchView('plans', { replaceHistory: true });
@@ -3189,7 +3824,7 @@
 
   function openCommunityEditDialog(communityId) {
     const community = getCommunity(communityId);
-    if (!community?.cloud || !canManageCommunityRecord(community) || community.status === 'archived') {
+    if (!community?.cloud || !hasCommunityPermission(community, 'edit_community') || community.status === 'archived') {
       showToast(t('authPermissionError'));
       return;
     }
@@ -3334,6 +3969,14 @@
     });
     $('#createManagedCommunity').addEventListener('click', openCommunityDialog);
     $('#backToManagedCommunities').addEventListener('click', () => openCommunityManager('', { replaceHistory: true }));
+    $('#inviteCommunityManagers').addEventListener('click', () => {
+      if (selectedManagedCommunityId) openManagerInvitationDialog('community', selectedManagedCommunityId);
+    });
+    $('#loadCommunityRoster').addEventListener('click', loadManagedCommunityRoster);
+    $('#managerInvitationForm').addEventListener('submit', submitManagerInvitationForm);
+    $('#managerInvitationTargetType').addEventListener('change', updateManagerInvitationTargetFields);
+    $('#copyManagerInvitation').addEventListener('click', copyManagerInvitationLink);
+    $('#managerInvitationDialog').addEventListener('close', () => { managerInvitationDialogContext = null; });
     $('#editManagedCommunity').addEventListener('click', () => {
       if (selectedManagedCommunityId) openCommunityEditDialog(selectedManagedCommunityId);
     });
@@ -3597,8 +4240,11 @@
 
       const communityId = String(form.get('communityId') || editingEvent?.communityId || '');
       const selectedCommunity = selectedType === 'activity' ? getCommunity(communityId) : null;
+      const mayCreateActivityInCommunity = hasCommunityPermission(selectedCommunity, 'manage_activities');
+      const mayEditCurrentActivity = Boolean(isEditing && editingEvent?.communityId === communityId && editingEvent.canEditActivity);
       if (selectedType === 'activity' && !isLocalEdit
-        && (!selectedCommunity || selectedCommunity.status !== 'active' || !canManageCommunityRecord(selectedCommunity))) {
+        && (!selectedCommunity || selectedCommunity.status !== 'active'
+          || (!mayCreateActivityInCommunity && !mayEditCurrentActivity))) {
         showToast(t('organizerRequired'));
         return;
       }

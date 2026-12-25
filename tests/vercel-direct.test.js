@@ -1,0 +1,86 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const test = require('node:test');
+
+const repositoryRoot = path.resolve(__dirname, '..');
+const appRoot = path.join(repositoryRoot, 'app');
+const directRoot = path.join(repositoryRoot, 'deploy/vercel-direct/app');
+const serveAssets = require('../deploy/vercel-direct/app/api/serve.js');
+const assetExtensions = new Set([
+  '.css', '.gif', '.ico', '.jpeg', '.jpg', '.js', '.json', '.otf', '.png',
+  '.svg', '.ttf', '.txt', '.webp', '.woff', '.woff2',
+]);
+
+function listFiles(root, current = root) {
+  return fs.readdirSync(current, { withFileTypes: true }).flatMap((entry) => {
+    const fullPath = path.join(current, entry.name);
+    if (entry.isDirectory()) return listFiles(root, fullPath);
+    if (!entry.isFile()) return [];
+    return [path.relative(root, fullPath).split(path.sep).join('/')];
+  });
+}
+
+function requestAsset(method, file) {
+  const response = {
+    statusCode: 200,
+    headers: {},
+    body: undefined,
+    status(code) {
+      this.statusCode = code;
+      return this;
+    },
+    setHeader(name, value) {
+      this.headers[name.toLowerCase()] = value;
+      return this;
+    },
+    send(body) {
+      this.body = body;
+      return this;
+    },
+    end(body) {
+      if (body !== undefined) this.body = body;
+      return this;
+    },
+  };
+  serveAssets({ method, query: { file } }, response);
+  return response;
+}
+
+test('direct-upload package includes every source HTML route and rewrites its local assets', () => {
+  const pageFiles = fs.readdirSync(appRoot).filter((name) => name.endsWith('.html')).sort();
+  const assetFiles = new Set(listFiles(appRoot)
+    .filter((name) => assetExtensions.has(path.extname(name).toLowerCase())));
+  assert.ok(pageFiles.length >= 5, 'expected the main, progress, friends, connect, and share routes');
+
+  for (const page of pageFiles) {
+    const source = fs.readFileSync(path.join(appRoot, page), 'utf8');
+    const directPath = path.join(directRoot, page);
+    assert.ok(fs.existsSync(directPath), `missing direct-upload route ${page}`);
+    const direct = fs.readFileSync(directPath, 'utf8');
+    const refs = [...source.matchAll(/\b(src|href)=(['"])\/([^'"?#]+)(?:\?[^'"]*)?\2/gi)];
+    for (const [, attribute, quote, reference] of refs) {
+      if (!assetFiles.has(reference)) continue;
+      const rewritten = `${attribute}=${quote}/api/serve?file=${reference}${quote}`;
+      assert.ok(direct.includes(rewritten), `${page} does not route ${reference} through the asset handler`);
+      const result = requestAsset('GET', reference);
+      assert.equal(result.statusCode, 200, `asset handler cannot serve ${reference}`);
+      assert.equal(result.body, fs.readFileSync(path.join(appRoot, reference), 'utf8'), `stale bundled asset ${reference}`);
+    }
+  }
+});
+
+test('direct-upload asset handler serves all allowlisted source assets and rejects unknown files', () => {
+  const assetFiles = listFiles(appRoot)
+    .filter((name) => assetExtensions.has(path.extname(name).toLowerCase()));
+  assert.ok(assetFiles.length > 20, 'expected the current app JavaScript, styles, and icon assets');
+  for (const file of assetFiles) {
+    const response = requestAsset('GET', file);
+    assert.equal(response.statusCode, 200, `asset handler omitted ${file}`);
+    assert.equal(response.body, fs.readFileSync(path.join(appRoot, file), 'utf8'), `stale bundled asset ${file}`);
+  }
+  assert.equal(requestAsset('GET', 'missing.js').statusCode, 404);
+  assert.equal(requestAsset('POST', 'app.js').statusCode, 405);
+  assert.equal(requestAsset('HEAD', 'app.js').statusCode, 200);
+  assert.equal(requestAsset('GET', '../app.js').statusCode, 404);
+});

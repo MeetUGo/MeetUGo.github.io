@@ -60,13 +60,26 @@
     const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
     const friendCode = currentQuery.get('friend_code') || '';
     if (uuidPattern.test(friendCode)) redirectUrl.searchParams.set('friend_code', friendCode);
+    const managerInvitationId = currentQuery.get('manager_invite') || '';
+    const managerInvitationToken = currentQuery.get('manager_token') || '';
+    if (uuidPattern.test(managerInvitationId) && uuidPattern.test(managerInvitationToken)) {
+      redirectUrl.searchParams.set('manager_invite', managerInvitationId);
+      redirectUrl.searchParams.set('manager_token', managerInvitationToken);
+    }
     const socialEventType = currentQuery.get('social_event_type') || '';
     const socialEventId = currentQuery.get('social_event_id') || '';
     if (['plan', 'companion', 'friend'].includes(socialEventType) && uuidPattern.test(socialEventId)) {
       redirectUrl.searchParams.set('social_event_type', socialEventType);
       redirectUrl.searchParams.set('social_event_id', socialEventId);
     }
-    if (currentQuery.get('view') === 'tools') {
+    const requestedView = currentQuery.get('view');
+    if (requestedView === 'manage') {
+      const communityId = currentQuery.get('community') || '';
+      if (uuidPattern.test(communityId)) {
+        redirectUrl.searchParams.set('view', 'manage');
+        redirectUrl.searchParams.set('community', communityId);
+      }
+    } else if (requestedView === 'tools') {
       const activityId = currentQuery.get('activity') || '';
       if (uuidPattern.test(activityId)) {
         redirectUrl.searchParams.set('view', 'tools');
@@ -163,8 +176,9 @@
     let friendPlanRsvps = [];
     let friends = [];
     let myCompanionPlanIds = [];
+    let managerInvitations = [];
     if (userId) {
-      const [profileResult, membershipsResult, rsvpsResult, companionRsvpsResult, requestsResult, personalPlansResult, companionPlanIdsResult, friendPlansResult, friendPlanInviteesResult, friendPlanRsvpsResult, friendsResult] = await Promise.all([
+      const [profileResult, membershipsResult, rsvpsResult, companionRsvpsResult, requestsResult, personalPlansResult, companionPlanIdsResult, friendPlansResult, friendPlanInviteesResult, friendPlanRsvpsResult, friendsResult, managerInvitationsResult] = await Promise.all([
         db.from('profiles')
           .select('id,display_name,avatar_url,locale,role')
           .eq('id', userId)
@@ -193,6 +207,7 @@
         db.from('friend_plan_invitees').select('plan_id,invitee_user_id'),
         db.from('friend_plan_rsvps').select('plan_id,user_id,response'),
         db.rpc('get_my_friends'),
+        db.rpc('get_manager_invitations'),
       ]);
       if (profileResult.error) throw profileResult.error;
       if (membershipsResult.error) throw membershipsResult.error;
@@ -205,6 +220,22 @@
       if (friendPlanInviteesResult.error) throw friendPlanInviteesResult.error;
       if (friendPlanRsvpsResult.error) throw friendPlanRsvpsResult.error;
       if (friendsResult.error) throw friendsResult.error;
+      const invitationRpcNotInstalled = managerInvitationsResult.error
+        && ['PGRST202', '42883'].includes(String(managerInvitationsResult.error.code || ''));
+      if (managerInvitationsResult.error && !invitationRpcNotInstalled) throw managerInvitationsResult.error;
+      const rawManagerInvitations = invitationRpcNotInstalled ? [] : managerInvitationsResult.data;
+      if (Array.isArray(rawManagerInvitations)) managerInvitations = rawManagerInvitations;
+      else if (typeof rawManagerInvitations === 'string') {
+        try {
+          const parsedInvitations = JSON.parse(rawManagerInvitations);
+          if (!Array.isArray(parsedInvitations)) throw new Error('Manager invitations are not a list.');
+          managerInvitations = parsedInvitations;
+        } catch (error) {
+          throw new Error('Manager invitations could not be parsed.', { cause: error });
+        }
+      } else if (rawManagerInvitations && typeof rawManagerInvitations === 'object') {
+        managerInvitations = [rawManagerInvitations];
+      }
       profile = profileResult.data;
       memberships = membershipsResult.data || [];
       rsvps = rsvpsResult.data || [];
@@ -256,6 +287,7 @@
       friendPlanRsvps,
       friends,
       myCompanionPlanIds,
+      managerInvitations,
       interestCounts,
       companions,
     };
@@ -661,6 +693,83 @@
     if (error) throw error;
   }
 
+  async function createManagerInvitation(values) {
+    const { data, error } = await requireClient().rpc('create_manager_invitation', {
+      p_scope_type: values.scopeType,
+      p_community_id: values.communityId || null,
+      p_plan_id: values.planId || null,
+      p_invitee_email: values.inviteeEmail || null,
+      p_delegate_community_id: values.delegateCommunityId || null,
+      p_permissions: values.permissions || [],
+      p_token: values.token,
+    });
+    if (error) throw error;
+    return data;
+  }
+
+  async function acceptManagerInvitation(invitationId, token) {
+    const { data, error } = await requireClient().rpc('accept_manager_invitation', {
+      p_invitation_id: invitationId,
+      p_token: token,
+    });
+    if (error) throw error;
+    if (data && typeof data === 'object' && !Array.isArray(data)) return data;
+    if (typeof data === 'string') {
+      try {
+        const parsed = JSON.parse(data);
+        return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : null;
+      } catch (_) {
+        throw new Error('The manager invitation response could not be parsed.');
+      }
+    }
+    return null;
+  }
+
+  async function revokeManagerInvitation(invitationId) {
+    const { error } = await requireClient().rpc('revoke_manager_invitation', {
+      p_invitation_id: invitationId,
+    });
+    if (error) throw error;
+  }
+
+  async function getCommunityManagerRoster(communityId) {
+    const { data, error } = await requireClient().rpc('get_community_manager_roster', {
+      target_community_id: communityId,
+    });
+    if (error) throw error;
+    if (Array.isArray(data)) return data;
+    if (typeof data === 'string') {
+      try {
+        const parsed = JSON.parse(data);
+        if (Array.isArray(parsed)) return parsed;
+      } catch (_) { /* Fall through to the unexpected-shape error. */ }
+    }
+    throw new Error('The community manager roster response was invalid.');
+  }
+
+  async function removeCommunityMember(communityId, userId) {
+    const { error } = await requireClient().from('community_members')
+      .delete()
+      .eq('community_id', communityId)
+      .eq('user_id', userId);
+    if (error) throw error;
+  }
+
+  async function getActivityRsvps(planId) {
+    const { data, error } = await requireClient().rpc('get_activity_rsvps', {
+      target_plan_id: planId,
+    });
+    if (error) throw error;
+    if (Array.isArray(data)) return data;
+    if (typeof data === 'string') {
+      try {
+        const parsed = JSON.parse(data);
+        if (Array.isArray(parsed)) return parsed;
+      } catch (_) { /* Fall through to the unexpected-shape error. */ }
+    }
+    throw new Error('The activity RSVP response was invalid.');
+  }
+
   async function loadToolMarketplace(userId, communityIds = []) {
     if (!userId) throw new Error('Authentication required');
     const db = requireClient();
@@ -906,6 +1015,12 @@
     requestOrganizerAccess,
     reviewOrganizerRequest,
     reviewCommunity,
+    createManagerInvitation,
+    acceptManagerInvitation,
+    revokeManagerInvitation,
+    getCommunityManagerRoster,
+    removeCommunityMember,
+    getActivityRsvps,
     loadToolMarketplace,
     applyForDeveloperAccount,
     reviewDeveloperApplication,

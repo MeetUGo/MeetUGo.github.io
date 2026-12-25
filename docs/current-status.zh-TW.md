@@ -1,6 +1,6 @@
 # MeetUGo 目前狀況、未來規劃與交接紀錄
 
-**狀態快照：2026-12-20** · **產品：Alpha 0.2** · **Supabase 專案 `pvunezchqplpxkibhhoc` 已套用 migration version `20261223150551`，簽到 schema／grants／預裝均已驗證。主辦人出席與獨立好友社交簽到 UI 已部署至 READY／PROMOTED 的 Vercel production（main merge commit `abf3b98`）。瀏覽器 E2E 尚待驗證；`.vercel.app` 存取仍受 SSO 保護，並非公開發行。**
+**狀態快照：2026-12-20** · **產品：Alpha 0.2** · Supabase 專案 `pvunezchqplpxkibhhoc` 已套用限定權限委派 migration `20261225165913`；既有簽到 migration `20261223150551` 維持已套用且未變更。主辦人出席與獨立好友社交簽到 UI 已於 Vercel production 上線（main merge commit `abf3b98`）。委派 UI 的 production 發布仍待完成；瀏覽器 E2E 尚待驗證。`.vercel.app` 存取仍受 SSO 保護，並非公開發行。
 
 > 這份紀錄是目前產品與工作脈絡的單一入口，供網站訪客、協作者及未來接手的 AI agent 參考。計畫中的功能不代表已實作或承諾交付；每次重要部署後應更新本頁與根目錄 `AGENTS.md`。
 
@@ -8,14 +8,17 @@
 
 MeetUGo Alpha 0.2 已有社群同行計畫、行程編輯、好友 QR 邀請審核與好友限定行程、主辦人／社群管理，以及行程時區功能；市集與原生投票 UI 已在 production。Supabase live 已套用並驗證簽到 migration；主辦人社群活動出席簽到與獨立好友雙人社交簽到 UI 已部署至 production。瀏覽器 E2E 尚待驗證。付款、payout、第三方 runtime 未開放；首個開發者帳號尚未確認。AI agent / MCP 仍是未來探索。
 
+**部署狀態：**目前 Arena branch `arena/5cfcb640-meetugo-github-io` 加入限定權限的社群／活動管理委派。Supabase 已以 migration version `20261225165913` 套用 `20261225165913_scoped_manager_delegation.sql`；live 檢查確認邀請資料表 RLS、預期 helper/RPC 定義與 manager policies。UI 已在目前 branch，Vercel production 發布待完成；瀏覽器 E2E 尚待驗證。不可修改上線簽到 migration。
+
 ## 目前已完成
 
 - **網站分工：**GitHub Pages 提供產品介紹、研究與本路線圖；Vercel 托管獨立的 `app/` Alpha。
 - **同行流程與時區：**探索已核准社群、建立個人私人行程或公開活動、表達參加意願、查看自己的行程；事件／售票連結仍回到原平台。建立行程可選 IANA 時區；登入者開啟建立表單時，預設才會透過 ipapi.co 依網路 IP 推估。該服務會收到請求 IP，App 只讀取時區結果、不儲存 IP；VPN／行動網路路由可能影響推估，查詢失敗則回退至瀏覽器／設備時區，使用者也可手動更改。日期時間輸入會依所選行程時區轉換；活動卡、管理活動與同行者詳情仍依行程時區顯示並標示偏移量，不會轉成瀏覽者所在地時區。DST 不存在的本地時間會拒絕；重複時間採較早的一次。舊資料無法還原來源時區，明確以 UTC 為 fallback。
 - **社群管理：**主辦人及管理員使用獨立管理工作區，可管理多個有權限的社群；各社群有獨立詳情網址與活動清單。個人行程及社群探索不與管理清單混在一起。
+- **限定權限委派（Supabase 已套用；Vercel UI 待發布）：**包含七種社群權限（`edit_community`、`manage_members`、`manage_activities`、`view_rsvps`、`manage_tools`、`manage_polls`、`manage_checkin`）及四種活動權限（`edit_activity`、`view_rsvps`、`manage_polls`、`manage_checkin`）。完整主辦人／管理員權限不變。個人邀請須以符合的已驗證 email 接受；僅完整社群管理者可建立活動委派邀請，且可指定另一個 active 社群。目標社群管理者須在該社群 active 時接受；目標轉為非 active 時會停用該委派。連結 30 天到期、可撤銷，須私下複製分享，MeetUGo 不寄邀請 email。RLS／guarded RPC 保護社群編輯、移除成員、活動操作、簽到、投票、RSVP 及名單權限。`edit_community` 委派者可修改待審／婉拒社群資料；其他委派社群操作須社群 active。Supabase live 檢查確認 manager_invitations RLS 及預期 helper/RPC 定義與 manager policies。本機檢查通過 Node 測試 92/92、app/test/builder JavaScript 語法、`git diff --check` 及 pglast 解析 81 statements。UI 發布與瀏覽器 E2E 尚待完成。
 - **帳號與審核：**Supabase Auth/Postgres/RLS；會員可申請主辦人權限，管理員可審核申請與新社群；新社群先待審核，核准前不公開、不開放加入，也不能發布社群活動。已核准社群的公開資料變更會重新送審。
-- **URL 權限：**`?view=manage&community=<id>` 的 ID 只是定位資料，不是權限。訪客／一般會員不能進入管理頁；主辦人只能管理自己建立或明確指派的社群；管理員可管理專案內社群。未授權 ID 會拒絕存取，不以是否存在來洩漏資料。資料庫 RLS 才是最終權限邊界。
-- **已套用的最新 migration：** Supabase 專案 `meetugo-alpha`（`pvunezchqplpxkibhhoc`）記錄簽到 migration version `20261223150551`。Live 檢查確認 `activity_checkin_sessions`、`activity_checkins`、`social_activity_checkins` 均啟用 RLS；`anon` 與 `authenticated` 沒有資料表直接 grants，authenticated 可執行六個 scoped RPC。`activity-check-in` 工具已發布並安裝到既有社群（1/1），新社群 trigger 也存在。
+- **URL 權限：**`?view=manage&community=<id>` 的 ID 只是定位資料，不是權限。訪客／未受委派會員不能進入管理頁；主辦人只能管理自己建立或明確指派的社群；管理員可管理專案內社群。委派者只會取得登入帳號已授權的特定社群／活動範圍。未授權 ID 會拒絕存取，不以是否存在來洩漏資料。資料庫 RLS 才是最終權限邊界。
+- **已套用的最新 migration：**限定權限管理委派已套用至 Supabase 專案 `meetugo-alpha`（`pvunezchqplpxkibhhoc`），version `20261225165913`。Live 檢查確認 `manager_invitations` 啟用 RLS，且預期 helper/RPC 定義與 manager policies 均存在。既有簽到 migration `20261223150551` 維持不變；live 已確認三張簽到資料表的 RLS、沒有 browser-role 直接 grants、六個 authenticated scoped RPC、既有社群工具安裝與新社群 trigger。
 - **主辦人工具市集與投票（已在 production）：**工具工作區、開發者申請／管理員審核、市集 listing 與免費原生人物／項目投票均已實作。只有免費原生投票工具可安裝；付費結帳、payout 與第三方 runtime 未開放。投票支援單／多選與截止時間，結果採匿名彙總、不公開投票者身份。最新 `main` production 版本包含此 UI；首個開發者帳號尚未指派。
 - **QR 簽到功能（已在 production）：** Migration 已為既有及新社群預裝 `activity-check-in`。針對 active 社群的已發布活動，主辦人可開啟／關閉簽到、掃描參加者現有好友 QR，並查看或移除名單；登入會員只看得到自己的出席狀態。簽到與 RSVP 分開，沒有主辦人分享的簽到 QR／連結，也不允許成員自行簽到。私人／好友限定行程與揪伴活動不在此主辦人工具範圍。好友頁另提供符合資格共同活動的雙人社交簽到：尚未成為好友時可送出好友邀請並於核准後重掃；已是好友則須經掃描者同意後一起簽到。社交簽到不屬於主辦人工具，也不建立活動 QR。Schema 與 UI 都已 live；瀏覽器 E2E 待完成。
 - **行程編輯（既有 production）：**個人行程擁有者、同行活動建立者／管理者、社群管理者及本機建立行程可原地編輯，不會建立副本；表單會預填原資料並保留行程時區。所需 grant migration 已套用；瀏覽器 E2E 尚未執行。
@@ -24,7 +27,8 @@ MeetUGo Alpha 0.2 已有社群同行計畫、行程編輯、好友 QR 邀請審�
 
 ## 尚未完成／限制
 
-- 尚未以獨立的訪客、會員、主辦人、非擁有主辦人及管理員帳號完整跑過瀏覽器端到端權限測試；尤其要測試偽造／過期社群 ID、待審核／婉拒／重新送審及活動寫入。行程時區表單（包含 IP 推估與 fallback）、跨時區檢視及真實同行者 RPC 流程也尚未做瀏覽器 E2E 驗證。
+- 限定權限委派 migration 已在 Supabase 以 version `20261225165913` 套用；live schema/RLS/helper/RPC/policy 檢查如上。UI 已在目前 branch，Vercel production 發布待完成。邀請接受、到期／撤銷、全部權限、依社群狀態限制編輯與跨範圍 ID 的瀏覽器 E2E 尚待驗證。不可修改上線簽到 migration。
+- 尚未以獨立的訪客、會員、主辦人、非擁有主辦人、管理員及委派會員帳號完整跑過瀏覽器端到端權限測試。委派功能須測試已驗證 email 接受、另一社群接受、到期／撤銷、待審／婉拒時僅限編輯、移除成員、每種活動權限，以及跨範圍 ID 測試。另須測試偽造／過期社群 ID、活動寫入、行程時區表單（包含 IP 推估與 fallback）、跨時區檢視及真實同行者 RPC 流程。
 - 電子郵件確認及密碼重設流程仍待瀏覽器驗證；正式 SMTP、速率限制與防濫用措施也需檢查。開放註冊目前沒有 CAPTCHA。Supabase Auth 回報的密碼最低長度是 6 字元，介面要求 8 字元；需修正並驗證伺服器端設定。第一位管理員由專案擁有者手動指派。
 - 好友 QR 邀請、收件者核准／拒絕與好友限定行程已實作；尚缺完整封鎖／檢舉／關係撤銷流程、聊天、通知、私人社群、帳號刪除／資料匯出、完整內容審核工具與外部行事曆同步。首個開發者帳號尚未設定；使用者帳號身份未確認前不可寫入 UUID 或預先核准。
 - 新增及讀取真實個人資料前，先完成隱私、資料保留、封鎖／檢舉、刪除與匯出規則；目前只用測試資料。
@@ -32,9 +36,9 @@ MeetUGo Alpha 0.2 已有社群同行計畫、行程編輯、好友 QR 邀請審�
 
 ## 建議未來規劃（順序是建議，不是交付承諾）
 
-**上線狀態：** 已完成。使用者已授權發布；Supabase migration 已套用並驗證，Vercel production deployment 為 READY／PROMOTED，兩項 UI 流程已上線。接下來以測試帳號執行瀏覽器 E2E，涵蓋主辦人 QR 掃描、名單隱私／移除、好友邀請與雙人社交簽到、市集／投票。管理者身份確認前，不要設定首位開發者。
+**上線狀態（既有簽到 release）：** 已完成。限定權限委派的 Supabase migration 也已套用為 version `20261225165913`；Vercel production UI 發布仍待完成。UI 上線後，以測試帳號執行簽到、好友邀請、市集／投票及委派瀏覽器 E2E。管理者身份確認前，不要設定首位開發者。
 
-1. **P0｜角色與 IDOR 權限驗證：**用不同帳號測試訪客、一般會員、社群成員、社群主辦人、非擁有主辦人及管理員。驗證 RLS 與 UI 一致，未核准社群／活動對公眾不可見；未授權的 `community` ID 不應回傳名稱、狀態、活動或私人欄位。
+1. **P0｜角色與 IDOR 權限驗證：**用不同帳號測試訪客、一般會員、社群成員、社群主辦人、非擁有主辦人、管理員及個人／社群委派者。限定權限委派 migration 已於 Supabase 以 version `20261225165913` 套用；以不同測試帳號檢查邀請接受／撤銷、到期、每項權限及跨範圍 ID。驗證 RLS 與 UI 一致，未核准社群／活動對公眾不可見；未授權的 `community` ID 不應回傳名稱、狀態、活動或私人欄位。
 2. **P0｜帳號與濫用防護：**測試註冊、確認信、重設密碼、登出及跨裝置；設定可靠 SMTP、伺服器端密碼政策、註冊防濫用及操作稽核。
 3. **P1｜安全與帳號生命週期：**補齊既有好友關係的撤銷、封鎖、檢舉與可見性；設計資料刪除／匯出及最小留存政策。市集付費、payout、第三方 runtime 仍須先完成風險評估。先把權限與安全規則寫成測試，再擴大功能。
 4. **P1｜小規模人工試用：**先選一個城市和少數社群，衡量會員是否建立計畫、是否多人承諾出席、實際出席與再次發起；不要先把提案中的舊數字當成 KPI。
@@ -64,8 +68,10 @@ MCP（Model Context Protocol）可以作為日後讓使用者授權的 AI agent 
 - `app/organizer-tools.js`：主辦人工具市集、開發者工作區、活動投票及原生活動簽到介面。
 - `app/time-zones.js`：IANA 時區偵測、牆上時間與時間點轉換、DST 處理及格式化。
 - `app/community-access.js`：前端管理路由的角色／社群存取判斷；後端 RLS 仍為最終防線。
+- `app/delegations.js`：權限 allowlist、委派能力 helper，以及 active／pending／declined 社群狀態處理。
+- `supabase/migrations/20261225165913_scoped_manager_delegation.sql`：限定權限管理委派已於 Supabase 以 version `20261225165913` 套用；不可修改上線簽到 migration。
 - `app/plan-editor.js`：行程類型與編輯資格判斷；前端權限檢查不能取代 RLS。
 - `app/backend.js`：Supabase workspace 讀寫，包含行程更新。
-- `supabase/migrations/`：版本化資料庫政策與 schema；最新已套用 migration 為 `20261223105528_organizer_tools_marketplace_voting.sql`。
+- `supabase/migrations/`：版本化資料庫政策與 schema；最新已套用 version 為限定權限委派 `20261225165913`。主辦人簽到 migration `20261223150551_20261223121500_activity_checkin_preinstalled.sql` 維持已套用且未變更。
 - `app/progress.html`、`app/progress.js`：Alpha build log 與驗證狀態。
 - `tests/`：Node 測試；執行 `node --test tests/*.test.js`。

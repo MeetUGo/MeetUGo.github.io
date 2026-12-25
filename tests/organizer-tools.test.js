@@ -70,15 +70,23 @@ test('check-in normalization keeps attendance private to members and exposes the
     { status: 'active', canManage: true }, false), false);
 });
 
-test('only a manager can install a published free native tool into an active community', () => {
+test('only a community tools manager can install a published free native tool into an active community', () => {
   const tool = { status: 'published', pricing_model: 'free', tool_kind: 'native_poll' };
-  const activeCommunity = { status: 'active', canManage: true };
+  const activeCommunity = { status: 'active', canManage: true, canManageTools: true };
   assert.equal(organizerTools.canInstall(tool, activeCommunity, false), true);
   assert.equal(organizerTools.canInstall(tool, activeCommunity, true), false);
   assert.equal(organizerTools.canInstall({ ...tool, pricing_model: 'paid' }, activeCommunity, false), false);
   assert.equal(organizerTools.canInstall({ ...tool, status: 'draft' }, activeCommunity, false), false);
   assert.equal(organizerTools.canInstall(tool, { ...activeCommunity, status: 'pending' }, false), false);
-  assert.equal(organizerTools.canInstall(tool, { ...activeCommunity, canManage: false }, false), false);
+  assert.equal(organizerTools.canInstall(tool, { ...activeCommunity, canManageTools: false }, false), false);
+  assert.equal(organizerTools.canInstall(tool, { status: 'active', canManage: true }, false), false);
+});
+
+test('poll creation is gated by poll-management scope rather than activity-edit scope', () => {
+  const tools = read('app/organizer-tools.js');
+  const handler = tools.match(/async function handleCreatePoll\(form\)[\s\S]+?function handleClosePoll/)?.[0] || '';
+  assert.match(handler, /activity\?\.canManagePolls !== true/);
+  assert.doesNotMatch(handler, /activity\?\.canManage\b/);
 });
 
 test('new organizer tools are a separate app view and community activities link to voting', () => {
@@ -90,7 +98,7 @@ test('new organizer tools are a separate app view and community activities link 
   assert.match(app, /\['toolStoreView', 'tools'\]/);
   assert.match(app, /data-open-polls="\$\{escapeHTML\(event\.id\)\}"/);
   assert.match(app, /function openToolStore\(activityId = ''/);
-  assert.match(app, /query\.get\('view'\) === 'tools'/);
+  assert.match(app, /const requestedView = query\.get\('view'\);[\s\S]+?if \(requestedView === 'tools'\)/);
   assert.match(app, /eventVotingAction:/);
 });
 
@@ -242,7 +250,8 @@ test('social event check-in is a separate friend-pair flow with consent and shar
 test('check-in roster and viewer state are cleared when the signed-in role or visible activities change', () => {
   const frontend = read('app/organizer-tools.js');
   const workspaceLoad = frontend.match(/async function load\(\{ force = false \} = \{\}\)[\s\S]+?async function handleInstall/)?.[0] || '';
-  assert.match(workspaceLoad, /const activityIds = visibleActivities\(\)\.map\(\(activity\) => activity\.id\)\.sort\(\)/);
+  assert.match(workspaceLoad, /const activityIds = visibleActivities\(\)\.map\(\(activity\) => \[/);
+  assert.match(workspaceLoad, /activity\.canViewRsvps === true/);
   assert.match(workspaceLoad, /ctx\.profile\?\.role \|\| 'member'/);
   assert.match(workspaceLoad, /if \(key !== lastLoadedKey\) \{[\s\S]+?polls = \[\];[\s\S]+?checkinStatus = null;[\s\S]+?checkinError = false;/);
 });

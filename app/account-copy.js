@@ -103,8 +103,8 @@
       eventFormLocalFootnote: 'In demo mode, the plan is stored only in this browser. Sign in to publish a shared plan as an organizer.',
       communityFormSharedFootnote: 'New communities are submitted for review. The short introduction is shown to reviewers, and the community becomes public only after approval.',
       communityFormLocalFootnote: 'In demo mode, this community is stored only in this browser and is not shared.',
-      communityFootnoteSignedIn: 'Public memberships sync to your account. Individual responses stay private; organizer invitations are not available yet.',
-      communityFootnoteGuest: 'Public communities are shared. Sign in to join; demo changes stay on this browser. Private invitations are not available yet.',
+      communityFootnoteSignedIn: 'Public memberships sync to your account. Individual responses stay private; community managers can share scoped invitations by link.',
+      communityFootnoteGuest: 'Public communities are shared. Sign in to join or accept a manager invitation; demo changes stay on this browser.',
       communityFootnoteLocal: 'Demo memberships stay in this browser. Accounts are available for joining shared public communities.',
     }),
     zh: Object.freeze({
@@ -210,8 +210,8 @@
       eventFormLocalFootnote: '示範模式下，計畫只會保存在這個瀏覽器。主辦人登入後才能發布共享計畫。',
       communityFormSharedFootnote: '新社群需先送交審核；簡介會提供審核者查看，核准後才會公開。',
       communityFormLocalFootnote: '示範模式下，此社群只保存在這個瀏覽器，不會共享。',
-      communityFootnoteSignedIn: '公開社群的加入狀態會同步至帳號。個別回應不公開；目前尚未提供主辦人邀請功能。',
-      communityFootnoteGuest: '公開社群會共享；登入後即可加入。示範操作只保存在此瀏覽器，尚無私人邀請。',
+      communityFootnoteSignedIn: '公開社群的加入狀態會同步至帳號。個別回應不公開；社群管理者可透過連結分享限定權限的邀請。',
+      communityFootnoteGuest: '公開社群會共享；登入後即可加入或接受管理者邀請。示範操作只保存在此瀏覽器。',
       communityFootnoteLocal: '示範社群只保存在此瀏覽器；登入後可加入共享的公開社群。',
     }),
     vi: Object.freeze({
@@ -317,8 +317,8 @@
       eventFormLocalFootnote: 'Ở chế độ minh họa, kế hoạch chỉ lưu trong trình duyệt này. Người tổ chức cần đăng nhập để chia sẻ kế hoạch.',
       communityFormSharedFootnote: 'Cộng đồng mới sẽ được gửi xét duyệt. Người duyệt sẽ xem phần giới thiệu ngắn; cộng đồng chỉ công khai sau khi được duyệt.',
       communityFormLocalFootnote: 'Ở chế độ minh họa, cộng đồng chỉ lưu trong trình duyệt này và không được chia sẻ.',
-      communityFootnoteSignedIn: 'Tư cách thành viên cộng đồng công khai được đồng bộ với tài khoản. Phản hồi cá nhân được giữ riêng; hiện chưa có lời mời riêng tư.',
-      communityFootnoteGuest: 'Cộng đồng công khai được chia sẻ; hãy đăng nhập để tham gia. Thay đổi minh họa chỉ lưu trên trình duyệt này.',
+      communityFootnoteSignedIn: 'Tư cách thành viên cộng đồng công khai được đồng bộ với tài khoản. Phản hồi cá nhân được giữ riêng; quản lý cộng đồng có thể chia sẻ lời mời giới hạn quyền qua liên kết.',
+      communityFootnoteGuest: 'Cộng đồng công khai được chia sẻ; hãy đăng nhập để tham gia hoặc chấp nhận lời mời quản lý. Thay đổi minh họa chỉ lưu trên trình duyệt này.',
       communityFootnoteLocal: 'Thành viên cộng đồng minh họa chỉ lưu trong trình duyệt này; hãy đăng nhập để tham gia cộng đồng công khai dùng chung.',
     }),
   });

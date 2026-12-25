@@ -1,15 +1,20 @@
 # Vercel direct-upload source
 
-Build the upload package from the current `app/` source before deployment:
+Regenerate the direct-upload package from the current `app/` source before deployment:
 
 ```sh
 node deploy/vercel-direct/build.js
 ```
 
-The script creates the direct-entry pages and refreshes the Brotli-compressed asset handler. Deploy these three files using the full Vercel file paths shown:
+The builder copies every top-level product HTML route and places supported app CSS, JavaScript, icons, images, fonts, JSON, and vendor license text in an allowlisted Brotli bundle behind one small serverless handler. HTML asset references are rewritten to `/api/serve?file=…`; app routes such as friends, connect, and public-share pages remain ordinary static HTML paths.
 
-- `src/app/api/serve.js` — allowlisted handler with a Brotli-compressed copy of the current app assets.
-- `src/app/index.html` — landing page with styles and scripts loaded through `/api/serve?file=…`.
-- `src/app/progress.html` — build log page using the same asset endpoint.
+Upload the generated files under `deploy/vercel-direct/app/` using the corresponding Vercel paths:
 
-The entry pages are self-contained apart from the handler endpoint, so this direct-upload version does not need `vercel.json` rewrites. The Supabase Auth redirect allowlist includes the deployment's production origin. Vercel SSO protection remains enabled for non-custom domains.
+- `api/serve.js` — allowlisted asset handler and compressed app asset bundle.
+- `index.html` — main Alpha app.
+- `progress.html` — product build log.
+- `friends.html` — friends, QR, and social check-in page.
+- `connect.html` — QR friend-request route.
+- `share.html` — public plan-share route.
+
+The handler rejects unknown assets and non-GET/HEAD methods. The Supabase Auth redirect allowlist must include the deployment's production origin. Keep Vercel SSO protection enabled for non-custom domains. This packaging is separate from the standard `app/` Vercel deployment; do not treat a local package build as a deployment or database validation.

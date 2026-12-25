@@ -4,6 +4,8 @@ This is the runnable product build, separate from the static bilingual project o
 
 這是獨立於雙語介紹網站與提案資料的可執行產品版本。App 設定指向 Supabase 專案 `pvunezchqplpxkibhhoc`；活動簽到 migration version `20261223150551` 已套用，live table／RLS／grant／預裝檢查均通過。主辦人出席簽到與獨立好友雙人社交簽到 UI 已合併至 `main`，並於 READY／PROMOTED 的 Vercel production 版本上線。Supabase Auth redirect allowlist 已涵蓋 `https://meetugo.vercel.app/**` 與 `/connect.html`；但 `smtp_host` 尚未設定，郵件寄送仍未驗證。非自訂 `.vercel.app` 網域仍受 Vercel SSO 保護，瀏覽器 E2E 尚未執行。這是受限 Alpha，並非開放公眾使用的正式公開發行。
 
+**Current Arena branch / DB applied, UI release pending:** scoped manager delegation is implemented in `arena/5cfcb640-meetugo-github-io`. Supabase applied `20261225165913_scoped_manager_delegation.sql` as migration version `20261225165913`; live queries confirm invitation-table RLS plus the expected helper/RPC definitions and manager policies. The current branch contains the UI and is being deployed to the existing Vercel production project; browser E2E has not run. Only full community managers can create activity-delegate invitations; target communities must be active when accepting and while using the delegation. Do not alter live check-in migration `20261223150551`. Current local checks: 92/92 Node tests, app/test/builder JavaScript syntax checks, `git diff --check`, and pglast parsing (81 statements). The direct-upload package is local build output, not a separate deployment. / 限定權限委派 migration 已套用至 Supabase（version `20261225165913`），live 查詢確認邀請資料表 RLS、預期 helper/RPC 定義與 manager policies。UI 已在目前 branch，正部署至既有 Vercel production；瀏覽器 E2E 尚未執行。僅完整社群管理者可建立活動委派邀請；接受邀請及使用委派期間，目標社群都必須 active。不可修改已上線簽到 migration `20261223150551`。本機檢查：Node 測試 92/92、app/test/builder JavaScript 語法、`git diff --check` 與 pglast 解析 81 statements 均通過。Direct-upload package 是本機建置輸出，不代表另外部署。
+
 ## Local run / 本機執行
 
 From the repository root / 在專案根目錄執行：
@@ -21,6 +23,16 @@ Open `http://localhost:4175/`. The app uses no local build step. Sign-in loads t
 The cross-type matching, companion activities, visibility controls, signed-in-only event links, registration reminder, organizer applications, community submission/review, separate community manager, QR friend requests/approval, and friends-only plans are implemented. Supabase migrations through `20261223150551` are live. The check-in schema, RLS, browser-role grants, scoped RPCs, existing-community installation, and future-community trigger were verified live. This branch adds an organizer-scanned attendance tool for published community activities and a separate social check-in flow in Friends. The organizer attendance and separate social pair check-in UI are now live in the READY / PROMOTED production release. The production app retains its prominent Friends hub, QR approval flows, share-page RSVP, in-place plan editing, and marketplace/voting UI. Community activity links add the member to that public community, and new share-page responses keep profile sharing off by default while preserving any existing choice. New communities remain pending until admin approval; edits to approved public details return them to review. Management routes check the signed-in role and community assignment; `?view=manage&community=<id>` is navigation state, never authorization, and RLS remains the final boundary. Browser E2E has not been run; use test data and report issues.
 
 跨類型連結比對、揪伴活動、可見性設定、登入後才可查看活動連結、報名提醒、主辦人申請、社群送審／審核、獨立社群管理、QR 好友邀請與收件者審核、好友限定行程均已實作；Supabase migrations 至 `20261223150551` 已套用。Live 已驗證簽到 schema、RLS、browser-role grants、scoped RPC、既有社群預裝及新社群 trigger。本 branch 新增已發布社群活動的主辦人掃描出席簽到工具，以及獨立的好友社交簽到流程；主辦人出席簽到與獨立好友雙人社交簽到 UI 已在 READY／PROMOTED 的 production 版本上線。目前 production 版本也包含好友入口、QR 審核、分享頁 RSVP、行程原地編輯及市集／投票 UI。社群活動連結會同時加入該公開社群；分享頁的新回應預設關閉個人資料分享，且會保留既有選擇。新社群須經管理員核准才公開；已核准社群的公開資料變更會重新送審。管理路由會檢查登入角色與社群指派關係；`?view=manage&community=<id>` 只是導覽狀態，絕非授權依據，最終權限仍由 RLS 執行。瀏覽器 E2E 尚未執行，請先使用測試資料。
+
+## Scoped manager delegation (database applied; UI release pending) / 管理者限定權限委派（資料庫已套用；UI 待發布）
+
+The scoped-delegation migration adds
+
+The migration is live in Supabase as version `20261225165913`; queries confirmed invitation-table RLS and the expected helper/RPC definitions and manager policies. The current branch contains the UI and its Vercel production deployment is pending. Browser E2E remains outstanding. Never edit the already-live check-in migration `20261223150551`.
+
+限定權限委派 migration 新增
+
+委派 migration 已在 Supabase 以 version `20261225165913` 套用；live query 確認邀請資料表 RLS、預期 helper/RPC 定義與 manager policies。UI 已在目前 branch，Vercel production 部署待完成；瀏覽器 E2E 尚待驗證。不可修改已上線的簽到 migration `20261223150551`。此功能仍需瀏覽器 E2E 驗證。
 
 ## Live check-in flows / 已上線的簽到流程
 

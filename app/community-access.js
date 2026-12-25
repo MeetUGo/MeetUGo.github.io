@@ -1,17 +1,18 @@
 (() => {
-  function canAccessManager({ signedIn, role }) {
-    return Boolean(signedIn && ['organizer', 'admin'].includes(role));
+  function canAccessManager({ signedIn, role, hasManagedCommunities = false }) {
+    return Boolean(signedIn && (['organizer', 'admin'].includes(role) || hasManagedCommunities));
   }
 
   function canManageCommunity({ signedIn, role, userId, community }) {
-    if (!canAccessManager({ signedIn, role }) || !userId || !community?.cloud) return false;
+    if (!signedIn || !userId || !community?.cloud) return false;
+    if (community.managerAccess === true) return true;
     if (role === 'admin') return true;
     if (role !== 'organizer') return false;
     return community.created_by === userId || community.memberRole === 'organizer';
   }
 
-  function resolveManagedCommunity({ signedIn, role, userId, communityId, communities = [] }) {
-    if (!communityId || !canAccessManager({ signedIn, role })) return null;
+  function resolveManagedCommunity({ signedIn, role, userId, communityId, communities = [], hasManagedCommunities = false }) {
+    if (!communityId || !canAccessManager({ signedIn, role, hasManagedCommunities })) return null;
     return communities.find((community) => community.id === communityId
       && canManageCommunity({ signedIn, role, userId, community })) || null;
   }
