@@ -87,6 +87,7 @@
       }
     }
     window.MeetUGoShareJoin?.copyTargetToUrl(currentQuery, redirectUrl);
+    window.MeetUGoActivityRegistration?.copyTargetToUrl(currentQuery, redirectUrl);
     redirectUrl.searchParams.set('auth_flow', flow);
     return redirectUrl.toString();
   }
@@ -143,19 +144,22 @@
 
   async function loadWorkspace(userId = null) {
     const db = requireClient();
-    const planFields = 'id,community_id,title,starts_at,ends_at,time_zone,location,latitude,longitude,description,status,created_by,created_at';
+    const planFields = 'id,community_id,title,starts_at,ends_at,time_zone,location,latitude,longitude,description,status,visibility,registration_requires_approval,registration_fields,created_by,created_at';
     const companionPlanFields = 'id,title,starts_at,ends_at,time_zone,location,latitude,longitude,description,status,created_at';
     // Source URLs are private to signed-in viewers; anonymous requests never fetch them.
     const planColumns = userId ? `${planFields},source_url` : planFields;
     const companionPlanColumns = userId ? `${companionPlanFields},source_url` : companionPlanFields;
+    const communityQuery = db.from('communities')
+      .select('id,name,city,topic,description,visibility,status,created_by,created_at')
+      .order('created_at', { ascending: false });
+    const planQuery = db.from('plans')
+      .select(planColumns)
+      .order('starts_at', { ascending: true, nullsFirst: false });
+    if (userId) planQuery.in('status', ['draft', 'published']);
+    else planQuery.eq('status', 'published');
     const [communitiesResult, plansResult, companionPlansResult] = await Promise.all([
-      db.from('communities')
-        .select('id,name,city,topic,description,visibility,status,created_by,created_at')
-        .order('created_at', { ascending: false }),
-      db.from('plans')
-        .select(planColumns)
-        .eq('status', 'published')
-        .order('starts_at', { ascending: true, nullsFirst: false }),
+      communityQuery,
+      planQuery,
       db.from('companion_plans')
         .select(companionPlanColumns)
         .eq('status', 'published')
@@ -167,8 +171,8 @@
 
     let profile = null;
     let memberships = [];
-    let rsvps = [];
     let companionRsvps = [];
+    let activityRegistrations = [];
     let organizerRequests = [];
     let personalPlans = [];
     let friendPlans = [];
@@ -178,7 +182,7 @@
     let myCompanionPlanIds = [];
     let managerInvitations = [];
     if (userId) {
-      const [profileResult, membershipsResult, rsvpsResult, companionRsvpsResult, requestsResult, personalPlansResult, companionPlanIdsResult, friendPlansResult, friendPlanInviteesResult, friendPlanRsvpsResult, friendsResult, managerInvitationsResult] = await Promise.all([
+      const [profileResult, membershipsResult, companionRsvpsResult, activityRegistrationsResult, requestsResult, personalPlansResult, companionPlanIdsResult, friendPlansResult, friendPlanInviteesResult, friendPlanRsvpsResult, friendsResult, managerInvitationsResult] = await Promise.all([
         db.from('profiles')
           .select('id,display_name,avatar_url,locale,role')
           .eq('id', userId)
@@ -186,12 +190,10 @@
         db.from('community_members')
           .select('community_id,user_id,role')
           .eq('user_id', userId),
-        db.from('rsvps')
-          .select('plan_id,user_id,intent,companion_visible')
-          .eq('user_id', userId),
         db.from('companion_rsvps')
           .select('plan_id,user_id,intent,companion_visible')
           .eq('user_id', userId),
+        db.rpc('get_my_activity_registrations'),
         db.from('organizer_requests')
           .select('id,user_id,message,community_idea,planned_activities,organizing_experience,community_guidelines,status,created_at')
           .order('created_at', { ascending: false })
@@ -211,8 +213,8 @@
       ]);
       if (profileResult.error) throw profileResult.error;
       if (membershipsResult.error) throw membershipsResult.error;
-      if (rsvpsResult.error) throw rsvpsResult.error;
       if (companionRsvpsResult.error) throw companionRsvpsResult.error;
+      if (activityRegistrationsResult.error) throw activityRegistrationsResult.error;
       if (requestsResult.error) throw requestsResult.error;
       if (personalPlansResult.error) throw personalPlansResult.error;
       if (companionPlanIdsResult.error) throw companionPlanIdsResult.error;
@@ -238,8 +240,19 @@
       }
       profile = profileResult.data;
       memberships = membershipsResult.data || [];
-      rsvps = rsvpsResult.data || [];
       companionRsvps = companionRsvpsResult.data || [];
+      const rawActivityRegistrations = activityRegistrationsResult.data;
+      if (Array.isArray(rawActivityRegistrations)) activityRegistrations = rawActivityRegistrations;
+      else if (typeof rawActivityRegistrations === 'string') {
+        try {
+          const parsedRegistrations = JSON.parse(rawActivityRegistrations);
+          if (!Array.isArray(parsedRegistrations)) throw new Error('Activity registrations are not a list.');
+          activityRegistrations = parsedRegistrations;
+        } catch (error) {
+          throw new Error('Activity registrations could not be parsed.', { cause: error });
+        }
+      } else if (rawActivityRegistrations == null) activityRegistrations = [];
+      else throw new Error('Activity registrations could not be parsed.');
       organizerRequests = requestsResult.data || [];
       personalPlans = personalPlansResult.data || [];
       friendPlans = friendPlansResult.data || [];
@@ -278,8 +291,8 @@
       memberships,
       plans: plansResult.data || [],
       companionPlans: companionPlansResult.data || [],
-      rsvps,
       companionRsvps,
+      activityRegistrations,
       organizerRequests,
       personalPlans,
       friendPlans,
@@ -329,8 +342,11 @@
       ...locationCoordinates(values),
       description: values.description,
       source_url: values.sourceUrl || null,
+      visibility: values.visibility || 'public',
+      registration_requires_approval: values.requiresRegistrationApproval === true,
+      registration_fields: Array.isArray(values.registrationFields) ? values.registrationFields : [],
       created_by: userId,
-    }).select('id,community_id,title,starts_at,ends_at,time_zone,location,latitude,longitude,description,source_url,status,created_by,created_at').single();
+    }).select('id,community_id,title,starts_at,ends_at,time_zone,location,latitude,longitude,description,source_url,status,visibility,registration_requires_approval,registration_fields,created_by,created_at').single();
     if (error) throw error;
     return data;
   }
@@ -345,12 +361,40 @@
       ...locationCoordinates(values),
       description: values.description,
       source_url: values.sourceUrl || null,
+      visibility: values.visibility || 'public',
+      registration_requires_approval: values.requiresRegistrationApproval === true,
+      registration_fields: Array.isArray(values.registrationFields) ? values.registrationFields : [],
     };
     if (Object.prototype.hasOwnProperty.call(values, 'communityId')) updates.community_id = values.communityId;
     const { data, error } = await requireClient().from('plans').update(updates).eq('id', planId)
-      .select('id,community_id,title,starts_at,ends_at,time_zone,location,latitude,longitude,description,source_url,status,created_by,created_at').single();
+      .select('id,community_id,title,starts_at,ends_at,time_zone,location,latitude,longitude,description,source_url,status,visibility,registration_requires_approval,registration_fields,created_by,created_at').single();
     if (error) throw error;
     return data;
+  }
+
+  async function setActivityPublicationStatus(planId, status) {
+    const { error } = await requireClient().rpc('set_activity_publication_status', {
+      target_plan_id: planId,
+      requested_status: status,
+    });
+    if (error) throw error;
+  }
+
+  async function getActivityShareLink(planId, { rotate = false } = {}) {
+    const { data, error } = await requireClient().rpc(
+      rotate ? 'rotate_activity_share_link' : 'get_or_create_activity_share_link',
+      { target_plan_id: planId },
+    );
+    if (error) throw error;
+    const token = String(data || '').toLowerCase();
+    if (!window.MeetUGoActivityRegistration?.UUID_PATTERN.test(token)) {
+      throw new Error('The private activity link could not be created.');
+    }
+    const shareUrl = new URL('/share.html', window.location.origin);
+    shareUrl.searchParams.set('type', 'activity');
+    shareUrl.searchParams.set('id', String(planId).toLowerCase());
+    shareUrl.searchParams.set('token', token);
+    return shareUrl.toString();
   }
 
   async function createPersonalPlan(values, userId) {
@@ -755,8 +799,41 @@
     if (error) throw error;
   }
 
-  async function getActivityRsvps(planId) {
-    const { data, error } = await requireClient().rpc('get_activity_rsvps', {
+  async function getActivityRegistrationContext(planId, shareToken = '') {
+    const { data, error } = await requireClient().rpc('get_activity_registration_context', {
+      target_plan_id: planId,
+      p_share_token: shareToken || null,
+    });
+    if (error) throw error;
+    if (data && typeof data === 'object' && !Array.isArray(data)) return data;
+    if (typeof data === 'string') {
+      try {
+        const parsed = JSON.parse(data);
+        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) return parsed;
+      } catch (_) { /* Fall through to the unexpected-shape error. */ }
+    }
+    throw new Error('The activity registration context was invalid.');
+  }
+
+  async function submitActivityRegistration(planId, shareToken, answers) {
+    const { data, error } = await requireClient().rpc('submit_activity_registration', {
+      target_plan_id: planId,
+      p_share_token: shareToken || null,
+      p_answers: answers,
+    });
+    if (error) throw error;
+    if (data && typeof data === 'object' && !Array.isArray(data)) return data;
+    if (typeof data === 'string') {
+      try {
+        const parsed = JSON.parse(data);
+        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) return parsed;
+      } catch (_) { /* Fall through to the unexpected-shape error. */ }
+    }
+    throw new Error('The activity registration response was invalid.');
+  }
+
+  async function getActivityRegistrations(planId) {
+    const { data, error } = await requireClient().rpc('get_activity_registrations', {
       target_plan_id: planId,
     });
     if (error) throw error;
@@ -767,7 +844,16 @@
         if (Array.isArray(parsed)) return parsed;
       } catch (_) { /* Fall through to the unexpected-shape error. */ }
     }
-    throw new Error('The activity RSVP response was invalid.');
+    throw new Error('The activity registrations response was invalid.');
+  }
+
+  async function reviewActivityRegistration(planId, userId, decision) {
+    const { error } = await requireClient().rpc('review_activity_registration', {
+      target_plan_id: planId,
+      target_user_id: userId,
+      requested_decision: decision,
+    });
+    if (error) throw error;
   }
 
   async function loadToolMarketplace(userId, communityIds = []) {
@@ -980,6 +1066,8 @@
     updateCommunity,
     createPlan,
     updatePlan,
+    setActivityPublicationStatus,
+    getActivityShareLink,
     createPersonalPlan,
     updatePersonalPlan,
     createCompanionPlan,
@@ -1020,7 +1108,10 @@
     revokeManagerInvitation,
     getCommunityManagerRoster,
     removeCommunityMember,
-    getActivityRsvps,
+    getActivityRegistrationContext,
+    submitActivityRegistration,
+    getActivityRegistrations,
+    reviewActivityRegistration,
     loadToolMarketplace,
     applyForDeveloperAccount,
     reviewDeveloperApplication,

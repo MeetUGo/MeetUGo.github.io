@@ -6,7 +6,7 @@ Regenerate the direct-upload package from the current `app/` source before deplo
 node deploy/vercel-direct/build.js
 ```
 
-The builder copies every top-level product HTML route and places supported app CSS, JavaScript, icons, images, fonts, JSON, and vendor license text in an allowlisted Brotli bundle behind one small serverless handler. HTML asset references are rewritten to `/api/serve?file=…`; app routes such as friends, connect, and public-share pages remain ordinary static HTML paths.
+The builder copies every top-level product HTML route and places supported app CSS, JavaScript, icons, images, fonts, JSON, and vendor license text in an allowlisted Brotli bundle behind one small serverless handler. Text assets stay UTF-8; binary assets are Base64-encoded inside the compressed bundle and served as their original bytes. HTML asset references are rewritten to `/api/serve?file=…`; app routes such as friends, connect, and public-share pages remain ordinary static HTML paths.
 
 Upload the generated files under `deploy/vercel-direct/app/` using the corresponding Vercel paths:
 

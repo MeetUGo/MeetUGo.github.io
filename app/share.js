@@ -3,6 +3,7 @@
   const i18n = window.MeetUGoI18n;
   const copy = window.MeetUGoSocialCopy;
   const shareJoin = window.MeetUGoShareJoin;
+  const activityRegistration = window.MeetUGoActivityRegistration;
   const languageSelect = document.querySelector('#shareLanguage');
   let state = document.querySelector('#shareState');
   let language = i18n?.initial?.() || 'en';
@@ -18,7 +19,7 @@
     document.documentElement.lang = language === 'zh' ? 'zh-Hant' : language;
     if (languageSelect) languageSelect.value = language;
     copy?.apply(document, language);
-    if (loadedPlan) renderPlan(loadedPlan.row, loadedPlan.type);
+    if (loadedPlan) renderPlan(loadedPlan.row, loadedPlan.type, loadedPlan.shareToken);
     else if (planUnavailable) renderUnavailable();
   }
 
@@ -69,12 +70,20 @@
     return `https://www.openstreetmap.org/?mlat=${encodeURIComponent(latitude)}&mlon=${encodeURIComponent(longitude)}#map=17/${encodeURIComponent(latitude)}/${encodeURIComponent(longitude)}`;
   }
 
-  function renderPlan(row, type) {
-    loadedPlan = { row, type };
+  function renderPlan(row, type, shareToken = '') {
+    loadedPlan = { row, type, shareToken };
     planUnavailable = false;
+    const linkOnlyActivity = type === 'activity' && row.visibility === 'link' && Boolean(shareToken);
+    document.querySelectorAll('.social-hero [data-social-copy="shareHeading"]').forEach((element) => {
+      element.textContent = t(linkOnlyActivity ? 'sharePrivateHeading' : 'shareHeading');
+    });
+    const intro = document.querySelector('.social-hero [data-social-copy="shareIntro"]');
+    if (intro) intro.textContent = t(linkOnlyActivity ? 'sharePrivateIntro' : 'shareIntro');
+    const footerNote = document.querySelector('.app-footer [data-social-copy="shareNoLogin"]');
+    if (footerNote) footerNote.textContent = t(type === 'activity' ? 'shareActivityNoLogin' : 'shareNoLogin');
     const card = document.createElement('article');
     card.className = 'share-card';
-    const community = type === 'activity' ? row.community?.name : '';
+    const community = type === 'activity' ? row.community?.name || row.community_name || '' : '';
     if (community) {
       const label = document.createElement('p');
       label.className = 'share-community-label';
@@ -111,19 +120,23 @@
 
     const joinNotice = document.createElement('p');
     joinNotice.className = 'share-join-notice';
-    joinNotice.textContent = t(type === 'activity' ? 'shareCommunityJoinNotice' : 'shareJoinNotice');
+    joinNotice.textContent = type === 'activity'
+      ? t(linkOnlyActivity ? 'sharePrivateRegistrationNotice' : 'shareCommunityRegistrationNotice')
+      : t('shareJoinNotice');
     card.append(joinNotice);
-    const joinUrl = shareJoin?.appJoinUrl(window.location.origin, type, row.id) || '';
+    const joinUrl = type === 'activity'
+      ? activityRegistration?.appRegistrationUrl(window.location.origin, row.id, shareToken) || ''
+      : shareJoin?.appJoinUrl(window.location.origin, type, row.id) || '';
     if (joinUrl) {
       const joinLink = document.createElement('a');
       joinLink.className = 'button button-primary share-join-action';
       joinLink.href = joinUrl;
-      joinLink.textContent = t('shareJoinCta');
+      joinLink.textContent = t(type === 'activity' ? 'shareRegisterCta' : 'shareJoinCta');
       card.append(joinLink);
     }
     const note = document.createElement('p');
     note.className = 'share-disclaimer';
-    note.textContent = t('shareNoLogin');
+    note.textContent = type === 'activity' ? t('shareActivityNoLogin') : t('shareNoLogin');
     card.append(note);
     state.replaceWith(card);
     state = card;
@@ -133,9 +146,16 @@
 
   async function load() {
     const params = new URLSearchParams(window.location.search);
-    const type = params.get('type');
-    const id = params.get('id');
-    if (!['activity', 'companion'].includes(type) || !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id || '')) {
+    const types = params.getAll('type');
+    const ids = params.getAll('id');
+    const tokens = params.getAll('token');
+    const type = types.length === 1 ? types[0] : '';
+    const id = ids.length === 1 ? ids[0].toLowerCase() : '';
+    const shareToken = tokens.length === 1 ? tokens[0].toLowerCase() : '';
+    const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+    if (!['activity', 'companion'].includes(type) || !uuidPattern.test(id)
+      || tokens.length > 1 || (tokens.length === 1 && !uuidPattern.test(shareToken))
+      || (type === 'companion' && tokens.length > 0)) {
       renderUnavailable();
       return;
     }
@@ -145,12 +165,30 @@
       client = sdk.createClient(config.url, config.publishableKey, {
         auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
       });
+      if (type === 'activity' && shareToken) {
+        const { data, error } = await client.rpc('get_link_shared_activity', { p_share_token: shareToken });
+        if (error) throw error;
+        let row = data;
+        if (typeof row === 'string') {
+          try { row = JSON.parse(row); } catch (_) { row = null; }
+        }
+        if (!row || typeof row !== 'object' || Array.isArray(row)
+          || String(row.id || '').toLowerCase() !== id
+          || row.status !== 'published' || row.visibility !== 'link') {
+          renderUnavailable();
+          return;
+        }
+        renderPlan(row, type, shareToken);
+        return;
+      }
+
       let query;
       if (type === 'activity') {
         query = client.from('plans')
-          .select('id,title,starts_at,ends_at,time_zone,location,latitude,longitude,description,status,community:communities!inner(name,visibility,status)')
+          .select('id,title,starts_at,ends_at,time_zone,location,latitude,longitude,description,status,visibility,community:communities!inner(name,visibility,status)')
           .eq('id', id)
           .eq('status', 'published')
+          .eq('visibility', 'public')
           .eq('community.visibility', 'public')
           .eq('community.status', 'active');
       } else {
@@ -165,7 +203,8 @@
         return;
       }
       renderPlan(data, type);
-    } catch (_) {
+    } catch (error) {
+      console.warn('Shared activity could not be loaded.', error);
       renderUnavailable();
     }
   }

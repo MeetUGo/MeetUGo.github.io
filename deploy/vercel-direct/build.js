@@ -15,6 +15,7 @@ const assetExtensions = new Set([
   '.css', '.gif', '.ico', '.jpeg', '.jpg', '.js', '.json', '.otf', '.png',
   '.svg', '.ttf', '.txt', '.webp', '.woff', '.woff2',
 ]);
+const textAssetExtensions = new Set(['.css', '.js', '.json', '.svg', '.txt']);
 
 function listFiles(root, current = root) {
   return fs.readdirSync(current, { withFileTypes: true }).flatMap((entry) => {
@@ -87,8 +88,15 @@ function rewriteCssAssets(css, cssPath) {
 }
 
 function prepareAsset(name) {
+  const extension = path.extname(name).toLowerCase();
+  if (!textAssetExtensions.has(extension)) {
+    return { encoding: 'base64', data: fs.readFileSync(path.join(appRoot, name)).toString('base64') };
+  }
   const source = readAppFile(name);
-  return path.extname(name).toLowerCase() === '.css' ? rewriteCssAssets(source, name) : source;
+  return {
+    encoding: 'utf8',
+    data: extension === '.css' ? rewriteCssAssets(source, name) : source,
+  };
 }
 
 function makeDirectPage(name) {
@@ -99,7 +107,7 @@ const bundledAssets = Object.fromEntries(assetFiles.map((file) => [file, prepare
 const compressedBundle = zlib.brotliCompressSync(Buffer.from(JSON.stringify(bundledAssets)), {
   params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 11 },
 }).toString('base64');
-const handler = `const{brotliDecompressSync}=require('node:zlib');const bundled=JSON.parse(brotliDecompressSync(Buffer.from('${compressedBundle}','base64')).toString('utf8'));const types=${JSON.stringify(assetTypes)};module.exports=(req,res)=>{if(req.method!=='GET'&&req.method!=='HEAD')return res.status(405).end();const query=req.query||{};const file=Array.isArray(query.file)?query.file[0]:query.file;if(typeof file!=='string'||!Object.prototype.hasOwnProperty.call(bundled,file))return res.status(404).setHeader('Content-Type','text/plain; charset=utf-8').end('Not found');const ext=file.split('.').pop().toLowerCase();res.setHeader('Content-Type',types[ext]||'application/octet-stream');res.setHeader('Cache-Control','public, max-age=0, must-revalidate');res.setHeader('X-Content-Type-Options','nosniff');return req.method==='HEAD'?res.status(200).end():res.status(200).send(bundled[file]);};\n`;
+const handler = `const{brotliDecompressSync}=require('node:zlib');const bundled=JSON.parse(brotliDecompressSync(Buffer.from('${compressedBundle}','base64')).toString('utf8'));const types=${JSON.stringify(assetTypes)};module.exports=(req,res)=>{if(req.method!=='GET'&&req.method!=='HEAD')return res.status(405).end();const query=req.query||{};const file=Array.isArray(query.file)?query.file[0]:query.file;if(typeof file!=='string'||!Object.prototype.hasOwnProperty.call(bundled,file))return res.status(404).setHeader('Content-Type','text/plain; charset=utf-8').end('Not found');const ext=file.split('.').pop().toLowerCase();res.setHeader('Content-Type',types[ext]||'application/octet-stream');res.setHeader('Cache-Control','public, max-age=0, must-revalidate');const asset=bundled[file];const body=asset.encoding==='base64'?Buffer.from(asset.data,'base64'):asset.data;res.setHeader('X-Content-Type-Options','nosniff');return req.method==='HEAD'?res.status(200).end():res.status(200).send(body);};\n`;
 
 fs.mkdirSync(path.join(deploymentRoot, 'api'), { recursive: true });
 fs.writeFileSync(path.join(deploymentRoot, 'api', 'serve.js'), handler);

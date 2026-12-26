@@ -5,6 +5,7 @@
   const accountCopy = window.MeetUGoAccountCopy || {};
   const backend = window.MeetUGoBackend;
   const shareJoin = window.MeetUGoShareJoin;
+  const activityRegistration = window.MeetUGoActivityRegistration;
   const communityAccess = window.MeetUGoCommunityAccess;
   const delegationAccess = window.MeetUGoDelegations;
   const planEditor = window.MeetUGoPlanEditor;
@@ -22,7 +23,7 @@
       metaDescription: 'MeetUGo Alpha — Find a plan in your community and make it easier to go together.',
       skipLink: 'Skip to main content', brandHome: 'MeetUGo home', mainNavigation: 'Main navigation',
       navPlans: 'Plans', navCommunities: 'Communities', navFriends: 'Friends', navManageCommunities: 'Manage', navToolStore: 'Tools', navProgress: 'Build log', languageLabel: 'Language',
-      eventVotingAction: 'Vote', eventCheckinAction: 'Check in', eventRsvpsAction: 'RSVPs',
+      eventVotingAction: 'Vote', eventCheckinAction: 'Check in', eventRsvpsAction: 'Registrations',
       createPlan: 'Create a plan', editPlan: 'Edit', editPlanLabel: 'Edit {title}', editPlanTitle: 'Edit plan',
       eventDialogEditCopy: 'Update the details below to change this existing plan.', savePlanChanges: 'Save changes',
       privatePlanUpdatedToast: 'Private plan updated.', companionPlanUpdatedToast: 'Companion activity updated.',
@@ -78,7 +79,7 @@
       delegationInviteeEmail: 'Invitee email', delegationInviteeEmailHint: 'They must accept while signed in with this verified email.',
       delegationCommunityLabel: 'Community to invite', delegationPermissionsHeading: 'Choose permissions',
       delegationEditCommunity: 'Edit community details', delegationManageMembers: 'View the roster and remove regular members',
-      delegationManageActivities: 'Create, edit, and delete community activities', delegationViewRsvps: 'View RSVP records',
+      delegationManageActivities: 'Create, edit, and delete community activities', delegationViewRsvps: 'View registration answers',
       delegationManageTools: 'Install free community tools', delegationManagePolls: 'Create and close activity polls',
       delegationManageCheckin: 'Open check-in and manage the attendance roster', delegationEditActivity: 'Edit or delete this activity',
       delegationDeliveryNote: 'MeetUGo does not send manager-invitation emails. Copy this one-time link and share it privately; it expires in 30 days.',
@@ -126,7 +127,38 @@
       companionPlanOptionCopy: 'Create an activity for anyone interested in the same event. No organizer role is needed.',
       communityActivityOptionTitle: 'Community activity',
       communityActivityOptionCopy: 'Shared with the selected community. Organizer access is required.',
-      personalPlanSaveButton: 'Save private plan', friendPlanSaveButton: 'Save friends-only plan', companionPlanPublishButton: 'Find companions', communityActivityPublishButton: 'Publish activity',
+      activityVisibilityLegend: 'Who can see this activity?', activityVisibilityPublic: 'Public', activityVisibilityPublicHint: 'Anyone can discover and view it.',
+      activityVisibilityMembers: 'Community members', activityVisibilityMembersHint: 'Only members and activity managers can view it.',
+      activityVisibilityLink: 'Anyone with the private link', activityVisibilityLinkHint: 'It is not listed; link holders can view and register with an account.',
+      activityRequireApproval: 'Review registrations before approving attendees',
+      registrationFieldsLegend: 'Additional registration questions', registrationFieldsCopy: 'Your account display name is included automatically. Add up to 20 activity-specific questions.',
+      registrationAddField: 'Add a question', registrationFieldLabel: 'Question label', registrationFieldType: 'Answer type',
+      registrationFieldText: 'Short answer', registrationFieldEmail: 'Email', registrationFieldSelect: 'Choose one', registrationFieldCheckbox: 'Confirmation checkbox',
+      registrationFieldRequired: 'Required', registrationFieldChoose: 'Choose an answer', registrationFieldOptions: 'Choices · one per line', registrationFieldOptionsPlaceholder: 'Add at least two choices, one per line', registrationFieldRemove: 'Remove question',
+      registrationFieldMaxReached: 'You can add up to 20 questions.', registrationFieldsInvalid: 'Check each question label and add at least two different choices for every multiple-choice question.',
+      activitySaveDraft: 'Save draft', activityPublish: 'Publish activity', activityUnpublish: 'Move to draft',
+      activityUnpublishConfirm: 'Move this activity back to draft? It will disappear from the public list and registration will close.',
+      activityDraftTag: 'Draft · managers only', activityDraftNotice: 'Only activity managers can view this draft.',
+      activityPublishedToast: 'Activity published.', activityDraftToast: 'Activity saved as a draft.',
+      activityRegistrationOpen: 'Registration is open.', activityRegistrationPending: 'Your registration is awaiting organizer review.',
+      activityRegistrationApproved: 'You are registered for this activity.', activityRegistrationRejected: 'Your registration was not approved.',
+      activityRegisterAction: 'Register', activityUpdateRegistrationAction: 'Update registration', activityUpdateApplicationAction: 'Update application',
+      activityRegistrationKicker: 'ACTIVITY REGISTRATION', activityRegistrationDialogTitle: 'Register for this activity',
+      activityRegistrationRequiresAccount: 'Sign in or create a MeetUGo account to submit your registration.',
+      activityRegistrationDialogCopy: 'Submit your details to the activity organizer. Your account display name is included automatically.',
+      activityRegistrationProfileLabel: 'Registering as {name}', activityRegistrationNoQuestions: 'No additional questions are required.',
+      activityRegistrationApprovalNotice: 'The organizer must approve your registration before it is confirmed.',
+      activityRegistrationSubmit: 'Submit registration', activityRegistrationSending: 'Submitting…',
+      activityRegistrationPendingToast: 'Registration submitted and waiting for organizer review.',
+      activityRegistrationApprovedToast: 'Registration confirmed.', activityRegistrationUnavailable: 'This activity is no longer available for registration.',
+      activityRegistrationLoadFailed: 'The registration form could not be loaded. Check the link and try again.',
+      activityRegistrationValidation: 'Please check the required fields and answers.',
+      activityShareLinkButton: 'Copy private link', activityShareLinkCopied: 'Private activity link copied.',
+      activityShareLinkFailed: 'Could not copy the private link. Open the share page and copy its address.',
+      activityShareLinkManualCopy: 'Copy this private activity link:',
+      activityShareLinkRotate: 'Regenerate private link', activityShareLinkRotateConfirm: 'Regenerate this link? Anyone with the current link will lose access.',
+      activityShareLinkRotated: 'Private link regenerated; the previous link no longer works.',
+      personalPlanSaveButton: 'Save private plan', friendPlanSaveButton: 'Save friends-only plan', companionPlanPublishButton: 'Find companions', communityActivityPublishButton: 'Save activity',
       friendPlanTag: 'Friends-only plan', friendPlanJoin: 'I’m going', friendPlanDecline: 'Can’t make it',
       friendPlanGoingStatus: 'You’re going to this friends-only plan.', friendPlanInvitedStatus: 'You’re invited; your RSVP is pending.', friendPlanOwnerStatus: 'You created this friends-only plan.',
       friendPlanInviteesSummary: 'Invitee responses', friendPlanInviteeGoing: 'Going', friendPlanInviteeNotGoing: 'Can’t make it', friendPlanInviteePending: 'No response yet',
@@ -233,7 +265,7 @@
       metaDescription: 'MeetUGo Alpha — 在信任的社群裡找到計畫，約人一起出發。',
       skipLink: '跳到主要內容', brandHome: 'MeetUGo 首頁', mainNavigation: '主要導覽',
       navPlans: '行程', navCommunities: '社群', navFriends: '好友', navManageCommunities: '管理', navToolStore: '工具市集', navProgress: '開發進度', languageLabel: '語言',
-      eventVotingAction: '投票', eventCheckinAction: '簽到', eventRsvpsAction: 'RSVP 名單',
+      eventVotingAction: '投票', eventCheckinAction: '簽到', eventRsvpsAction: '報名名單',
       createPlan: '建立計畫', editPlan: '編輯', editPlanLabel: '編輯「{title}」', editPlanTitle: '編輯行程',
       eventDialogEditCopy: '修改下方內容，變更會直接更新這筆既有行程。', savePlanChanges: '儲存變更',
       privatePlanUpdatedToast: '私人行程已更新。', companionPlanUpdatedToast: '揪伴活動已更新。',
@@ -289,7 +321,7 @@
       delegationInviteeEmail: '受邀者電子郵件', delegationInviteeEmailHint: '對方必須使用此已驗證的電子郵件登入並接受。',
       delegationCommunityLabel: '要邀請的社群', delegationPermissionsHeading: '選擇權限',
       delegationEditCommunity: '編輯社群資料', delegationManageMembers: '查看成員並移除一般成員',
-      delegationManageActivities: '建立、編輯及刪除社群活動', delegationViewRsvps: '查看 RSVP 紀錄',
+      delegationManageActivities: '建立、編輯及刪除社群活動', delegationViewRsvps: '查看活動報名資料',
       delegationManageTools: '安裝免費社群工具', delegationManagePolls: '建立及結束活動投票',
       delegationManageCheckin: '開啟簽到並管理出席名單', delegationEditActivity: '編輯或刪除此活動',
       delegationDeliveryNote: 'MeetUGo 不會寄送管理者邀請郵件。請複製一次性連結並私下分享；連結將於 30 天後失效。',
@@ -336,7 +368,38 @@
       companionPlanOptionCopy: '建立活動，讓對同一場活動有興趣的人找到同行者；不需主辦人權限。',
       communityActivityOptionTitle: '社群主辦活動',
       communityActivityOptionCopy: '發布至所選社群，需要主辦人權限。',
-      personalPlanSaveButton: '儲存私人行程', friendPlanSaveButton: '儲存好友限定行程', companionPlanPublishButton: '發布揪伴活動', communityActivityPublishButton: '發布社群活動',
+      activityVisibilityLegend: '誰可以查看此活動？', activityVisibilityPublic: '公開', activityVisibilityPublicHint: '任何人都能探索與查看。',
+      activityVisibilityMembers: '僅社群成員', activityVisibilityMembersHint: '只有社群成員與活動管理者能查看。',
+      activityVisibilityLink: '僅持有私密連結者', activityVisibilityLinkHint: '不會列在活動列表；持連結者可查看，登入後可報名。',
+      activityRequireApproval: '審核報名者後再核准參加',
+      registrationFieldsLegend: '額外報名問題', registrationFieldsCopy: '系統會自動附上帳號顯示名稱；每場活動最多新增 20 個專屬問題。',
+      registrationAddField: '新增問題', registrationFieldLabel: '問題文字', registrationFieldType: '回答類型',
+      registrationFieldText: '簡答', registrationFieldEmail: '電子郵件', registrationFieldSelect: '單選', registrationFieldCheckbox: '確認勾選',
+      registrationFieldRequired: '必填', registrationFieldChoose: '請選擇答案', registrationFieldOptions: '選項 · 每行一項', registrationFieldOptionsPlaceholder: '請至少輸入兩個選項，每行一項', registrationFieldRemove: '移除此問題',
+      registrationFieldMaxReached: '每場活動最多可新增 20 個問題。', registrationFieldsInvalid: '請檢查問題文字；每個單選題都須有至少兩個不同選項。',
+      activitySaveDraft: '儲存草稿', activityPublish: '發布活動', activityUnpublish: '移回草稿',
+      activityUnpublishConfirm: '要將活動移回草稿嗎？活動會從公開列表移除，並停止接受報名。',
+      activityDraftTag: '草稿 · 僅管理者可見', activityDraftNotice: '此草稿僅活動管理者可查看。',
+      activityPublishedToast: '活動已發布。', activityDraftToast: '活動已儲存為草稿。',
+      activityRegistrationOpen: '開放報名中。', activityRegistrationPending: '你的報名正在等待主辦人審核。',
+      activityRegistrationApproved: '你已完成此活動報名。', activityRegistrationRejected: '你的報名未獲核准。',
+      activityRegisterAction: '我要報名', activityUpdateRegistrationAction: '修改報名', activityUpdateApplicationAction: '修改報名資料',
+      activityRegistrationKicker: '活動報名', activityRegistrationDialogTitle: '報名參加此活動',
+      activityRegistrationRequiresAccount: '請登入或建立 MeetUGo 帳號，才能送出報名。',
+      activityRegistrationDialogCopy: '送出資料給活動主辦人；系統會自動附上你的帳號顯示名稱。',
+      activityRegistrationProfileLabel: '以 {name} 的身份報名', activityRegistrationNoQuestions: '此活動沒有其他必填問題。',
+      activityRegistrationApprovalNotice: '主辦人核准前，報名尚未確認。',
+      activityRegistrationSubmit: '送出報名', activityRegistrationSending: '正在送出…',
+      activityRegistrationPendingToast: '報名已送出，等待主辦人審核。',
+      activityRegistrationApprovedToast: '報名已確認。', activityRegistrationUnavailable: '此活動目前已無法報名。',
+      activityRegistrationLoadFailed: '無法載入報名表單，請確認連結後再試一次。',
+      activityRegistrationValidation: '請檢查必填欄位與回答。',
+      activityShareLinkButton: '複製私密連結', activityShareLinkCopied: '已複製活動私密連結。',
+      activityShareLinkFailed: '無法複製私密連結；請開啟分享頁後手動複製網址。',
+      activityShareLinkManualCopy: '請複製此活動私密連結：',
+      activityShareLinkRotate: '重新產生私密連結', activityShareLinkRotateConfirm: '要重新產生連結嗎？目前持有舊連結的人將無法再查看。',
+      activityShareLinkRotated: '私密連結已更新，舊連結已失效。',
+      personalPlanSaveButton: '儲存私人行程', friendPlanSaveButton: '儲存好友限定行程', companionPlanPublishButton: '發布揪伴活動', communityActivityPublishButton: '儲存活動',
       friendPlanTag: '好友限定', friendPlanJoin: '我要參加', friendPlanDecline: '無法參加',
       friendPlanGoingStatus: '你將參加此好友限定行程。', friendPlanInvitedStatus: '你已受邀，尚未回覆是否參加。', friendPlanOwnerStatus: '你建立了此好友限定行程。',
       friendPlanInviteesSummary: '受邀好友回覆', friendPlanInviteeGoing: '會參加', friendPlanInviteeNotGoing: '無法參加', friendPlanInviteePending: '尚未回覆',
@@ -442,7 +505,7 @@
       metaDescription: 'MeetUGo Alpha — Tìm kế hoạch trong cộng đồng và rủ mọi người cùng tham gia.',
       skipLink: 'Bỏ qua đến nội dung chính', brandHome: 'Trang chủ MeetUGo', mainNavigation: 'Điều hướng chính',
       navPlans: 'Kế hoạch', navCommunities: 'Cộng đồng', navFriends: 'Bạn bè', navManageCommunities: 'Quản lý', navToolStore: 'Công cụ', navProgress: 'Nhật ký phát triển', languageLabel: 'Ngôn ngữ',
-      eventVotingAction: 'Bình chọn', eventCheckinAction: 'Điểm danh', eventRsvpsAction: 'Danh sách RSVP',
+      eventVotingAction: 'Bình chọn', eventCheckinAction: 'Điểm danh', eventRsvpsAction: 'Danh sách đăng ký',
       createPlan: 'Tạo kế hoạch', editPlan: 'Sửa', editPlanLabel: 'Sửa {title}', editPlanTitle: 'Chỉnh sửa kế hoạch',
       eventDialogEditCopy: 'Cập nhật nội dung bên dưới để thay đổi kế hoạch hiện có này.', savePlanChanges: 'Lưu thay đổi',
       privatePlanUpdatedToast: 'Đã cập nhật kế hoạch riêng tư.', companionPlanUpdatedToast: 'Đã cập nhật hoạt động tìm bạn đồng hành.',
@@ -498,7 +561,7 @@
       delegationInviteeEmail: 'Email người được mời', delegationInviteeEmailHint: 'Họ phải đăng nhập bằng email đã xác minh này để chấp nhận.',
       delegationCommunityLabel: 'Cộng đồng được mời', delegationPermissionsHeading: 'Chọn quyền',
       delegationEditCommunity: 'Chỉnh sửa thông tin cộng đồng', delegationManageMembers: 'Xem danh sách và xóa thành viên thường',
-      delegationManageActivities: 'Tạo, sửa và xóa hoạt động cộng đồng', delegationViewRsvps: 'Xem RSVP',
+      delegationManageActivities: 'Tạo, sửa và xóa hoạt động cộng đồng', delegationViewRsvps: 'Xem câu trả lời đăng ký',
       delegationManageTools: 'Cài đặt công cụ cộng đồng miễn phí', delegationManagePolls: 'Tạo và đóng bình chọn hoạt động',
       delegationManageCheckin: 'Mở điểm danh và quản lý danh sách tham dự', delegationEditActivity: 'Sửa hoặc xóa hoạt động này',
       delegationDeliveryNote: 'MeetUGo không gửi email mời người quản lý. Hãy sao chép liên kết dùng một lần và chia sẻ riêng tư; liên kết hết hạn sau 30 ngày.',
@@ -545,7 +608,38 @@
       companionPlanOptionCopy: 'Tạo hoạt động để những người quan tâm cùng sự kiện tìm nhau. Không cần quyền tổ chức.',
       communityActivityOptionTitle: 'Hoạt động cộng đồng',
       communityActivityOptionCopy: 'Chia sẻ với cộng đồng đã chọn. Cần có quyền tổ chức.',
-      personalPlanSaveButton: 'Lưu kế hoạch riêng tư', friendPlanSaveButton: 'Lưu kế hoạch riêng tư cho bạn bè', companionPlanPublishButton: 'Tìm bạn đồng hành', communityActivityPublishButton: 'Đăng hoạt động',
+      activityVisibilityLegend: 'Ai có thể xem hoạt động này?', activityVisibilityPublic: 'Công khai', activityVisibilityPublicHint: 'Mọi người có thể tìm và xem.',
+      activityVisibilityMembers: 'Thành viên cộng đồng', activityVisibilityMembersHint: 'Chỉ thành viên và người quản lý hoạt động mới xem được.',
+      activityVisibilityLink: 'Người có liên kết riêng tư', activityVisibilityLinkHint: 'Không được liệt kê; người có liên kết có thể xem và đăng ký bằng tài khoản.',
+      activityRequireApproval: 'Duyệt đơn đăng ký trước khi xác nhận người tham gia',
+      registrationFieldsLegend: 'Câu hỏi đăng ký bổ sung', registrationFieldsCopy: 'Tên hiển thị tài khoản được thêm tự động. Thêm tối đa 20 câu hỏi riêng cho hoạt động.',
+      registrationAddField: 'Thêm câu hỏi', registrationFieldLabel: 'Nội dung câu hỏi', registrationFieldType: 'Loại câu trả lời',
+      registrationFieldText: 'Trả lời ngắn', registrationFieldEmail: 'Email', registrationFieldSelect: 'Chọn một', registrationFieldCheckbox: 'Ô xác nhận',
+      registrationFieldRequired: 'Bắt buộc', registrationFieldChoose: 'Chọn câu trả lời', registrationFieldOptions: 'Lựa chọn · mỗi dòng một mục', registrationFieldOptionsPlaceholder: 'Nhập ít nhất hai lựa chọn, mỗi dòng một mục', registrationFieldRemove: 'Xóa câu hỏi',
+      registrationFieldMaxReached: 'Mỗi hoạt động có thể thêm tối đa 20 câu hỏi.', registrationFieldsInvalid: 'Kiểm tra nội dung câu hỏi; mỗi câu chọn một cần ít nhất hai lựa chọn khác nhau.',
+      activitySaveDraft: 'Lưu bản nháp', activityPublish: 'Đăng hoạt động', activityUnpublish: 'Chuyển về bản nháp',
+      activityUnpublishConfirm: 'Chuyển hoạt động về bản nháp? Hoạt động sẽ biến mất khỏi danh sách công khai và ngừng nhận đăng ký.',
+      activityDraftTag: 'Bản nháp · chỉ người quản lý thấy', activityDraftNotice: 'Chỉ người quản lý hoạt động mới xem được bản nháp này.',
+      activityPublishedToast: 'Đã đăng hoạt động.', activityDraftToast: 'Đã lưu hoạt động dưới dạng bản nháp.',
+      activityRegistrationOpen: 'Đang mở đăng ký.', activityRegistrationPending: 'Đơn đăng ký đang chờ người tổ chức duyệt.',
+      activityRegistrationApproved: 'Bạn đã đăng ký hoạt động này.', activityRegistrationRejected: 'Đơn đăng ký của bạn chưa được duyệt.',
+      activityRegisterAction: 'Đăng ký', activityUpdateRegistrationAction: 'Cập nhật đăng ký', activityUpdateApplicationAction: 'Cập nhật đơn đăng ký',
+      activityRegistrationKicker: 'ĐĂNG KÝ HOẠT ĐỘNG', activityRegistrationDialogTitle: 'Đăng ký hoạt động này',
+      activityRegistrationRequiresAccount: 'Hãy đăng nhập hoặc tạo tài khoản MeetUGo để gửi đăng ký.',
+      activityRegistrationDialogCopy: 'Gửi thông tin cho người tổ chức. Tên hiển thị tài khoản được thêm tự động.',
+      activityRegistrationProfileLabel: 'Đăng ký với tên {name}', activityRegistrationNoQuestions: 'Hoạt động này không yêu cầu câu hỏi bổ sung.',
+      activityRegistrationApprovalNotice: 'Đăng ký chỉ được xác nhận sau khi người tổ chức duyệt.',
+      activityRegistrationSubmit: 'Gửi đăng ký', activityRegistrationSending: 'Đang gửi…',
+      activityRegistrationPendingToast: 'Đã gửi đăng ký và đang chờ người tổ chức duyệt.',
+      activityRegistrationApprovedToast: 'Đăng ký đã được xác nhận.', activityRegistrationUnavailable: 'Hoạt động này hiện không còn nhận đăng ký.',
+      activityRegistrationLoadFailed: 'Không tải được biểu mẫu đăng ký. Hãy kiểm tra liên kết rồi thử lại.',
+      activityRegistrationValidation: 'Vui lòng kiểm tra câu trả lời và các mục bắt buộc.',
+      activityShareLinkButton: 'Sao chép liên kết riêng tư', activityShareLinkCopied: 'Đã sao chép liên kết hoạt động riêng tư.',
+      activityShareLinkFailed: 'Không thể sao chép liên kết riêng tư. Hãy mở trang chia sẻ rồi sao chép địa chỉ.',
+      activityShareLinkManualCopy: 'Sao chép liên kết riêng tư của hoạt động này:',
+      activityShareLinkRotate: 'Tạo lại liên kết riêng tư', activityShareLinkRotateConfirm: 'Tạo liên kết mới? Người có liên kết hiện tại sẽ mất quyền xem.',
+      activityShareLinkRotated: 'Đã đổi liên kết riêng tư; liên kết cũ không còn hoạt động.',
+      personalPlanSaveButton: 'Lưu kế hoạch riêng tư', friendPlanSaveButton: 'Lưu kế hoạch riêng tư cho bạn bè', companionPlanPublishButton: 'Tìm bạn đồng hành', communityActivityPublishButton: 'Lưu hoạt động',
       friendPlanTag: 'Chỉ bạn bè', friendPlanJoin: 'Tôi sẽ tham gia', friendPlanDecline: 'Không thể tham gia',
       friendPlanGoingStatus: 'Bạn sẽ tham gia kế hoạch riêng tư này.', friendPlanInvitedStatus: 'Bạn được mời nhưng chưa phản hồi tham gia.', friendPlanOwnerStatus: 'Bạn đã tạo kế hoạch riêng tư này.',
       friendPlanInviteesSummary: 'Phản hồi của người được mời', friendPlanInviteeGoing: 'Sẽ tham gia', friendPlanInviteeNotGoing: 'Không thể tham gia', friendPlanInviteePending: 'Chưa phản hồi',
@@ -686,6 +780,9 @@
   let confirmationResendBusy = false;
   let shareJoinPromise = null;
   let shareJoinInProgressKey = '';
+  let activityRegistrationRouteProcessingKey = '';
+  let activityRegistrationContext = null;
+  let registrationFieldDrafts = [];
   let planType = 'personal';
   let selectedFriendInviteeIds = [];
   let managerInvitationProcessing = null;
@@ -1110,11 +1207,14 @@
       if (event.friendPlan) return Boolean(isSignedIn() && (event.ownerId === account.user.id
         || (event.friendPlanInviteeIds || []).includes(account.user.id)));
       const community = communityById.get(event.communityId);
-      if (event.cloud && !event.companionActivity && community?.status !== 'active') return false;
-      const isPublicCloudPlan = event.cloud && community?.visibility === 'public';
+      const communityStatus = community?.status || event.communityStatus;
+      const communityVisibility = community?.visibility || event.communityVisibility;
+      if (event.cloud && !event.companionActivity && communityStatus !== 'active') return false;
+      const isPublicCloudPlan = event.cloud && communityVisibility === 'public';
       const isPublicCompanionPlan = event.cloud && event.companionActivity;
+      const hasRegistration = Boolean(event.registrationStatus);
       return Boolean(event.sample || event.localCreated || joined.has(event.communityId) || event.managerAccess || event.canManage
-        || isPublicCloudPlan || isPublicCompanionPlan);
+        || isPublicCloudPlan || isPublicCompanionPlan || hasRegistration);
     });
   }
 
@@ -1124,7 +1224,8 @@
     if (event.friendPlan) return friendPlanListing.isInMySchedule(event, account.user?.id, isSignedIn());
     if (event.localCreated) return true;
     if (!isSignedIn()) return false;
-    return Boolean(event.intent || event.created_by === account.user.id
+    return Boolean(['pending', 'approved'].includes(event.registrationStatus)
+      || event.intent || event.created_by === account.user.id
       || (event.companionActivity && event.canManage));
   }
 
@@ -1201,6 +1302,10 @@
     return shareJoin?.fromSearch(window.location.search) || null;
   }
 
+  function activityRegistrationTargetFromLocation() {
+    return activityRegistration?.fromSearch(window.location.search) || null;
+  }
+
   function managerInvitationFromLocation() {
     const query = new URLSearchParams(window.location.search);
     const id = query.get('manager_invite') || '';
@@ -1213,7 +1318,8 @@
   function hasPostAuthRoute() {
     const query = new URLSearchParams(window.location.search);
     return query.has('friend_code') || ['manage', 'tools'].includes(query.get('view'))
-      || query.has('manager_invite') || Boolean(sharedJoinTargetFromLocation());
+      || query.has('manager_invite') || Boolean(sharedJoinTargetFromLocation())
+      || Boolean(activityRegistrationTargetFromLocation());
   }
 
   function activeManagerInvitations(workspace = {}) {
@@ -1430,6 +1536,10 @@
     $('#eventLinkUrl').disabled = isFriendsPlan;
     $('#readEventLink').disabled = isFriendsPlan || isReadingEventLink || !$('#eventLinkUrl').value.trim();
     $('#eventCommunityField').hidden = planType !== 'activity';
+    $('#activityRegistrationSettings').hidden = planType !== 'activity';
+    $$('#registrationFieldList input, #registrationFieldList select, #registrationFieldList textarea').forEach((control) => {
+      control.disabled = planType !== 'activity';
+    });
     $('#eventSchedulingFields').classList.toggle('is-single', planType !== 'activity');
     $('#eventCommunity').required = planType === 'activity';
     const canChangeActivityCommunity = !isEditing || !editingEvent?.communityId
@@ -1451,9 +1561,15 @@
       ? 'eventFormPrivateFootnote'
       : planType === 'friends' ? 'friendPlanFootnote'
         : planType === 'companion' ? 'eventFormCompanionFootnote' : 'eventFormActivityFootnote';
+    const shouldShowPublishAction = planType === 'activity' && (!isEditing || editingEvent?.status !== 'published');
+    $('#eventSaveButton').value = 'save';
+    $('#eventSaveButton').hidden = false;
+    $('#eventPublishButton').hidden = !shouldShowPublishAction;
     $('#eventDialogTitle').textContent = t(isEditing ? 'editPlanTitle' : 'eventDialogTitle');
     $('#eventDialogCopy').textContent = t(isEditing ? 'eventDialogEditCopy' : 'eventDialogCopy');
-    $('#eventSubmitLabel').textContent = t(isEditing ? 'savePlanChanges' : submitKey);
+    const primarySubmitKey = planType === 'activity' && shouldShowPublishAction ? 'activitySaveDraft'
+      : isEditing ? 'savePlanChanges' : submitKey;
+    $('#eventSubmitLabel').textContent = t(primarySubmitKey);
     $('#eventFormFootnote').textContent = t(footnoteKey);
     $('#companionVisibilityHint').textContent = t('companionVisibilityHint');
 
@@ -1494,19 +1610,22 @@
     const intentTogether = t(intentPresentation.togetherButtonKey);
     const isPrivatePlan = Boolean(event.personal);
     const isFriendsPlan = Boolean(event.friendPlan);
+    const isCommunityActivity = Boolean(event.cloud && event.communityId && !event.companionActivity && !event.personal && !event.friendPlan);
+    const isActivityDraft = isCommunityActivity && event.status !== 'published';
     const isFriendPlanOwner = isFriendsPlan && isSignedIn() && event.ownerId === account.user.id;
     const tagText = event.sample ? t('sampleTag')
-      : isPrivatePlan ? t('privatePlanTag')
+      : isActivityDraft ? t('activityDraftTag')
+        : isPrivatePlan ? t('privatePlanTag')
         : isFriendsPlan ? t('friendPlanTag')
           : event.companionActivity ? t('companionPlanTag')
             : event.cloud ? t('sharedTag') : t('createdTag');
     const isSampleTag = isPrivatePlan || isFriendsPlan || event.companionActivity ? ''
-      : `<span class="event-tag ${event.cloud ? 'event-tag-shared' : event.sample ? '' : 'event-tag-created'}">${escapeHTML(tagText)}</span>`;
+      : `<span class="event-tag ${isActivityDraft ? 'event-tag-draft' : event.cloud ? 'event-tag-shared' : event.sample ? '' : 'event-tag-created'}">${escapeHTML(tagText)}</span>`;
     const topLabel = isPrivatePlan || isFriendsPlan
       ? `<span class="event-community event-private-label"><span aria-hidden="true">🔒</span>${escapeHTML(tagText)}</span>`
       : event.companionActivity
         ? `<span class="event-community"><span class="community-dot"></span>${escapeHTML(t('companionPlanTag'))}</span>`
-        : `<span class="event-community"><span class="community-dot"></span>${escapeHTML(community ? communityValue(community, 'name') : t('unclassified'))}</span>`;
+        : `<span class="event-community"><span class="community-dot"></span>${escapeHTML(community ? communityValue(community, 'name') : event.communityName || t('unclassified'))}</span>`;
     const title = eventValue(event, 'title');
     const location = eventValue(event, 'location') || t('locationTbd');
     const description = eventValue(event, 'description');
@@ -1529,6 +1648,10 @@
     const shareLink = shareUrl
       ? `<div class="event-source-row"><button class="share-event-button" type="button" data-share-plan="${escapeHTML(shareUrl)}">${escapeHTML(t('sharePlan'))}</button></div>`
       : '';
+    const privateActivityShareLink = isCommunityActivity && isSignedIn() && event.status === 'published'
+      && event.visibility === 'link' && event.canEditActivity
+      ? `<div class="event-source-row"><button class="share-event-button" type="button" data-copy-private-activity-link="${escapeHTML(event.id)}">${escapeHTML(t('activityShareLinkButton'))}</button><button class="share-event-button" type="button" data-rotate-private-activity-link="${escapeHTML(event.id)}">${escapeHTML(t('activityShareLinkRotate'))}</button></div>`
+      : '';
     const canOpenActivityTools = isSignedIn() && event.cloud && !isPrivatePlan && !isFriendsPlan && !event.companionActivity
       && Boolean(community?.joined || event.managerAccess);
     const activityToolActions = [
@@ -1548,7 +1671,7 @@
     const locationMarkup = mapLocationUrl
       ? `<a href="${escapeHTML(mapLocationUrl)}" target="_blank" rel="noopener noreferrer">${escapeHTML(location)}</a>`
       : escapeHTML(location);
-    const interestCountMarkup = event.interestCounts
+    const interestCountMarkup = !isCommunityActivity && event.interestCounts
       ? `<span class="interest-count">${escapeHTML(t('interestCounts', { total: event.interestCounts.total, going: event.interestCounts.going, together: event.interestCounts.together }))}</span>`
       : '';
     const displayedTimeZone = date?.timeZone || timeZones.resolveTimeZone(event.timeZone);
@@ -1568,7 +1691,19 @@
     const friendPlanActions = event.canManage
       ? `<div class="event-private-actions">${editButton}${removeButton}</div>`
       : `<div class="intent-actions"><button class="intent-button ${intent === 'going' ? 'is-on' : ''}" type="button" data-friend-plan-response="going" data-event-id="${escapeHTML(event.id)}" aria-pressed="${intent === 'going'}">${escapeHTML(t('friendPlanJoin'))}</button><button class="intent-button ${intent === 'not_going' ? 'is-on' : ''}" type="button" data-friend-plan-response="not_going" data-event-id="${escapeHTML(event.id)}" aria-pressed="${intent === 'not_going'}">${escapeHTML(t('friendPlanDecline'))}</button></div>`;
-    const eventActions = event.sample ? '' : isFriendsPlan ? friendPlanActions
+    const registrationStatusKey = isActivityDraft ? 'activityDraftNotice'
+      : event.registrationStatus === 'pending' ? 'activityRegistrationPending'
+      : event.registrationStatus === 'approved' ? 'activityRegistrationApproved'
+        : event.registrationStatus === 'rejected' ? 'activityRegistrationRejected' : 'activityRegistrationOpen';
+    const registrationActionKey = ['pending', 'approved'].includes(event.registrationStatus) ? 'activityUpdateRegistrationAction'
+      : event.registrationStatus === 'rejected' ? 'activityUpdateApplicationAction' : 'activityRegisterAction';
+    const activityManagementActions = event.canEditActivity
+      ? `<button class="share-event-button" type="button" data-set-activity-status="${escapeHTML(event.id)}" data-requested-status="${isActivityDraft ? 'published' : 'draft'}">${escapeHTML(t(isActivityDraft ? 'activityPublish' : 'activityUnpublish'))}</button>`
+      : '';
+    const communityActivityActions = isActivityDraft
+      ? `<div class="intent-actions">${editButton}${activityManagementActions}${removeButton}</div>`
+      : `<div class="intent-actions"><button class="intent-button activity-registration-action" type="button" data-register-activity="${escapeHTML(event.id)}">${escapeHTML(t(registrationActionKey))}</button>${editButton}${activityManagementActions}${removeButton}</div>`;
+    const eventActions = event.sample ? '' : isCommunityActivity ? communityActivityActions : isFriendsPlan ? friendPlanActions
       : isPrivatePlan ? `<div class="event-private-actions">${editButton}${removeButton}</div>`
         : `<div class="intent-actions"><button class="intent-button ${intent === 'going' ? 'is-on' : ''}" type="button" data-intent="going" data-event-id="${escapeHTML(event.id)}" aria-pressed="${intent === 'going'}">${escapeHTML(intentGoing)}</button><button class="intent-button is-together ${intent === 'together' ? 'is-on' : ''} ${intentPresentation.hasOtherPeopleLooking ? 'is-joining' : ''}" type="button" data-intent="together" data-event-id="${escapeHTML(event.id)}" aria-pressed="${intent === 'together'}">${escapeHTML(intentTogether)}</button>${editButton}${removeButton}</div>`;
     const bottomNote = event.sample
@@ -1577,7 +1712,9 @@
         ? `<span class="intent-note event-private-note">${escapeHTML(t('privatePlanVisibleToYou'))}</span>`
         : isFriendsPlan
           ? `<span class="intent-note event-private-note">${escapeHTML(isFriendPlanOwner ? t('friendPlanOwnerStatus') : intent === 'going' ? t('friendPlanGoingStatus') : intent === 'not_going' ? t('friendPlanDecline') : t('friendPlanInvitedStatus'))}</span>`
-          : `<span class="intent-note ${intent ? 'has-intent' : ''}">${escapeHTML(intentText)}</span>`;
+          : isCommunityActivity
+            ? `<span class="intent-note ${event.registrationStatus ? 'has-intent' : ''}">${escapeHTML(t(registrationStatusKey))}</span>`
+            : `<span class="intent-note ${intent ? 'has-intent' : ''}">${escapeHTML(intentText)}</span>`;
     const canSetVisibility = isSignedIn() && !event.sample && (isPrivatePlan
       ? Boolean(sourceUrl && event.userId === account.user?.id)
       : !isFriendsPlan && Boolean(event.intent));
@@ -1592,7 +1729,7 @@
         return `<li><span>${escapeHTML(invitee.name)}</span><span>${escapeHTML(t(responseKey))}</span></li>`;
       }).join('')}</ul></section>`
       : '';
-    const participants = Array.isArray(event.companions) ? event.companions : [];
+    const participants = !isCommunityActivity && Array.isArray(event.companions) ? event.companions : [];
     const companionMarkup = participants.length
       ? `<section class="event-companions" aria-label="${escapeHTML(t('companionListHeading'))}"><h4>${escapeHTML(t('companionListHeading'))}</h4><div class="event-companion-list">${participants.map((person) => {
         const participantName = String(person.display_name || t('roleMember'));
@@ -1618,12 +1755,135 @@
         </div>
       </div>
       <hr class="event-divider">
-      ${sourceLink}${shareLink}${votingLink}
+      ${sourceLink}${shareLink}${privateActivityShareLink}${votingLink}
       <div class="event-bottom">${bottomNote}${interestCountMarkup}${eventActions}</div>
       ${visibilityControl}
       ${inviteeResponses}
       ${companionMarkup}
     </article>`;
+  }
+
+  async function writeClipboardWithFallback(value, successKey, failureKey) {
+    try {
+      await navigator.clipboard.writeText(value);
+      showToast(t(successKey));
+      return true;
+    } catch (_) {
+      const input = document.createElement('textarea');
+      input.value = value;
+      input.style.position = 'fixed';
+      input.style.opacity = '0';
+      document.body.append(input);
+      input.select();
+      const copied = document.execCommand('copy');
+      input.remove();
+      showToast(t(copied ? successKey : failureKey));
+      return copied;
+    }
+  }
+
+  async function copyPrivateActivityLink(planId, rotate = false) {
+    const event = state.events.find((item) => item.id === planId && item.communityId);
+    if (!event || !event.canEditActivity || event.visibility !== 'link' || event.status !== 'published') {
+      showToast(t('authPermissionError'));
+      return;
+    }
+    if (rotate && !window.confirm(t('activityShareLinkRotateConfirm'))) return;
+    try {
+      const url = await backend.getActivityShareLink(planId, { rotate });
+      const copied = await writeClipboardWithFallback(url,
+        rotate ? 'activityShareLinkRotated' : 'activityShareLinkCopied', 'activityShareLinkFailed');
+      if (!copied) window.prompt(t('activityShareLinkManualCopy'), url);
+    } catch (error) {
+      console.warn('Private activity share link could not be issued.', error);
+      showToast(t(accountErrorKey(error)));
+    }
+  }
+
+  async function setActivityPublication(planId, status) {
+    const event = state.events.find((item) => item.id === planId && item.communityId);
+    if (!event || !event.canEditActivity || !['draft', 'published'].includes(status)) {
+      showToast(t('authPermissionError'));
+      return;
+    }
+    if (status === 'draft' && !window.confirm(t('activityUnpublishConfirm'))) return;
+    try {
+      await backend.setActivityPublicationStatus(planId, status);
+      await refreshAccountWorkspace(await backend.getSession());
+      showToast(t(status === 'published' ? 'activityPublishedToast' : 'activityDraftToast'));
+    } catch (error) {
+      console.warn('Community activity publication status could not be changed.', error);
+      showToast(t(accountErrorKey(error)));
+    }
+  }
+
+  async function beginActivityRegistration(planId, shareToken = '') {
+    if (!activityRegistration?.appRegistrationUrl) return;
+    if (!isSignedIn()) {
+      if (account.user) {
+        showToast(t('accountServiceUnavailable'));
+        return;
+      }
+      const targetUrl = activityRegistration.appRegistrationUrl(window.location.origin, planId, shareToken);
+      if (!targetUrl) {
+        showToast(t('activityRegistrationUnavailable'));
+        return;
+      }
+      const route = new URL(targetUrl);
+      const current = new URL(window.location.href);
+      route.searchParams.forEach((value, key) => current.searchParams.set(key, value));
+      window.history.replaceState(window.history.state || null, '', `${current.pathname}${current.search}${current.hash}`);
+      openAccountDialog('activityRegistrationRequiresAccount');
+      authMode = 'signup';
+      renderAccount();
+      window.setTimeout(() => $('#authDisplayName').focus(), 0);
+      return;
+    }
+    try {
+      const context = await backend.getActivityRegistrationContext(planId, shareToken);
+      openActivityRegistrationDialog(context, shareToken);
+    } catch (error) {
+      console.warn('Activity registration form could not be loaded.', error);
+      showToast(t('activityRegistrationLoadFailed'));
+    }
+  }
+
+  function openActivityRegistrationDialog(context, shareToken = '') {
+    const fields = activityRegistration?.normalizeFields(context?.registration_fields || []);
+    if (!context?.id || context.status !== 'published' || !fields) {
+      showToast(t('activityRegistrationUnavailable'));
+      return;
+    }
+    activityRegistrationContext = { context, fields, shareToken: shareToken || '' };
+    const name = account.profile?.display_name || account.user?.email || t('roleMember');
+    $('#activityRegistrationCopy').textContent = `${context.title || t('eventDialogTitle')} · ${context.community_name || ''} · ${t('activityRegistrationDialogCopy')}`;
+    $('#activityRegistrationAccount').textContent = t('activityRegistrationProfileLabel', { name });
+    const statusKey = context.my_registration_status === 'pending' ? 'activityRegistrationPending'
+      : context.my_registration_status === 'approved' ? 'activityRegistrationApproved'
+        : context.my_registration_status === 'rejected' ? 'activityRegistrationRejected' : '';
+    const status = $('#activityRegistrationStatus');
+    const approvalNotice = !statusKey && context.registration_requires_approval === true;
+    status.hidden = !statusKey && !approvalNotice;
+    status.textContent = statusKey ? t(statusKey)
+      : approvalNotice ? t('activityRegistrationApprovalNotice') : '';
+    const answers = context.my_answers && typeof context.my_answers === 'object' ? context.my_answers : {};
+    const inputHtml = fields.map((field) => {
+      const id = `activityRegistration_${field.id}`;
+      const value = answers[field.id];
+      if (field.type === 'checkbox') {
+        return `<label class="activity-registration-checkbox" for="${escapeHTML(id)}"><input id="${escapeHTML(id)}" data-registration-answer="${escapeHTML(field.id)}" type="checkbox" ${value === true ? 'checked' : ''} ${field.required ? 'required' : ''}><span>${escapeHTML(field.label)}${field.required ? ' *' : ''}</span></label>`;
+      }
+      if (field.type === 'select') {
+        const options = field.options.map((option) => `<option value="${escapeHTML(option)}" ${value === option ? 'selected' : ''}>${escapeHTML(option)}</option>`).join('');
+        return `<label class="field-label" for="${escapeHTML(id)}"><span>${escapeHTML(field.label)}${field.required ? ' *' : ''}</span><select class="field-control" id="${escapeHTML(id)}" data-registration-answer="${escapeHTML(field.id)}" ${field.required ? 'required' : ''}><option value="">${escapeHTML(t('registrationFieldChoose'))}</option>${options}</select></label>`;
+      }
+      const inputType = field.type === 'email' ? 'email' : 'text';
+      const maxLength = field.type === 'email' ? 254 : 500;
+      return `<label class="field-label" for="${escapeHTML(id)}"><span>${escapeHTML(field.label)}${field.required ? ' *' : ''}</span><input class="field-control" id="${escapeHTML(id)}" data-registration-answer="${escapeHTML(field.id)}" type="${inputType}" maxlength="${maxLength}" value="${escapeHTML(typeof value === 'string' ? value : '')}" ${field.required ? 'required' : ''}></label>`;
+    }).join('');
+    $('#activityRegistrationFields').innerHTML = inputHtml || `<p class="modal-copy">${escapeHTML(t('activityRegistrationNoQuestions'))}</p>`;
+    $('#submitActivityRegistration').disabled = false;
+    if (!$('#activityRegistrationDialog').open) $('#activityRegistrationDialog').showModal();
   }
 
   async function copyPublicPlanLink(button) {
@@ -1731,6 +1991,10 @@
     }
     list.innerHTML = events.map(eventCard).join('');
     $$('[data-share-plan]', list).forEach((button) => button.addEventListener('click', () => copyPublicPlanLink(button)));
+    $$('[data-copy-private-activity-link]', list).forEach((button) => button.addEventListener('click', () => copyPrivateActivityLink(button.dataset.copyPrivateActivityLink)));
+    $$('[data-rotate-private-activity-link]', list).forEach((button) => button.addEventListener('click', () => copyPrivateActivityLink(button.dataset.rotatePrivateActivityLink, true)));
+    $$('[data-set-activity-status]', list).forEach((button) => button.addEventListener('click', () => setActivityPublication(button.dataset.setActivityStatus, button.dataset.requestedStatus)));
+    $$('[data-register-activity]', list).forEach((button) => button.addEventListener('click', () => beginActivityRegistration(button.dataset.registerActivity)));
     $$('[data-open-polls]', list).forEach((button) => button.addEventListener('click', () => openToolStore(button.dataset.openPolls)));
     $$('[data-open-checkin]', list).forEach((button) => button.addEventListener('click', () => openToolStore(button.dataset.openCheckin)));
     $$('[data-open-rsvps]', list).forEach((button) => button.addEventListener('click', () => openToolStore(button.dataset.openRsvps)));
@@ -1871,20 +2135,28 @@
           activity.canViewPolls ? `<button class="share-event-button" type="button" data-open-polls="${escapeHTML(activity.id)}">${escapeHTML(t('eventVotingAction'))}</button>` : '',
           activity.canViewCheckin ? `<button class="share-event-button" type="button" data-open-checkin="${escapeHTML(activity.id)}">${escapeHTML(t('eventCheckinAction'))}</button>` : '',
           activity.canViewRsvps ? `<button class="share-event-button" type="button" data-open-rsvps="${escapeHTML(activity.id)}">${escapeHTML(t('eventRsvpsAction'))}</button>` : '',
+          activity.canEditActivity ? `<button class="share-event-button" type="button" data-set-activity-status="${escapeHTML(activity.id)}" data-requested-status="${activity.status === 'published' ? 'draft' : 'published'}">${escapeHTML(t(activity.status === 'published' ? 'activityUnpublish' : 'activityPublish'))}</button>` : '',
+          activity.status === 'published' && activity.visibility === 'link' && activity.canEditActivity
+            ? `<button class="share-event-button" type="button" data-copy-private-activity-link="${escapeHTML(activity.id)}">${escapeHTML(t('activityShareLinkButton'))}</button><button class="share-event-button" type="button" data-rotate-private-activity-link="${escapeHTML(activity.id)}">${escapeHTML(t('activityShareLinkRotate'))}</button>` : '',
           community.canManageAll === true && activity.managerAccess
             ? `<button class="share-event-button" type="button" data-invite-activity="${escapeHTML(activity.id)}">${escapeHTML(t('delegationInviteActivity'))}</button>` : '',
         ].filter(Boolean).join('');
         const deleteButton = canEditEvent(activity)
           ? `<button class="delete-event" type="button" data-delete-managed-event="${escapeHTML(activity.id)}" aria-label="${escapeHTML(t('deleteEventLabel', { title: activityTitle }))}">${escapeHTML(t('deleteEvent'))}</button>`
           : '';
+        const activityStatusLabel = activity.status === 'published' ? ''
+          : `<span class="event-tag event-tag-draft">${escapeHTML(t('activityDraftTag'))}</span>`;
         return `<article class="managed-community-activity-card">
-          <div class="managed-community-activity-copy"><h3>${escapeHTML(activityTitle)}</h3><p class="managed-community-activity-meta">${escapeHTML(when)} · ${escapeHTML(location)}</p>${activity.description ? `<p class="managed-community-activity-description">${escapeHTML(eventValue(activity, 'description'))}</p>` : ''}</div>
+          <div class="managed-community-activity-copy"><h3>${escapeHTML(activityTitle)} ${activityStatusLabel}</h3><p class="managed-community-activity-meta">${escapeHTML(when)} · ${escapeHTML(location)}</p>${activity.description ? `<p class="managed-community-activity-description">${escapeHTML(eventValue(activity, 'description'))}</p>` : ''}</div>
           <div class="managed-community-activity-actions">${activityToolButtons}${editButton}${deleteButton}</div>
         </article>`;
       }).join('');
       $$('[data-open-polls]', activityList).forEach((button) => button.addEventListener('click', () => openToolStore(button.dataset.openPolls)));
       $$('[data-open-checkin]', activityList).forEach((button) => button.addEventListener('click', () => openToolStore(button.dataset.openCheckin)));
       $$('[data-open-rsvps]', activityList).forEach((button) => button.addEventListener('click', () => openToolStore(button.dataset.openRsvps)));
+      $$('[data-set-activity-status]', activityList).forEach((button) => button.addEventListener('click', () => setActivityPublication(button.dataset.setActivityStatus, button.dataset.requestedStatus)));
+      $$('[data-copy-private-activity-link]', activityList).forEach((button) => button.addEventListener('click', () => copyPrivateActivityLink(button.dataset.copyPrivateActivityLink)));
+      $$('[data-rotate-private-activity-link]', activityList).forEach((button) => button.addEventListener('click', () => copyPrivateActivityLink(button.dataset.rotatePrivateActivityLink, true)));
       $$('[data-invite-activity]', activityList).forEach((button) => button.addEventListener('click', () => openManagerInvitationDialog('activity', button.dataset.inviteActivity)));
       $$('[data-edit-event]', activityList).forEach((button) => button.addEventListener('click', () => openEventEditDialog(button.dataset.editEvent)));
       $$('[data-delete-managed-event]', activityList).forEach((button) => button.addEventListener('click', () => deleteEvent(button.dataset.deleteManagedEvent)));
@@ -2547,7 +2819,10 @@
       };
     });
     const communityMap = new Map(communities.map((community) => [community.id, community]));
-    const responses = new Map((workspace.rsvps || []).map((rsvp) => [rsvp.plan_id, rsvp]));
+    const activityRegistrations = Array.isArray(workspace.activityRegistrations) ? workspace.activityRegistrations : [];
+    const activityRegistrationByPlan = new Map(activityRegistrations
+      .filter((registration) => typeof registration?.plan_id === 'string')
+      .map((registration) => [registration.plan_id, registration]));
     const companionResponses = new Map((workspace.companionRsvps || []).map((rsvp) => [rsvp.plan_id, rsvp]));
     const friendResponses = new Map((workspace.friendPlanRsvps || [])
       .filter((rsvp) => rsvp.user_id === account.user?.id)
@@ -2564,9 +2839,42 @@
     });
     const friendProfilesById = new Map((workspace.friends || []).map((friend) => [friend.user_id, friend]));
     const myCompanionPlans = new Set(workspace.myCompanionPlanIds || []);
-    const events = (workspace.plans || []).map((row) => {
-      const response = responses.get(row.id);
-      const community = communityMap.get(row.community_id);
+    const workspacePlans = Array.isArray(workspace.plans) ? workspace.plans : [];
+    const workspacePlanIds = new Set(workspacePlans.map((row) => row.id));
+    const registeredOnlyPlans = activityRegistrations
+      .filter((registration) => registration && typeof registration.plan_id === 'string'
+        && typeof registration.community_id === 'string' && !workspacePlanIds.has(registration.plan_id)
+        && ['pending', 'approved', 'rejected', 'withdrawn'].includes(registration.status))
+      .map((registration) => ({
+        id: registration.plan_id,
+        community_id: registration.community_id,
+        title: registration.title || '',
+        starts_at: registration.starts_at || null,
+        ends_at: registration.ends_at || null,
+        time_zone: registration.time_zone || 'UTC',
+        location: registration.location || '',
+        latitude: registration.latitude,
+        longitude: registration.longitude,
+        description: registration.description || '',
+        status: 'published',
+        visibility: registration.visibility || 'link',
+        registration_status: registration.status,
+        community_name: registration.community_name || '',
+        community_visibility: registration.community_visibility || '',
+        community_status: registration.community_status || '',
+        created_by: '',
+      }));
+    const events = [...workspacePlans, ...registeredOnlyPlans].map((row) => {
+      const registration = activityRegistrationByPlan.get(row.id);
+      const community = communityMap.get(row.community_id) || (row.community_status ? {
+        id: row.community_id,
+        name: row.community_name || '',
+        visibility: row.community_visibility || '',
+        status: row.community_status,
+        joined: false,
+        canManageAll: false,
+        managerPermissions: [],
+      } : null);
       const delegatedActivityPermissions = community?.status === 'active'
         ? activityManagerPermissions(activeInvitations, row.id) : [];
       const activityAccess = delegationAccess?.activityAccess({
@@ -2588,10 +2896,19 @@
         longitude: row.longitude,
         description: row.description || '',
         sourceUrl: row.source_url || '',
-        publicShareable: row.status === 'published' && communityMap.get(row.community_id)?.visibility === 'public'
-          && communityMap.get(row.community_id)?.status === 'active',
-        intent: response?.intent || '',
-        companionVisible: response?.companion_visible !== false,
+        visibility: row.visibility || 'public',
+        communityName: community?.name || row.community_name || '',
+        communityVisibility: community?.visibility || row.community_visibility || '',
+        communityStatus: community?.status || row.community_status || '',
+        requiresRegistrationApproval: row.registration_requires_approval === true,
+        registrationFields: row.registration_fields || [],
+        registrationStatus: registration?.status || row.registration_status || '',
+        publicShareable: row.status === 'published' && row.visibility === 'public'
+          && community?.visibility === 'public'
+          && community?.status === 'active',
+        // Community activities use formal registrations; legacy interest RSVP rows are ignored.
+        intent: '',
+        companionVisible: true,
         interestCounts: counts.get(`plan:${row.id}`) || null,
         companions: companionRows.get(`plan:${row.id}`) || [],
         cloud: true,
@@ -3424,6 +3741,51 @@
     }
   }
 
+  function clearActivityRegistrationTargetFromUrl() {
+    const url = new URL(window.location.href);
+    ['register_type', 'register_id', 'register_token'].forEach((key) => url.searchParams.delete(key));
+    window.history.replaceState(window.history.state || null, '', `${url.pathname}${url.search}${url.hash}`);
+  }
+
+  async function completeActivityRegistrationFromLocation(target) {
+    if (!target?.valid) {
+      clearActivityRegistrationTargetFromUrl();
+      showToast(t('activityRegistrationLoadFailed'));
+      return;
+    }
+    if (!isSignedIn()) {
+      switchView('plans', { updateHistory: false });
+      if (account.user) {
+        if (!accountLoading && authView !== 'password-reset') showToast(t('accountServiceUnavailable'));
+      } else if (!$('#accountDialog').open) {
+        openAccountDialog('activityRegistrationRequiresAccount');
+        authMode = 'signup';
+        renderAccount();
+        window.setTimeout(() => $('#authDisplayName').focus(), 0);
+      }
+      return;
+    }
+    if (authView === 'password-reset') return;
+    const requestKey = `${target.activityId}:${target.shareToken || ''}`;
+    if (activityRegistrationRouteProcessingKey === requestKey) return;
+    activityRegistrationRouteProcessingKey = requestKey;
+    switchView('plans', { updateHistory: false });
+    try {
+      const context = await backend.getActivityRegistrationContext(target.activityId, target.shareToken);
+      const currentTarget = activityRegistrationTargetFromLocation();
+      if (!currentTarget?.valid || currentTarget.activityId !== target.activityId
+        || currentTarget.shareToken !== target.shareToken) return;
+      clearActivityRegistrationTargetFromUrl();
+      openActivityRegistrationDialog(context, target.shareToken);
+    } catch (error) {
+      console.warn('The linked activity registration form could not be loaded.', error);
+      clearActivityRegistrationTargetFromUrl();
+      showToast(t('activityRegistrationLoadFailed'));
+    } finally {
+      activityRegistrationRouteProcessingKey = '';
+    }
+  }
+
   function restoreAppRouteFromLocation() {
     const query = new URLSearchParams(window.location.search);
     const managerInvitation = managerInvitationFromLocation();
@@ -3464,6 +3826,11 @@
         switchView('plans', { updateHistory: false });
         openAccountDialog('friendConnectRequiresAccount');
       }
+      return;
+    }
+    const activityRegistrationTarget = activityRegistrationTargetFromLocation();
+    if (activityRegistrationTarget) {
+      void completeActivityRegistrationFromLocation(activityRegistrationTarget);
       return;
     }
     const sharedJoinTarget = sharedJoinTargetFromLocation();
@@ -3520,6 +3887,7 @@
   async function setIntent(eventId, intent) {
     const event = state.events.find((item) => item.id === eventId);
     if (!event || event.personal || event.sample) return;
+    if (event.cloud && event.communityId && !event.companionActivity && !event.friendPlan) return;
     const nextIntent = event.intent === intent ? '' : intent;
     const currentPresentation = window.MeetUGoIntentPresentation.forEvent(event);
     const savedResponseToastKey = intent === 'together'
@@ -3575,6 +3943,7 @@
   async function setCompanionVisibility(eventId, visible) {
     const event = state.events.find((item) => item.id === eventId);
     if (!event || !isSignedIn()) return;
+    if (event.cloud && event.communityId && !event.companionActivity && !event.friendPlan) return;
     if (event.personal && event.userId !== account.user.id) return;
     if (event.cloud && !event.personal && !event.intent) return;
     const previousVisible = event.companionVisible !== false;
@@ -3750,6 +4119,55 @@
     }
   }
 
+  function makeRegistrationFieldId() {
+    if (typeof window.crypto?.randomUUID === 'function') return window.crypto.randomUUID();
+    return `field_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 12)}`;
+  }
+
+  function renderRegistrationFieldBuilder() {
+    const container = $('#registrationFieldList');
+    if (!container) return;
+    container.innerHTML = registrationFieldDrafts.map((field, index) => `
+      <article class="registration-field-card" data-registration-field="${escapeHTML(field.id)}">
+        <div class="registration-field-card-heading"><strong>${escapeHTML(t('registrationFieldLabel'))} ${index + 1}</strong><button class="button button-plain" type="button" data-remove-registration-field="${escapeHTML(field.id)}">${escapeHTML(t('registrationFieldRemove'))}</button></div>
+        <label class="field-label"><span>${escapeHTML(t('registrationFieldLabel'))}</span><input class="field-control" data-registration-label maxlength="80" value="${escapeHTML(field.label || '')}" required></label>
+        <div class="field-group"><label class="field-label"><span>${escapeHTML(t('registrationFieldType'))}</span><select class="field-control" data-registration-type>
+          <option value="text" ${field.type === 'text' ? 'selected' : ''}>${escapeHTML(t('registrationFieldText'))}</option>
+          <option value="email" ${field.type === 'email' ? 'selected' : ''}>${escapeHTML(t('registrationFieldEmail'))}</option>
+          <option value="select" ${field.type === 'select' ? 'selected' : ''}>${escapeHTML(t('registrationFieldSelect'))}</option>
+          <option value="checkbox" ${field.type === 'checkbox' ? 'selected' : ''}>${escapeHTML(t('registrationFieldCheckbox'))}</option>
+        </select></label></div>
+        <label class="registration-field-required"><input type="checkbox" data-registration-required ${field.required ? 'checked' : ''}><span>${escapeHTML(t('registrationFieldRequired'))}</span></label>
+        <div class="field-group" data-registration-options ${field.type === 'select' ? '' : 'hidden'}><label class="field-label"><span>${escapeHTML(t('registrationFieldOptions'))}</span><textarea class="field-control field-textarea" data-registration-options-input maxlength="1700" rows="3" placeholder="${escapeHTML(t('registrationFieldOptionsPlaceholder'))}">${escapeHTML(Array.isArray(field.options) ? field.options.join('\n') : '')}</textarea></label></div>
+      </article>`).join('');
+    $('#registrationFieldStatus').textContent = '';
+  }
+
+  function collectRegistrationFieldDrafts() {
+    const rawFields = $$('.registration-field-card', $('#registrationFieldList')).map((card) => {
+      const type = $('[data-registration-type]', card)?.value || 'text';
+      const field = {
+        id: card.dataset.registrationField || makeRegistrationFieldId(),
+        label: $('[data-registration-label]', card)?.value.trim() || '',
+        type,
+        required: Boolean($('[data-registration-required]', card)?.checked),
+      };
+      if (type === 'select') {
+        field.options = String($('[data-registration-options-input]', card)?.value || '')
+          .split('\n').map((option) => option.trim()).filter(Boolean);
+      }
+      return field;
+    });
+    const normalized = activityRegistration?.normalizeFields(rawFields);
+    if (!normalized) {
+      $('#registrationFieldStatus').textContent = t('registrationFieldsInvalid');
+      return null;
+    }
+    $('#registrationFieldStatus').textContent = '';
+    registrationFieldDrafts = normalized.map((field) => ({ ...field }));
+    return normalized;
+  }
+
   function openEventDialog(initialCommunityId = '') {
     if (!isSignedIn()) {
       if (account.user) showToast(t('accountServiceUnavailable'));
@@ -3759,6 +4177,10 @@
     const dialog = $('#eventDialog');
     editingEventId = null;
     $('#eventForm').reset();
+    registrationFieldDrafts = [];
+    $('#activityVisibilityPublic').checked = true;
+    $('#activityRequireApproval').checked = false;
+    renderRegistrationFieldBuilder();
     selectedFriendInviteeIds = [];
     mapPicker?.clear();
     eventEndWasAutoFilled = false;
@@ -3787,6 +4209,11 @@
     planType = eventPlanType(plan);
     selectedFriendInviteeIds = Array.isArray(plan.friendPlanInviteeIds) ? [...plan.friendPlanInviteeIds] : [];
     $('#eventForm').reset();
+    registrationFieldDrafts = activityRegistration?.normalizeFields(plan.registrationFields || [])?.map((field) => ({ ...field })) || [];
+    const activityVisibilityRadio = { public: 'Public', members: 'Members', link: 'Link' }[plan.visibility] || 'Public';
+    $(`#activityVisibility${activityVisibilityRadio}`).checked = true;
+    $('#activityRequireApproval').checked = plan.requiresRegistrationApproval === true;
+    renderRegistrationFieldBuilder();
     mapPicker?.clear();
     Object.keys(autoPrefilled).forEach((key) => { delete autoPrefilled[key]; });
     setLinkImportStatus();
@@ -4138,6 +4565,30 @@
       renderEvents();
     }));
 
+    $('#addRegistrationField').addEventListener('click', () => {
+      if (registrationFieldDrafts.length >= activityRegistration.MAX_FIELDS) {
+        $('#registrationFieldStatus').textContent = t('registrationFieldMaxReached');
+        return;
+      }
+      registrationFieldDrafts.push({ id: makeRegistrationFieldId(), label: '', type: 'text', required: false });
+      renderRegistrationFieldBuilder();
+      syncPlanTypeUI();
+      $('[data-registration-label]', $('#registrationFieldList')?.lastElementChild)?.focus();
+    });
+    $('#registrationFieldList').addEventListener('click', (event) => {
+      const removeButton = event.target.closest('[data-remove-registration-field]');
+      if (!removeButton) return;
+      registrationFieldDrafts = registrationFieldDrafts.filter((field) => field.id !== removeButton.dataset.removeRegistrationField);
+      renderRegistrationFieldBuilder();
+      syncPlanTypeUI();
+    });
+    $('#registrationFieldList').addEventListener('change', (event) => {
+      if (!event.target.matches('[data-registration-type]')) return;
+      const card = event.target.closest('.registration-field-card');
+      const options = $('[data-registration-options]', card);
+      if (options) options.hidden = event.target.value !== 'select';
+    });
+
     $('#eventForm').addEventListener('submit', async (event) => {
       event.preventDefault();
       const submittedForm = event.currentTarget;
@@ -4227,6 +4678,17 @@
         description: String(form.get('description') || '').trim(),
         sourceUrl: selectedType === 'friends' ? '' : sourceUrl?.href || '',
       };
+      const publishActivity = selectedType === 'activity' && event.submitter?.value === 'publish';
+      if (selectedType === 'activity') {
+        const registrationFields = collectRegistrationFieldDrafts();
+        if (!registrationFields) {
+          $('#registrationFieldStatus').scrollIntoView({ block: 'center' });
+          return;
+        }
+        plan.visibility = String(form.get('activityVisibility') || 'public');
+        plan.requiresRegistrationApproval = form.get('requiresRegistrationApproval') === 'on';
+        plan.registrationFields = registrationFields;
+      }
       const friendInviteeIds = selectedType === 'friends'
         ? form.getAll('friendInvitees').map((id) => String(id).trim()).filter(Boolean)
         : [];
@@ -4250,6 +4712,7 @@
         return;
       }
 
+      let createdActivityId = '';
       try {
         if (isEditing) {
           if (isLocalEdit) {
@@ -4273,6 +4736,9 @@
             const updates = { ...plan };
             if (communityId !== editingEvent.communityId) updates.communityId = communityId;
             await backend.updatePlan(editingEvent.id, updates);
+            if (publishActivity && editingEvent.status !== 'published') {
+              await backend.setActivityPublicationStatus(editingEvent.id, 'published');
+            }
             await refreshAccountWorkspace(await backend.getSession());
           }
         } else if (selectedType === 'personal') {
@@ -4285,10 +4751,19 @@
           await backend.createCompanionPlan(plan, account.user.id);
           await refreshAccountWorkspace(await backend.getSession());
         } else {
-          await backend.createPlan({ ...plan, communityId }, account.user.id);
+          const createdActivity = await backend.createPlan({ ...plan, communityId }, account.user.id);
+          createdActivityId = createdActivity.id;
+          if (publishActivity) await backend.setActivityPublicationStatus(createdActivityId, 'published');
           await refreshAccountWorkspace(await backend.getSession());
         }
       } catch (error) {
+        if (createdActivityId) {
+          try {
+            await refreshAccountWorkspace(await backend.getSession());
+            editingEventId = createdActivityId;
+            syncPlanTypeUI();
+          } catch (_) { /* Keep the original publication error visible. */ }
+        }
         showToast(t(accountErrorKey(error)));
         return;
       }
@@ -4311,15 +4786,57 @@
         const updatedKey = isLocalEdit ? 'localPlanUpdatedToast'
           : selectedType === 'personal' ? 'privatePlanUpdatedToast'
             : selectedType === 'friends' ? 'friendPlanUpdatedToast'
-              : selectedType === 'companion' ? 'companionPlanUpdatedToast' : 'communityPlanUpdatedToast';
+              : selectedType === 'companion' ? 'companionPlanUpdatedToast'
+                : publishActivity && editingEvent.status !== 'published' ? 'activityPublishedToast' : 'communityPlanUpdatedToast';
         showToast(t(updatedKey));
       } else {
         showToast(t(selectedType === 'personal'
           ? 'privatePlanCreatedToast'
           : selectedType === 'friends' ? 'friendPlanCreatedToast'
-            : selectedType === 'companion' ? 'companionPlanCreatedToast' : 'cloudPlanCreated'));
+            : selectedType === 'companion' ? 'companionPlanCreatedToast'
+              : publishActivity ? 'activityPublishedToast' : 'activityDraftToast'));
       }
     });
+
+    $('#activityRegistrationForm').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!activityRegistrationContext || !isSignedIn()) return;
+      const form = event.currentTarget;
+      const { context, fields, shareToken } = activityRegistrationContext;
+      const answers = {};
+      fields.forEach((field) => {
+        const input = $(`[data-registration-answer="${field.id}"]`, form);
+        if (!input) return;
+        answers[field.id] = field.type === 'checkbox' ? input.checked : input.value;
+      });
+      if (!activityRegistration.validateAnswers(fields, answers) || !form.checkValidity()) {
+        $('#activityRegistrationStatus').hidden = false;
+        $('#activityRegistrationStatus').textContent = t('activityRegistrationValidation');
+        form.reportValidity();
+        return;
+      }
+      const button = $('#submitActivityRegistration');
+      button.disabled = true;
+      button.textContent = t('activityRegistrationSending');
+      try {
+        const result = await backend.submitActivityRegistration(context.id, shareToken, answers);
+        const successKey = result.status === 'pending' ? 'activityRegistrationPendingToast' : 'activityRegistrationApprovedToast';
+        $('#activityRegistrationDialog').close();
+        activityRegistrationContext = null;
+        showToast(t(successKey));
+        await refreshAccountWorkspace(await backend.getSession());
+      } catch (error) {
+        console.warn('Activity registration could not be submitted.', error);
+        $('#activityRegistrationStatus').hidden = false;
+        $('#activityRegistrationStatus').textContent = t(accountErrorKey(error));
+      } finally {
+        if ($('#activityRegistrationDialog').open) {
+          button.disabled = false;
+          button.textContent = t('activityRegistrationSubmit');
+        }
+      }
+    });
+    $('#activityRegistrationDialog').addEventListener('close', () => { activityRegistrationContext = null; });
 
     $('#communityForm').addEventListener('submit', async (event) => {
       event.preventDefault();

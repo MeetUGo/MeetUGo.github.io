@@ -1,6 +1,8 @@
 (() => {
   const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-  const JOIN_TYPES = new Set(['activity', 'companion']);
+  // Community activities now use the formal registration flow. This route stays
+  // available only for companion plans, which retain their existing RSVP model.
+  const JOIN_TYPES = new Set(['companion']);
 
   function normalizeTarget(type, id) {
     if (!JOIN_TYPES.has(type) || !UUID_PATTERN.test(String(id || ''))) return null;
@@ -34,19 +36,13 @@
     return target;
   }
 
-  function canJoinPublicEvent(event, target, community = null) {
+  function canJoinPublicEvent(event, target) {
     const normalizedTarget = normalizeTarget(target?.type, target?.id);
-    if (!normalizedTarget || !event || !event.cloud || event.sample || event.personal || event.friendPlan
-      || event.status !== 'published' || event.publicShareable !== true
+    if (!normalizedTarget || normalizedTarget.type !== 'companion' || !event || !event.cloud
+      || event.sample || event.personal || event.friendPlan || event.status !== 'published'
+      || event.publicShareable !== true || event.companionActivity !== true
       || String(event.id || '').toLowerCase() !== normalizedTarget.id) return false;
-
-    if (normalizedTarget.type === 'companion') return event.companionActivity === true;
-    return event.companionActivity !== true
-      && Boolean(event.communityId)
-      && community?.cloud === true
-      && String(community.id || '').toLowerCase() === String(event.communityId).toLowerCase()
-      && community.visibility === 'public'
-      && community.status === 'active';
+    return true;
   }
 
   async function savePublicResponse({ event, target, community = null, userId, backend }) {
@@ -55,23 +51,10 @@
     }
     if (!userId || !backend) throw new Error('Sign in is required to save a response.');
 
-    // Joining from a public share page is an explicit response, but it does not
-    // opt the member into sharing their profile or personal plan with others.
-    // Preserve an existing response's visibility preference when changing it.
+    // Companion plans retain their interest RSVP. Community activities use the
+    // formal registration RPC and never join a community as a side effect.
     const companionVisible = event.intent ? event.companionVisible !== false : false;
-    if (target.type === 'activity') {
-      if (!community.joined) {
-        try {
-          await backend.joinCommunity(community.id, userId);
-        } catch (error) {
-          // A second tab may already have joined this same public community.
-          if (error?.code !== '23505') throw error;
-        }
-      }
-      await backend.saveRsvp(event.id, userId, 'going', companionVisible);
-    } else {
-      await backend.saveCompanionRsvp(event.id, userId, 'going', companionVisible);
-    }
+    await backend.saveCompanionRsvp(event.id, userId, 'going', companionVisible);
     return { companionVisible };
   }
 

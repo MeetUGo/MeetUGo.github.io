@@ -135,7 +135,8 @@ test('backend, invitation route, and UI expose scoped invitations without sendin
   assert.match(backend, /accept_manager_invitation/);
   assert.match(backend, /revoke_manager_invitation/);
   assert.match(backend, /get_community_manager_roster/);
-  assert.match(backend, /get_activity_rsvps/);
+  assert.match(backend, /get_activity_registrations/);
+  assert.doesNotMatch(backend, /getActivityRsvps|rpc\('get_activity_rsvps'/);
   assert.match(app, /function acceptManagerInvitationFromLocation\(\)/);
   const acceptance = app.match(/async function acceptManagerInvitationFromLocation\(\)[\s\S]+?async function refreshAccountWorkspace/)?.[0] || '';
   assert.match(acceptance, /needsCorrectAccount/);
@@ -163,7 +164,8 @@ test('backend, invitation route, and UI expose scoped invitations without sendin
   assert.match(tools, /community\.canManageTools === true/);
   assert.match(tools, /ctx\.canAccessCommunityManager === true/);
   assert.match(tools, /activity\.canManagePolls !== true/);
-  assert.match(tools, /renderActivityRsvpPanel/);
+  assert.match(tools, /renderActivityRegistrationPanel/);
+  assert.match(tools, /backend\.getActivityRegistrations/);
 });
 
 test('the organizer-attendance production baseline migration remains unchanged', () => {

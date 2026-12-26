@@ -65,7 +65,7 @@ test('direct-upload package includes every source HTML route and rewrites its lo
       assert.ok(direct.includes(rewritten), `${page} does not route ${reference} through the asset handler`);
       const result = requestAsset('GET', reference);
       assert.equal(result.statusCode, 200, `asset handler cannot serve ${reference}`);
-      assert.equal(result.body, fs.readFileSync(path.join(appRoot, reference), 'utf8'), `stale bundled asset ${reference}`);
+      assert.deepEqual(Buffer.from(result.body), fs.readFileSync(path.join(appRoot, reference)), `stale bundled asset ${reference}`);
     }
   }
 });
@@ -77,7 +77,7 @@ test('direct-upload asset handler serves all allowlisted source assets and rejec
   for (const file of assetFiles) {
     const response = requestAsset('GET', file);
     assert.equal(response.statusCode, 200, `asset handler omitted ${file}`);
-    assert.equal(response.body, fs.readFileSync(path.join(appRoot, file), 'utf8'), `stale bundled asset ${file}`);
+    assert.deepEqual(Buffer.from(response.body), fs.readFileSync(path.join(appRoot, file)), `stale bundled asset ${file}`);
   }
   assert.equal(requestAsset('GET', 'missing.js').statusCode, 404);
   assert.equal(requestAsset('POST', 'app.js').statusCode, 405);

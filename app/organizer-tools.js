@@ -14,14 +14,16 @@
       votingSummary: 'Create a single- or multi-choice poll for people or items on a community activity. Voters see aggregate results, never other people’s ballots.',
       platformTool: 'MeetUGo tool', supportedTool: 'Available now', futureRuntime: 'This tool runtime is not available yet.',
       activityPolls: 'Activity voting', activityPollsCopy: 'Choose an activity you belong to or manage to see its polls and results.',
-      activityRsvps: 'RSVP roster', activityRsvpsCopy: 'Responses are visible only to community or activity managers with RSVP-view permission.',
-      rsvpsLoading: 'Loading responses…', rsvpsLoadFailed: 'RSVPs could not be loaded. Check your permission and try again.',
-      rsvpsEmpty: 'No one has responded to this activity yet.', rsvpGoing: 'Interested, not confirmed', rsvpTogether: 'Looking for company',
+      activityRegistrations: 'Registrations', activityRegistrationsCopy: 'Registration answers are visible only to managers with registration-view permission.',
+      registrationsLoading: 'Loading registrations…', registrationsLoadFailed: 'Registrations could not be loaded. Check your permission and try again.',
+      registrationsEmpty: 'No one has registered for this activity yet.', registrationPending: 'Pending review', registrationApproved: 'Approved', registrationRejected: 'Not approved', registrationWithdrawn: 'Withdrawn',
+      reviewApprove: 'Approve registration', reviewReject: 'Reject registration', reviewApprovedNotice: 'Registration approved.', reviewRejectedNotice: 'Registration not approved.',
+      registrationNoAnswer: 'No answer', registrationYes: 'Yes', registrationNo: 'No',
       pollAccessRequired: 'You do not have permission to view this activity’s polls.',
       activityTools: "Community tools", activityToolsCopy: "Voting and attendance for published activities in approved communities.",
       checkinToolName: "Activity check-in", checkinToolSummary: "A built-in attendance register. Organizers scan participant QR codes; no installation is required.",
       includedByDefault: "Included by default", includedNoInstall: "Available in every community · no installation needed",
-      activityCheckin: "Activity check-in", activityCheckinCopy: "Organizers scan each participant’s friend QR code to record arrival. This is separate from RSVP.",
+      activityCheckin: "Activity check-in", activityCheckinCopy: "Organizers scan each participant’s friend QR code to record arrival. This is separate from activity registration.",
       checkinSessionOpen: "Check-in is open", checkinSessionClosed: "Check-in is closed",
       openCheckin: "Open check-in", closeCheckin: "Close check-in", refreshCheckin: "Refresh list",
       confirmCloseCheckin: "Close check-in now? Organizers will no longer be able to scan attendees.", checkinOpenSuccess: "Check-in is open. Scan each participant’s QR code to record arrival.",
@@ -32,7 +34,7 @@
       checkinPasteLabel: "Paste participant QR link or code", checkinPastePlaceholder: "Paste the friend QR link or UUID",
       checkinScanButton: "Check in participant", checkinCameraUnavailable: "Camera QR scanning is unavailable here. Use the image picker or paste the participant’s QR link or code.",
       checkinRecordSuccess: "Check-in recorded for {name}.", checkinAlreadyRecorded: "{name} is already checked in.",
-      checkinParticipantPrompt: "When an organizer opens check-in, show them your friend QR code from the Friends page. RSVP is separate.",
+      checkinParticipantPrompt: "When an organizer opens check-in, show them your friend QR code from the Friends page. Registration is separate.",
       checkinMemberTitle: "Show your QR to check in", checkinMemberCopy: "The activity organizer records attendance by scanning your personal friend QR code. Open Friends to show your code; your name and check-in time are visible to the organizers.",
       checkinSaved: "Your attendance is recorded.", checkinRecordedAt: "Checked in at {date}",
       checkinClosedMember: "The organizer has not opened check-in, or has closed it.",
@@ -101,14 +103,16 @@
       votingSummary: '在社群活動建立人物或項目投票，可單選或多選。投票者只會看到彙總結果，不會看到其他人的選票。',
       platformTool: 'MeetUGo 平台工具', supportedTool: '目前可使用', futureRuntime: '此工具執行環境尚未開放。',
       activityPolls: '活動投票', activityPollsCopy: '選擇你已加入或有權管理的活動，查看投票與結果。',
-      activityRsvps: '活動回覆名單', activityRsvpsCopy: '只有具備 RSVP 檢視權限的社群或活動管理者能查看回覆。',
-      rsvpsLoading: '正在載入回覆…', rsvpsLoadFailed: '無法載入 RSVP，請確認權限後再試一次。',
-      rsvpsEmpty: '目前還沒有人回覆此活動。', rsvpGoing: '有興趣，尚未確認', rsvpTogether: '尋找同行者',
+      activityRegistrations: '活動報名名單', activityRegistrationsCopy: '只有具備報名資料檢視權限的管理者能查看答案。',
+      registrationsLoading: '正在載入報名資料…', registrationsLoadFailed: '無法載入報名資料，請確認權限後再試一次。',
+      registrationsEmpty: '目前還沒有人報名此活動。', registrationPending: '等待審核', registrationApproved: '已核准', registrationRejected: '未核准', registrationWithdrawn: '已撤回',
+      reviewApprove: '核准報名', reviewReject: '拒絕報名', reviewApprovedNotice: '報名已核准。', reviewRejectedNotice: '報名未獲核准。',
+      registrationNoAnswer: '未回答', registrationYes: '是', registrationNo: '否',
       pollAccessRequired: '你沒有檢視此活動投票的權限。',
       activityTools: "社群活動工具", activityToolsCopy: "在已核准社群的已發布活動中使用投票與簽到。",
       checkinToolName: "活動簽到", checkinToolSummary: "內建出席登記工具，由主辦人掃描參加者 QR code；不需要安裝。",
       includedByDefault: "預設內建", includedNoInstall: "每個社群都能使用 · 不需要安裝",
-      activityCheckin: "活動簽到", activityCheckinCopy: "主辦人掃描參加者的好友 QR code 來記錄出席。此功能與 RSVP 分開。",
+      activityCheckin: "活動簽到", activityCheckinCopy: "主辦人掃描參加者的好友 QR code 來記錄出席；簽到與活動報名分開。",
       checkinSessionOpen: "簽到開放中", checkinSessionClosed: "簽到已關閉",
       openCheckin: "開放簽到", closeCheckin: "關閉簽到", refreshCheckin: "重新整理名單",
       confirmCloseCheckin: "確定要關閉簽到嗎？關閉後主辦人就不能再掃描出席者。", checkinOpenSuccess: "簽到已開放，請掃描每位參加者的 QR code 來記錄到場。",
@@ -119,7 +123,7 @@
       checkinPasteLabel: "貼上參加者的 QR 連結或代碼", checkinPastePlaceholder: "貼上好友 QR 連結或 UUID",
       checkinScanButton: "為參加者簽到", checkinCameraUnavailable: "目前無法使用相機掃描，請選擇 QR 圖片，或貼上參加者的 QR 連結或代碼。",
       checkinRecordSuccess: "已為 {name} 記錄簽到。", checkinAlreadyRecorded: "{name} 已完成簽到。",
-      checkinParticipantPrompt: "主辦人開放簽到後，請在好友頁面出示個人 QR code。RSVP 與簽到分開。",
+      checkinParticipantPrompt: "主辦人開放簽到後，請在好友頁面出示個人 QR code。活動報名與簽到分開。",
       checkinMemberTitle: "出示 QR code 完成簽到", checkinMemberCopy: "活動主辦人會掃描你的個人好友 QR code 來記錄出席。請開啟好友頁面出示代碼；你的姓名與簽到時間會提供給主辦人。",
       checkinSaved: "已記錄你的出席。", checkinRecordedAt: "簽到時間：{date}",
       checkinClosedMember: "主辦人尚未開放簽到，或簽到已關閉。",
@@ -188,14 +192,16 @@
       votingSummary: 'Tạo bình chọn một hoặc nhiều lựa chọn cho người hoặc hạng mục trong hoạt động cộng đồng. Người bình chọn chỉ thấy kết quả tổng hợp, không thấy phiếu của người khác.',
       platformTool: 'Công cụ MeetUGo', supportedTool: 'Có thể dùng ngay', futureRuntime: 'Môi trường chạy công cụ này chưa khả dụng.',
       activityPolls: 'Bình chọn hoạt động', activityPollsCopy: 'Chọn hoạt động bạn tham gia hoặc quản lý để xem bình chọn và kết quả.',
-      activityRsvps: 'Danh sách phản hồi', activityRsvpsCopy: 'Chỉ người quản lý cộng đồng hoặc hoạt động có quyền xem RSVP mới thấy các phản hồi.',
-      rsvpsLoading: 'Đang tải phản hồi…', rsvpsLoadFailed: 'Không thể tải RSVP. Hãy kiểm tra quyền rồi thử lại.',
-      rsvpsEmpty: 'Chưa có ai phản hồi hoạt động này.', rsvpGoing: 'Quan tâm, chưa xác nhận', rsvpTogether: 'Đang tìm bạn đồng hành',
+      activityRegistrations: 'Danh sách đăng ký', activityRegistrationsCopy: 'Chỉ người quản lý có quyền xem thông tin đăng ký mới đọc được câu trả lời.',
+      registrationsLoading: 'Đang tải thông tin đăng ký…', registrationsLoadFailed: 'Không thể tải thông tin đăng ký. Hãy kiểm tra quyền rồi thử lại.',
+      registrationsEmpty: 'Chưa có ai đăng ký hoạt động này.', registrationPending: 'Đang chờ duyệt', registrationApproved: 'Đã duyệt', registrationRejected: 'Chưa được duyệt', registrationWithdrawn: 'Đã rút',
+      reviewApprove: 'Duyệt đăng ký', reviewReject: 'Từ chối đăng ký', reviewApprovedNotice: 'Đã duyệt đăng ký.', reviewRejectedNotice: 'Đăng ký chưa được duyệt.',
+      registrationNoAnswer: 'Chưa trả lời', registrationYes: 'Có', registrationNo: 'Không',
       pollAccessRequired: 'Bạn không có quyền xem bình chọn của hoạt động này.',
       activityTools: "Công cụ hoạt động cộng đồng", activityToolsCopy: "Bình chọn và điểm danh cho các hoạt động đã đăng trong cộng đồng được duyệt.",
       checkinToolName: "Điểm danh hoạt động", checkinToolSummary: "Công cụ điểm danh tích hợp, người tổ chức quét mã QR của người tham gia; không cần cài đặt.",
       includedByDefault: "Được tích hợp sẵn", includedNoInstall: "Có sẵn trong mọi cộng đồng · không cần cài đặt",
-      activityCheckin: "Điểm danh hoạt động", activityCheckinCopy: "Người tổ chức quét mã QR bạn bè của người tham gia để ghi nhận có mặt. Tính năng này tách biệt với RSVP.",
+      activityCheckin: "Điểm danh hoạt động", activityCheckinCopy: "Người tổ chức quét mã QR bạn bè của người tham gia để ghi nhận có mặt. Việc này tách biệt với đăng ký hoạt động.",
       checkinSessionOpen: "Đang mở điểm danh", checkinSessionClosed: "Đã đóng điểm danh",
       openCheckin: "Mở điểm danh", closeCheckin: "Đóng điểm danh", refreshCheckin: "Làm mới danh sách",
       confirmCloseCheckin: "Đóng điểm danh ngay? Người tổ chức sẽ không thể quét thêm người tham gia.", checkinOpenSuccess: "Đã mở điểm danh. Hãy quét mã QR của từng người tham gia để ghi nhận có mặt.",
@@ -206,7 +212,7 @@
       checkinPasteLabel: "Dán liên kết hoặc mã QR của người tham gia", checkinPastePlaceholder: "Dán liên kết QR bạn bè hoặc UUID",
       checkinScanButton: "Điểm danh người tham gia", checkinCameraUnavailable: "Không thể quét QR bằng camera tại đây. Hãy chọn ảnh hoặc dán liên kết hay mã QR của người tham gia.",
       checkinRecordSuccess: "Đã ghi nhận điểm danh cho {name}.", checkinAlreadyRecorded: "{name} đã điểm danh rồi.",
-      checkinParticipantPrompt: "Khi người tổ chức mở điểm danh, hãy hiển thị mã QR bạn bè cá nhân trên trang Bạn bè. RSVP riêng với điểm danh.",
+      checkinParticipantPrompt: "Khi người tổ chức mở điểm danh, hãy hiển thị mã QR bạn bè cá nhân trên trang Bạn bè. Đăng ký hoạt động riêng với điểm danh.",
       checkinMemberTitle: "Hiển thị QR để điểm danh", checkinMemberCopy: "Người tổ chức sẽ quét mã QR bạn bè cá nhân để ghi nhận có mặt. Mở trang Bạn bè để hiển thị mã; tên và thời gian điểm danh sẽ được chia sẻ với người tổ chức.",
       checkinSaved: "Đã ghi nhận bạn có mặt.", checkinRecordedAt: "Đã điểm danh lúc {date}",
       checkinClosedMember: "Người tổ chức chưa mở điểm danh hoặc đã đóng điểm danh.",
@@ -354,10 +360,10 @@
     let checkinLoading = false;
     let checkinError = false;
     let checkinScanner = null;
-    let activityRsvps = [];
-    let rsvpsLoading = false;
-    let rsvpsError = false;
-    let rsvpLoadSequence = 0;
+    let activityRegistrations = [];
+    let registrationsLoading = false;
+    let registrationsError = false;
+    let registrationLoadSequence = 0;
     let marketplaceLoading = false;
     let marketplaceError = false;
     let pollsError = false;
@@ -386,7 +392,8 @@
       const ctx = context();
       const communityById = new Map((ctx.communities || []).map((community) => [community.id, community]));
       return (ctx.events || []).filter((event) => {
-        if (!event?.cloud || event.sample || event.personal || event.friendPlan || event.companionActivity) return false;
+        if (!event?.cloud || event.sample || event.personal || event.friendPlan || event.companionActivity
+          || event.status !== 'published') return false;
         const community = communityById.get(event.communityId);
         return community?.status === 'active' && (community.joined || event.managerAccess === true);
       });
@@ -579,14 +586,44 @@
       return `<div class="tool-polls-content">${canManagePolls && !installed ? `<p class="tool-notice" data-state="info">${e(t('installFirst'))}</p>` : ''}${pollCards}${renderCreatePoll(ctx, activity, installed)}</div>`;
     }
 
-    function renderActivityRsvpPanel(activity) {
+    function registrationStatusLabel(status) {
+      const key = status === 'pending' ? 'registrationPending'
+        : status === 'approved' ? 'registrationApproved'
+          : status === 'rejected' ? 'registrationRejected' : 'registrationWithdrawn';
+      return t(key);
+    }
+
+    function renderRegistrationAnswers(row) {
+      const fields = Array.isArray(row.fields) ? row.fields : [];
+      const answers = row.answers && typeof row.answers === 'object' && !Array.isArray(row.answers) ? row.answers : {};
+      const entries = fields.map((field) => {
+        const id = String(field?.id || '');
+        if (!id) return '';
+        const answer = Object.prototype.hasOwnProperty.call(answers, id) ? answers[id] : undefined;
+        const value = answer === undefined || answer === null || answer === '' ? t('registrationNoAnswer')
+          : field.type === 'checkbox' ? t(answer === true ? 'registrationYes' : 'registrationNo')
+            : String(answer);
+        return `<div><dt>${e(field.label || '')}</dt><dd>${e(value)}</dd></div>`;
+      }).filter(Boolean).join('');
+      return entries ? `<dl class="activity-registration-answer-list">${entries}</dl>` : '';
+    }
+
+    function renderActivityRegistrationPanel(activity) {
       if (!activity || activity.canViewRsvps !== true) return '';
       let content = '';
-      if (rsvpsLoading) content = `<p class="tool-card-hint" role="status">${e(t('rsvpsLoading'))}</p>`;
-      else if (rsvpsError) content = `<p class="tool-notice" data-state="error" role="status">${e(t('rsvpsLoadFailed'))}</p>`;
-      else if (!activityRsvps.length) content = `<p class="tool-empty-state">${e(t('rsvpsEmpty'))}</p>`;
-      else content = `<ul class="activity-rsvp-list">${activityRsvps.map((row) => `<li><strong>${e(row.displayName)}</strong><span>${e(t(row.intent === 'together' ? 'rsvpTogether' : 'rsvpGoing'))}</span></li>`).join('')}</ul>`;
-      return `<section class="activity-rsvp-section" aria-labelledby="activityRsvpsTitle"><h3 id="activityRsvpsTitle">${e(t('activityRsvps'))}</h3><p class="tool-panel-copy">${e(t('activityRsvpsCopy'))}</p>${content}</section>`;
+      if (registrationsLoading) content = `<p class="tool-card-hint" role="status">${e(t('registrationsLoading'))}</p>`;
+      else if (registrationsError) content = `<p class="tool-notice" data-state="error" role="status">${e(t('registrationsLoadFailed'))}</p>`;
+      else if (!activityRegistrations.length) content = `<p class="tool-empty-state">${e(t('registrationsEmpty'))}</p>`;
+      else content = `<div class="activity-registration-list">${activityRegistrations.map((row) => {
+        const status = ['pending', 'approved', 'rejected', 'withdrawn'].includes(row.status) ? row.status : 'withdrawn';
+        const isReviewing = busyAction === `review-registration:${row.userId}`;
+        const reviewActions = status === 'pending' && activity.canEditActivity === true
+          ? `<div class="activity-registration-review-actions"><button class="button button-secondary" type="button" data-review-registration="${e(row.userId)}" data-registration-decision="approved" ${isReviewing ? 'disabled' : ''}>${e(isReviewing ? t('working') : t('reviewApprove'))}</button><button class="button button-plain" type="button" data-review-registration="${e(row.userId)}" data-registration-decision="rejected" ${isReviewing ? 'disabled' : ''}>${e(t('reviewReject'))}</button></div>`
+          : '';
+        const submittedAt = row.createdAt ? formatCheckinDate(row.createdAt) : '';
+        return `<article class="activity-registration-record"><div class="activity-registration-record-heading"><div><strong>${e(row.displayName || t('roleMember'))}</strong>${submittedAt ? `<span>${e(submittedAt)}</span>` : ''}</div><span class="activity-registration-status is-${e(status)}">${e(registrationStatusLabel(status))}</span></div>${renderRegistrationAnswers(row)}${reviewActions}</article>`;
+      }).join('')}</div>`;
+      return `<section class="activity-registration-section" aria-labelledby="activityRegistrationsTitle"><h3 id="activityRegistrationsTitle">${e(t('activityRegistrations'))}</h3><p class="tool-panel-copy">${e(t('activityRegistrationsCopy'))}</p>${content}</section>`;
     }
 
     function formatCheckinDate(value) {
@@ -822,7 +859,7 @@
               <p class="tool-panel-copy">${e(t('activityPollsCopy'))}</p>
               ${pollsLoading ? `<p class="tool-card-hint" role="status">${e(t('activityPolls'))}…</p>` : renderPollArea(ctx, activity, activityCommunity)}
             </section>` : ''}
-            ${renderActivityRsvpPanel(activity)}
+            ${renderActivityRegistrationPanel(activity)}
           </section>
         </div>
         ${renderDeveloperSection(ctx)}
@@ -851,13 +888,13 @@
       selectedActivityId = isAllowed ? requestedPlanId : '';
       if (selectedActivityId !== previousActivityId) {
         checkinLoadSequence += 1;
-        rsvpLoadSequence += 1;
+        registrationLoadSequence += 1;
         checkinStatus = null;
         checkinLoading = false;
         checkinError = false;
-        activityRsvps = [];
-        rsvpsLoading = false;
-        rsvpsError = false;
+        activityRegistrations = [];
+        registrationsLoading = false;
+        registrationsError = false;
       }
       polls = [];
       pollsError = false;
@@ -918,35 +955,59 @@
       }
     }
 
-    async function loadActivityRsvps(planId = selectedActivityId) {
-      const sequence = ++rsvpLoadSequence;
+    async function loadActivityRegistrations(planId = selectedActivityId) {
+      const sequence = ++registrationLoadSequence;
       const requestedPlanId = String(planId || '');
       const requestedActivity = visibleActivities().find((event) => event.id === requestedPlanId) || null;
-      activityRsvps = [];
-      rsvpsError = false;
+      activityRegistrations = [];
+      registrationsError = false;
       if (!context().userId || requestedActivity?.canViewRsvps !== true) {
-        rsvpsLoading = false;
+        registrationsLoading = false;
         render();
         return;
       }
-      rsvpsLoading = true;
+      registrationsLoading = true;
       render();
       try {
-        const rows = await backend.getActivityRsvps(requestedPlanId);
-        if (sequence !== rsvpLoadSequence || selectedActivityId !== requestedPlanId) return;
-        activityRsvps = (Array.isArray(rows) ? rows : []).map((row) => ({
+        const rows = await backend.getActivityRegistrations(requestedPlanId);
+        if (sequence !== registrationLoadSequence || selectedActivityId !== requestedPlanId) return;
+        activityRegistrations = (Array.isArray(rows) ? rows : []).map((row) => ({
+          userId: String(row?.user_id || ''),
           displayName: String(row?.display_name || t('roleMember')),
-          intent: row?.intent === 'together' ? 'together' : row?.intent === 'going' ? 'going' : '',
-        })).filter((row) => row.intent);
+          status: String(row?.status || 'withdrawn'),
+          fields: Array.isArray(row?.fields) ? row.fields : [],
+          answers: row?.answers && typeof row.answers === 'object' && !Array.isArray(row.answers) ? row.answers : {},
+          createdAt: String(row?.created_at || ''),
+        })).filter((row) => row.userId && ['pending', 'approved', 'rejected', 'withdrawn'].includes(row.status));
       } catch (error) {
-        if (sequence !== rsvpLoadSequence) return;
-        console.warn('Activity RSVPs could not be loaded.', error);
-        rsvpsError = true;
+        if (sequence !== registrationLoadSequence) return;
+        console.warn('Activity registrations could not be loaded.', error);
+        registrationsError = true;
       } finally {
-        if (sequence === rsvpLoadSequence) {
-          rsvpsLoading = false;
+        if (sequence === registrationLoadSequence) {
+          registrationsLoading = false;
           render();
         }
+      }
+    }
+
+    async function handleReviewRegistration(userId, decision) {
+      const activity = selectedActivity();
+      const targetUserId = String(userId || '');
+      if (!activity || activity.canEditActivity !== true || !targetUserId
+        || !['approved', 'rejected'].includes(decision)) return;
+      busyAction = `review-registration:${targetUserId}`;
+      render();
+      try {
+        await backend.reviewActivityRegistration(activity.id, targetUserId, decision);
+        setNotice(decision === 'approved' ? 'reviewApprovedNotice' : 'reviewRejectedNotice');
+        await loadActivityRegistrations(activity.id);
+      } catch (error) {
+        console.warn('Activity registration review could not be saved.', error);
+        setNotice('actionFailed', 'error');
+      } finally {
+        busyAction = '';
+        render();
       }
     }
 
@@ -958,7 +1019,7 @@
         lastLoadedKey = '';
         pollLoadSequence += 1;
         checkinLoadSequence += 1;
-        rsvpLoadSequence += 1;
+        registrationLoadSequence += 1;
         selectedActivityId = '';
         polls = [];
         pollsLoading = false;
@@ -966,9 +1027,9 @@
         checkinStatus = null;
         checkinLoading = false;
         checkinError = false;
-        activityRsvps = [];
-        rsvpsLoading = false;
-        rsvpsError = false;
+        activityRegistrations = [];
+        registrationsLoading = false;
+        registrationsError = false;
         marketplaceLoading = false;
         workspace = { tools: [], developerProfile: null, developerApplications: [], installations: [], developerTools: [], toolApplications: [] };
         marketplaceError = false;
@@ -989,16 +1050,16 @@
       if (key !== lastLoadedKey) {
         pollLoadSequence += 1;
         checkinLoadSequence += 1;
-        rsvpLoadSequence += 1;
+        registrationLoadSequence += 1;
         polls = [];
         pollsLoading = false;
         pollsError = false;
         checkinStatus = null;
         checkinLoading = false;
         checkinError = false;
-        activityRsvps = [];
-        rsvpsLoading = false;
-        rsvpsError = false;
+        activityRegistrations = [];
+        registrationsLoading = false;
+        registrationsError = false;
       }
       if ((marketplaceLoading && key === activeLoadKey) || (!force && key === lastLoadedKey)) {
         render();
@@ -1029,7 +1090,7 @@
       }
       if (sequence !== workspaceLoadSequence) return;
       const selected = context().selectedActivityId || selectedActivityId;
-      await Promise.all([loadPolls(selected), loadActivityCheckin(selected), loadActivityRsvps(selected)]);
+      await Promise.all([loadPolls(selected), loadActivityCheckin(selected), loadActivityRegistrations(selected)]);
     }
 
     async function handleInstall(toolId) {
@@ -1375,6 +1436,10 @@
     }
 
     root?.addEventListener('click', (event) => {
+      const registrationReview = event.target.closest('[data-review-registration]');
+      if (registrationReview) return void handleReviewRegistration(
+        registrationReview.dataset.reviewRegistration, registrationReview.dataset.registrationDecision,
+      );
       const checkinRefresh = event.target.closest('[data-checkin-refresh]');
       if (checkinRefresh) return handleRefreshCheckin();
       const checkinToggle = event.target.closest('[data-checkin-toggle]');
@@ -1409,7 +1474,7 @@
         render();
       }
       if (event.target.id === 'toolActivitySelect') {
-        void Promise.all([loadPolls(event.target.value), loadActivityCheckin(event.target.value), loadActivityRsvps(event.target.value)]);
+        void Promise.all([loadPolls(event.target.value), loadActivityCheckin(event.target.value), loadActivityRegistrations(event.target.value)]);
       }
       if (event.target.id === 'listingPricingModel') {
         const paidFields = root.querySelector('#marketplacePaidPriceFields');
@@ -1447,18 +1512,18 @@
         selectedActivityId = String(activityId || '');
         onActivityChange?.(selectedActivityId);
         if (selectedActivityId) {
-          void Promise.all([loadPolls(selectedActivityId), loadActivityCheckin(selectedActivityId), loadActivityRsvps(selectedActivityId)]);
+          void Promise.all([loadPolls(selectedActivityId), loadActivityCheckin(selectedActivityId), loadActivityRegistrations(selectedActivityId)]);
         } else {
           polls = [];
           pollsError = false;
           checkinLoadSequence += 1;
-          rsvpLoadSequence += 1;
+          registrationLoadSequence += 1;
           checkinStatus = null;
           checkinLoading = false;
           checkinError = false;
-          activityRsvps = [];
-          rsvpsLoading = false;
-          rsvpsError = false;
+          activityRegistrations = [];
+          registrationsLoading = false;
+          registrationsError = false;
           render();
         }
       },

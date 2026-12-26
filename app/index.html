@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f3ed">
+  <meta name="referrer" content="no-referrer">
   <meta name="description" content="MeetUGo Alpha — Find a plan in your community and make it easier to go together." data-i18n-content="metaDescription">
   <title data-i18n="appTitle">MeetUGo Alpha — Community plans</title>
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
@@ -17,6 +18,7 @@
   <script src="/supabase-config.js" defer></script>
   <script src="/event-links.js" defer></script>
   <script src="/share-join.js" defer></script>
+  <script src="/activity-registration.js" defer></script>
   <script src="/rsvp-writes.js" defer></script>
   <script src="/backend.js" defer></script>
   <script src="/community-access.js" defer></script>
@@ -396,8 +398,33 @@
       </div>
       <label class="field-label" for="eventDescription" data-i18n="descriptionLabel">More details</label>
       <textarea class="field-control field-textarea" id="eventDescription" name="description" maxlength="500" rows="3" data-i18n-placeholder="eventDescriptionPlaceholder" placeholder="What would you like to do? Anything to bring?"></textarea>
-      <div class="modal-actions"><button class="button button-plain" type="button" data-close-dialog="eventDialog" data-i18n="cancel">Cancel</button><button class="button button-primary" type="submit"><span id="eventSubmitLabel" data-i18n="personalPlanSaveButton">Save private plan</span> <span aria-hidden="true">→</span></button></div>
+      <section class="activity-registration-settings" id="activityRegistrationSettings" hidden aria-labelledby="activityVisibilityLegend">
+        <fieldset class="activity-visibility-choices">
+          <legend class="field-label" id="activityVisibilityLegend" data-i18n="activityVisibilityLegend">Who can see this activity?</legend>
+          <label class="activity-visibility-choice" for="activityVisibilityPublic"><input id="activityVisibilityPublic" name="activityVisibility" type="radio" value="public" checked><span><strong data-i18n="activityVisibilityPublic">Public</strong><small data-i18n="activityVisibilityPublicHint">Anyone can discover and view it.</small></span></label>
+          <label class="activity-visibility-choice" for="activityVisibilityMembers"><input id="activityVisibilityMembers" name="activityVisibility" type="radio" value="members"><span><strong data-i18n="activityVisibilityMembers">Community members</strong><small data-i18n="activityVisibilityMembersHint">Only members and activity managers can view it.</small></span></label>
+          <label class="activity-visibility-choice" for="activityVisibilityLink"><input id="activityVisibilityLink" name="activityVisibility" type="radio" value="link"><span><strong data-i18n="activityVisibilityLink">Anyone with the private link</strong><small data-i18n="activityVisibilityLinkHint">It is not listed; people with the link can view and register with an account.</small></span></label>
+        </fieldset>
+        <label class="companion-visibility-choice" for="activityRequireApproval"><input id="activityRequireApproval" name="requiresRegistrationApproval" type="checkbox"><span data-i18n="activityRequireApproval">Review registrations before approving attendees</span></label>
+        <section class="registration-field-builder" aria-labelledby="registrationFieldsLegend">
+          <div class="registration-field-builder-heading"><div><h3 class="field-label" id="registrationFieldsLegend" data-i18n="registrationFieldsLegend">Additional registration questions</h3><p class="map-helper" data-i18n="registrationFieldsCopy">Account display name is included automatically. Add up to 20 activity-specific questions.</p></div><button class="button button-secondary" id="addRegistrationField" type="button" data-i18n="registrationAddField">Add a question</button></div>
+          <div class="registration-field-list" id="registrationFieldList"></div>
+          <p class="field-status" id="registrationFieldStatus" role="status" aria-live="polite"></p>
+        </section>
+      </section>
+      <div class="modal-actions"><button class="button button-plain" type="button" data-close-dialog="eventDialog" data-i18n="cancel">Cancel</button><button class="button button-primary" id="eventSaveButton" type="submit" value="save"><span id="eventSubmitLabel" data-i18n="personalPlanSaveButton">Save private plan</span> <span aria-hidden="true">→</span></button><button class="button button-secondary" id="eventPublishButton" type="submit" value="publish" hidden data-i18n="activityPublish">Publish activity</button></div>
       <p class="form-footnote" id="eventFormFootnote" data-i18n="eventFormPrivateFootnote">This plan is not publicly listed. With a link, matching participants see it only if sharing is on; otherwise its interest remains anonymous.</p>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="activityRegistrationDialog" aria-labelledby="activityRegistrationTitle">
+    <form class="modal-card" id="activityRegistrationForm" novalidate>
+      <div class="modal-heading"><div><p class="eyebrow eyebrow-muted" data-i18n="activityRegistrationKicker">ACTIVITY REGISTRATION</p><h2 id="activityRegistrationTitle" data-i18n="activityRegistrationDialogTitle">Register for this activity</h2></div><button class="icon-button" type="button" data-close-dialog="activityRegistrationDialog" data-i18n-aria-label="closeDialog">×</button></div>
+      <p class="modal-copy" id="activityRegistrationCopy"></p>
+      <p class="activity-registration-account" id="activityRegistrationAccount"></p>
+      <div class="activity-registration-fields" id="activityRegistrationFields"></div>
+      <p class="account-message" id="activityRegistrationStatus" role="status" aria-live="polite" hidden></p>
+      <div class="modal-actions"><button class="button button-plain" type="button" data-close-dialog="activityRegistrationDialog" data-i18n="cancel">Cancel</button><button class="button button-primary" id="submitActivityRegistration" type="submit" data-i18n="activityRegistrationSubmit">Submit registration</button></div>
     </form>
   </dialog>
 
