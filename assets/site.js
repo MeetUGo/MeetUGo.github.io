@@ -37,6 +37,7 @@
     'Ticket / booking fee': 'Phí vé / đặt chỗ', 'Curated paid pilot': 'Chương trình thử nghiệm có phí',
     'THE DECISION PACK': 'BỘ TÀI LIỆU RA QUYẾT ĐỊNH',
     'Social plans, not event inventory.': 'Kế hoạch kết nối cộng đồng, không phải danh mục sự kiện.',
+    'Find me on Telegram': 'Liên hệ với tôi trên Telegram',
     'Concept only · No backend or user data': 'Chỉ là ý tưởng · Chưa có backend hay dữ liệu người dùng',
     'Skip to diagrams': 'Bỏ qua sơ đồ', 'PRODUCT PROPOSAL': 'ĐỀ XUẤT SẢN PHẨM',
     'Project overview': 'Tổng quan dự án', 'Clickable UI demo': 'Bản demo giao diện tương tác',

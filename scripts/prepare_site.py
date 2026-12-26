@@ -35,6 +35,7 @@ def assemble(output: Path) -> None:
         ROOT / ".nojekyll",
         ROOT / "assets/site.css",
         ROOT / "assets/site.js",
+        ROOT / "assets/contact-telegram.jpg",
         ROOT / "prototype/index.html",
         ROOT / "prototype/prototype.css",
         ROOT / "prototype/prototype.js",

@@ -115,7 +115,7 @@
       communityPendingActivity: 'Your community must be approved before you can publish community activities.',
       adminCommunityRequestsTitle: 'Community submissions', adminNoCommunityRequests: 'There are no communities waiting for review.',
       communityReviewSaved: 'Community review updated.',
-      footerProjectIntro: 'MeetUGo project overview ↗', footerDisclaimer: 'Alpha 0.2 · Sample content is illustrative; shared features are in early testing', footerProgress: 'View the build log',
+      footerProjectIntro: 'MeetUGo project overview ↗', footerDisclaimer: 'Alpha 0.2 · Sample content is illustrative; shared features are in early testing', footerProgress: 'View the build log', footerTelegramContact: 'Find me on Telegram', footerTelegramAlt: 'Telegram QR code for @TG_021UP',
       eventDialogKicker: 'MAKE A PLAN', eventDialogTitle: 'Create a plan', closeDialog: 'Close dialog',
       eventDialogCopy: 'Choose a private plan, an activity to find companions, or a community activity.',
       planTypeLegend: 'Plan type', personalPlanOptionTitle: 'Private plan',
@@ -325,7 +325,7 @@
       communityPendingActivity: '社群通過審核後，才能發布社群活動。',
       adminCommunityRequestsTitle: '社群申請審核', adminNoCommunityRequests: '目前沒有待審核的社群。',
       communityReviewSaved: '社群審核狀態已更新。',
-      footerProjectIntro: 'MeetUGo 項目介紹 ↗', footerDisclaimer: 'Alpha 0.2 · 示範內容僅供體驗；共享功能仍在早期測試', footerProgress: '查看開發紀錄',
+      footerProjectIntro: 'MeetUGo 項目介紹 ↗', footerDisclaimer: 'Alpha 0.2 · 示範內容僅供體驗；共享功能仍在早期測試', footerProgress: '查看開發紀錄', footerTelegramContact: '透過 Telegram 聯絡我', footerTelegramAlt: 'Telegram 聯絡 QR code：@TG_021UP',
       eventDialogKicker: '建立同行計畫', eventDialogTitle: '建立計畫', closeDialog: '關閉',
       eventDialogCopy: '可建立私人行程、建立公開揪伴活動，或發布社群活動。',
       planTypeLegend: '計畫類型', personalPlanOptionTitle: '私人行程',
@@ -534,7 +534,7 @@
       communityPendingActivity: 'Cộng đồng cần được duyệt trước khi bạn đăng hoạt động.',
       adminCommunityRequestsTitle: 'Đề xuất cộng đồng', adminNoCommunityRequests: 'Không có cộng đồng nào đang chờ duyệt.',
       communityReviewSaved: 'Đã cập nhật trạng thái xét duyệt cộng đồng.',
-      footerProjectIntro: 'Tổng quan dự án MeetUGo ↗', footerDisclaimer: 'Alpha 0.2 · Nội dung mẫu chỉ để thử; tính năng chia sẻ đang ở giai đoạn thử nghiệm', footerProgress: 'Xem nhật ký phát triển',
+      footerProjectIntro: 'Tổng quan dự án MeetUGo ↗', footerDisclaimer: 'Alpha 0.2 · Nội dung mẫu chỉ để thử; tính năng chia sẻ đang ở giai đoạn thử nghiệm', footerProgress: 'Xem nhật ký phát triển', footerTelegramContact: 'Liên hệ với tôi trên Telegram', footerTelegramAlt: 'Mã QR Telegram của @TG_021UP',
       eventDialogKicker: 'LÊN KẾ HOẠCH', eventDialogTitle: 'Tạo kế hoạch', closeDialog: 'Đóng hộp thoại',
       eventDialogCopy: 'Chọn kế hoạch riêng tư, tạo hoạt động tìm bạn đồng hành hoặc đăng hoạt động cộng đồng.',
       planTypeLegend: 'Loại kế hoạch', personalPlanOptionTitle: 'Kế hoạch riêng tư',
@@ -1046,6 +1046,7 @@
     $$('[data-i18n]').forEach((node) => { node.textContent = t(node.dataset.i18n); });
     $$('[data-i18n-placeholder]').forEach((node) => { node.placeholder = t(node.dataset.i18nPlaceholder); });
     $$('[data-i18n-aria-label]').forEach((node) => { node.setAttribute('aria-label', t(node.dataset.i18nAriaLabel)); });
+    $$('[data-i18n-alt]').forEach((node) => { node.setAttribute('alt', t(node.dataset.i18nAlt)); });
     $$('[data-i18n-content]').forEach((node) => { node.setAttribute('content', t(node.dataset.i18nContent)); });
     const languageSelect = $('#languageSelect');
     languageSelect.value = language;

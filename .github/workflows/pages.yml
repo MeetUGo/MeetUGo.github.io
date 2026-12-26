@@ -6,6 +6,12 @@ on:
       - main
       - 'arena/64d0edf4-meetugo-github-io'
   workflow_dispatch:
+    inputs:
+      qr_only:
+        description: Build from main and overlay only this ref's Telegram QR footer files
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: read
@@ -23,8 +29,27 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
+      - name: Check out publishing source
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.qr_only && 'main' || github.ref }}
+          path: pages-source
+
+      - name: Check out QR-only source files
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.qr_only }}
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          path: qr-source
+
+      - name: Overlay only QR footer files onto main
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.qr_only }}
+        run: |
+          cp qr-source/index.html pages-source/index.html
+          cp qr-source/assets/site.css pages-source/assets/site.css
+          cp qr-source/assets/site.js pages-source/assets/site.js
+          cp qr-source/assets/contact-telegram.jpg pages-source/assets/contact-telegram.jpg
+          cp qr-source/scripts/prepare_site.py pages-source/scripts/prepare_site.py
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -36,6 +61,7 @@ jobs:
 
       - name: Build translated document pages
         run: |
+          cd pages-source
           python -m pip install -r requirements-docs.txt
           python scripts/build_docs.py
           python scripts/prepare_site.py --output _site
@@ -43,7 +69,7 @@ jobs:
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: pages-source/_site
 
       - name: Deploy to GitHub Pages
         id: deployment
