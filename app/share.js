@@ -106,7 +106,7 @@
     card.append(meta);
 
     const map = mapLinks(row);
-    if (map.embedUrl || map.mapUrl) {
+    if (map.embedUrl) {
       const locationMap = document.createElement('section');
       locationMap.className = 'share-location-map';
       const mapHeading = document.createElement('h2');

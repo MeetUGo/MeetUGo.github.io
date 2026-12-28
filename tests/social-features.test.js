@@ -17,6 +17,11 @@ test('map coordinate projection round-trips locations at multiple zoom levels', 
     }
   }
   assert.deepEqual(mapPicker.normalizeCoordinates('10.2', '106.3'), { latitude: 10.2, longitude: 106.3 });
+  assert.equal(mapPicker.normalizeCoordinates(null, null), null);
+  assert.equal(mapPicker.normalizeCoordinates(undefined, undefined), null);
+  assert.equal(mapPicker.normalizeCoordinates('', ''), null);
+  assert.equal(mapPicker.normalizeCoordinates(' ', '106.3'), null);
+  assert.equal(mapPicker.normalizeCoordinates('0', '0'), null);
   assert.equal(mapPicker.normalizeCoordinates('91', '106.3'), null);
   assert.equal(mapPicker.normalizeCoordinates('10.2', '-181'), null);
 });
@@ -40,6 +45,7 @@ test('the plan form loads the picker, persists coordinate fields, and supports k
   assert.match(app, /latitude: String\(form\.get\('latitude'\)/);
   assert.match(backend, /latitude,longitude/);
   assert.match(backend, /function locationCoordinates\(values\)/);
+  assert.match(backend, /latitude === 0 && longitude === 0/);
 });
 
 test('friends-only plans have owner editing, selected invitees, RSVP actions, and localized copy', () => {

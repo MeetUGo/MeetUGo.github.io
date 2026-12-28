@@ -17,7 +17,7 @@ test('plan and activity listings hide long descriptions and public cards navigat
   assert.match(app, /data-open-plan-link=/);
 });
 
-test('public activity detail page displays its address and an accessible OpenStreetMap embed/link', () => {
+test('public activity detail page displays its address and only shows a map when a pin is saved', () => {
   const html = read('app/share.html');
   const share = read('app/share.js');
   const copy = read('app/social-copy.js');
@@ -27,6 +27,7 @@ test('public activity detail page displays its address and an accessible OpenStr
   assert.match(html, /id="shareBackLink"/);
   assert.match(share, /makeRow\(t\('eventWhere'\), String\(row\.location \|\| ''\)\.trim\(\) \|\| t\('noLocation'\)\)/);
   assert.match(share, /function mapLinks\(row\)/);
+  assert.match(share, /if \(map\.embedUrl\) \{\s*const locationMap = document\.createElement\('section'\)/);
   assert.match(share, /frame\.className = 'share-map-frame'/);
   assert.match(share, /frame\.referrerPolicy = 'strict-origin-when-cross-origin'/);
   assert.match(share, /creditLink\.href = 'https:\/\/www\.openstreetmap\.org\/copyright'/);

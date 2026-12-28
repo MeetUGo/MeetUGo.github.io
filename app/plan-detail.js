@@ -45,6 +45,8 @@
     const lat = Number(rawLatitude);
     const lon = Number(rawLongitude);
     if (!Number.isFinite(lat) || !Number.isFinite(lon) || lat < -90 || lat > 90 || lon < -180 || lon > 180) return null;
+    // Treat Null Island as the legacy empty-coordinate sentinel, not a saved map pin.
+    if (lat === 0 && lon === 0) return null;
     return { latitude: lat, longitude: lon };
   }
 

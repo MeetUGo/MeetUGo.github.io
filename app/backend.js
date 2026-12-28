@@ -20,6 +20,8 @@
       || latitude < -90 || latitude > 90 || longitude < -180 || longitude > 180) {
       return { latitude: null, longitude: null };
     }
+    // Treat legacy Null Island values as an unset map pin before they are persisted again.
+    if (latitude === 0 && longitude === 0) return { latitude: null, longitude: null };
     return { latitude, longitude };
   }
 

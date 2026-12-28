@@ -33,7 +33,7 @@
       myScheduleTitle: 'My schedule', discoverActivitiesTitle: 'Discover activities',
       planDetailKicker: 'PLAN DETAILS', planDetailBack: 'Back to plans', planDetailAddress: 'Address or meeting point',
       planDetailPinnedLocation: 'Pinned map location', planDetailMap: 'Map', planDetailOpenMap: 'Open in OpenStreetMap',
-      planDetailMapCredit: '© OpenStreetMap contributors.', planDetailNoMap: 'No address or map pin is available for this plan.',
+      planDetailMapCredit: '© OpenStreetMap contributors.', planDetailNoMap: 'No saved map pin is available for this plan.',
       planDetailLoading: 'Loading this plan…', planDetailUnavailableTitle: 'Plan unavailable',
       planDetailUnavailableCopy: 'This plan may have been removed or you may not have access to it.',
       planDetailOpenLabel: 'View plan details for {title}',
@@ -281,7 +281,7 @@
       myScheduleTitle: '我的行程', discoverActivitiesTitle: '發現活動',
       planDetailKicker: '行程詳情', planDetailBack: '返回行程', planDetailAddress: '地址或集合地點',
       planDetailPinnedLocation: '地圖標記位置', planDetailMap: '地圖', planDetailOpenMap: '在 OpenStreetMap 開啟',
-      planDetailMapCredit: '© OpenStreetMap 貢獻者。', planDetailNoMap: '這筆行程尚未提供地址或地圖標記。',
+      planDetailMapCredit: '© OpenStreetMap 貢獻者。', planDetailNoMap: '這筆行程尚未儲存地圖標記。',
       planDetailLoading: '正在載入行程…', planDetailUnavailableTitle: '無法查看此行程',
       planDetailUnavailableCopy: '行程可能已刪除，或你目前沒有查看權限。',
       planDetailOpenLabel: '查看「{title}」行程詳情',
@@ -527,7 +527,7 @@
       myScheduleTitle: 'Lịch của tôi', discoverActivitiesTitle: 'Khám phá hoạt động',
       planDetailKicker: 'CHI TIẾT KẾ HOẠCH', planDetailBack: 'Quay lại kế hoạch', planDetailAddress: 'Địa chỉ hoặc điểm hẹn',
       planDetailPinnedLocation: 'Vị trí được ghim trên bản đồ', planDetailMap: 'Bản đồ', planDetailOpenMap: 'Mở bằng OpenStreetMap',
-      planDetailMapCredit: '© Cộng đồng OpenStreetMap.', planDetailNoMap: 'Kế hoạch này chưa có địa chỉ hoặc ghim bản đồ.',
+      planDetailMapCredit: '© Cộng đồng OpenStreetMap.', planDetailNoMap: 'Kế hoạch này chưa lưu vị trí ghim trên bản đồ.',
       planDetailLoading: 'Đang tải kế hoạch…', planDetailUnavailableTitle: 'Không thể xem kế hoạch',
       planDetailUnavailableCopy: 'Kế hoạch có thể đã bị xóa hoặc bạn không có quyền xem.',
       planDetailOpenLabel: 'Xem chi tiết kế hoạch {title}',
@@ -1660,13 +1660,13 @@
     const mapMarkup = map.embedUrl
       ? `<iframe class="plan-detail-map" src="${escapeHTML(map.embedUrl)}" title="${escapeHTML(`${t('planDetailMap')} · ${planTitle}`)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`
       : '';
-    const mapLink = map.mapUrl
+    const mapLink = map.coordinates && map.mapUrl
       ? `<a class="plan-detail-map-link" href="${escapeHTML(map.mapUrl)}" target="_blank" rel="noopener noreferrer">${escapeHTML(t('planDetailOpenMap'))}<span aria-hidden="true">↗</span></a>`
       : '';
     const mapCredit = map.embedUrl
       ? `<p class="plan-detail-map-credit"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">${escapeHTML(t('planDetailMapCredit'))}</a></p>`
       : '';
-    const noMap = map.mapUrl ? '' : `<p class="plan-detail-no-map">${escapeHTML(t('planDetailNoMap'))}</p>`;
+    const noMap = map.coordinates ? '' : `<p class="plan-detail-no-map">${escapeHTML(t('planDetailNoMap'))}</p>`;
 
     document.title = `${planTitle} · ${t('appTitle')}`;
     title.textContent = planTitle;

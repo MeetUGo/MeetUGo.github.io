@@ -31,9 +31,14 @@
   }
 
   function normalizeCoordinates(latitude, longitude) {
-    const lat = Number(latitude);
-    const lon = Number(longitude);
+    const rawLatitude = String(latitude ?? '').trim();
+    const rawLongitude = String(longitude ?? '').trim();
+    if (!rawLatitude || !rawLongitude) return null;
+    const lat = Number(rawLatitude);
+    const lon = Number(rawLongitude);
     if (!Number.isFinite(lat) || !Number.isFinite(lon) || lat < -90 || lat > 90 || lon < -180 || lon > 180) return null;
+    // Treat Null Island as the legacy empty-coordinate sentinel, not a selectable map pin.
+    if (lat === 0 && lon === 0) return null;
     return { latitude: lat, longitude: lon };
   }
 

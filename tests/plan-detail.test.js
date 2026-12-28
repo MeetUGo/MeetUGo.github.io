@@ -46,7 +46,7 @@ test('location helpers validate coordinates and produce OSM map, embed, or addre
     latitude: 10.7769,
     longitude: 106.7009,
   });
-  assert.deepEqual(planDetail.mapCoordinates('0', '0'), { latitude: 0, longitude: 0 });
+  assert.equal(planDetail.mapCoordinates('0', '0'), null);
   assert.equal(planDetail.mapCoordinates('', 12), null);
   assert.equal(planDetail.mapCoordinates('91', 12), null);
   assert.equal(planDetail.mapCoordinates(10, '-181'), null);
@@ -64,6 +64,11 @@ test('location helpers validate coordinates and produce OSM map, embed, or addre
   assert.equal(addressOnly.embedUrl, '');
   assert.equal(new URL(addressOnly.mapUrl).pathname, '/search');
   assert.equal(new URL(addressOnly.mapUrl).searchParams.get('query'), '12 Example Street');
+
+  const legacyZeroZero = planDetail.mapLinks('0', '0', 'District 1, Ho Chi Minh City');
+  assert.equal(legacyZeroZero.coordinates, null);
+  assert.equal(legacyZeroZero.embedUrl, '');
+  assert.equal(new URL(legacyZeroZero.mapUrl).pathname, '/search');
   assert.deepEqual(planDetail.mapLinks('', '', ''), {
     coordinates: null,
     mapUrl: '',
@@ -82,6 +87,8 @@ test('app detail routes use the same accessible event set as the schedule and pr
   assert.match(html, /id="planDetailView"[\s\S]*?id="planDetailLocation"/);
   assert.match(html, /src="\/plan-detail\.js" defer/);
   assert.match(app, /planDetail\.mapLinks\(event\.latitude, event\.longitude, rawLocation\)/);
+  assert.match(app, /const mapLink = map\.coordinates && map\.mapUrl/);
+  assert.match(app, /planDetailNoMap: 'No saved map pin is available for this plan\.'/);
   assert.match(app, /referrerpolicy="strict-origin-when-cross-origin" allowfullscreen/);
   for (const key of [
     'planDetailKicker', 'planDetailBack', 'planDetailAddress', 'planDetailPinnedLocation',
