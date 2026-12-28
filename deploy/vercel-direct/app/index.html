@@ -26,6 +26,7 @@
   <script src="/api/serve?file=plan-editor.js" defer></script>
   <script src="/api/serve?file=time-zones.js" defer></script>
   <script src="/api/serve?file=plan-times.js" defer></script>
+  <script src="/api/serve?file=plan-detail.js" defer></script>
   <script src="/api/serve?file=map-picker.js" defer></script>
   <script src="/api/serve?file=intent-presentation.js" defer></script>
   <script src="/api/serve?file=friend-plan-listing.js" defer></script>
@@ -125,6 +126,19 @@
         <div class="callout-mark" aria-hidden="true">✳</div>
         <div><p class="eyebrow eyebrow-muted" data-i18n="calloutKicker">GOOD PLANS START IN A CIRCLE</p><h2 data-i18n="calloutTitle">A good plan starts with a community.</h2><p data-i18n="calloutCopy">Find people who share your interests, then decide what to do together.</p></div>
         <button class="button button-dark" type="button" data-switch-view="communities"><span data-i18n="exploreCommunities">Explore communities</span> <span aria-hidden="true">→</span></button>
+      </section>
+
+      <section class="plan-detail-view" id="planDetailView" aria-labelledby="planDetailTitle" hidden>
+        <header class="plan-detail-header">
+          <button class="button button-plain plan-detail-back" id="planDetailBack" type="button"><span aria-hidden="true">←</span><span data-i18n="planDetailBack">Back to plans</span></button>
+          <p class="eyebrow eyebrow-muted" data-i18n="planDetailKicker">PLAN DETAILS</p>
+          <h1 id="planDetailTitle" tabindex="-1"></h1>
+        </header>
+        <div class="plan-detail-content">
+          <div class="plan-detail-summary" id="planDetailSummary"></div>
+          <section class="plan-detail-location" id="planDetailLocation" aria-labelledby="planDetailLocationTitle"></section>
+        </div>
+        <div class="plan-detail-state" id="planDetailState" role="status" hidden></div>
       </section>
     </section>
 

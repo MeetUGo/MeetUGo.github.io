@@ -6,6 +6,7 @@
   const backend = window.MeetUGoBackend;
   const shareJoin = window.MeetUGoShareJoin;
   const activityRegistration = window.MeetUGoActivityRegistration;
+  const planDetail = window.MeetUGoPlanDetail || {};
   const communityAccess = window.MeetUGoCommunityAccess;
   const delegationAccess = window.MeetUGoDelegations;
   const planEditor = window.MeetUGoPlanEditor;
@@ -30,6 +31,12 @@
       communityPlanUpdatedToast: 'Community activity updated.', localPlanUpdatedToast: 'Plan updated on this device.',
       currentCommunityUnavailable: 'Current community (kept as-is)',
       myScheduleTitle: 'My schedule', discoverActivitiesTitle: 'Discover activities',
+      planDetailKicker: 'PLAN DETAILS', planDetailBack: 'Back to plans', planDetailAddress: 'Address or meeting point',
+      planDetailPinnedLocation: 'Pinned map location', planDetailMap: 'Map', planDetailOpenMap: 'Open in OpenStreetMap',
+      planDetailMapCredit: '© OpenStreetMap contributors.', planDetailNoMap: 'No address or map pin is available for this plan.',
+      planDetailLoading: 'Loading this plan…', planDetailUnavailableTitle: 'Plan unavailable',
+      planDetailUnavailableCopy: 'This plan may have been removed or you may not have access to it.',
+      planDetailOpenLabel: 'View plan details for {title}',
       myScheduleEyebrow: 'YOUR SCHEDULE', discoverActivitiesEyebrow: 'OPEN ACTIVITIES', filterByPeriod: 'Filter activities by time',
       upcomingFilterLabel: 'Upcoming', pastFilterLabel: 'Past',
       myScheduleEmptyTitle: 'Your schedule is clear', myScheduleEmptyCopy: 'Plans you create and activities you join will appear here.',
@@ -272,6 +279,12 @@
       communityPlanUpdatedToast: '社群活動已更新。', localPlanUpdatedToast: '本機行程已更新。',
       currentCommunityUnavailable: '目前社群（保留原設定）',
       myScheduleTitle: '我的行程', discoverActivitiesTitle: '發現活動',
+      planDetailKicker: '行程詳情', planDetailBack: '返回行程', planDetailAddress: '地址或集合地點',
+      planDetailPinnedLocation: '地圖標記位置', planDetailMap: '地圖', planDetailOpenMap: '在 OpenStreetMap 開啟',
+      planDetailMapCredit: '© OpenStreetMap 貢獻者。', planDetailNoMap: '這筆行程尚未提供地址或地圖標記。',
+      planDetailLoading: '正在載入行程…', planDetailUnavailableTitle: '無法查看此行程',
+      planDetailUnavailableCopy: '行程可能已刪除，或你目前沒有查看權限。',
+      planDetailOpenLabel: '查看「{title}」行程詳情',
       myScheduleEyebrow: '我的行程', discoverActivitiesEyebrow: '公開活動', filterByPeriod: '依活動時間篩選',
       upcomingFilterLabel: '即將到來', pastFilterLabel: '過去行程',
       myScheduleEmptyTitle: '目前還沒有你的行程', myScheduleEmptyCopy: '你建立或加入的活動會顯示在這裡。可先探索活動，或新增計畫。',
@@ -512,6 +525,12 @@
       communityPlanUpdatedToast: 'Đã cập nhật hoạt động cộng đồng.', localPlanUpdatedToast: 'Đã cập nhật kế hoạch trên thiết bị này.',
       currentCommunityUnavailable: 'Cộng đồng hiện tại (giữ nguyên)',
       myScheduleTitle: 'Lịch của tôi', discoverActivitiesTitle: 'Khám phá hoạt động',
+      planDetailKicker: 'CHI TIẾT KẾ HOẠCH', planDetailBack: 'Quay lại kế hoạch', planDetailAddress: 'Địa chỉ hoặc điểm hẹn',
+      planDetailPinnedLocation: 'Vị trí được ghim trên bản đồ', planDetailMap: 'Bản đồ', planDetailOpenMap: 'Mở bằng OpenStreetMap',
+      planDetailMapCredit: '© Cộng đồng OpenStreetMap.', planDetailNoMap: 'Kế hoạch này chưa có địa chỉ hoặc ghim bản đồ.',
+      planDetailLoading: 'Đang tải kế hoạch…', planDetailUnavailableTitle: 'Không thể xem kế hoạch',
+      planDetailUnavailableCopy: 'Kế hoạch có thể đã bị xóa hoặc bạn không có quyền xem.',
+      planDetailOpenLabel: 'Xem chi tiết kế hoạch {title}',
       myScheduleEyebrow: 'LỊCH CỦA TÔI', discoverActivitiesEyebrow: 'HOẠT ĐỘNG CÔNG KHAI', filterByPeriod: 'Lọc hoạt động theo thời gian',
       upcomingFilterLabel: 'Sắp diễn ra', pastFilterLabel: 'Đã qua',
       myScheduleEmptyTitle: 'Lịch của bạn đang trống', myScheduleEmptyCopy: 'Kế hoạch bạn tạo và hoạt động bạn tham gia sẽ xuất hiện ở đây.',
@@ -1317,7 +1336,7 @@
 
   function hasPostAuthRoute() {
     const query = new URLSearchParams(window.location.search);
-    return query.has('friend_code') || ['manage', 'tools'].includes(query.get('view'))
+    return query.has('friend_code') || query.has('plan') || ['manage', 'tools'].includes(query.get('view'))
       || query.has('manager_invite') || Boolean(sharedJoinTargetFromLocation())
       || Boolean(activityRegistrationTargetFromLocation());
   }
@@ -1599,7 +1618,127 @@
     $('#createCommunityFromPlan').hidden = !showCreateCommunity;
   }
 
-  function eventCard(event) {
+  function renderPlanDetail() {
+    const routePlanId = planDetail.planIdFromSearch(window.location.search);
+    const view = $('#planDetailView');
+    const plansView = $('#plansView');
+    const summary = $('#planDetailSummary');
+    const locationPanel = $('#planDetailLocation');
+    const statePanel = $('#planDetailState');
+    const content = $('.plan-detail-content', view);
+    const title = $('#planDetailTitle');
+    const isOpen = routePlanId !== null;
+
+    view.hidden = !isOpen;
+    plansView.classList.toggle('is-plan-detail', isOpen);
+    if (!isOpen) {
+      document.title = t('appTitle');
+      return;
+    }
+
+    const event = routePlanId ? planDetail.findAccessiblePlan(accessibleEvents(), routePlanId) : null;
+    if (!event) {
+      const statusKey = accountLoading ? 'planDetailLoading' : 'planDetailUnavailableTitle';
+      document.title = `${t(statusKey)} · ${t('appTitle')}`;
+      title.textContent = t(statusKey);
+      summary.replaceChildren();
+      locationPanel.replaceChildren();
+      locationPanel.hidden = true;
+      content.hidden = true;
+      statePanel.hidden = false;
+      statePanel.innerHTML = accountLoading
+        ? `<p>${escapeHTML(t('planDetailLoading'))}</p>`
+        : `<p>${escapeHTML(t('planDetailUnavailableCopy'))}</p>`;
+      return;
+    }
+
+    const planTitle = eventValue(event, 'title') || t('planName');
+    const address = String(eventValue(event, 'location') || '').trim();
+    const map = planDetail.mapLinks(event.latitude, event.longitude, address);
+    const displayedAddress = address || (map.coordinates ? t('planDetailPinnedLocation') : t('locationTbd'));
+    const mapMarkup = map.embedUrl
+      ? `<iframe class="plan-detail-map" src="${escapeHTML(map.embedUrl)}" title="${escapeHTML(`${t('planDetailMap')} · ${planTitle}`)}" loading="lazy" referrerpolicy="no-referrer" allowfullscreen></iframe>`
+      : '';
+    const mapLink = map.mapUrl
+      ? `<a class="plan-detail-map-link" href="${escapeHTML(map.mapUrl)}" target="_blank" rel="noopener noreferrer">${escapeHTML(t('planDetailOpenMap'))}<span aria-hidden="true">↗</span></a>`
+      : '';
+    const mapCredit = map.embedUrl
+      ? `<p class="plan-detail-map-credit"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">${escapeHTML(t('planDetailMapCredit'))}</a></p>`
+      : '';
+    const noMap = map.mapUrl ? '' : `<p class="plan-detail-no-map">${escapeHTML(t('planDetailNoMap'))}</p>`;
+
+    document.title = `${planTitle} · ${t('appTitle')}`;
+    title.textContent = planTitle;
+    summary.innerHTML = eventCard(event, { detailsPage: true });
+    bindEventCardActions(summary);
+    locationPanel.hidden = false;
+    locationPanel.innerHTML = `<h2 id="planDetailLocationTitle">${escapeHTML(t('planDetailAddress'))}</h2><p class="plan-detail-address">${escapeHTML(displayedAddress)}</p>${mapMarkup}${mapLink}${mapCredit}${noMap}`;
+    content.hidden = false;
+    statePanel.hidden = true;
+  }
+
+  function openPlanDetail(planId) {
+    const normalizedId = planDetail.normalizePlanId(String(planId ?? ''));
+    if (!normalizedId || !planDetail.findAccessiblePlan(accessibleEvents(), normalizedId)) {
+      showToast(t('planDetailUnavailableTitle'));
+      return false;
+    }
+    if (planDetail.planIdFromSearch(window.location.search) === normalizedId) {
+      renderPlanDetail();
+      return true;
+    }
+    const href = planDetail.planHref(window.location.href, normalizedId);
+    if (!href) return false;
+    window.history.pushState({ ...(window.history.state || {}), meetugoPlanId: normalizedId }, '', href);
+    renderPlanDetail();
+    $('#planDetailTitle').focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return true;
+  }
+
+  function closePlanDetail() {
+    const routePlanId = planDetail.planIdFromSearch(window.location.search);
+    if (routePlanId === null) return;
+    if (routePlanId && window.history.state?.meetugoPlanId === routePlanId) {
+      window.history.back();
+      return;
+    }
+    const url = new URL(window.location.href);
+    url.searchParams.delete('plan');
+    const nextState = { ...(window.history.state || {}) };
+    delete nextState.meetugoPlanId;
+    window.history.replaceState(nextState, '', `${url.pathname}${url.search}${url.hash}`);
+    restoreAppRouteFromLocation();
+  }
+
+  function bindEventCardActions(list) {
+    $$('[data-share-plan]', list).forEach((button) => button.addEventListener('click', () => copyPublicPlanLink(button)));
+    $$('[data-copy-private-activity-link]', list).forEach((button) => button.addEventListener('click', () => copyPrivateActivityLink(button.dataset.copyPrivateActivityLink)));
+    $$('[data-rotate-private-activity-link]', list).forEach((button) => button.addEventListener('click', () => copyPrivateActivityLink(button.dataset.rotatePrivateActivityLink, true)));
+    $$('[data-set-activity-status]', list).forEach((button) => button.addEventListener('click', () => setActivityPublication(button.dataset.setActivityStatus, button.dataset.requestedStatus)));
+    $$('[data-register-activity]', list).forEach((button) => button.addEventListener('click', () => beginActivityRegistration(button.dataset.registerActivity)));
+    $$('[data-open-polls]', list).forEach((button) => button.addEventListener('click', () => openToolStore(button.dataset.openPolls)));
+    $$('[data-open-checkin]', list).forEach((button) => button.addEventListener('click', () => openToolStore(button.dataset.openCheckin)));
+    $$('[data-open-rsvps]', list).forEach((button) => button.addEventListener('click', () => openToolStore(button.dataset.openRsvps)));
+    $$('[data-friend-plan-response]', list).forEach((button) => button.addEventListener('click', () => respondToFriendPlan(button.dataset.eventId, button.dataset.friendPlanResponse)));
+    $$('[data-intent]', list).forEach((button) => button.addEventListener('click', () => setIntent(button.dataset.eventId, button.dataset.intent)));
+    $$('[data-event-visibility]', list).forEach((input) => input.addEventListener('change', () => setCompanionVisibility(input.dataset.eventVisibility, input.checked)));
+    $$('[data-edit-event]', list).forEach((button) => button.addEventListener('click', () => openEventEditDialog(button.dataset.editEvent)));
+    $$('[data-delete-event]', list).forEach((button) => button.addEventListener('click', () => deleteEvent(button.dataset.deleteEvent)));
+
+    $$('[data-plan-card]', list).forEach((card) => card.addEventListener('click', (event) => {
+      const target = event.target instanceof Element ? event.target : event.target?.parentElement;
+      if (target?.closest('a, button, input, select, textarea, label, summary, details, [contenteditable="true"]')) return;
+      openPlanDetail(card.dataset.planCard);
+    }));
+    $$('[data-open-plan-link]', list).forEach((link) => link.addEventListener('click', (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      openPlanDetail(link.dataset.openPlanLink);
+    }));
+  }
+
+  function eventCard(event, { detailsPage = false } = {}) {
     const community = getCommunity(event.communityId);
     const schedule = dateTimeRange(event.startsAt, event.endsAt, event.timeZone);
     const date = schedule?.start || null;
@@ -1627,8 +1766,13 @@
         ? `<span class="event-community"><span class="community-dot"></span>${escapeHTML(t('companionPlanTag'))}</span>`
         : `<span class="event-community"><span class="community-dot"></span>${escapeHTML(community ? communityValue(community, 'name') : event.communityName || t('unclassified'))}</span>`;
     const title = eventValue(event, 'title');
-    const location = eventValue(event, 'location') || t('locationTbd');
+    const rawLocation = String(eventValue(event, 'location') || '').trim();
+    const location = rawLocation || t('locationTbd');
     const description = eventValue(event, 'description');
+    const detailsHref = detailsPage ? '' : planDetail.planHref(window.location.href, String(event.id ?? ''));
+    const titleMarkup = detailsPage ? '' : `<h3>${detailsHref
+      ? `<a class="event-title-link" href="${escapeHTML(detailsHref)}" data-open-plan-link="${escapeHTML(event.id)}" aria-label="${escapeHTML(t('planDetailOpenLabel', { title }))}">${escapeHTML(title)}</a>`
+      : escapeHTML(title)}</h3>`;
     const sourceUrl = isSignedIn() ? safeEventUrl(event.sourceUrl)?.href || '' : '';
     const sourceDetails = sourceUrl ? eventProvider(new URL(sourceUrl)) : null;
     const sourceLabel = sourceDetails?.supported
@@ -1662,15 +1806,12 @@
     const votingLink = canOpenActivityTools && activityToolActions
       ? `<div class="event-source-row">${activityToolActions}</div>`
       : '';
-    const latitude = event.latitude === null || event.latitude === undefined || String(event.latitude).trim() === '' ? Number.NaN : Number(event.latitude);
-    const longitude = event.longitude === null || event.longitude === undefined || String(event.longitude).trim() === '' ? Number.NaN : Number(event.longitude);
-    const mapLocationUrl = Number.isFinite(latitude) && Number.isFinite(longitude)
-      && latitude >= -90 && latitude <= 90 && longitude >= -180 && longitude <= 180
-      ? `https://www.openstreetmap.org/?mlat=${encodeURIComponent(latitude)}&mlon=${encodeURIComponent(longitude)}#map=17/${encodeURIComponent(latitude)}/${encodeURIComponent(longitude)}`
-      : '';
-    const locationMarkup = mapLocationUrl
-      ? `<a href="${escapeHTML(mapLocationUrl)}" target="_blank" rel="noopener noreferrer">${escapeHTML(location)}</a>`
+    const mapLinks = planDetail.mapLinks(event.latitude, event.longitude, rawLocation);
+    const locationMarkup = mapLinks.mapUrl
+      ? `<a href="${escapeHTML(mapLinks.mapUrl)}" target="_blank" rel="noopener noreferrer">${escapeHTML(location)}</a>`
       : escapeHTML(location);
+    const locationMeta = detailsPage ? ''
+      : `<span class="event-location"><span aria-hidden="true">⌖</span>${locationMarkup}</span>`;
     const interestCountMarkup = !isCommunityActivity && event.interestCounts
       ? `<span class="interest-count">${escapeHTML(t('interestCounts', { total: event.interestCounts.total, going: event.interestCounts.going, together: event.interestCounts.together }))}</span>`
       : '';
@@ -1746,11 +1887,11 @@
         return `<article class="event-companion"><div class="event-companion-profile"><span class="event-companion-avatar">${avatarMarkup}</span><strong>${escapeHTML(participantName)}</strong></div><h5>${escapeHTML(person.plan_title || t('planName'))}</h5><p class="event-companion-meta">${escapeHTML(participantSchedule ? `${participantSchedule.text} · ${participantTimeZoneLabel}` : `${t('dateTbd')} · ${t('timeZoneLabel')}: ${participantTimeZone}`)}${participantLocation ? ` · ${escapeHTML(participantLocation)}` : ''}</p>${participantDescription ? `<p class="event-companion-description">${escapeHTML(participantDescription)}</p>` : ''}</article>`;
       }).join('')}</div></section>`
       : '';
-    return `<article class="event-card ${event.sample ? 'is-sample' : ''}">
+    return `<article class="event-card ${event.sample ? 'is-sample' : ''} ${detailsPage ? 'is-detail-summary' : detailsHref ? 'is-clickable' : ''}" ${detailsPage || !detailsHref ? '' : `data-plan-card="${escapeHTML(event.id)}"`}>
       <div class="event-topline">${topLabel}${isSampleTag}</div>
       <div class="event-main">${dateMarkup}
-        <div class="event-copy"><h3>${escapeHTML(title)}</h3>
-          <div class="event-meta">${dateMeta}<span class="event-location"><span aria-hidden="true">⌖</span>${locationMarkup}</span></div>
+        <div class="event-copy">${titleMarkup}
+          <div class="event-meta">${dateMeta}${locationMeta}</div>
           ${description ? `<p class="event-description">${escapeHTML(description)}</p>` : ''}
         </div>
       </div>
@@ -1989,20 +2130,8 @@
       list.innerHTML = `<div class="empty-state"><span class="empty-icon" aria-hidden="true">✳</span><h3>${escapeHTML(t(titleKey))}</h3><p>${escapeHTML(t(copyKey))}</p></div>`;
       return;
     }
-    list.innerHTML = events.map(eventCard).join('');
-    $$('[data-share-plan]', list).forEach((button) => button.addEventListener('click', () => copyPublicPlanLink(button)));
-    $$('[data-copy-private-activity-link]', list).forEach((button) => button.addEventListener('click', () => copyPrivateActivityLink(button.dataset.copyPrivateActivityLink)));
-    $$('[data-rotate-private-activity-link]', list).forEach((button) => button.addEventListener('click', () => copyPrivateActivityLink(button.dataset.rotatePrivateActivityLink, true)));
-    $$('[data-set-activity-status]', list).forEach((button) => button.addEventListener('click', () => setActivityPublication(button.dataset.setActivityStatus, button.dataset.requestedStatus)));
-    $$('[data-register-activity]', list).forEach((button) => button.addEventListener('click', () => beginActivityRegistration(button.dataset.registerActivity)));
-    $$('[data-open-polls]', list).forEach((button) => button.addEventListener('click', () => openToolStore(button.dataset.openPolls)));
-    $$('[data-open-checkin]', list).forEach((button) => button.addEventListener('click', () => openToolStore(button.dataset.openCheckin)));
-    $$('[data-open-rsvps]', list).forEach((button) => button.addEventListener('click', () => openToolStore(button.dataset.openRsvps)));
-    $$('[data-friend-plan-response]', list).forEach((button) => button.addEventListener('click', () => respondToFriendPlan(button.dataset.eventId, button.dataset.friendPlanResponse)));
-    $$('[data-intent]', list).forEach((button) => button.addEventListener('click', () => setIntent(button.dataset.eventId, button.dataset.intent)));
-    $$('[data-event-visibility]', list).forEach((input) => input.addEventListener('change', () => setCompanionVisibility(input.dataset.eventVisibility, input.checked)));
-    $$('[data-edit-event]', list).forEach((button) => button.addEventListener('click', () => openEventEditDialog(button.dataset.editEvent)));
-    $$('[data-delete-event]', list).forEach((button) => button.addEventListener('click', () => deleteEvent(button.dataset.deleteEvent)));
+    list.innerHTML = events.map((event) => eventCard(event)).join('');
+    bindEventCardActions(list);
   }
 
   function renderCommunities() {
@@ -2738,6 +2867,7 @@
     renderCommunityFilters();
     renderStats();
     renderEvents();
+    renderPlanDetail();
     renderCommunities();
     renderCommunityManager();
     renderAccount();
@@ -3587,10 +3717,12 @@
     if (name === 'tools' && selectedToolActivityId) url.searchParams.set('activity', selectedToolActivityId);
     else url.searchParams.delete('activity');
     url.searchParams.delete('checkin_token');
+    url.searchParams.delete('plan');
     const nextUrl = `${url.pathname}${url.search}${url.hash}`;
     const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
     if (nextUrl === currentUrl && !replaceHistory) return;
     const stateValue = { ...(window.history.state || {}), meetugoView: name, communityId: selectedManagedCommunityId || null, activityId: name === 'tools' ? selectedToolActivityId || null : null };
+    delete stateValue.meetugoPlanId;
     if (replaceHistory) window.history.replaceState(stateValue, '', nextUrl);
     else window.history.pushState(stateValue, '', nextUrl);
   }
@@ -3620,6 +3752,7 @@
       else button.removeAttribute('aria-current');
     });
     if (updateHistory) updateViewUrl(name, { replaceHistory });
+    renderPlanDetail();
     renderCommunityManager();
     if (name === 'tools') {
       toolStoreController?.render();
@@ -3851,6 +3984,12 @@
     if (query.get('show_account') === '1' && !isSignedIn()) {
       switchView('plans', { updateHistory: false });
       openAccountDialog();
+      return;
+    }
+    if (planDetail.planIdFromSearch(window.location.search) !== null) {
+      if (isSignedIn() && authView !== 'password-reset' && $('#accountDialog').open) $('#accountDialog').close();
+      switchView('plans', { updateHistory: false });
+      $('#planDetailTitle').focus({ preventScroll: true });
       return;
     }
     const requestedView = query.get('view');
@@ -4545,6 +4684,7 @@
       $('#eventDialog').close();
       openCommunityManager();
     });
+    $('#planDetailBack').addEventListener('click', closePlanDetail);
     $('#openEventDialog').addEventListener('click', () => openEventDialog());
     $('#openEventDialogSmall').addEventListener('click', () => openEventDialog());
     $('#openCommunityDialog').addEventListener('click', openCommunityDialog);
