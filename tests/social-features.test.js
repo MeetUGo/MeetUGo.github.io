@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const mapPicker = require('../app/map-picker.js');
+const planDetail = require('../app/plan-detail.js');
 
 const read = (file) => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
 
@@ -264,13 +265,18 @@ test('stopping the shared QR scanner while camera startup is pending releases th
 test('public share pages validate published public records and omit missing map coordinates', () => {
   const html = read('app/share.html');
   const page = read('app/share.js');
+  const mapHelper = read('app/plan-detail.js');
   const app = read('app/app.js');
 
   assert.match(html, /id="shareState"/);
+  assert.match(html, /src="\/plan-detail\.js" defer/);
   assert.match(page, /\.eq\('status', 'published'\)/);
   assert.match(page, /\.eq\('community\.visibility', 'public'\)/);
   assert.match(page, /\.eq\('community\.status', 'active'\)/);
-  assert.match(page, /row\.latitude === null[\s\S]+row\.longitude === null/);
+  assert.match(page, /const getMapLinks = window\.MeetUGoPlanDetail\?\.mapLinks/);
+  assert.match(mapHelper, /if \(!rawLatitude \|\| !rawLongitude\) return null/);
+  assert.equal(planDetail.mapLinks('', '', 'District 1').embedUrl, '');
+  assert.equal(planDetail.mapLinks('', '', '').mapUrl, '');
   assert.match(app, /data-share-plan=/);
   assert.match(app, /url\.searchParams\.set\('type'/);
   assert.match(app, /url\.searchParams\.set\('id', event\.id\)/);

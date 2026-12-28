@@ -1729,6 +1729,10 @@
     $$('[data-plan-card]', list).forEach((card) => card.addEventListener('click', (event) => {
       const target = event.target instanceof Element ? event.target : event.target?.parentElement;
       if (target?.closest('a, button, input, select, textarea, label, summary, details, [contenteditable="true"]')) return;
+      if (card.dataset.publicPlanHref) {
+        window.location.assign(card.dataset.publicPlanHref);
+        return;
+      }
       openPlanDetail(card.dataset.planCard);
     }));
     $$('[data-open-plan-link]', list).forEach((link) => link.addEventListener('click', (event) => {
@@ -1769,18 +1773,6 @@
     const rawLocation = String(eventValue(event, 'location') || '').trim();
     const location = rawLocation || t('locationTbd');
     const description = eventValue(event, 'description');
-    const detailsHref = detailsPage ? '' : planDetail.planHref(window.location.href, String(event.id ?? ''));
-    const titleMarkup = detailsPage ? '' : `<h3>${detailsHref
-      ? `<a class="event-title-link" href="${escapeHTML(detailsHref)}" data-open-plan-link="${escapeHTML(event.id)}" aria-label="${escapeHTML(t('planDetailOpenLabel', { title }))}">${escapeHTML(title)}</a>`
-      : escapeHTML(title)}</h3>`;
-    const sourceUrl = isSignedIn() ? safeEventUrl(event.sourceUrl)?.href || '' : '';
-    const sourceDetails = sourceUrl ? eventProvider(new URL(sourceUrl)) : null;
-    const sourceLabel = sourceDetails?.supported
-      ? t('eventLinkSource', { provider: sourceDetails.label })
-      : t('eventLinkSourceGeneric');
-    const sourceLink = sourceUrl
-      ? `<div class="event-source-row"><a class="event-source-link" href="${escapeHTML(sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHTML(sourceLabel)} <span aria-hidden="true">↗</span></a></div>`
-      : '';
     const shareUrl = event.publicShareable && event.cloud && !isPrivatePlan && !isFriendsPlan
       ? (() => {
         const url = new URL('/share.html', window.location.origin);
@@ -1788,6 +1780,21 @@
         url.searchParams.set('id', event.id);
         return url.toString();
       })()
+      : '';
+    const detailsHref = detailsPage ? '' : shareUrl || planDetail.planHref(window.location.href, String(event.id ?? ''));
+    const titleMarkup = detailsPage ? '' : `<h3>${detailsHref
+      ? `<a class="event-title-link" href="${escapeHTML(detailsHref)}" ${shareUrl ? '' : `data-open-plan-link="${escapeHTML(event.id)}"`} aria-label="${escapeHTML(t('planDetailOpenLabel', { title }))}">${escapeHTML(title)}</a>`
+      : escapeHTML(title)}</h3>`;
+    const cardNavigation = !detailsPage && detailsHref
+      ? `data-plan-card="${escapeHTML(event.id)}"${shareUrl ? ` data-public-plan-href="${escapeHTML(shareUrl)}"` : ''}`
+      : '';
+    const sourceUrl = isSignedIn() ? safeEventUrl(event.sourceUrl)?.href || '' : '';
+    const sourceDetails = sourceUrl ? eventProvider(new URL(sourceUrl)) : null;
+    const sourceLabel = sourceDetails?.supported
+      ? t('eventLinkSource', { provider: sourceDetails.label })
+      : t('eventLinkSourceGeneric');
+    const sourceLink = sourceUrl
+      ? `<div class="event-source-row"><a class="event-source-link" href="${escapeHTML(sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHTML(sourceLabel)} <span aria-hidden="true">↗</span></a></div>`
       : '';
     const shareLink = shareUrl
       ? `<div class="event-source-row"><button class="share-event-button" type="button" data-share-plan="${escapeHTML(shareUrl)}">${escapeHTML(t('sharePlan'))}</button></div>`
@@ -1884,15 +1891,15 @@
         const avatarMarkup = safeAvatar
           ? `<img src="${escapeHTML(safeAvatar)}" alt="" loading="lazy" referrerpolicy="no-referrer">`
           : `<span aria-hidden="true">${escapeHTML(participantName.trim().slice(0, 1).toUpperCase() || 'M')}</span>`;
-        return `<article class="event-companion"><div class="event-companion-profile"><span class="event-companion-avatar">${avatarMarkup}</span><strong>${escapeHTML(participantName)}</strong></div><h5>${escapeHTML(person.plan_title || t('planName'))}</h5><p class="event-companion-meta">${escapeHTML(participantSchedule ? `${participantSchedule.text} · ${participantTimeZoneLabel}` : `${t('dateTbd')} · ${t('timeZoneLabel')}: ${participantTimeZone}`)}${participantLocation ? ` · ${escapeHTML(participantLocation)}` : ''}</p>${participantDescription ? `<p class="event-companion-description">${escapeHTML(participantDescription)}</p>` : ''}</article>`;
+        return `<article class="event-companion"><div class="event-companion-profile"><span class="event-companion-avatar">${avatarMarkup}</span><strong>${escapeHTML(participantName)}</strong></div><h5>${escapeHTML(person.plan_title || t('planName'))}</h5><p class="event-companion-meta">${escapeHTML(participantSchedule ? `${participantSchedule.text} · ${participantTimeZoneLabel}` : `${t('dateTbd')} · ${t('timeZoneLabel')}: ${participantTimeZone}`)}${participantLocation ? ` · ${escapeHTML(participantLocation)}` : ''}</p>${detailsPage && participantDescription ? `<p class="event-companion-description">${escapeHTML(participantDescription)}</p>` : ''}</article>`;
       }).join('')}</div></section>`
       : '';
-    return `<article class="event-card ${event.sample ? 'is-sample' : ''} ${detailsPage ? 'is-detail-summary' : detailsHref ? 'is-clickable' : ''}" ${detailsPage || !detailsHref ? '' : `data-plan-card="${escapeHTML(event.id)}"`}>
+    return `<article class="event-card ${event.sample ? 'is-sample' : ''} ${detailsPage ? 'is-detail-summary' : detailsHref ? 'is-clickable' : ''}" ${cardNavigation}>
       <div class="event-topline">${topLabel}${isSampleTag}</div>
       <div class="event-main">${dateMarkup}
         <div class="event-copy">${titleMarkup}
           <div class="event-meta">${dateMeta}${locationMeta}</div>
-          ${description ? `<p class="event-description">${escapeHTML(description)}</p>` : ''}
+          ${detailsPage && description ? `<p class="event-description">${escapeHTML(description)}</p>` : ''}
         </div>
       </div>
       <hr class="event-divider">

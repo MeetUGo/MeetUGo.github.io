@@ -18,6 +18,7 @@
   <script src="/api/serve?file=share-join.js" defer></script>
   <script src="/api/serve?file=activity-registration.js" defer></script>
   <script src="/api/serve?file=supabase-config.js" defer></script>
+  <script src="/api/serve?file=plan-detail.js" defer></script>
   <script src="/api/serve?file=share.js" defer></script>
 </head>
 <body>
@@ -26,7 +27,7 @@
     <div class="social-top-actions">
       <label class="sr-only" for="shareLanguage" data-social-copy="languageLabel">Language</label>
       <select class="language-select" id="shareLanguage" aria-label="Language"><option value="en">EN</option><option value="zh">繁中</option><option value="vi">VI</option></select>
-      <a class="button button-secondary" href="/" data-social-copy="backToPlans">Back to plans</a>
+      <a class="button button-secondary" id="shareBackLink" href="/" data-social-copy="backToPlans">Back to plans</a>
     </div>
   </header>
   <main class="share-page">

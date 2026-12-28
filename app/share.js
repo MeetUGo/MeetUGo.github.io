@@ -5,6 +5,7 @@
   const shareJoin = window.MeetUGoShareJoin;
   const activityRegistration = window.MeetUGoActivityRegistration;
   const languageSelect = document.querySelector('#shareLanguage');
+  const backLink = document.querySelector('#shareBackLink');
   let state = document.querySelector('#shareState');
   let language = i18n?.initial?.() || 'en';
   let client = null;
@@ -12,6 +13,13 @@
   let planUnavailable = false;
 
   function t(key) { return copy?.t(language, key) || key; }
+
+  backLink?.addEventListener('click', (event) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey
+      || window.history.length <= 1) return;
+    event.preventDefault();
+    window.history.back();
+  });
 
   function setLanguage(nextLanguage) {
     language = copy?.normalize(nextLanguage) || 'en';
@@ -60,14 +68,10 @@
     }
   }
 
-  function mapUrl(row) {
-    if (row.latitude === null || row.latitude === undefined || String(row.latitude).trim() === ''
-      || row.longitude === null || row.longitude === undefined || String(row.longitude).trim() === '') return '';
-    const latitude = Number(row.latitude);
-    const longitude = Number(row.longitude);
-    if (!Number.isFinite(latitude) || !Number.isFinite(longitude)
-      || latitude < -90 || latitude > 90 || longitude < -180 || longitude > 180) return '';
-    return `https://www.openstreetmap.org/?mlat=${encodeURIComponent(latitude)}&mlon=${encodeURIComponent(longitude)}#map=17/${encodeURIComponent(latitude)}/${encodeURIComponent(longitude)}`;
+  function mapLinks(row) {
+    const getMapLinks = window.MeetUGoPlanDetail?.mapLinks;
+    if (typeof getMapLinks !== 'function') return { mapUrl: '', embedUrl: '' };
+    return getMapLinks(row.latitude, row.longitude, String(row.location || '').trim());
   }
 
   function renderPlan(row, type, shareToken = '') {
@@ -101,15 +105,45 @@
     meta.append(makeRow(t('eventWhere'), String(row.location || '').trim() || t('noLocation')));
     card.append(meta);
 
-    const locationLink = mapUrl(row);
-    if (locationLink) {
-      const map = document.createElement('a');
-      map.className = 'share-map-link';
-      map.href = locationLink;
-      map.target = '_blank';
-      map.rel = 'noopener noreferrer';
-      map.textContent = t('mapLink');
-      card.append(map);
+    const map = mapLinks(row);
+    if (map.embedUrl || map.mapUrl) {
+      const locationMap = document.createElement('section');
+      locationMap.className = 'share-location-map';
+      const mapHeading = document.createElement('h2');
+      mapHeading.textContent = t('mapHeading');
+      locationMap.append(mapHeading);
+
+      if (map.embedUrl) {
+        const frame = document.createElement('iframe');
+        frame.className = 'share-map-frame';
+        frame.src = map.embedUrl;
+        frame.title = `${t('mapHeading')} · ${row.title || t('shareHeading')}`;
+        frame.loading = 'lazy';
+        frame.referrerPolicy = 'no-referrer';
+        frame.setAttribute('allowfullscreen', '');
+        locationMap.append(frame);
+      }
+      if (map.mapUrl) {
+        const mapLink = document.createElement('a');
+        mapLink.className = 'share-map-link';
+        mapLink.href = map.mapUrl;
+        mapLink.target = '_blank';
+        mapLink.rel = 'noopener noreferrer';
+        mapLink.textContent = t('mapLink');
+        locationMap.append(mapLink);
+      }
+      if (map.embedUrl) {
+        const credit = document.createElement('p');
+        credit.className = 'share-map-credit';
+        const creditLink = document.createElement('a');
+        creditLink.href = 'https://www.openstreetmap.org/copyright';
+        creditLink.target = '_blank';
+        creditLink.rel = 'noopener noreferrer';
+        creditLink.textContent = t('mapCredit');
+        credit.append(creditLink);
+        locationMap.append(credit);
+      }
+      card.append(locationMap);
     }
     if (row.description) {
       const description = document.createElement('p');
