@@ -119,7 +119,8 @@
         frame.src = map.embedUrl;
         frame.title = `${t('mapHeading')} · ${row.title || t('shareHeading')}`;
         frame.loading = 'lazy';
-        frame.referrerPolicy = 'no-referrer';
+        // OSM needs a Referer for map tiles; strict-origin hides plan IDs and share tokens.
+        frame.referrerPolicy = 'strict-origin-when-cross-origin';
         frame.setAttribute('allowfullscreen', '');
         locationMap.append(frame);
       }

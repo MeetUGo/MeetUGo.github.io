@@ -1656,8 +1656,9 @@
     const address = String(eventValue(event, 'location') || '').trim();
     const map = planDetail.mapLinks(event.latitude, event.longitude, address);
     const displayedAddress = address || (map.coordinates ? t('planDetailPinnedLocation') : t('locationTbd'));
+    // OSM needs a Referer for map tiles; strict-origin hides plan IDs in the app URL.
     const mapMarkup = map.embedUrl
-      ? `<iframe class="plan-detail-map" src="${escapeHTML(map.embedUrl)}" title="${escapeHTML(`${t('planDetailMap')} · ${planTitle}`)}" loading="lazy" referrerpolicy="no-referrer" allowfullscreen></iframe>`
+      ? `<iframe class="plan-detail-map" src="${escapeHTML(map.embedUrl)}" title="${escapeHTML(`${t('planDetailMap')} · ${planTitle}`)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`
       : '';
     const mapLink = map.mapUrl
       ? `<a class="plan-detail-map-link" href="${escapeHTML(map.mapUrl)}" target="_blank" rel="noopener noreferrer">${escapeHTML(t('planDetailOpenMap'))}<span aria-hidden="true">↗</span></a>`

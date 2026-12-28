@@ -82,7 +82,7 @@ test('app detail routes use the same accessible event set as the schedule and pr
   assert.match(html, /id="planDetailView"[\s\S]*?id="planDetailLocation"/);
   assert.match(html, /src="\/plan-detail\.js" defer/);
   assert.match(app, /planDetail\.mapLinks\(event\.latitude, event\.longitude, rawLocation\)/);
-  assert.match(app, /referrerpolicy="no-referrer" allowfullscreen/);
+  assert.match(app, /referrerpolicy="strict-origin-when-cross-origin" allowfullscreen/);
   for (const key of [
     'planDetailKicker', 'planDetailBack', 'planDetailAddress', 'planDetailPinnedLocation',
     'planDetailMap', 'planDetailOpenMap', 'planDetailMapCredit', 'planDetailNoMap',

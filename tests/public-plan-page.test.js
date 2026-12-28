@@ -23,11 +23,12 @@ test('public activity detail page displays its address and an accessible OpenStr
   const copy = read('app/social-copy.js');
 
   assert.ok(html.indexOf('src="/plan-detail.js" defer') < html.indexOf('src="/share.js" defer'));
+  assert.match(html, /<meta name="referrer" content="no-referrer">/);
   assert.match(html, /id="shareBackLink"/);
   assert.match(share, /makeRow\(t\('eventWhere'\), String\(row\.location \|\| ''\)\.trim\(\) \|\| t\('noLocation'\)\)/);
   assert.match(share, /function mapLinks\(row\)/);
   assert.match(share, /frame\.className = 'share-map-frame'/);
-  assert.match(share, /frame\.referrerPolicy = 'no-referrer'/);
+  assert.match(share, /frame\.referrerPolicy = 'strict-origin-when-cross-origin'/);
   assert.match(share, /creditLink\.href = 'https:\/\/www\.openstreetmap\.org\/copyright'/);
   assert.match(share, /mapLink\.href = map\.mapUrl/);
   assert.match(share, /window\.history\.back\(\)/);
