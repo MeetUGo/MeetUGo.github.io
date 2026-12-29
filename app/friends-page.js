@@ -41,7 +41,7 @@
   }
 
   function friendConnectUrl(code, socialOption = null) {
-    const url = new URL('/connect.html', window.location.origin);
+    const url = new URL('/connect.html', window.MeetUGoSiteUrl.appOrigin());
     url.searchParams.set('friend', code);
     if (socialOption) {
       url.searchParams.set('social_event_type', socialOption.event_type);

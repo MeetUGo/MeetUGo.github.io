@@ -159,9 +159,10 @@
       ? t(linkOnlyActivity ? 'sharePrivateRegistrationNotice' : 'shareCommunityRegistrationNotice')
       : t('shareJoinNotice');
     card.append(joinNotice);
+    const appOrigin = window.MeetUGoSiteUrl.appOrigin();
     const joinUrl = type === 'activity'
-      ? activityRegistration?.appRegistrationUrl(window.location.origin, row.id, shareToken) || ''
-      : shareJoin?.appJoinUrl(window.location.origin, type, row.id) || '';
+      ? activityRegistration?.appRegistrationUrl(appOrigin, row.id, shareToken) || ''
+      : shareJoin?.appJoinUrl(appOrigin, type, row.id) || '';
     if (joinUrl) {
       const joinLink = document.createElement('a');
       joinLink.className = 'button button-primary share-join-action';

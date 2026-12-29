@@ -57,7 +57,7 @@
   }
 
   function authRedirectUrl(flow) {
-    const redirectUrl = new URL(window.location.pathname, window.location.origin);
+    const redirectUrl = new URL(window.location.pathname, window.MeetUGoSiteUrl.appOrigin());
     const currentQuery = new URLSearchParams(window.location.search);
     const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
     const friendCode = currentQuery.get('friend_code') || '';
@@ -392,7 +392,7 @@
     if (!window.MeetUGoActivityRegistration?.UUID_PATTERN.test(token)) {
       throw new Error('The private activity link could not be created.');
     }
-    const shareUrl = new URL('/share.html', window.location.origin);
+    const shareUrl = new URL('/share.html', window.MeetUGoSiteUrl.appOrigin());
     shareUrl.searchParams.set('type', 'activity');
     shareUrl.searchParams.set('id', String(planId).toLowerCase());
     shareUrl.searchParams.set('token', token);
@@ -584,7 +584,7 @@
   }
 
   async function requestGuestFriendInvite(email, displayName, friendCode, locale = 'en') {
-    const redirectUrl = new URL('/connect.html', window.location.origin);
+    const redirectUrl = new URL('/connect.html', window.MeetUGoSiteUrl.appOrigin());
     redirectUrl.searchParams.set('friend', friendCode);
     const { data, error } = await requireClient().auth.signInWithOtp({
       email,

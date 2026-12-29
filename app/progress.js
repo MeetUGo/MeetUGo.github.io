@@ -237,7 +237,7 @@
 
   function updateDeploymentStatus() {
     const hostname = location.hostname;
-    const isProduction = ['meetugo.vercel.app', 'meetugo-site.vercel.app'].includes(hostname);
+    const isProduction = ['meetugo.com', 'www.meetugo.com', 'meetugo.vercel.app', 'meetugo-site.vercel.app'].includes(hostname);
     const isVercelPreview = hostname.endsWith('.vercel.app') && !isProduction;
     const isLocal = ['localhost', '127.0.0.1', '::1'].includes(hostname);
     const statusKey = isProduction ? 'productionAlias' : isVercelPreview ? 'vercelPreview' : isLocal ? 'localPreview' : 'webPreview';

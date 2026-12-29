@@ -1776,7 +1776,7 @@
     const description = eventValue(event, 'description');
     const shareUrl = event.publicShareable && event.cloud && !isPrivatePlan && !isFriendsPlan
       ? (() => {
-        const url = new URL('/share.html', window.location.origin);
+        const url = new URL('/share.html', window.MeetUGoSiteUrl.appOrigin());
         url.searchParams.set('type', event.companionActivity ? 'companion' : 'activity');
         url.searchParams.set('id', event.id);
         return url.toString();
@@ -1973,7 +1973,7 @@
         showToast(t('accountServiceUnavailable'));
         return;
       }
-      const targetUrl = activityRegistration.appRegistrationUrl(window.location.origin, planId, shareToken);
+      const targetUrl = activityRegistration.appRegistrationUrl(window.MeetUGoSiteUrl.appOrigin(), planId, shareToken);
       if (!targetUrl) {
         showToast(t('activityRegistrationUnavailable'));
         return;
@@ -2549,7 +2549,7 @@
       });
       const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
       if (!uuidPattern.test(String(invitationId || ''))) throw new Error('The invitation response was invalid.');
-      const invitationUrl = new URL(window.location.pathname, window.location.origin);
+      const invitationUrl = new URL(window.location.pathname, window.MeetUGoSiteUrl.appOrigin());
       invitationUrl.searchParams.set('manager_invite', invitationId);
       invitationUrl.searchParams.set('manager_token', token);
       const link = $('#managerInvitationLink');
@@ -3953,7 +3953,7 @@
     const requestedFriendCode = query.get('friend_code') || '';
     if (/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(requestedFriendCode)) {
       if (isSignedIn()) {
-        const connectUrl = new URL('/connect.html', window.location.origin);
+        const connectUrl = new URL('/connect.html', window.MeetUGoSiteUrl.appOrigin());
         connectUrl.searchParams.set('friend', requestedFriendCode);
         const socialEventType = query.get('social_event_type') || '';
         const socialEventId = query.get('social_event_id') || '';
