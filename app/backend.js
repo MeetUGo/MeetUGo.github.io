@@ -25,6 +25,30 @@
     return { latitude, longitude };
   }
 
+  function normalizeActivityResult(data) {
+    let result = data;
+    if (typeof result === 'string') {
+      try { result = JSON.parse(result); } catch (_) { result = null; }
+    }
+    const eventId = String(result?.event_id || '').toLowerCase();
+    const eventType = String(result?.event_type || '');
+    const outcome = String(result?.outcome || '');
+    const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+    if (!result || typeof result !== 'object' || Array.isArray(result)
+      || !['plan', 'companion'].includes(eventType)
+      || !['created', 'existing', 'updated', 'published'].includes(outcome)
+      || !uuidPattern.test(eventId)) {
+      throw new Error('The activity service returned an invalid activity reference.');
+    }
+    return {
+      outcome,
+      eventType,
+      eventId,
+      duplicatesMerged: Math.max(0, Number(result.duplicates_merged) || 0),
+      duplicatesRestored: Math.max(0, Number(result.duplicates_restored) || 0),
+    };
+  }
+
   async function initialize() {
     if (initPromise) return initPromise;
     initPromise = (async () => {
@@ -147,7 +171,7 @@
   async function loadWorkspace(userId = null) {
     const db = requireClient();
     const planFields = 'id,community_id,title,starts_at,ends_at,time_zone,location,latitude,longitude,description,status,visibility,registration_requires_approval,registration_fields,created_by,created_at';
-    const companionPlanFields = 'id,title,starts_at,ends_at,time_zone,location,latitude,longitude,description,status,created_at';
+    const companionPlanFields = 'id,title,starts_at,ends_at,time_zone,location,latitude,longitude,description,status,is_platform_collected,created_at';
     // Source URLs are private to signed-in viewers; anonymous requests never fetch them.
     const planColumns = userId ? `${planFields},source_url` : planFields;
     const companionPlanColumns = userId ? `${companionPlanFields},source_url` : companionPlanFields;
@@ -375,11 +399,12 @@
   }
 
   async function setActivityPublicationStatus(planId, status) {
-    const { error } = await requireClient().rpc('set_activity_publication_status', {
+    const { data, error } = await requireClient().rpc('set_activity_publication_status', {
       target_plan_id: planId,
       requested_status: status,
     });
     if (error) throw error;
+    return normalizeActivityResult(data);
   }
 
   async function getActivityShareLink(planId, { rotate = false } = {}) {
@@ -433,37 +458,40 @@
     return data;
   }
 
-  async function createCompanionPlan(values, userId) {
-    const { data, error } = await requireClient().from('companion_plans').insert({
-      created_by: userId,
-      title: values.title,
-      starts_at: values.startsAt || null,
-      ends_at: values.endsAt || null,
-      time_zone: values.timeZone || 'UTC',
-      location: values.location,
-      ...locationCoordinates(values),
-      description: values.description,
-      source_url: values.sourceUrl || null,
-      creator_companion_visible: values.companionVisible !== false,
-    }).select('id,title,starts_at,ends_at,time_zone,location,latitude,longitude,description,source_url,status,created_at').single();
+  async function createCompanionPlan(values) {
+    const { latitude, longitude } = locationCoordinates(values);
+    const { data, error } = await requireClient().rpc('create_companion_activity', {
+      p_title: values.title,
+      p_starts_at: values.startsAt || null,
+      p_ends_at: values.endsAt || null,
+      p_time_zone: values.timeZone || 'UTC',
+      p_location: values.location,
+      p_latitude: latitude,
+      p_longitude: longitude,
+      p_description: values.description,
+      p_source_url: values.sourceUrl || null,
+      p_creator_companion_visible: values.companionVisible !== false,
+    });
     if (error) throw error;
-    return data;
+    return normalizeActivityResult(data);
   }
 
   async function updateCompanionPlan(planId, values) {
-    const { data, error } = await requireClient().from('companion_plans').update({
-      title: values.title,
-      starts_at: values.startsAt || null,
-      ends_at: values.endsAt || null,
-      time_zone: values.timeZone || 'UTC',
-      location: values.location,
-      ...locationCoordinates(values),
-      description: values.description,
-      source_url: values.sourceUrl || null,
-    }).eq('id', planId)
-      .select('id,title,starts_at,ends_at,time_zone,location,latitude,longitude,description,source_url,status,created_at').single();
+    const { latitude, longitude } = locationCoordinates(values);
+    const { data, error } = await requireClient().rpc('update_companion_activity', {
+      target_plan_id: planId,
+      p_title: values.title,
+      p_starts_at: values.startsAt || null,
+      p_ends_at: values.endsAt || null,
+      p_time_zone: values.timeZone || 'UTC',
+      p_location: values.location,
+      p_latitude: latitude,
+      p_longitude: longitude,
+      p_description: values.description,
+      p_source_url: values.sourceUrl || null,
+    });
     if (error) throw error;
-    return data;
+    return normalizeActivityResult(data);
   }
 
   async function createFriendPlan(values) {

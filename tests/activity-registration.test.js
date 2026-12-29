@@ -99,13 +99,14 @@ test('new community activities stay draft unless the organizer explicitly publis
   assert.match(appHtml, /id="eventPublishButton"[^>]*value="publish" hidden/);
   assert.match(app, /const publishActivity = selectedType === 'activity' && event\.submitter\?\.value === 'publish'/);
   const createActivity = app.match(/const createdActivity = await backend\.createPlan\([\s\S]+?await refreshAccountWorkspace\(await backend\.getSession\(\)\);/)?.[0] || '';
-  assert.match(createActivity, /if \(publishActivity\) await backend\.setActivityPublicationStatus\(createdActivityId, 'published'\)/);
+  assert.match(createActivity, /if \(publishActivity\) \{[\s\S]+?await backend\.setActivityPublicationStatus\(createdActivityId, 'published'\)/);
   assert.match(backend, /async function setActivityPublicationStatus\(planId, status\)[\s\S]+?rpc\('set_activity_publication_status'/);
   assert.match(migration, /alter column status set default 'draft'/);
   assert.match(migration, /status = 'draft'/);
   assert.match(app, /await backend\.createPersonalPlan\(plan, account\.user\.id\)/);
   assert.match(app, /await backend\.createFriendPlan\(\{ \.\.\.plan, inviteeIds: friendInviteeIds \}\)/);
-  assert.match(app, /await backend\.createCompanionPlan\(plan, account\.user\.id\)/);
+  assert.match(app, /await backend\.createCompanionPlan\(plan\)/);
+  assert.match(backend, /rpc\('create_companion_activity'/);
 });
 
 test('private share rendering resolves bearer links without exposing tokens to the public plan query', () => {

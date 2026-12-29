@@ -147,6 +147,9 @@
       activityUnpublishConfirm: 'Move this activity back to draft? It will disappear from the public list and registration will close.',
       activityDraftTag: 'Draft · managers only', activityDraftNotice: 'Only activity managers can view this draft.',
       activityPublishedToast: 'Activity published.', activityDraftToast: 'Activity saved as a draft.',
+      activityDuplicateReplacedToast: 'Published with your details; the earlier listing is preserved and hidden as a duplicate.',
+      existingActivityFoundToast: 'This activity is already on MeetUGo. We opened it so you can participate or find companions.',
+      existingActivityUnavailableToast: 'This activity is already listed, but it is not available to open right now.',
       activityRegistrationOpen: 'Registration is open.', activityRegistrationPending: 'Your registration is awaiting organizer review.',
       activityRegistrationApproved: 'You are registered for this activity.', activityRegistrationRejected: 'Your registration was not approved.',
       activityRegisterAction: 'Register', activityUpdateRegistrationAction: 'Update registration', activityUpdateApplicationAction: 'Update application',
@@ -176,7 +179,8 @@
       friendPlanFootnote: 'Only the friends you select can view this plan. It is separate from public activities and has no public share page.',
       friendInviteLabel: 'Choose friends who can view this plan', friendInviteHint: 'Only people you have added as friends can be selected. You can invite up to 50 friends.',
       noFriendsForPlan: 'No friends yet. Add a friend first.',
-      companionPlanTag: 'Member activity', companionPlanCreatedToast: 'Your activity is now open for people to find companions.',
+      companionPlanTag: 'Member activity', platformCollectedTag: 'Platform-collected',
+      companionPlanCreatedToast: 'Your activity is now open for people to find companions.',
       companionPlanDeletedToast: 'Your companion activity was removed.',
       privatePlanTag: 'Private plan', privatePlanVisibleToYou: 'Only you can see this plan in your plans list.',
       companionVisibilityLabel: 'Let companions see my profile and this entry',
@@ -394,6 +398,9 @@
       activityUnpublishConfirm: '要將活動移回草稿嗎？活動會從公開列表移除，並停止接受報名。',
       activityDraftTag: '草稿 · 僅管理者可見', activityDraftNotice: '此草稿僅活動管理者可查看。',
       activityPublishedToast: '活動已發布。', activityDraftToast: '活動已儲存為草稿。',
+      activityDuplicateReplacedToast: '已用你提供的資訊發布；較早的紀錄已保留並隱藏為重複項目。',
+      existingActivityFoundToast: 'MeetUGo 已有這項活動，已為你開啟，可選擇參加或尋找同行者。',
+      existingActivityUnavailableToast: 'MeetUGo 已有這項活動，但目前無法開啟。',
       activityRegistrationOpen: '開放報名中。', activityRegistrationPending: '你的報名正在等待主辦人審核。',
       activityRegistrationApproved: '你已完成此活動報名。', activityRegistrationRejected: '你的報名未獲核准。',
       activityRegisterAction: '我要報名', activityUpdateRegistrationAction: '修改報名', activityUpdateApplicationAction: '修改報名資料',
@@ -423,7 +430,8 @@
       friendPlanFootnote: '只有你選擇的好友能查看此行程；它不會出現在公開活動或公開分享頁。',
       friendInviteLabel: '選擇可查看此行程的好友', friendInviteHint: '只能選擇已加為好友的人，最多 50 位。',
       noFriendsForPlan: '目前沒有好友，請先新增好友。',
-      companionPlanTag: '會員揪伴活動', companionPlanCreatedToast: '揪伴活動已發布，其他有興趣的人可以找到同行者。',
+      companionPlanTag: '會員揪伴活動', platformCollectedTag: '平台收錄',
+      companionPlanCreatedToast: '揪伴活動已發布，其他有興趣的人可以找到同行者。',
       companionPlanDeletedToast: '揪伴活動已移除。',
       privatePlanTag: '私人行程', privatePlanVisibleToYou: '這筆行程只會出現在你的行程清單。',
       companionVisibilityLabel: '允許同行者查看我的個人資料與這筆行程',
@@ -640,6 +648,9 @@
       activityUnpublishConfirm: 'Chuyển hoạt động về bản nháp? Hoạt động sẽ biến mất khỏi danh sách công khai và ngừng nhận đăng ký.',
       activityDraftTag: 'Bản nháp · chỉ người quản lý thấy', activityDraftNotice: 'Chỉ người quản lý hoạt động mới xem được bản nháp này.',
       activityPublishedToast: 'Đã đăng hoạt động.', activityDraftToast: 'Đã lưu hoạt động dưới dạng bản nháp.',
+      activityDuplicateReplacedToast: 'Đã đăng thông tin bạn cung cấp; bản ghi cũ được giữ lại và ẩn dưới dạng trùng lặp.',
+      existingActivityFoundToast: 'Hoạt động này đã có trên MeetUGo. Đã mở để bạn chọn tham gia hoặc tìm người đi cùng.',
+      existingActivityUnavailableToast: 'Hoạt động này đã có trên MeetUGo nhưng hiện chưa thể mở.',
       activityRegistrationOpen: 'Đang mở đăng ký.', activityRegistrationPending: 'Đơn đăng ký đang chờ người tổ chức duyệt.',
       activityRegistrationApproved: 'Bạn đã đăng ký hoạt động này.', activityRegistrationRejected: 'Đơn đăng ký của bạn chưa được duyệt.',
       activityRegisterAction: 'Đăng ký', activityUpdateRegistrationAction: 'Cập nhật đăng ký', activityUpdateApplicationAction: 'Cập nhật đơn đăng ký',
@@ -669,7 +680,8 @@
       friendPlanFootnote: 'Chỉ những người bạn chọn mới xem được kế hoạch này. Kế hoạch không nằm trong hoạt động công khai hay trang chia sẻ công khai.',
       friendInviteLabel: 'Chọn bạn bè được xem kế hoạch này', friendInviteHint: 'Chỉ chọn được bạn bè đã kết nối; tối đa 50 người.',
       noFriendsForPlan: 'Chưa có bạn bè. Hãy thêm bạn bè trước.',
-      companionPlanTag: 'Hoạt động thành viên', companionPlanCreatedToast: 'Hoạt động đã được đăng để mọi người tìm bạn đồng hành.',
+      companionPlanTag: 'Hoạt động thành viên', platformCollectedTag: 'Do nền tảng thu thập',
+      companionPlanCreatedToast: 'Hoạt động đã được đăng để mọi người tìm bạn đồng hành.',
       companionPlanDeletedToast: 'Đã xóa hoạt động tìm bạn đồng hành.',
       privatePlanTag: 'Kế hoạch riêng tư', privatePlanVisibleToYou: 'Kế hoạch này chỉ hiển thị trong danh sách của bạn.',
       companionVisibilityLabel: 'Cho phép người cùng tham gia xem hồ sơ và mục này',
@@ -1712,6 +1724,26 @@
     restoreAppRouteFromLocation();
   }
 
+  function openResolvedActivity(result) {
+    const eventId = String(result?.eventId || '').toLowerCase();
+    const eventType = result?.eventType;
+    const event = state.events.find((item) => String(item.id || '').toLowerCase() === eventId
+      && item.cloud === true
+      && (eventType === 'companion' ? item.companionActivity === true
+        : eventType === 'plan' && Boolean(item.communityId) && item.companionActivity !== true));
+    if (!event) {
+      showToast(t('existingActivityUnavailableToast'));
+      return false;
+    }
+
+    planListMode = 'discover';
+    planListModeChosen = true;
+    activePeriod = activityEndTime(event) < Date.now() ? 'past' : 'upcoming';
+    $('#communityFilter').value = 'all';
+    switchView('plans');
+    return openPlanDetail(event.id);
+  }
+
   function bindEventCardActions(list) {
     $$('[data-share-plan]', list).forEach((button) => button.addEventListener('click', () => copyPublicPlanLink(button)));
     $$('[data-copy-private-activity-link]', list).forEach((button) => button.addEventListener('click', () => copyPrivateActivityLink(button.dataset.copyPrivateActivityLink)));
@@ -1757,18 +1789,19 @@
     const isCommunityActivity = Boolean(event.cloud && event.communityId && !event.companionActivity && !event.personal && !event.friendPlan);
     const isActivityDraft = isCommunityActivity && event.status !== 'published';
     const isFriendPlanOwner = isFriendsPlan && isSignedIn() && event.ownerId === account.user.id;
+    const companionActivityLabel = event.platformCollected ? t('platformCollectedTag') : t('companionPlanTag');
     const tagText = event.sample ? t('sampleTag')
       : isActivityDraft ? t('activityDraftTag')
         : isPrivatePlan ? t('privatePlanTag')
         : isFriendsPlan ? t('friendPlanTag')
-          : event.companionActivity ? t('companionPlanTag')
+          : event.companionActivity ? companionActivityLabel
             : event.cloud ? t('sharedTag') : t('createdTag');
     const isSampleTag = isPrivatePlan || isFriendsPlan || event.companionActivity ? ''
       : `<span class="event-tag ${isActivityDraft ? 'event-tag-draft' : event.cloud ? 'event-tag-shared' : event.sample ? '' : 'event-tag-created'}">${escapeHTML(tagText)}</span>`;
     const topLabel = isPrivatePlan || isFriendsPlan
       ? `<span class="event-community event-private-label"><span aria-hidden="true">🔒</span>${escapeHTML(tagText)}</span>`
       : event.companionActivity
-        ? `<span class="event-community"><span class="community-dot"></span>${escapeHTML(t('companionPlanTag'))}</span>`
+        ? `<span class="event-community"><span class="community-dot"></span>${escapeHTML(companionActivityLabel)}</span>`
         : `<span class="event-community"><span class="community-dot"></span>${escapeHTML(community ? communityValue(community, 'name') : event.communityName || t('unclassified'))}</span>`;
     const title = eventValue(event, 'title');
     const rawLocation = String(eventValue(event, 'location') || '').trim();
@@ -1957,9 +1990,12 @@
     }
     if (status === 'draft' && !window.confirm(t('activityUnpublishConfirm'))) return;
     try {
-      await backend.setActivityPublicationStatus(planId, status);
+      const publication = await backend.setActivityPublicationStatus(planId, status);
       await refreshAccountWorkspace(await backend.getSession());
-      showToast(t(status === 'published' ? 'activityPublishedToast' : 'activityDraftToast'));
+      const toastKey = status === 'published' && publication.duplicatesMerged > 0
+        ? 'activityDuplicateReplacedToast'
+        : status === 'published' ? 'activityPublishedToast' : 'activityDraftToast';
+      showToast(t(toastKey));
     } catch (error) {
       console.warn('Community activity publication status could not be changed.', error);
       showToast(t(accountErrorKey(error)));
@@ -3082,8 +3118,9 @@
         interestCounts: counts.get(`companion:${row.id}`) || null,
         companions: companionRows.get(`companion:${row.id}`) || [],
         companionActivity: true,
+        platformCollected: row.is_platform_collected === true,
         cloud: true,
-        canManage: myCompanionPlans.has(row.id),
+        canManage: row.is_platform_collected !== true && myCompanionPlans.has(row.id),
       };
     });
     const publicCountsByUrl = new Map();
@@ -4346,6 +4383,17 @@
     $('#eventTitle').focus();
   }
 
+  function resetEventFormAfterSave(form) {
+    form.reset();
+    selectedFriendInviteeIds = [];
+    mapPicker?.clear();
+    planType = 'personal';
+    Object.keys(autoPrefilled).forEach((key) => { delete autoPrefilled[key]; });
+    setLinkImportStatus();
+    $('#readEventLink').disabled = true;
+    $('#eventDialog').close();
+  }
+
   function openEventEditDialog(eventId) {
     const plan = state.events.find((event) => event.id === eventId);
     if (!canEditEvent(plan)) {
@@ -4861,6 +4909,8 @@
       }
 
       let createdActivityId = '';
+      let resolvedExistingActivity = null;
+      let duplicatesMerged = 0;
       try {
         if (isEditing) {
           if (isLocalEdit) {
@@ -4875,8 +4925,10 @@
             await backend.updateFriendPlan(editingEvent.id, { ...plan, inviteeIds: friendInviteeIds });
             await refreshAccountWorkspace(await backend.getSession());
           } else if (selectedType === 'companion') {
-            await backend.updateCompanionPlan(editingEvent.id, plan);
-            if (hasCompanionVisibility && plan.companionVisible !== (editingEvent.companionVisible !== false)) {
+            const updateResult = await backend.updateCompanionPlan(editingEvent.id, plan);
+            if (updateResult.outcome === 'existing') {
+              resolvedExistingActivity = updateResult;
+            } else if (hasCompanionVisibility && plan.companionVisible !== (editingEvent.companionVisible !== false)) {
               await backend.setCompanionRsvpVisibility(editingEvent.id, account.user.id, plan.companionVisible);
             }
             await refreshAccountWorkspace(await backend.getSession());
@@ -4884,8 +4936,9 @@
             const updates = { ...plan };
             if (communityId !== editingEvent.communityId) updates.communityId = communityId;
             await backend.updatePlan(editingEvent.id, updates);
-            if (publishActivity && editingEvent.status !== 'published') {
-              await backend.setActivityPublicationStatus(editingEvent.id, 'published');
+            if (publishActivity || editingEvent.status === 'published') {
+              const publication = await backend.setActivityPublicationStatus(editingEvent.id, 'published');
+              duplicatesMerged = publication.duplicatesMerged;
             }
             await refreshAccountWorkspace(await backend.getSession());
           }
@@ -4896,12 +4949,16 @@
           await backend.createFriendPlan({ ...plan, inviteeIds: friendInviteeIds });
           await refreshAccountWorkspace(await backend.getSession());
         } else if (selectedType === 'companion') {
-          await backend.createCompanionPlan(plan, account.user.id);
+          const creationResult = await backend.createCompanionPlan(plan);
+          if (creationResult.outcome === 'existing') resolvedExistingActivity = creationResult;
           await refreshAccountWorkspace(await backend.getSession());
         } else {
           const createdActivity = await backend.createPlan({ ...plan, communityId }, account.user.id);
           createdActivityId = createdActivity.id;
-          if (publishActivity) await backend.setActivityPublicationStatus(createdActivityId, 'published');
+          if (publishActivity) {
+            const publication = await backend.setActivityPublicationStatus(createdActivityId, 'published');
+            duplicatesMerged = publication.duplicatesMerged;
+          }
           await refreshAccountWorkspace(await backend.getSession());
         }
       } catch (error) {
@@ -4916,33 +4973,35 @@
         return;
       }
 
+      if (resolvedExistingActivity) {
+        resetEventFormAfterSave(submittedForm);
+        render();
+        if (openResolvedActivity(resolvedExistingActivity)) showToast(t('existingActivityFoundToast'));
+        return;
+      }
+
       showMySchedule();
       if (isEditing) {
         const updatedEvent = state.events.find((item) => item.id === editingEvent.id);
         if (updatedEvent?.startsAt) activePeriod = activityEndTime(updatedEvent) < Date.now() ? 'past' : 'upcoming';
       }
-      submittedForm.reset();
-      selectedFriendInviteeIds = [];
-      mapPicker?.clear();
-      planType = 'personal';
-      Object.keys(autoPrefilled).forEach((key) => { delete autoPrefilled[key]; });
-      setLinkImportStatus();
-      $('#readEventLink').disabled = true;
-      $('#eventDialog').close();
+      resetEventFormAfterSave(submittedForm);
       render();
       if (isEditing) {
         const updatedKey = isLocalEdit ? 'localPlanUpdatedToast'
           : selectedType === 'personal' ? 'privatePlanUpdatedToast'
             : selectedType === 'friends' ? 'friendPlanUpdatedToast'
               : selectedType === 'companion' ? 'companionPlanUpdatedToast'
-                : publishActivity && editingEvent.status !== 'published' ? 'activityPublishedToast' : 'communityPlanUpdatedToast';
+                : duplicatesMerged > 0 ? 'activityDuplicateReplacedToast'
+                  : publishActivity && editingEvent.status !== 'published' ? 'activityPublishedToast' : 'communityPlanUpdatedToast';
         showToast(t(updatedKey));
       } else {
         showToast(t(selectedType === 'personal'
           ? 'privatePlanCreatedToast'
           : selectedType === 'friends' ? 'friendPlanCreatedToast'
             : selectedType === 'companion' ? 'companionPlanCreatedToast'
-              : publishActivity ? 'activityPublishedToast' : 'activityDraftToast'));
+              : duplicatesMerged > 0 ? 'activityDuplicateReplacedToast'
+                : publishActivity ? 'activityPublishedToast' : 'activityDraftToast'));
       }
     });
 

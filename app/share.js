@@ -101,6 +101,9 @@
     const meta = document.createElement('dl');
     meta.className = 'share-meta';
     meta.append(makeRow(t('eventType'), type === 'companion' ? t('companionActivity') : t('communityActivity')));
+    if (type === 'companion' && row.is_platform_collected === true) {
+      meta.append(makeRow(t('activitySource'), t('platformCollectedTag')));
+    }
     meta.append(makeRow(t('eventWhen'), formatSchedule(row)));
     meta.append(makeRow(t('eventWhere'), String(row.location || '').trim() || t('noLocation')));
     card.append(meta);
@@ -229,7 +232,7 @@
           .eq('community.status', 'active');
       } else {
         query = client.from('companion_plans')
-          .select('id,title,starts_at,ends_at,time_zone,location,latitude,longitude,description,status')
+          .select('id,title,starts_at,ends_at,time_zone,location,latitude,longitude,description,status,is_platform_collected')
           .eq('id', id)
           .eq('status', 'published');
       }
