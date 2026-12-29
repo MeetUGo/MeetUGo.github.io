@@ -1,1 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="16" fill="#193c34"/><path d="M11 35V13h5.6l7.2 10.7L31 13h5.8v22h-5.9V22.1l-7.1 10.5-7-10.5V35z" fill="#f6f3ea"/><circle cx="37" cy="36" r="4" fill="#f18b64"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="MeetUGo">
+  <rect width="64" height="64" rx="13" fill="#fbf8f2"/>
+  <rect x="4.5" y="11.5" width="55" height="49" rx="12" fill="#fbf8f2" stroke="#f06028" stroke-width="3.5"/>
+  <path d="M20 5v15M44 5v15" fill="none" stroke="#f06028" stroke-linecap="round" stroke-width="5.5"/>
+  <path d="M19 35c4 4.1 8.1 13.6 13 14.6 4.6 1.2 9.9-9.5 13-14.2" fill="none" stroke="#f06028" stroke-dasharray="2.8 4.4" stroke-linecap="round" stroke-width="3.7"/>
+  <path d="M14.2 21.8a7.1 7.1 0 1 0 0 14.2c2.6 0 4.8 2.8 5.9 4.2" fill="none" stroke="#183048" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.4"/>
+  <circle cx="14.2" cy="28.9" r="2.4" fill="#fbf8f2"/>
+  <path d="M49 24.1a7.1 7.1 0 1 0 0 14.2c-1.1 0-1.5 1.8-1.5 3.1" fill="none" stroke="#183048" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.4"/>
+  <circle cx="49" cy="31.2" r="2.4" fill="#fbf8f2"/>
+</svg>

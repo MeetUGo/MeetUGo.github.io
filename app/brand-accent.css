@@ -1,6 +1,10 @@
-/* MeetUGo's legacy orange, softened for the current cream-and-forest interface. */
+/* MeetUGo's historic orange is back as the lead accent; cream and forest keep the UI calm and readable. */
 :root {
-  --orange-brand: #d78337;
+  --paper: #fbf8f2;
+  --card: #fffefa;
+  --line: #e8e1d7;
+  --muted: #77847c;
+  --orange-brand: #f28a00;
   --orange-primary: #b6511c;
   --orange-primary-hover: #984416;
   --orange-ink: #8f471d;
@@ -8,11 +12,26 @@
   --orange-wash: #f7e6d1;
   --orange-line: #edc8a1;
   --coral: var(--orange-brand);
-  --peach: #f4e4d3;
+  --peach: #fff0e1;
 }
 
-/* Keep the forest-green wordmark, using a small orange signal as the bridge. */
+/* Use the uploaded calendar-and-route mark as a crisp square brand lockup in app navigation. */
 .brand-mark::after { background: var(--orange-brand); }
+.brand-mark.brand-image {
+  display: block;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  border-radius: 10px;
+  background: #fbf8f2;
+  color: transparent;
+  object-fit: contain;
+}
+.brand-mark.brand-image::after { display: none; }
+.brand-word { color: var(--ink); }
+@media (max-width: 600px) {
+  .brand-mark.brand-image { width: 32px; height: 32px; }
+}
 .alpha-chip {
   color: var(--orange-ink);
   background: var(--orange-soft);

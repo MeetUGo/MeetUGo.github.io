@@ -13,9 +13,9 @@ const pageFiles = fs.readdirSync(appRoot)
   .sort();
 const assetExtensions = new Set([
   '.css', '.gif', '.ico', '.jpeg', '.jpg', '.js', '.json', '.otf', '.png',
-  '.svg', '.ttf', '.txt', '.webp', '.woff', '.woff2',
+  '.svg', '.ttf', '.txt', '.webmanifest', '.webp', '.woff', '.woff2',
 ]);
-const textAssetExtensions = new Set(['.css', '.js', '.json', '.svg', '.txt']);
+const textAssetExtensions = new Set(['.css', '.js', '.json', '.svg', '.txt', '.webmanifest']);
 
 function listFiles(root, current = root) {
   return fs.readdirSync(current, { withFileTypes: true }).flatMap((entry) => {
@@ -43,6 +43,7 @@ const assetTypes = {
   svg: 'image/svg+xml',
   ttf: 'font/ttf',
   txt: 'text/plain; charset=utf-8',
+  webmanifest: 'application/manifest+json; charset=utf-8',
   webp: 'image/webp',
   woff: 'font/woff',
   woff2: 'font/woff2',
@@ -87,6 +88,19 @@ function rewriteCssAssets(css, cssPath) {
   });
 }
 
+function rewriteManifestAssets(source) {
+  const manifest = JSON.parse(source);
+  if (Array.isArray(manifest.icons)) {
+    manifest.icons = manifest.icons.map((icon) => {
+      if (!icon || typeof icon.src !== 'string' || !icon.src.startsWith('/')) return icon;
+      const assetPath = icon.src.slice(1);
+      if (!assetFileSet.has(assetPath)) return icon;
+      return { ...icon, src: `/api/serve?file=${encodeAssetPath(assetPath)}` };
+    });
+  }
+  return JSON.stringify(manifest, null, 2);
+}
+
 function prepareAsset(name) {
   const extension = path.extname(name).toLowerCase();
   if (!textAssetExtensions.has(extension)) {
@@ -95,7 +109,11 @@ function prepareAsset(name) {
   const source = readAppFile(name);
   return {
     encoding: 'utf8',
-    data: extension === '.css' ? rewriteCssAssets(source, name) : source,
+    data: extension === '.css'
+      ? rewriteCssAssets(source, name)
+      : extension === '.webmanifest'
+        ? rewriteManifestAssets(source)
+        : source,
   };
 }
 

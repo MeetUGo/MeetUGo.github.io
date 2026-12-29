@@ -112,20 +112,26 @@ def render(source: Path) -> Path:
         pair_label = "繁體中文" if lang == "en" else "English"
         pair_link = f'<a class="doc-language" href="{html.escape(counterpart_url, quote=True)}">{pair_label}</a>'
     css_url = relative_url(DOCS / "doc.css", destination.parent)
+    app_assets_url = relative_url(ROOT / "app", destination.parent)
 
     page = f'''<!doctype html>
 <html lang="{html.escape(lang, quote=True)}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f3f1e9">
+  <meta name="theme-color" content="#fbf8f2">
   <meta name="description" content="{html.escape(page_description, quote=True)}">
   <title>{html.escape(title)} · MeetUGo 2.0</title>
+  <link rel="icon" type="image/svg+xml" href="{html.escape(app_assets_url + '/icon.svg', quote=True)}">
+  <link rel="icon" type="image/png" sizes="32x32" href="{html.escape(app_assets_url + '/favicon-32x32.png', quote=True)}">
+  <link rel="icon" type="image/png" sizes="16x16" href="{html.escape(app_assets_url + '/favicon-16x16.png', quote=True)}">
+  <link rel="shortcut icon" href="{html.escape(app_assets_url + '/favicon.ico', quote=True)}">
+  <link rel="apple-touch-icon" sizes="180x180" href="{html.escape(app_assets_url + '/apple-touch-icon.png', quote=True)}">
   <link rel="stylesheet" href="{html.escape(css_url, quote=True)}">
 </head>
 <body>
   <header class="doc-header">
-    <a class="doc-brand" href="{html.escape(root_url, quote=True)}"><span class="doc-mark">M</span><span>MeetUGo 2.0</span></a>
+    <a class="doc-brand" href="{html.escape(root_url, quote=True)}"><img class="doc-brand-mark" src="{html.escape(app_assets_url + '/meetugo-mark.png', quote=True)}" width="29" height="29" alt=""><span>MeetUGo 2.0</span></a>
     <nav aria-label="Document navigation">
       <a href="{html.escape(root_url, quote=True)}">{'Project overview' if lang == 'en' else '項目介紹'}</a>
       <a href="{html.escape(index_url, quote=True)}">{'Documents' if lang == 'en' else '文件索引'}</a>

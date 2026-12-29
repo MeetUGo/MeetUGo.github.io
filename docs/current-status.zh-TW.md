@@ -1,14 +1,20 @@
 # MeetUGo 目前狀況、未來規劃與交接紀錄
 
-**狀態快照：2026-12-20** · **產品：Alpha 0.2** · Supabase 專案 `pvunezchqplpxkibhhoc` 已套用限定權限委派 migration version `20261225165913`；既有簽到 migration `20261223150551` 維持已套用且未變更。Vercel 專案 `meetugo-site`（root `app`）production deployment `dpl_B3nVNtAarS7UxUUPttsbknhXHGUD` 已 READY／PROMOTED，來源 feature commit `60318cd5cd5f0380e5a88e85fa63d59f18e4692c`，委派 UI 已上線。瀏覽器 E2E 尚待驗證；`.vercel.app` 存取仍受 SSO 保護，並非公開發行。
+**狀態快照：2026-12-20** · **產品：Alpha 0.2** · Supabase 專案 `pvunezchqplpxkibhhoc` 已套用限定權限委派 version `20261225165913` 及社群報名 version `20261226044903`；既有簽到 migration `20261223150551` 維持不變。Vercel production 最新 deployment 為 `dpl_8YkFBqLRdMysScAwFh3Q7NZ5XXbN`，READY／PROMOTED，來源 feature commit `116f940973d870b2ce3556d25e4d6d394a6c4e8a`，位於 `meetugo-site` 專案（root `app`），已包含社群活動發布／報名 UI。先前獨立 QR-only release 為 deployment `dpl_2M4KPudG3ACnEL5m654RdZZ5a7TN`／commit `b26e5c9c60dc6d868835b39c07d577337afd6b35`；GitHub Pages run `51899803592` 僅將 QR footer overlay 發布至 `https://meetugo.github.io/`。報名 migration 在 UI 上線前已套用；本次部署沒有修改 Supabase schema。Production alias 仍受 SSO 保護；瀏覽器 E2E 尚待完成。
 
 > 這份紀錄是目前產品與工作脈絡的單一入口，供網站訪客、協作者及未來接手的 AI agent 參考。計畫中的功能不代表已實作或承諾交付；每次重要部署後應更新本頁與根目錄 `AGENTS.md`。
 
 ## 一句話
 
-MeetUGo Alpha 0.2 已有社群同行計畫、行程編輯、好友 QR 邀請審核與好友限定行程、主辦人／社群管理，以及行程時區功能；市集與原生投票 UI 已在 production。Supabase live 已套用簽到與限定權限委派 migrations；主辦人社群活動出席簽到、獨立好友雙人社交簽到及限定權限委派 UI 均已於 production 上線。瀏覽器 E2E 尚待驗證。付款、payout、第三方 runtime 未開放；首個開發者帳號尚未確認。AI agent / MCP 仍是未來探索。
+MeetUGo Alpha 0.2 已有社群同行計畫、行程編輯、好友 QR 邀請審核、好友限定行程、主辦人／社群管理、時區及市集／原生投票 UI。Supabase live 已套用簽到、限定權限委派與社群報名 migrations；主辦人出席簽到、獨立好友雙人社交簽到、限定權限委派及社群活動發布／正式報名 UI 均已在 Vercel production 上線。新社群活動預設草稿、須明確發布，可設定公開／成員／link visibility、客製問題及選擇審核；bearer link 可供檢視，報名需登入但不必加入社群。Telegram 聯絡 QR 已部署到 GitHub Pages 與 Vercel。瀏覽器 E2E 尚待驗證；Alpha 仍受 SSO 保護，並非公開發行。付款、payout 與第三方 runtime 未開放；首個開發者帳號尚未確認。AI agent／MCP 仍是未來探索。
 
-**部署狀態：**目前 Arena branch `arena/5cfcb640-meetugo-github-io` 加入限定權限的社群／活動管理委派。Supabase 已以 migration version `20261225165913` 套用 SQL；live 檢查確認邀請資料表 RLS、預期 helper/RPC 定義與 manager policies。Vercel 已將目前 `app/` root 以 production deployment `dpl_B3nVNtAarS7UxUUPttsbknhXHGUD` 發布（READY／PROMOTED），來源 commit `60318cd5cd5f0380e5a88e85fa63d59f18e4692c`；production alias `https://meetugo.vercel.app` 仍受 SSO 保護。瀏覽器 E2E 尚待驗證。不可修改上線簽到 migration。
+**部署狀態：**Arena branch `arena/5cfcb640-meetugo-github-io` 的社群活動發布／報名 UI 已於 Vercel production deployment `dpl_8YkFBqLRdMysScAwFh3Q7NZ5XXbN` 上線（READY／PROMOTED），來源 commit `116f940973d870b2ce3556d25e4d6d394a6c4e8a`，既有 `meetugo-site` 專案 root 為 `app/`。此 feature deployment 與先前 QR-only release `dpl_2M4KPudG3ACnEL5m654RdZZ5a7TN`／commit `b26e5c9c60dc6d868835b39c07d577337afd6b35` 分開；QR release 僅在既有 Alpha 加入 Telegram footer。GitHub Pages run `51899803592` 仍是從 `main` 僅覆蓋 QR footer 的獨立部署。報名 migration 先前已套用，本次 UI 上線沒有額外修改 schema。`https://meetugo.vercel.app` 仍受 SSO 保護。Production 頁面與報名 module smoke check 通過；瀏覽器 E2E 尚待驗證。
+
+## 目前分支功能（社群報名 UI 已上線；瀏覽器 E2E 待測）
+
+目前分支包含社群活動發布與正式報名：活動預設草稿，須主辦人明確發布／取消發布；可設定公開、僅社群成員或私密連結。有效 bearer token 可匿名檢視連結活動，正式報名需登入 MeetUGo，但不必加入社群。表單支援最多 20 個活動專屬問題及可選主辦人審核，並有受限權限的報名名單／審核流程。社群活動使用正式報名而非舊的社群 RSVP；揪伴活動 RSVP 與其他非社群流程維持原有行為。UI 已於 Vercel production deployment `dpl_8YkFBqLRdMysScAwFh3Q7NZ5XXbN` 上線（READY／PROMOTED），來源 commit `116f940973d870b2ce3556d25e4d6d394a6c4e8a`，專案 root `app/`；先前 QR-only release 保持獨立。
+
+社群報名 migration `20261226044903_community_activity_publication_visibility_registration.sql` 先前已套用至 live Supabase，version `20261226044903`，當時違反先前不得套用的指示而誤套用。未獲明確授權前，不要重新套用、回滾或更改 production schema。本次 UI 部署使用既有 schema，沒有修改 Supabase schema。Live 檢查確認報名資料表 RLS、browser roles 無直接 SELECT、匿名 bearer link 查詢、僅登入者可送出報名，且新活動預設 draft。先前唯讀彙總查詢在當時未發現 migration 後建立的社群活動／舊 RSVP，報名及分享連結資料表也為 0 筆。舊快取 client 可能仍需重新載入才能使用新的發布／報名流程。Production 頁面與報名 module smoke check 通過；瀏覽器 E2E 與更完整的 role/RLS 驗證尚待完成。Telegram QR `https://t.me/tg_021up` 已在兩個網站頁尾上線；簽到 migration `20261223150551` 維持不變。
 
 ## 目前已完成
 
@@ -18,7 +24,7 @@ MeetUGo Alpha 0.2 已有社群同行計畫、行程編輯、好友 QR 邀請審�
 - **限定權限委派（Supabase 與 Vercel production 均已上線）：**包含七種社群權限（`edit_community`、`manage_members`、`manage_activities`、`view_rsvps`、`manage_tools`、`manage_polls`、`manage_checkin`）及四種活動權限（`edit_activity`、`view_rsvps`、`manage_polls`、`manage_checkin`）。完整主辦人／管理員權限不變。個人邀請須以符合的已驗證 email 接受；僅完整社群管理者可建立活動委派邀請，且可指定另一個 active 社群。目標社群管理者須在該社群 active 時接受；目標轉為非 active 時會停用該委派。連結 30 天到期、可撤銷，須私下複製分享，MeetUGo 不寄邀請 email。RLS／guarded RPC 保護社群編輯、移除成員、活動操作、簽到、投票、RSVP 及名單權限。`edit_community` 委派者可修改待審／婉拒社群資料；其他委派社群操作須社群 active。Supabase version `20261225165913` 已套用，live 檢查確認 manager_invitations RLS 及預期 helper/RPC 定義與 manager policies。Vercel production deployment `dpl_B3nVNtAarS7UxUUPttsbknhXHGUD` 已 READY／PROMOTED，來源 commit `60318cd5cd5f0380e5a88e85fa63d59f18e4692c`。本機檢查通過 Node 測試 92/92、app/test/builder JavaScript 語法、`git diff --check` 及 pglast 解析 81 statements。瀏覽器 E2E 尚待完成。
 - **帳號與審核：**Supabase Auth/Postgres/RLS；會員可申請主辦人權限，管理員可審核申請與新社群；新社群先待審核，核准前不公開、不開放加入，也不能發布社群活動。已核准社群的公開資料變更會重新送審。
 - **URL 權限：**`?view=manage&community=<id>` 的 ID 只是定位資料，不是權限。訪客／未受委派會員不能進入管理頁；主辦人只能管理自己建立或明確指派的社群；管理員可管理專案內社群。委派者只會取得登入帳號已授權的特定社群／活動範圍。未授權 ID 會拒絕存取，不以是否存在來洩漏資料。資料庫 RLS 才是最終權限邊界。
-- **已套用的最新 migration：**限定權限管理委派已套用至 Supabase 專案 `meetugo-alpha`（`pvunezchqplpxkibhhoc`），version `20261225165913`。Live 檢查確認 `manager_invitations` 啟用 RLS，且預期 helper/RPC 定義與 manager policies 均存在。既有簽到 migration `20261223150551` 維持不變；live 已確認三張簽到資料表的 RLS、沒有 browser-role 直接 grants、六個 authenticated scoped RPC、既有社群工具安裝與新社群 trigger。
+- **已套用的最新 migrations：**社群活動發布／報名 migration 已套用至 Supabase 專案 `meetugo-alpha`（`pvunezchqplpxkibhhoc`），version `20261226044903`；對應 UI 已於 Vercel production deployment `dpl_8YkFBqLRdMysScAwFh3Q7NZ5XXbN` 上線（READY／PROMOTED）。此 migration 是先前違反限制而誤套用；本次 UI 部署未重複套用，也未修改 schema。未獲明確授權前不得變更或回滾 production schema。限定權限委派為 version `20261225165913`；既有簽到 migration `20261223150551` 維持不變。
 - **主辦人工具市集與投票（已在 production）：**工具工作區、開發者申請／管理員審核、市集 listing 與免費原生人物／項目投票均已實作。只有免費原生投票工具可安裝；付費結帳、payout 與第三方 runtime 未開放。投票支援單／多選與截止時間，結果採匿名彙總、不公開投票者身份。既有 main baseline production release 已包含此 UI；首個開發者帳號尚未指派。
 - **QR 簽到功能（已在 production）：** Migration 已為既有及新社群預裝 `activity-check-in`。針對 active 社群的已發布活動，主辦人可開啟／關閉簽到、掃描參加者現有好友 QR，並查看或移除名單；登入會員只看得到自己的出席狀態。簽到與 RSVP 分開，沒有主辦人分享的簽到 QR／連結，也不允許成員自行簽到。私人／好友限定行程與揪伴活動不在此主辦人工具範圍。好友頁另提供符合資格共同活動的雙人社交簽到：尚未成為好友時可送出好友邀請並於核准後重掃；已是好友則須經掃描者同意後一起簽到。社交簽到不屬於主辦人工具，也不建立活動 QR。Schema 與 UI 都已 live；瀏覽器 E2E 待完成。
 - **行程編輯（既有 production）：**個人行程擁有者、同行活動建立者／管理者、社群管理者及本機建立行程可原地編輯，不會建立副本；表單會預填原資料並保留行程時區。所需 grant migration 已套用；瀏覽器 E2E 尚未執行。
@@ -28,7 +34,8 @@ MeetUGo Alpha 0.2 已有社群同行計畫、行程編輯、好友 QR 邀請審�
 
 ## 尚未完成／限制
 
-- 限定權限委派 migration 已在 Supabase 以 version `20261225165913` 套用，UI 也已於 Vercel production deployment `dpl_B3nVNtAarS7UxUUPttsbknhXHGUD` 上線（READY／PROMOTED）。邀請接受、到期／撤銷、全部權限、依社群狀態限制編輯與跨範圍 ID 的瀏覽器 E2E 尚待驗證。不可修改上線簽到 migration。
+- **社群報名驗證：**migration 與相符 UI 已上線，production deployment 為 READY／PROMOTED；本次 release 未修改 Supabase schema。瀏覽器 E2E 與更完整的 role/RLS 驗證尚待確認草稿／發布、公開／成員／連結權限、bearer link、不加入社群即可報名、答案隱私、審核決定，以及揪伴 RSVP 等非社群流程維持不變。僅使用測試帳號／資料；Vercel SSO 仍啟用。
+- 限定權限委派 migration 已在 Supabase 以 version `20261225165913` 套用，委派 UI 仍在 Vercel production。邀請接受、到期／撤銷、全部權限、依社群狀態限制編輯與跨範圍 ID 的瀏覽器 E2E 尚待驗證。不可修改上線簽到 migration。
 - 尚未以獨立的訪客、會員、主辦人、非擁有主辦人、管理員及委派會員帳號完整跑過瀏覽器端到端權限測試。委派功能須測試已驗證 email 接受、另一社群接受、到期／撤銷、待審／婉拒時僅限編輯、移除成員、每種活動權限，以及跨範圍 ID 測試。另須測試偽造／過期社群 ID、活動寫入、行程時區表單（包含 IP 推估與 fallback）、跨時區檢視及真實同行者 RPC 流程。
 - 電子郵件確認及密碼重設流程仍待瀏覽器驗證；正式 SMTP、速率限制與防濫用措施也需檢查。開放註冊目前沒有 CAPTCHA。Supabase Auth 回報的密碼最低長度是 6 字元，介面要求 8 字元；需修正並驗證伺服器端設定。第一位管理員由專案擁有者手動指派。
 - 好友 QR 邀請、收件者核准／拒絕與好友限定行程已實作；尚缺完整封鎖／檢舉／關係撤銷流程、聊天、通知、私人社群、帳號刪除／資料匯出、完整內容審核工具與外部行事曆同步。首個開發者帳號尚未設定；使用者帳號身份未確認前不可寫入 UUID 或預先核准。
@@ -36,6 +43,8 @@ MeetUGo Alpha 0.2 已有社群同行計畫、行程編輯、好友 QR 邀請審�
 - MeetUGo 不售票、不處理付款。市場規模、營收、轉換率與時程仍是提案假設，沒有被此 Alpha 驗證。
 
 ## 建議未來規劃（順序是建議，不是交付承諾）
+
+**上線狀態（社群活動發布／報名）：**UI 已於 Vercel production deployment `dpl_8YkFBqLRdMysScAwFh3Q7NZ5XXbN` 上線（READY／PROMOTED），來源 commit `116f940973d870b2ce3556d25e4d6d394a6c4e8a`；migration `20261226044903` 先前已套用，本次未修改 schema。下一步以授權測試帳號執行發布、可見性、bearer link、不加入社群即可報名，以及審核／隱私的瀏覽器 E2E。
 
 **上線狀態（限定權限委派）：** Supabase migration version `20261225165913` 已套用，UI 已於 Vercel production deployment `dpl_B3nVNtAarS7UxUUPttsbknhXHGUD` 上線（READY／PROMOTED）。下一步使用獨立測試帳號執行邀請接受／到期／撤銷、每種社群／活動權限、跨範圍 ID、待審／婉拒僅限編輯，以及既有簽到與社交簽到的瀏覽器 E2E。管理者身份確認前，不要設定首位開發者。
 

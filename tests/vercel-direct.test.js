@@ -9,7 +9,7 @@ const directRoot = path.join(repositoryRoot, 'deploy/vercel-direct/app');
 const serveAssets = require('../deploy/vercel-direct/app/api/serve.js');
 const assetExtensions = new Set([
   '.css', '.gif', '.ico', '.jpeg', '.jpg', '.js', '.json', '.otf', '.png',
-  '.svg', '.ttf', '.txt', '.webp', '.woff', '.woff2',
+  '.svg', '.ttf', '.txt', '.webmanifest', '.webp', '.woff', '.woff2',
 ]);
 
 function listFiles(root, current = root) {
@@ -19,6 +19,17 @@ function listFiles(root, current = root) {
     if (!entry.isFile()) return [];
     return [path.relative(root, fullPath).split(path.sep).join('/')];
   });
+}
+
+function expectedDirectAsset(file) {
+  const source = fs.readFileSync(path.join(appRoot, file));
+  if (file !== 'site.webmanifest') return source;
+  const manifest = JSON.parse(source.toString('utf8'));
+  manifest.icons = manifest.icons.map((icon) => {
+    if (typeof icon.src !== 'string' || !icon.src.startsWith('/')) return icon;
+    return { ...icon, src: `/api/serve?file=${icon.src.slice(1)}` };
+  });
+  return Buffer.from(JSON.stringify(manifest, null, 2));
 }
 
 function requestAsset(method, file) {
@@ -65,7 +76,10 @@ test('direct-upload package includes every source HTML route and rewrites its lo
       assert.ok(direct.includes(rewritten), `${page} does not route ${reference} through the asset handler`);
       const result = requestAsset('GET', reference);
       assert.equal(result.statusCode, 200, `asset handler cannot serve ${reference}`);
-      assert.deepEqual(Buffer.from(result.body), fs.readFileSync(path.join(appRoot, reference)), `stale bundled asset ${reference}`);
+      assert.deepEqual(Buffer.from(result.body), expectedDirectAsset(reference), `stale bundled asset ${reference}`);
+      if (reference === 'site.webmanifest') {
+        assert.equal(result.headers['content-type'], 'application/manifest+json; charset=utf-8');
+      }
     }
   }
 });
@@ -77,7 +91,7 @@ test('direct-upload asset handler serves all allowlisted source assets and rejec
   for (const file of assetFiles) {
     const response = requestAsset('GET', file);
     assert.equal(response.statusCode, 200, `asset handler omitted ${file}`);
-    assert.deepEqual(Buffer.from(response.body), fs.readFileSync(path.join(appRoot, file)), `stale bundled asset ${file}`);
+    assert.deepEqual(Buffer.from(response.body), expectedDirectAsset(file), `stale bundled asset ${file}`);
   }
   assert.equal(requestAsset('GET', 'missing.js').statusCode, 404);
   assert.equal(requestAsset('POST', 'app.js').statusCode, 405);

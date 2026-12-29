@@ -33,6 +33,12 @@ def assemble(output: Path) -> None:
     required = [
         ROOT / "index.html",
         ROOT / ".nojekyll",
+        ROOT / "app/meetugo-mark.png",
+        ROOT / "app/icon.svg",
+        ROOT / "app/favicon.ico",
+        ROOT / "app/favicon-16x16.png",
+        ROOT / "app/favicon-32x32.png",
+        ROOT / "app/apple-touch-icon.png",
         ROOT / "assets/site.css",
         ROOT / "assets/site.js",
         ROOT / "assets/contact-telegram.jpg",
