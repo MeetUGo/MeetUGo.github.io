@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const read = (file) => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
-const migration = read('supabase/migrations/20261230130000_platform_collected_activities_and_url_deduplication.sql');
+const migration = read('supabase/migrations/20261229172944_platform_collected_activities_and_url_deduplication.sql');
 const app = read('app/app.js');
 const backend = read('app/backend.js');
 const share = read('app/share.js');
