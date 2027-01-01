@@ -1,4 +1,9 @@
 {
+  "rewrites": [
+    { "source": "/a/:shareId", "destination": "/share.html" },
+    { "source": "/c/:shareId", "destination": "/share.html" },
+    { "source": "/s/:shareToken", "destination": "/share.html" }
+  ],
   "headers": [
     {
       "source": "/(.*)",

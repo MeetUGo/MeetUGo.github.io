@@ -17,4 +17,4 @@ Upload the generated files under `deploy/vercel-direct/app/` using the correspon
 - `connect.html` — QR friend-request route.
 - `share.html` — public plan-share route.
 
-The handler rejects unknown assets and non-GET/HEAD methods. The Supabase Auth redirect allowlist must include the deployment's production origin. Keep Vercel SSO protection enabled for non-custom domains. This packaging is separate from the standard `app/` Vercel deployment; do not treat a local package build as a deployment or database validation.
+The handler rejects unknown assets and non-GET/HEAD methods. The generated `vercel.json` carries the short activity-share rewrites (`/a/:shareId`, `/c/:shareId`, and `/s/:shareToken`) to `share.html`. The Supabase Auth redirect allowlist must include the deployment's production origin. Keep Vercel SSO protection enabled for non-custom domains. This packaging is separate from the standard `app/` Vercel deployment; do not treat a local package build as a deployment or database validation.

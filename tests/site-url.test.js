@@ -63,6 +63,11 @@ test('pages load the origin helper before scripts that build auth or share URLs'
     assert.notEqual(helperIndex, -1, `${file} must load site-url.js`);
     assert.notEqual(consumerIndex, -1, `${file} must load ${consumer}`);
     assert.ok(helperIndex < consumerIndex, `${file} must load site-url.js before ${consumer}`);
+    if (file === 'app/index.html' || file === 'app/share.html') {
+      const shareUrlsIndex = html.indexOf('/share-urls.js');
+      assert.notEqual(shareUrlsIndex, -1, `${file} must load share-urls.js`);
+      assert.ok(shareUrlsIndex < consumerIndex, `${file} must load share-urls.js before ${consumer}`);
+    }
   }
 
   const progress = read('app/progress.js');

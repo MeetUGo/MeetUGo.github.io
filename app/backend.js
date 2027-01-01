@@ -417,11 +417,9 @@
     if (!window.MeetUGoActivityRegistration?.UUID_PATTERN.test(token)) {
       throw new Error('The private activity link could not be created.');
     }
-    const shareUrl = new URL('/share.html', window.MeetUGoSiteUrl.appOrigin());
-    shareUrl.searchParams.set('type', 'activity');
-    shareUrl.searchParams.set('id', String(planId).toLowerCase());
-    shareUrl.searchParams.set('token', token);
-    return shareUrl.toString();
+    const shareUrl = window.MeetUGoShareUrls?.privateShareUrl(window.MeetUGoSiteUrl.appOrigin(), token);
+    if (!shareUrl) throw new Error('The private activity link could not be created.');
+    return shareUrl;
   }
 
   async function createPersonalPlan(values, userId) {

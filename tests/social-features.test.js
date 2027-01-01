@@ -284,8 +284,10 @@ test('public share pages validate published public records and omit missing map 
   assert.equal(planDetail.mapLinks('', '', 'District 1').embedUrl, '');
   assert.equal(planDetail.mapLinks('', '', '').mapUrl, '');
   assert.match(app, /data-share-plan=/);
-  assert.match(app, /url\.searchParams\.set\('type'/);
-  assert.match(app, /url\.searchParams\.set\('id', event\.id\)/);
+  assert.match(app, /MeetUGoShareUrls\?\.publicShareUrl/);
+  assert.match(page, /canonicalTarget\.origin === window\.location\.origin/);
+  const shareUrls = read('app/share-urls.js');
+  assert.match(shareUrls, /return new URL\(`\/\$\{prefix\}\/\$\{uuid\}`/);
 });
 
 test('camera QR scanning is allowed only for the site itself and geolocation remains disabled', () => {

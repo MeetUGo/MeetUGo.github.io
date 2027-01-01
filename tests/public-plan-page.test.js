@@ -9,12 +9,26 @@ test('plan and activity listings hide long descriptions and public cards navigat
   const app = read('app/app.js');
 
   assert.match(app, /event\.publicShareable && event\.cloud && !isPrivatePlan && !isFriendsPlan/);
+  assert.match(app, /MeetUGoShareUrls\?\.publicShareUrl/);
   assert.match(app, /const detailsHref = detailsPage \? '' : shareUrl \|\| planDetail\.planHref/);
   assert.match(app, /data-public-plan-href=/);
   assert.match(app, /window\.location\.assign\(card\.dataset\.publicPlanHref\)/);
   assert.match(app, /\$\{detailsPage && description \?/);
   assert.match(app, /detailsPage && participantDescription/);
   assert.match(app, /data-open-plan-link=/);
+});
+
+test('share pages use compact activity routes and keep the public card focused', () => {
+  const routes = JSON.parse(read('app/vercel.json'));
+  const html = read('app/share.html');
+  assert.deepEqual(routes.rewrites, [
+    { source: '/a/:shareId', destination: '/share.html' },
+    { source: '/c/:shareId', destination: '/share.html' },
+    { source: '/s/:shareToken', destination: '/share.html' },
+  ]);
+  assert.match(html, /class="share-page share-page-compact"/);
+  assert.doesNotMatch(html, /class="social-hero"/);
+  assert.match(html, /id="shareState"/);
 });
 
 test('public activity detail page displays its address and only shows a map when a pin is saved', () => {

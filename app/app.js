@@ -1808,12 +1808,9 @@
     const location = rawLocation || t('locationTbd');
     const description = eventValue(event, 'description');
     const shareUrl = event.publicShareable && event.cloud && !isPrivatePlan && !isFriendsPlan
-      ? (() => {
-        const url = new URL('/share.html', window.MeetUGoSiteUrl.appOrigin());
-        url.searchParams.set('type', event.companionActivity ? 'companion' : 'activity');
-        url.searchParams.set('id', event.id);
-        return url.toString();
-      })()
+      ? window.MeetUGoShareUrls?.publicShareUrl(
+        window.MeetUGoSiteUrl.appOrigin(), event.companionActivity ? 'companion' : 'activity', event.id,
+      ) || ''
       : '';
     const detailsHref = detailsPage ? '' : shareUrl || planDetail.planHref(window.location.href, String(event.id ?? ''));
     const titleMarkup = detailsPage ? '' : `<h3>${detailsHref

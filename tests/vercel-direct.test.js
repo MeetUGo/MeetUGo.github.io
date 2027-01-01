@@ -58,6 +58,17 @@ function requestAsset(method, file) {
   return response;
 }
 
+test('direct-upload package includes the same short-share route rewrites as the standard app', () => {
+  const sourceRoutes = JSON.parse(fs.readFileSync(path.join(appRoot, 'vercel.json'), 'utf8'));
+  const directRoutes = JSON.parse(fs.readFileSync(path.join(directRoot, 'vercel.json'), 'utf8'));
+  assert.deepEqual(directRoutes, sourceRoutes);
+  assert.deepEqual(directRoutes.rewrites, [
+    { source: '/a/:shareId', destination: '/share.html' },
+    { source: '/c/:shareId', destination: '/share.html' },
+    { source: '/s/:shareToken', destination: '/share.html' },
+  ]);
+});
+
 test('direct-upload package includes every source HTML route and rewrites its local assets', () => {
   const pageFiles = fs.readdirSync(appRoot).filter((name) => name.endsWith('.html')).sort();
   const assetFiles = new Set(listFiles(appRoot)

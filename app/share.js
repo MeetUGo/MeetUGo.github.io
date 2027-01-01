@@ -4,6 +4,7 @@
   const copy = window.MeetUGoSocialCopy;
   const shareJoin = window.MeetUGoShareJoin;
   const activityRegistration = window.MeetUGoActivityRegistration;
+  const shareUrls = window.MeetUGoShareUrls;
   const languageSelect = document.querySelector('#shareLanguage');
   const backLink = document.querySelector('#shareBackLink');
   let state = document.querySelector('#shareState');
@@ -78,20 +79,23 @@
     loadedPlan = { row, type, shareToken };
     planUnavailable = false;
     const linkOnlyActivity = type === 'activity' && row.visibility === 'link' && Boolean(shareToken);
-    document.querySelectorAll('.social-hero [data-social-copy="shareHeading"]').forEach((element) => {
-      element.textContent = t(linkOnlyActivity ? 'sharePrivateHeading' : 'shareHeading');
-    });
-    const intro = document.querySelector('.social-hero [data-social-copy="shareIntro"]');
-    if (intro) intro.textContent = t(linkOnlyActivity ? 'sharePrivateIntro' : 'shareIntro');
-    const footerNote = document.querySelector('.app-footer [data-social-copy="shareNoLogin"]');
-    if (footerNote) footerNote.textContent = t(type === 'activity' ? 'shareActivityNoLogin' : 'shareNoLogin');
+    const canonicalShareUrl = shareUrls?.canonicalUrl(window.MeetUGoSiteUrl.appOrigin(), { type, id: row.id, shareToken });
+    if (canonicalShareUrl) {
+      const canonicalTarget = new URL(canonicalShareUrl);
+      if (canonicalTarget.origin === window.location.origin
+        && window.location.pathname + window.location.search !== canonicalTarget.pathname) {
+        window.history.replaceState({}, '', canonicalTarget.pathname);
+      }
+    }
     const card = document.createElement('article');
     card.className = 'share-card';
     const community = type === 'activity' ? row.community?.name || row.community_name || '' : '';
-    if (community) {
+    const contextLabel = linkOnlyActivity ? t('sharePrivateHeading')
+      : community ? `${t('publicCommunity')}: ${community}` : '';
+    if (contextLabel) {
       const label = document.createElement('p');
       label.className = 'share-community-label';
-      label.textContent = `${t('publicCommunity')}: ${community}`;
+      label.textContent = contextLabel;
       card.append(label);
     }
     const heading = document.createElement('h1');
@@ -180,24 +184,18 @@
     state.replaceWith(card);
     state = card;
     document.title = `${row.title || t('shareHeading')} · MeetUGo`;
-    document.querySelector('meta[name="description"]')?.setAttribute('content', `${row.title || 'MeetUGo plan'} · ${t('shareNoLogin')}`);
+    const descriptionKey = linkOnlyActivity ? 'sharePrivateRegistrationNotice'
+      : type === 'activity' ? 'shareActivityNoLogin' : 'shareNoLogin';
+    document.querySelector('meta[name="description"]')?.setAttribute('content', `${row.title || 'MeetUGo plan'} · ${t(descriptionKey)}`);
   }
 
   async function load() {
-    const params = new URLSearchParams(window.location.search);
-    const types = params.getAll('type');
-    const ids = params.getAll('id');
-    const tokens = params.getAll('token');
-    const type = types.length === 1 ? types[0] : '';
-    const id = ids.length === 1 ? ids[0].toLowerCase() : '';
-    const shareToken = tokens.length === 1 ? tokens[0].toLowerCase() : '';
-    const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-    if (!['activity', 'companion'].includes(type) || !uuidPattern.test(id)
-      || tokens.length > 1 || (tokens.length === 1 && !uuidPattern.test(shareToken))
-      || (type === 'companion' && tokens.length > 0)) {
+    const target = shareUrls?.fromLocation(window.location.pathname, window.location.search);
+    if (!target) {
       renderUnavailable();
       return;
     }
+    const { type, id, shareToken } = target;
     try {
       const sdk = await import('https://esm.sh/@supabase/supabase-js@2.120.1?bundle');
       if (!config.url || !config.publishableKey || typeof sdk.createClient !== 'function') throw new Error('Share service unavailable');
@@ -212,7 +210,7 @@
           try { row = JSON.parse(row); } catch (_) { row = null; }
         }
         if (!row || typeof row !== 'object' || Array.isArray(row)
-          || String(row.id || '').toLowerCase() !== id
+          || (id && String(row.id || '').toLowerCase() !== id)
           || row.status !== 'published' || row.visibility !== 'link') {
           renderUnavailable();
           return;

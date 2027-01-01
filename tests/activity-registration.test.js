@@ -126,6 +126,7 @@ test('private share rendering resolves bearer links without exposing tokens to t
   assert.match(appHtml, /<meta name="referrer" content="no-referrer">/);
   assert.match(backend, /getActivityRegistrationContext\(planId, shareToken = ''\)/);
   assert.match(backend, /target_plan_id: planId,[\s\S]+?p_share_token: shareToken \|\| null/);
+  assert.match(backend, /MeetUGoShareUrls\?\.privateShareUrl\(window\.MeetUGoSiteUrl\.appOrigin\(\), token\)/);
   assert.match(app, /completeActivityRegistrationFromLocation/);
   assert.match(app, /clearActivityRegistrationTargetFromUrl/);
   assert.match(app, /activityRegistration\.validateAnswers\(fields, answers\)/);

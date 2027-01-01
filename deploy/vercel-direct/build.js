@@ -129,6 +129,7 @@ const handler = `const{brotliDecompressSync}=require('node:zlib');const bundled=
 
 fs.mkdirSync(path.join(deploymentRoot, 'api'), { recursive: true });
 fs.writeFileSync(path.join(deploymentRoot, 'api', 'serve.js'), handler);
+fs.writeFileSync(path.join(deploymentRoot, 'vercel.json'), readAppFile('vercel.json'));
 for (const page of pageFiles) {
   fs.writeFileSync(path.join(deploymentRoot, page), makeDirectPage(page));
 }
