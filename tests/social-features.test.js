@@ -287,7 +287,7 @@ test('public share pages validate published public records and omit missing map 
   assert.match(app, /MeetUGoShareUrls\?\.publicShareUrl/);
   assert.match(page, /canonicalTarget\.origin === window\.location\.origin/);
   const shareUrls = read('app/share-urls.js');
-  assert.match(shareUrls, /return new URL\(`\/\$\{prefix\}\/\$\{uuid\}`/);
+  assert.match(shareUrls, /return new URL\(`\/\$\{prefix\}\/\$\{code\}`/);
 });
 
 test('camera QR scanning is allowed only for the site itself and geolocation remains disabled', () => {

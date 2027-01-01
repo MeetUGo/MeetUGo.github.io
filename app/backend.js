@@ -170,8 +170,8 @@
 
   async function loadWorkspace(userId = null) {
     const db = requireClient();
-    const planFields = 'id,community_id,title,starts_at,ends_at,time_zone,location,latitude,longitude,description,status,visibility,registration_requires_approval,registration_fields,created_by,created_at';
-    const companionPlanFields = 'id,title,starts_at,ends_at,time_zone,location,latitude,longitude,description,status,is_platform_collected,created_at';
+    const planFields = 'id,share_code,community_id,title,starts_at,ends_at,time_zone,location,latitude,longitude,description,status,visibility,registration_requires_approval,registration_fields,created_by,created_at';
+    const companionPlanFields = 'id,share_code,title,starts_at,ends_at,time_zone,location,latitude,longitude,description,status,is_platform_collected,created_at';
     // Source URLs are private to signed-in viewers; anonymous requests never fetch them.
     const planColumns = userId ? `${planFields},source_url` : planFields;
     const companionPlanColumns = userId ? `${companionPlanFields},source_url` : companionPlanFields;
@@ -372,7 +372,7 @@
       registration_requires_approval: values.requiresRegistrationApproval === true,
       registration_fields: Array.isArray(values.registrationFields) ? values.registrationFields : [],
       created_by: userId,
-    }).select('id,community_id,title,starts_at,ends_at,time_zone,location,latitude,longitude,description,source_url,status,visibility,registration_requires_approval,registration_fields,created_by,created_at').single();
+    }).select('id,share_code,community_id,title,starts_at,ends_at,time_zone,location,latitude,longitude,description,source_url,status,visibility,registration_requires_approval,registration_fields,created_by,created_at').single();
     if (error) throw error;
     return data;
   }
@@ -393,7 +393,7 @@
     };
     if (Object.prototype.hasOwnProperty.call(values, 'communityId')) updates.community_id = values.communityId;
     const { data, error } = await requireClient().from('plans').update(updates).eq('id', planId)
-      .select('id,community_id,title,starts_at,ends_at,time_zone,location,latitude,longitude,description,source_url,status,visibility,registration_requires_approval,registration_fields,created_by,created_at').single();
+      .select('id,share_code,community_id,title,starts_at,ends_at,time_zone,location,latitude,longitude,description,source_url,status,visibility,registration_requires_approval,registration_fields,created_by,created_at').single();
     if (error) throw error;
     return data;
   }

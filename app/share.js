@@ -79,7 +79,9 @@
     loadedPlan = { row, type, shareToken };
     planUnavailable = false;
     const linkOnlyActivity = type === 'activity' && row.visibility === 'link' && Boolean(shareToken);
-    const canonicalShareUrl = shareUrls?.canonicalUrl(window.MeetUGoSiteUrl.appOrigin(), { type, id: row.id, shareToken });
+    const canonicalShareUrl = shareUrls?.canonicalUrl(window.MeetUGoSiteUrl.appOrigin(), {
+      type, id: row.id, shareCode: row.share_code, shareToken,
+    });
     if (canonicalShareUrl) {
       const canonicalTarget = new URL(canonicalShareUrl);
       if (canonicalTarget.origin === window.location.origin
@@ -195,7 +197,7 @@
       renderUnavailable();
       return;
     }
-    const { type, id, shareToken } = target;
+    const { type, id, shareCode, shareToken } = target;
     try {
       const sdk = await import('https://esm.sh/@supabase/supabase-js@2.120.1?bundle');
       if (!config.url || !config.publishableKey || typeof sdk.createClient !== 'function') throw new Error('Share service unavailable');
@@ -222,17 +224,17 @@
       let query;
       if (type === 'activity') {
         query = client.from('plans')
-          .select('id,title,starts_at,ends_at,time_zone,location,latitude,longitude,description,status,visibility,community:communities!inner(name,visibility,status)')
-          .eq('id', id)
-          .eq('status', 'published')
+          .select('id,share_code,title,starts_at,ends_at,time_zone,location,latitude,longitude,description,status,visibility,community:communities!inner(name,visibility,status)');
+        query = shareCode ? query.eq('share_code', shareCode) : query.eq('id', id);
+        query = query.eq('status', 'published')
           .eq('visibility', 'public')
           .eq('community.visibility', 'public')
           .eq('community.status', 'active');
       } else {
         query = client.from('companion_plans')
-          .select('id,title,starts_at,ends_at,time_zone,location,latitude,longitude,description,status,is_platform_collected')
-          .eq('id', id)
-          .eq('status', 'published');
+          .select('id,share_code,title,starts_at,ends_at,time_zone,location,latitude,longitude,description,status,is_platform_collected');
+        query = shareCode ? query.eq('share_code', shareCode) : query.eq('id', id);
+        query = query.eq('status', 'published');
       }
       const { data, error } = await query.maybeSingle();
       if (error || !data) {

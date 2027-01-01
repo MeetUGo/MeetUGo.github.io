@@ -1,12 +1,18 @@
 (() => {
   const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
   const SHORT_UUID_PATTERN = /^[A-Za-z0-9_-]{22}$/;
+  const SHARE_CODE_PATTERN = /^[A-Za-z0-9_-]{10}$/;
   const BASE64URL = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
   const PATH_TYPES = Object.freeze({ a: 'activity', c: 'companion' });
 
   function normalizeUuid(value) {
     const id = String(value || '').trim();
     return UUID_PATTERN.test(id) ? id.toLowerCase() : '';
+  }
+
+  function normalizeShareCode(value) {
+    const code = String(value || '');
+    return SHARE_CODE_PATTERN.test(code) ? code : '';
   }
 
   function encodeUuid(value) {
@@ -54,16 +60,22 @@
   }
 
   function fromLocation(pathname, search = '') {
-    const route = String(pathname || '').match(/^\/(a|c|s)\/([A-Za-z0-9_-]{22})\/?$/);
+    const path = String(pathname || '');
+    const route = path.match(/^\/(a|c|s)\/([A-Za-z0-9_-]+)\/?$/);
     if (route) {
-      const id = decodeUuid(route[2]);
+      const [, prefix, value] = route;
+      if (prefix !== 's' && SHARE_CODE_PATTERN.test(value)) {
+        return Object.freeze({ type: PATH_TYPES[prefix], id: '', shareCode: value, shareToken: '' });
+      }
+      const id = decodeUuid(value);
       if (!id) return null;
-      if (route[1] === 's') return Object.freeze({ type: 'activity', id: '', shareToken: id });
-      return Object.freeze({ type: PATH_TYPES[route[1]], id, shareToken: '' });
+      if (prefix === 's') return Object.freeze({ type: 'activity', id: '', shareCode: '', shareToken: id });
+      // Keep previously issued reversible UUID paths resolving while they age out.
+      return Object.freeze({ type: PATH_TYPES[prefix], id, shareCode: '', shareToken: '' });
     }
     // A malformed short route should not fall back to query params and accidentally
     // resolve a different target.
-    if (/^\/(?:a|c|s)(?:\/|$)/.test(String(pathname || ''))) return null;
+    if (/^\/(?:a|c|s)(?:\/|$)/.test(path)) return null;
 
     const params = search instanceof URLSearchParams
       ? search
@@ -77,15 +89,15 @@
     if (!['activity', 'companion'].includes(type) || !id
       || tokens.length > 1 || (tokens.length === 1 && !shareToken)
       || (type === 'companion' && tokens.length > 0)) return null;
-    return Object.freeze({ type, id, shareToken });
+    return Object.freeze({ type, id, shareCode: '', shareToken });
   }
 
-  function publicShareUrl(origin, type, id) {
-    const uuid = encodeUuid(id);
+  function publicShareUrl(origin, type, shareCode) {
+    const code = normalizeShareCode(shareCode);
     const prefix = type === 'activity' ? 'a' : type === 'companion' ? 'c' : '';
-    if (!uuid || !prefix) return '';
+    if (!code || !prefix) return '';
     try {
-      return new URL(`/${prefix}/${uuid}`, origin).toString();
+      return new URL(`/${prefix}/${code}`, origin).toString();
     } catch (_) {
       return '';
     }
@@ -106,13 +118,15 @@
     if (target.shareToken) {
       return target.type === 'activity' ? privateShareUrl(origin, target.shareToken) : '';
     }
-    return publicShareUrl(origin, target.type, target.id);
+    return publicShareUrl(origin, target.type, target.shareCode);
   }
 
   const api = Object.freeze({
     UUID_PATTERN,
     SHORT_UUID_PATTERN,
+    SHARE_CODE_PATTERN,
     normalizeUuid,
+    normalizeShareCode,
     encodeUuid,
     decodeUuid,
     fromLocation,

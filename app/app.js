@@ -1809,7 +1809,7 @@
     const description = eventValue(event, 'description');
     const shareUrl = event.publicShareable && event.cloud && !isPrivatePlan && !isFriendsPlan
       ? window.MeetUGoShareUrls?.publicShareUrl(
-        window.MeetUGoSiteUrl.appOrigin(), event.companionActivity ? 'companion' : 'activity', event.id,
+        window.MeetUGoSiteUrl.appOrigin(), event.companionActivity ? 'companion' : 'activity', event.shareCode,
       ) || ''
       : '';
     const detailsHref = detailsPage ? '' : shareUrl || planDetail.planHref(window.location.href, String(event.id ?? ''));
@@ -3056,6 +3056,7 @@
       }) || {};
       return {
         id: row.id,
+        shareCode: row.share_code || '',
         communityId: row.community_id,
         status: row.status,
         title: row.title,
@@ -3099,6 +3100,7 @@
       const response = companionResponses.get(row.id);
       return {
         id: row.id,
+        shareCode: row.share_code || '',
         status: row.status,
         title: row.title,
         startsAt: row.starts_at || '',
